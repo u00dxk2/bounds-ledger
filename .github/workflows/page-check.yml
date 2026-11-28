@@ -72,6 +72,7 @@ jobs:
           bad=$(git ls-files -s -- c changes.xml sitemap.xml | awk '$1 != "100644" && $1 != "100755" {print $1, $4}')
           if [ -n "$bad" ]; then echo "not regular tracked files (mode path):"; echo "$bad"; exit 1; fi
           n=$(git ls-files -- c changes.xml sitemap.xml | wc -l)
+          if [ "$n" -eq 0 ]; then echo "no generated constant pages or feeds are tracked; nothing to check"; exit 1; fi
           echo "$n generated file(s), all regular"
       - name: Check committed constant pages and feeds match render-constant-pages.mjs (full history, no network)
         if: github.event_name != 'pull_request'

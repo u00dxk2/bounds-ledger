@@ -788,7 +788,13 @@ export const FIRST_SCREEN = "handbook";
 // day a bound moved. The head link carries its own title because the feed's title ("changes to their
 // pinned bound rows") also counts a citation edit that makes no entry.
 export const INDEX_FEED_LINK_TITLE = "Bounds Ledger: recorded changes to the pinned bound cells of the main list";
-export const indexWatchLine = () => `<p class="watch"><a href="${ALL_FEED}">Watch the whole list in one Atom feed</a>: it has an entry when the bound cell of a constant&rsquo;s pinned row differs between successive versions of this ledger&rsquo;s claims on its main line, as its extractor reads them. Each entry names the constant, the upper or lower pin and the date of the ledger commit that recorded the difference, without quoting the bound cell. Each constant&rsquo;s page has a feed for that constant alone.</p>`;
+// Codex r2 on 910e1ed narrowed the same sentence again ("names" the constant: it gives only the id; the
+// author date; a pin missing from one version yields no entry). The same class twice, so the shape
+// changed instead of the wording: this line no longer describes when an entry is made or what it
+// carries. It points at the feed, whose own subtitle (FEED_SUBTITLE, claims-reviewed 2026-11-27)
+// states that rule, and keeps only two facts the template guarantees: one feed per constant page, and
+// no entry quotes a bound cell.
+export const indexWatchLine = () => `<p class="watch"><a href="${ALL_FEED}">Watch the whole list in one Atom feed</a>, or follow one constant from its own page. Each feed&rsquo;s description says what produces an entry; no entry quotes a bound cell.</p>`;
 export const FIRST_SCREENS = ["classic", "handbook"];
 
 const HANDBOOK_CSS = `
@@ -1654,10 +1660,13 @@ async function selftest() {
     assert.equal((watches[0].match(/<a href="([^"]*)">/) || [])[1], headHref, `${name}: the words and the head must name the same feed`);
     assert.doesNotMatch(watches[0].replace(/<[^>]+>/g, ""), /\b(record|improved|current|up to date|guaranteed|every time|each time)\b/i,
       `${name}: the feed line must not promise records, improvements or completeness`);
-    assert.match(watches[0], /date of the ledger commit that recorded/, `${name}: the feed line must say whose date an entry carries (Codex r1: not the day a bound moved)`);
+    // Codex r1 and r2 each narrowed this line's account of when an entry is made; that account now lives
+    // only in the feed's own reviewed description, so the line must not restate it.
+    assert.doesNotMatch(watches[0].replace(/<[^>]+>/g, ""), /\b(when|date|dated|differs?|changed?|changes)\b/i,
+      `${name}: the feed line must not restate when an entry is made or what it carries; the feed's description does`);
     assert.equal(heads[0], `<link rel="alternate" type="application/atom+xml" title="Bounds Ledger: recorded changes to the pinned bound cells of the main list" href="changes.xml">`,
       `${name}: the head link is pinned exactly`);
-    assert.equal(watches[0], '<p class="watch"><a href="changes.xml">Watch the whole list in one Atom feed</a>: it has an entry when the bound cell of a constant&rsquo;s pinned row differs between successive versions of this ledger&rsquo;s claims on its main line, as its extractor reads them. Each entry names the constant, the upper or lower pin and the date of the ledger commit that recorded the difference, without quoting the bound cell. Each constant&rsquo;s page has a feed for that constant alone.</p>',
+    assert.equal(watches[0], '<p class="watch"><a href="changes.xml">Watch the whole list in one Atom feed</a>, or follow one constant from its own page. Each feed&rsquo;s description says what produces an entry; no entry quotes a bound cell.</p>',
       `${name}: the feed line is pinned exactly`);
   }
   // Browse, EXECUTED against a stub DOM from a filtered state (r1 finding 4; r2: the field must already
