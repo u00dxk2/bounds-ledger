@@ -55,3 +55,9 @@ jobs:
           esac
       - name: Check committed index.html matches render-site.mjs (full history, no network)
         run: node scripts/render-site.mjs --check
+      # 2026-11-28: the constant pages and their feeds (c/<id>.html, c/<id>.xml, changes.xml) are built
+      # from COMMITTED history too, so a pin-moving resnap that skips the second render-constant-pages
+      # run publishes feeds one commit early. Until today only a local `npm run check` compared them.
+      # Same shape as the step above: after publish, the run going red is the alarm, never a gate.
+      - name: Check committed constant pages and feeds match render-constant-pages.mjs (full history, no network)
+        run: node scripts/render-constant-pages.mjs --check
