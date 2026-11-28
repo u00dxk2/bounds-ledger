@@ -59,5 +59,20 @@ jobs:
       # from COMMITTED history too, so a pin-moving resnap that skips the second render-constant-pages
       # run publishes feeds one commit early. Until today only a local `npm run check` compared them.
       # Same shape as the step above: after publish, the run going red is the alarm, never a gate.
+      # Two limits, both from a cross-family review of the step (2026-11-28):
+      # (1) the comparison reads with readFileSync, which follows a symlink, so the generated files'
+      #     git modes are checked first, as index.html's are above;
+      # (2) on a pull request, checkout gives GitHub's synthetic merge commit, and each feed entry
+      #     names the commit that recorded it, so a pin-moving PR's correctly committed feeds would
+      #     read stale against the merge sha. The step therefore runs on push to main and on dispatch.
+      - name: Require the generated constant pages and feeds to be regular tracked files
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          bad=$(git ls-files -s -- c changes.xml sitemap.xml | awk '$1 != "100644" && $1 != "100755" {print $1, $4}')
+          if [ -n "$bad" ]; then echo "not regular tracked files (mode path):"; echo "$bad"; exit 1; fi
+          n=$(git ls-files -- c changes.xml sitemap.xml | wc -l)
+          echo "$n generated file(s), all regular"
       - name: Check committed constant pages and feeds match render-constant-pages.mjs (full history, no network)
+        if: github.event_name != 'pull_request'
         run: node scripts/render-constant-pages.mjs --check
