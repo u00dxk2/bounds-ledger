@@ -77,12 +77,18 @@ function runCheck(env = {}) {
   assert.ok(/^\s*run: node scripts\/render-ramsey\.mjs --check\s*$/m.test(reverifyWf), "doc fact 7: reverify.yml must run render-ramsey --check (AGENTS.md § What this is)");
   // Since 2026-11-28 page-check.yml runs render-constant-pages --check too, on push and dispatch only;
   // AGENTS.md says so in two places, both checked here.
-  assert.ok(/^\s*run: node scripts\/render-constant-pages\.mjs --check\s*$/m.test(pageWf), "doc fact 7: page-check.yml must run render-constant-pages --check (AGENTS.md § What this is)");
-  const rcpName = pageWf.indexOf("match render-constant-pages.mjs (full history");
-  const rcpRun = pageWf.indexOf("run: node scripts/render-constant-pages.mjs --check");
-  assert.ok(rcpName > -1 && rcpRun > rcpName, "positive control: the constant-page step's name and run line must both be found, name first");
-  assert.ok(/if: github\.event_name != 'pull_request'/.test(pageWf.slice(rcpName, rcpRun)), "doc fact 7: the constant-page step must skip pull requests, as AGENTS.md says");
+  // The step's three lines are pinned as ONE block (Codex r4: separate matches let a guarded setup step
+  // sit beside an unguarded comparison). Still a dropped-or-mistyped check, inside the ceiling above.
+  assert.ok(pageWf.includes([
+    "      - name: Check committed constant pages and feeds match render-constant-pages.mjs (full history, no network)",
+    "        if: github.event_name != 'pull_request'",
+    "        run: node scripts/render-constant-pages.mjs --check",
+  ].join("\n")), "doc fact 7: page-check.yml must carry the constant-page step, skipping pull requests, exactly as AGENTS.md describes it");
+  assert.ok(/^on:\n(?:[ \t].*\n)*?[ \t]+workflow_dispatch:\s*$/m.test(pageWf), "doc fact 7: page-check.yml must keep its dispatch trigger, which AGENTS.md names");
   assert.ok(agents.includes("also runs `render-constant-pages --check`") && agents.includes("never on a pull request"), "doc fact 7: AGENTS.md § What this is must say CI runs render-constant-pages --check, never on a pull request");
+  for (const stale of ["never runs `render-constant-pages --check`", "`npm run check` is the only place", "is still the only place"]) {
+    assert.ok(!agents.includes(stale), `doc fact 7: AGENTS.md still says ${JSON.stringify(stale)}, which page-check.yml contradicts`);
+  }
   assert.ok(!/^\s*run: .*npm run check(?::pages)?(?![\w:-])/m.test(`${pageWf}\n${reverifyWf}`), "doc fact 7: CI now runs npm run check, so AGENTS.md § What this is is stale");
 
   // 8. AGENTS.md § Hard invariants: a feature-branch push gets no run; a pull request into main does.
