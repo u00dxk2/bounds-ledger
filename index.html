@@ -6,6 +6,7 @@
 <title>Bounds Ledger — is the number you cited still current?</title>
 <meta name="description" content="A continuously re-verified ledger of mathematical records. Look up a constant and see the bounds rows we watch, a label on each saying what we have seen of it, and a link to upstream&#39;s file for each constant.">
 <link rel="canonical" href="https://u00dxk2.github.io/bounds-ledger/">
+<link rel="alternate" type="application/atom+xml" title="Bounds Ledger: the constants on this site&#39;s main list, changes to their pinned bound rows" href="changes.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounds Ledger">
 <meta property="og:title" content="Bounds Ledger — is the number you cited still current?">
@@ -29,6 +30,7 @@ input,select{width:100%;padding:.6rem .7rem;font-size:1rem;border:1px solid var(
 .ctl.grow{flex:1 1 18rem;max-width:26rem}
 .fresh{font-size:.85rem;color:var(--muted);margin:.9rem 0 0;max-width:78ch}
 .count{font-size:.85rem;color:var(--muted);margin:.9rem 0 .3rem}
+.watch{font-size:.85rem;color:var(--muted);margin:0 0 .6rem;max-width:78ch}
 #notes{margin-top:2rem}
 .hint{font-size:.8rem;color:var(--muted);margin:0 0 1.1rem;max-width:72ch}
 .empty{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:.85rem 1rem;margin:0 0 1.5rem;font-size:.92rem;max-width:78ch}
@@ -176,6 +178,7 @@ td>code{background:none;border-left:1px solid var(--line);border-radius:0;paddin
 <div class="answer" id="answer" aria-live="polite" hidden></div>
 <p class="fresh">Snapshot: this mirror last changed on <strong>2026-11-25</strong>, which is not the last time it was checked. A job re-verifies every pinned row on this page daily (<a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>). Each bound row shown is the last-listed row of its table, not a claim about which bound is &ldquo;the record.&rdquo; Read <a href="#notes">the notes below the table</a> before citing a number.</p>
 <p class="count" id="count">123 constants</p>
+<p class="watch"><a href="changes.xml">Watch every constant in the table below</a>: one Atom feed, with an entry for each bound-cell change found for one of their pins between consecutive versions of this ledger&rsquo;s claims, as its extractor reads them. An entry says which constant and side changed and on what date, without quoting the bound cell. Each constant&rsquo;s page has a feed for that constant alone.</p>
 <div class="near" id="near" hidden>
 <p id="nearmsg"></p>
 <p><a id="nearask" href="https://github.com/u00dxk2/bounds-ledger/issues/new">Not the one you meant? Tell us what you were looking for &rarr;</a></p>
