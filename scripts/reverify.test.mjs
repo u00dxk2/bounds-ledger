@@ -83,6 +83,7 @@ function runCheck(env = {}) {
     "      - name: Check committed constant pages and feeds match render-constant-pages.mjs (full history, no network)",
     "        if: github.event_name != 'pull_request'",
     "        run: node scripts/render-constant-pages.mjs --check",
+    "",
   ].join("\n")), "doc fact 7: page-check.yml must carry the constant-page step, skipping pull requests, exactly as AGENTS.md describes it");
   assert.ok(/^on:\n(?:[ \t].*\n)*?[ \t]+workflow_dispatch:\s*$/m.test(pageWf), "doc fact 7: page-check.yml must keep its dispatch trigger, which AGENTS.md names");
   assert.ok(agents.includes("also runs `render-constant-pages --check`") && agents.includes("never on a pull request"), "doc fact 7: AGENTS.md § What this is must say CI runs render-constant-pages --check, never on a pull request");

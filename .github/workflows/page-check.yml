@@ -63,8 +63,9 @@ jobs:
       # (1) the comparison reads with readFileSync, which follows a symlink, so the generated files'
       #     git modes are checked first, as index.html's are above;
       # (2) on a pull request, checkout gives GitHub's synthetic merge commit, and each feed entry
-      #     names the commit that recorded it, so a pin-moving PR's correctly committed feeds would
-      #     read stale against the merge sha. The step therefore runs on push to main and on dispatch.
+      #     names the commit that recorded it, so a PR that changes a pinned bound cell could have its
+      #     correctly committed feeds read stale against the merge sha. The step therefore runs on
+      #     push to main and on dispatch.
       - name: Require the generated constant pages and feeds to be regular tracked files
         if: github.event_name != 'pull_request'
         shell: bash
