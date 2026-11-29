@@ -54,16 +54,28 @@ export function lastChanged(expect, root = ROOT) {
     // ASSUMPTION, currently true and worth stating: expect strings are unique across pins, so a
     // count-change of this needle is a change to THIS row. Verified 2026-08-21 — 0 expect strings
     // are shared. If two constants ever pin identical rows, one's change would re-date the other.
-    const needle = JSON.stringify(expect).slice(1, -1);
-    const out = execFileSync(
-      "git",
-      ["log", "-1", "--format=%ad", "--date=short", `-S${needle}`, "--", "ledger/claims.json"],
-      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
-    ).trim();
-    return out || null;
+    return pickaxeLog(JSON.stringify(expect).slice(1, -1), "%ad", root) || null;
   } catch {
     return null;
   }
+}
+
+// The one `git log -S` both lastChanged() and lastChangeMeta() use, newest commit first.
+// FALLBACK, only when the fixed-string search finds nothing (2026-11-29). Three pins first listed
+// that day (7a:U, 20c:L, 85a:U, 523 to 1580 bytes) occur once in ledger/claims.json at the commit
+// that added them and zero times before it (`git grep -F` agrees), yet `-S<needle>` returned no
+// commit for any of them, while the same needle regex-escaped under --pickaxe-regex returned that
+// commit. Why fixed-string mode misses them is not established. The fallback can only fill an empty
+// result: an answer the fixed-string search already gives is never replaced, so no row that dated
+// before this change can date differently after it. Throws as execFileSync does; callers catch.
+function pickaxeLog(needle, format, root) {
+  const run = (args) => execFileSync(
+    "git",
+    ["log", "-1", `--format=${format}`, "--date=short", ...args, "--", "ledger/claims.json"],
+    { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+  ).trim();
+  return run([`-S${needle}`])
+    || run(["--pickaxe-regex", `-S${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`]);
 }
 
 // ---------------------------------------------------------------------------
@@ -145,12 +157,7 @@ export function changeKind(prevExpect, nowExpect) {
 // two, which is why this is folded in rather than added beside.
 export function lastChangeMeta(expect, root = ROOT) {
   try {
-    const needle = JSON.stringify(expect).slice(1, -1);
-    const out = execFileSync(
-      "git",
-      ["log", "-1", "--format=%H %ad", "--date=short", `-S${needle}`, "--", "ledger/claims.json"],
-      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
-    ).trim();
+    const out = pickaxeLog(JSON.stringify(expect).slice(1, -1), "%H %ad", root);
     if (!out) return { date: null, sha: null };
     const bits = out.split(/\s+/);
     return { sha: bits[0] || null, date: bits[1] || null };
