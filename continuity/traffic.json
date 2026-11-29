@@ -529,6 +529,66 @@
       "viewUniques": 0,
       "clones": 85,
       "cloneUniques": 20
+    },
+    "2026-11-19": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 158,
+      "cloneUniques": 43
+    },
+    "2026-11-20": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 92,
+      "cloneUniques": 29
+    },
+    "2026-11-21": {
+      "views": 4,
+      "viewUniques": 4,
+      "clones": 111,
+      "cloneUniques": 36
+    },
+    "2026-11-22": {
+      "views": 3,
+      "viewUniques": 3,
+      "clones": 48,
+      "cloneUniques": 11
+    },
+    "2026-11-23": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 43,
+      "cloneUniques": 14
+    },
+    "2026-11-24": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 3,
+      "cloneUniques": 1
+    },
+    "2026-11-25": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 27,
+      "cloneUniques": 7
+    },
+    "2026-11-26": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 17,
+      "cloneUniques": 3
+    },
+    "2026-11-27": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 88,
+      "cloneUniques": 23
+    },
+    "2026-11-28": {
+      "views": 1,
+      "viewUniques": 1,
+      "clones": 44,
+      "cloneUniques": 11
     }
   },
   "rollups": {
@@ -806,6 +866,11 @@
       "window": "14d",
       "viewUniques": 3,
       "cloneUniques": 214
+    },
+    "2026-11-29": {
+      "window": "14d",
+      "viewUniques": 9,
+      "cloneUniques": 200
     }
   }
 }
