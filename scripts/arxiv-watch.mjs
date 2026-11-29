@@ -860,7 +860,10 @@ ${lowerTail}
   // 1.5027434868, below the EinsteinArena row listed above it. The live check follows the mirror; the
   // lower-side check below keeps a live UNJUDGED side, and the out-of-order fixture above still tests
   // best-row-not-last-listed without depending on upstream.
-  check("mirror: 1a's upper side ranks, best row 1.5027434868 (its 2026 rows lost their asterisks at the 10-26 resnap)", live.get("1a")?.upper?.digits === "1.5027434868");
+  // At the 2026-11-29 resnap to 6c948db (an upstream sha) upstream listed eight asterisked upper rows
+  // after the Atris row ([Pat2026] 1.5027433522* through [Kir2026] 1.502664613439360*), so by the same
+  // rule the side is UNJUDGED again, as it was from 10-18 to 10-26.
+  check("mirror: 1a's upper side is UNJUDGED (asterisked upper rows listed after Atris since the 11-29 resnap)", live.get("1a")?.upper?.unjudged === "unverified");
   check("the constants query reaches the arXiv URL, the Ramsey query does not", decodeURIComponent(queryUrl("2026-09-26", "2026-10-16", 0, CONSTANTS_QUERY)).includes(CONSTANTS_QUERY) && !decodeURIComponent(queryUrl("2026-09-26", "2026-10-16", 0)).includes("AlphaEvolve"));
   check("mirror: 1a's lower side is UNJUDGED (its 1.292* row is marked unverified)", live.get("1a")?.lower?.unjudged === "unverified");
   check("mirror: every constant file parsed, and some sides rank and some do not", live.size >= 100 && [...live.values()].some((c) => c.upper?.value !== undefined) && [...live.values()].some((c) => c.upper?.unjudged));

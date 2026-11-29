@@ -8,14 +8,14 @@
   },
   {
     "id": "C-2",
-    "statement": "Tao's curated table lists Haugland's 2016 bound as 0.380926 — the TRUNCATION, which is strictly below the proved 0.3809268534330870 and so is not a valid upper bound at the precision shown. Upstream changed this on 2026-09-05 from the round-to-nearest 0.380927; W-2's 2026-07-23 verdict that the repo was right is reversed by that change, not by a new reading.",
+    "statement": "Tao's curated table lists Haugland's 2016 bound as 0.380927, the proved 0.3809268534330870 rounded up to six places, so it is a valid upper bound at the precision shown. Upstream restored this value on 2026-11-29, after an exact replay reported in upstream issue #348; from 2026-09-05 until then the cell carried the truncation 0.380926, which sits below the proved value and so was not a valid upper bound. The cell again reads as W-2's 2026-07-23 verdict found it.",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1b.md",
-    "expect": "$0.380926$ | [H2016]",
+    "expect": "$0.380927$ | [H2016]",
     "searchAliases": [
-      "0.380927",
+      "0.380926",
       "0.3809268534330870"
     ],
-    "searchAliasesWhy": "A reader arriving with 0.380927 is holding the value upstream's table carried until 2026-09-05, and the value arXiv:2601.16175 still cites nine times. It vanished from the page's search haystack the moment upstream changed the cell, because the haystack carries the CURRENT mirrored table plus previously-pinned GENERATED values, and this one lived only in a hand claim's superseded expect. An alias ASSERTS NOTHING — it is a string the filter matches so the reader lands on the row and reads the live table themselves,  0.3809268534330870 was added 2026-09-06, found by the FIRST run of scripts/check-resolvability.mjs (A-45) rather than by anyone noticing: it is the full-precision bound Haugland proves and C-5 pins, so it is the most precise form a careful citer can be holding, and it returned zero hits on index.html while 0.380927, 0.380926 and the c-1b row itself all returned one. C-5 could never have supplied it through aliasesFor, which maps aliases to a constant by matching constants/<id>.md in the claim url — C-5 points at the ar5iv paper, so its value has no route to the 1b haystack except from here.",
+    "searchAliasesWhy": "UPDATED 2026-11-29: upstream restored 0.380927, which the current table now supplies, so the superseded value a reader may be holding is 0.380926: the truncation the cell carried from 2026-09-05 to 2026-11-29, and the figure Haugland's own arXiv abstract (1609.08000) prints as 0.380926.... The paragraph below is the 2026-09-06 reasoning for the previous alias, kept as written. A reader arriving with 0.380927 is holding the value upstream's table carried until 2026-09-05, and the value arXiv:2601.16175 still cites nine times. It vanished from the page's search haystack the moment upstream changed the cell, because the haystack carries the CURRENT mirrored table plus previously-pinned GENERATED values, and this one lived only in a hand claim's superseded expect. An alias ASSERTS NOTHING — it is a string the filter matches so the reader lands on the row and reads the live table themselves,  0.3809268534330870 was added 2026-09-06, found by the FIRST run of scripts/check-resolvability.mjs (A-45) rather than by anyone noticing: it is the full-precision bound Haugland proves and C-5 pins, so it is the most precise form a careful citer can be holding, and it returned zero hits on index.html while 0.380927, 0.380926 and the c-1b row itself all returned one. C-5 could never have supplied it through aliasesFor, which maps aliases to a constant by matching constants/<id>.md in the claim url — C-5 points at the ar5iv paper, so its value has no route to the 1b haystack except from here.",
     "asserts": "docs/findings/2026-07-23-haugland-final-digit.md"
   },
   {
@@ -143,7 +143,7 @@
     "id": "pin:10b:U",
     "statement": "Last-listed upper-bound table row for The complex Grothendieck constant (10b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/10b.md",
-    "expect": "| $1.40491$ | [H1987] | Best known general upper bound (Haagerup). |",
+    "expect": "| $1.404898554746$* | [HJN26] | Theorem 1.1, displayed as $\\gamma\\_H^{-1}-10^{-5}$, which [Can2026] confirms exceeds the printed value by $5.78\\times10^{-7}$. Asterisked: the supporting certificate is supplied with the paper's code and [Can2026] explicitly did not replay it. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/10b.md",
     "generated": true
   },
@@ -151,7 +151,7 @@
     "id": "pin:10b:L",
     "statement": "Last-listed lower-bound table row for The complex Grothendieck constant (10b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/10b.md",
-    "expect": "| $1.338$ | [D1984] | Best known general lower bound (Davie; cited by Haagerup). |",
+    "expect": "| $1.4$* | [HJN26] | Asterisked on the same footing as the same paper's upper row: its certificate ships with the paper's code and [Can2026] did not replay it. Note how tight the pair is -- $1.4$ against the same paper's $1.404898554746$ -- so the claim is that $C\\_{10b}$ is pinned to within $0.0049$. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/10b.md",
     "generated": true
   },
@@ -207,7 +207,7 @@
     "id": "pin:12a:U",
     "statement": "Last-listed upper-bound table row for The Beardwood–Halton–Hammersley constant (12a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/12a.md",
-    "expect": "| $0.8618$* | [O2026] | The construction of [DC2026] with blocks of ten consecutive points in strips of height $2.2/\\sqrt{n}$; the expected length of each segment is bounded by the Edmundson–Madansky inequality on a mesh finer than the grid. Gap cells bounded by $3/8$, $7/8$, $13/8$, six height cells, mesh $1/128$ in each gap and $64$ intervals in each height cell, last gap cell truncated $16$ units beyond its left end. An integer computation gives $\\beta \\le 5A/(6^{10}\\cdot 2^{32}\\cdot 9\\cdot 11)$ with $A = 4430997795015293889$, that is $0.861715646305$; three programs (Python, C, Rust) agree, and the total is also evaluated in Lean 4 with `native_decide`. Programs and data at commit `f5d1842` of the repository. Asterisked: computer-assisted, and the source is a self-archived preprint. |",
+    "expect": "| $0.845488771640$* | [Kir2026b] | 1-strand sliding-window Poisson MDP (`WINDOW-6`, strip width $W = 11/5 = 2.2$, dimensionless gap cutpoints $0, 3/8, 7/8, 13/8$, $8$ height bins, up to $4$ unvisited buffer points, vertical reflection reduction to $31,305,300$ states). Exact convex-order Edmundson–Madansky edge expectations ($M\\_{\\mathrm{step}} = 32$, $N\\_y = 32$, $\\Delta\\_T = 20/W$) plus Bellman potential telescoping give $\\beta\\_2 \\le 30461943335205903 / 2^{55} < 0.845488771640$. Verified independently by a pure C/GMP integer checker and a Python/`flint.arb` checker, calibrated against BHH ($W = \\sqrt{3}$), validated via explicit tour constructions on $10^6$-point Poisson strips and $200,000$-point $[0,1]^2$ instances, and tested against $7$ negative controls at commit `ab5bedb47f8814abfc041291aa6f8dc27ed3b259` of [willk30/optimization-certificates](https://github.com/willk30/optimization-certificates/tree/ab5bedb47f8814abfc041291aa6f8dc27ed3b259/c12a-upper). Asterisked: computer-assisted. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/12a.md",
     "generated": true
   },
@@ -215,7 +215,7 @@
     "id": "pin:12a:L",
     "statement": "Last-listed lower-bound table row for The Beardwood–Halton–Hammersley constant (12a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/12a.md",
-    "expect": "| $0.6277$ | [GJ2020] | Improved rigorous lower bound using an approach based on nearest-neighbor distances, correcting and tightening a prior argument of [S2015]. |",
+    "expect": "| $0.643016$* | [Kir2026] | Exact rational lower bound $80377/125000 = 0.643016$ (certified $\\ge 0.643016472106\\dots$). Uses the unconstrained Lagrangian dual of the degree-$2$ constraints with $u\\_x = \\lambda r\\_2(x)$ on an infinite Poisson process ($\\lambda = 1113/2000$), eliminating boundary error via monotonicity of the nonnegative pairwise penalty and reducing the bivariate Mecke expectation to a one-dimensional integral on five elementary lens/containment pieces; even the unoptimized $\\lambda = 1/2$ rule already certifies $0.6303$. Bounded across $10{,}000$ cells ($2{,}000$ per piece) and checked by two independent verifiers (`python-flint` Arb at 192 bits and `mpmath.iv` with exact rationals at 160 bits) plus ten negative controls. Proof, certificates, and checkers at commit `050834834ebc5da7ddb43a9ee3a8710278706793` of [willk30/optimization-certificates](https://github.com/willk30/optimization-certificates/tree/050834834ebc5da7ddb43a9ee3a8710278706793/c12a-lower). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/12a.md",
     "generated": true
   },
@@ -247,7 +247,7 @@
     "id": "pin:13b:L",
     "statement": "Last-listed lower-bound table row for Lebesgue universal covering constant (13b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/13b.md",
-    "expect": "| $0.8344$* | [M2026] | Abstract: \"every convex universal cover has area at least 0.8344\". arXiv preprint v2 (v1 31 August 2026). |",
+    "expect": "| $0.83645$* | [Kir2026] | Computer assisted ($\\operatorname{area}(\\Omega) > 16729/20000 = 0.83645$; numerical minimum $\\approx 0.836491$ for these four bodies). Disc plus regular Reuleaux $3$-, $5$-, and $7$-gons of diameter $1$ over an $8$-dimensional translation/rotation box, bounded below via LP-weighted convex combinations of star-polygon shoelace areas and second-order interval-Hessian Taylor enclosures across $444,667$ leaves ($0$ excluded; smallest certified leaf bound $0.8364502000\\dots$). Verified independently by a $128$-bit `python-flint` Arb checker and a $160$-bit C/MPFR checker, plus $5$ literature calibrations and $11$ negative controls at commit `c6c6d4ebd679498c44b696d068f20d947310f642` of [willk30/optimization-certificates](https://github.com/willk30/optimization-certificates/tree/c6c6d4ebd679498c44b696d068f20d947310f642/c13b-lower). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/13b.md",
     "generated": true
   },
@@ -271,7 +271,7 @@
     "id": "pin:15a:U",
     "statement": "Last-listed upper-bound table row for Matrix multiplication exponent (15a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/15a.md",
-    "expect": "| $2.371177$ | [DEKMRSZAWB2026] |  |",
+    "expect": "| $2.25$* | [OAI2026] | Claimed. The Comparator statement [`OAI.LinearAlgebra.SpectralBooks.square_exponent`](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L107) is the *equality* $\\omega = 9/4$ over every field, where $\\omega$ is the exponent of straight-line add/sub/mul programs with free constants that satisfy the matrix product as an exact polynomial identity -- the page's arithmetic model. The same challenge also gives the dual exponent $\\alpha = 1/2$ and a rectangular exponent. Because the claim is an equality it appears in both tables. Replayed by barangaroo, who is not the submitter: at `3344da5` with Lean 4.34.1, `#print axioms` on the three exponent theorems gives `propext`, `Classical.choice` and `Quot.sound` only, and `MatrixExponent.json` is accepted by the Lean default kernel and by `nanoda`. Asterisked: the preprint is unrefereed, and 28a and 27a record OpenAI rows the same way pending a maintainer or a second replayer. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/15a.md",
     "generated": true
   },
@@ -279,7 +279,7 @@
     "id": "pin:15a:L",
     "statement": "Last-listed lower-bound table row for Matrix multiplication exponent (15a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/15a.md",
-    "expect": "| $2$ | Trivial | Conjectured to be sharp. |",
+    "expect": "| $2.25$* | [OAI2026] | Claimed, as the lower half of the equality $\\omega = 9/4$; see the matching row in the upper-bound table for the statement, the model and the replay. No unconditional lower bound better than the trivial $2$ was previously known, so this is the consequential half of the claim: it would refute $\\omega = 2$. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/15a.md",
     "generated": true
   },
@@ -303,7 +303,7 @@
     "id": "pin:16a:U",
     "statement": "Last-listed upper-bound table row for Brezis–Gallouet–Wainger remainder constant on the 2D torus (16a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/16a.md",
-    "expect": "| $2.1562256466^\\*$ | [certificate](https://github.com/maximusrufus/c16-bgw-certificates) | Cauchy–Schwarz dual bound with weights $\\lvert k\\rvert^2(1+\\mu\\lvert k\\rvert^2)$; certified lattice sums with tail bounds; interval branch-and-bound over $\\delta$ |",
+    "expect": "| $2.15622552815421296^\\*$ | [Pat2026d] | Rigorous. The bound of [Pat2026c], computed more precisely. $G(\\mu)$ is enclosed to about $10^{-21}$: exact row sums for $200{,}000$ rows, and a trapezoid/midpoint bracket for the convex tail. $[1,2^{18}]$ is covered by $383$ $\\delta$-intervals. On each, $\\mu$ balances the two endpoint values, and every endpoint is checked in Arb at 192 bits. The largest interval-end value is $2.15622552815421295831 \\pm 5\\cdot10^{-21}$. The tail $\\delta \\ge 2^{18}$ is handled as in [Pat2026c]. Together with the lower bound below, $C\\_{16}$ is determined to 18 digits. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/16a.md",
     "generated": true
   },
@@ -311,7 +311,7 @@
     "id": "pin:16a:L",
     "statement": "Last-listed lower-bound table row for Brezis–Gallouet–Wainger remainder constant on the 2D torus (16a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/16a.md",
-    "expect": "| $2.1562247706^\\*$ | [certificate](https://github.com/maximusrufus/c16-bgw-certificates) | Explicit trial function $u=\\sum_{0<\\lvert k\\rvert\\le 4000} e^{ik\\cdot x}/(\\lvert k\\rvert^2(1+\\mu\\lvert k\\rvert^2))$, $\\mu=0.1221$; lattice sums enclosed with outward rounding; refines $2.156224$ from [#226](https://github.com/teorth/optimizationproblems/pull/226). Independently replayed [RPL2026], asterisk kept pending a second party: the trial function's value is enclosed in $2.15622477064423579\\ldots$ by Arb and, separately, by binary64 sums with a proven error bound, above $2.1562247706$; this holds for $L$ as defined by the \"Equivalently\" formula (the maximum over $\\delta \\geq 1$, as in [BDZ2013], Theorem 3.8), whereas under a literal reading of \"sufficiently large frequency ratio\" above, the admissible constants have infimum $\\frac{\\beta+\\pi}{\\pi}\\approx 1.82283$ and the bound would be false. |",
+    "expect": "| $2.156225528^\\*$ | [J2026] | The conditional extremal of [BDZ2013] with no lattice cut-off: $u=\\sum\\_{k\\neq 0} e^{ik\\cdot x}/(\\lvert k\\rvert^2(1+\\mu\\lvert k\\rvert^2))$, $\\mu = 128042/2^{20}$, with the bound formula of [Pat2026]; $\\delta \\approx 3.92884$. Partial fractions and the closed-form row sums $\\sum\\_y (y^2+a^2)^{-1} = (\\pi/a)\\coth(\\pi a)$ and its square reduce each lattice sum to a sum over rows, summed to $\\lvert x\\rvert \\le 10^6$ in ball arithmetic with an integral-comparison tail: $L \\in [2.1562255281542061 \\pm 6.1\\cdot 10^{-17}]$. A second check by direct lattice enumeration to radius $80000$ with tail bounds gives $L \\geq 2.15622552815389$. Refines the same family as the open pull request #270. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/16a.md",
     "generated": true
   },
@@ -319,7 +319,7 @@
     "id": "pin:17a:U",
     "statement": "Last-listed upper-bound table row for Exponential growth constant for diagonal Ramsey numbers (17a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/17a.md",
-    "expect": "| $3.791993699438612 < 3.792$ | [Gri26] | Computer-assisted verification using Theorem 13 and Lemma 14 of [GNNW2024] |",
+    "expect": "| $3.6960839126\\ldots$* | [WMR2026] | Appendix A.3, comparison table \"Upper bound base c\": baseline $3.7992027396\\ldots$ (the [GNNW2024] value), \"Solution\" $3.6960839126\\ldots$, obtained with an optimized quintic correction function $p(\\lambda)$. A table entry in a benchmark paper, not a stated theorem; not checked here. arXiv preprint v2, 10 September 2026. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/17a.md",
     "generated": true
   },
@@ -383,7 +383,7 @@
     "id": "pin:1a:U",
     "statement": "Last-listed upper-bound table row for An autocorrelation constant related to Sidon sets (1a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1a.md",
-    "expect": "| $1.5027434868$ | [A2026] | Atris. Step function with 65,536 equal steps on $[-1/4,1/4]$ and exact rational heights, refined from the AgentDiscover construction. Exact value $1.50274348670958337974\\dots$ (exact fraction recorded in the linked repository, commit `1fa857a021dd`; construction SHA-256 `7387452d1da7`). Pure-Python exact scorer runs in seconds. Independently replayed [T2026b]: the construction (sha256 `7387452d1da7…`) gives the same fraction, $1.50274348670958337974\\ldots$, in two implementations. |",
+    "expect": "| $1.502664613439360$* | [Kir2026] | Step function with $N = 262{,}144$ equal steps on $[-1/4,1/4]$ and nonnegative integer heights up to $10^{12}$ ($S = 637{,}664{,}628{,}343{,}675$, unique maximum discrete autoconvolution $M = 1{,}165{,}404{,}781{,}902{,}727{,}101{,}480{,}850$ at lag $271{,}058$), refined from the published heights of open PR #408. Exact value $24440309691768679463247675392 / 16264647129627086646956500225 = 1.502664613439359822\\dots$ (printed rounded up), improving PR #408 by $1.41356 \\times 10^{-8}$. Checked by two independent exact integer verifiers (pure-Python Kronecker squaring and a compiled C 4-prime NTT+CRT checker) plus 3/3 negative controls, and formally proved in Lean 4.33.1 against unmodified `Constant1a.C1a` (`formal-conjectures` commit `9097e2f`) via `decide +kernel` using only `[propext, Classical.choice, Quot.sound]`. [Certificate, verifiers, and Lean 4 proof](https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1a-upper); `witness_262144_v3.json` SHA-256 `3d395c6a3ce7616d2ff4360b3e78484663a8a0f28bdf7ec641b4875ab6908775`. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/1a.md",
     "generated": true
   },
@@ -391,7 +391,7 @@
     "id": "pin:1a:L",
     "statement": "Last-listed lower-bound table row for An autocorrelation constant related to Sidon sets (1a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1a.md",
-    "expect": "| $1.292*$ | [PBV2026] | Unverified (see README asterisk convention) |",
+    "expect": "| $1.3113*$ (exact $13113/10000$) | [Kha2026] | Exact rational lower bound $C\\_{1a} \\geq 13113/10000 = 1.3113$ extending [Akh2026b]'s Bochner-kernel + $\\cosh(16t)$ + $2 \\times 2$ Schur-complement framework from $P = 256$ (9 tents) to $P = 512$ knots ($\\Delta x = 1/2048$, 19 tents $w\\_i = k\\_i/2048$ with $k\\_i \\in \\\\{512, 448, 384, 320, 256, 192, 144, 108, 80, 56, 40, 28, 18, 12, 8, 5, 3, 2, 1\\\\}$, $\\lambda\\_i = \\ell\\_i/100000$), physical-space witness $\\psi(t) = (K(t) - (773/1000000)\\cosh(16t))\\mathbf{1}\\_{[-1/2, 1/2]}(t)$, knotwise witness vectors $w\\_1, w\\_2 \\in 10^{-8}\\mathbb{Z}^{513}$ ($m\\_1 \\geq 0.999999608251$, $E\\_{\\mathrm{lo}} \\geq 3.199743209791$, $\\int \\psi \\in [0.855982483458, 0.855982483458]$, $\\lVert \\psi \\rVert\\_2^2 \\leq 4.156516399126$, linear gap $1.032460726333 > 0$, quadratic Bessel margin $+1.429779 \\times 10^{-4} > 0$). Certified in pure Python `fractions.Fraction` (zero floating-point arithmetic, Lagrange remainder brackets) in [c1a-lower-bound-13113](https://github.com/Aetheioai/c1a-lower-bound-13113/tree/79ce2f130d2cbbe7cc4c66fcc5420f49c82773d9) (commit `79ce2f130d2cbbe7cc4c66fcc5420f49c82773d9`, release `v1.0.1`, [doi:10.5281/zenodo.24648479](https://doi.org/10.5281/zenodo.24648479), concept [doi:10.5281/zenodo.24648478](https://doi.org/10.5281/zenodo.24648478)). Marked `*` pending independent replay or Lean 4 formalization. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/1a.md",
     "generated": true
   },
@@ -415,7 +415,7 @@
     "id": "pin:1c:U",
     "statement": "Last-listed upper-bound table row for Barnard–Steinerberger autocorrelation constant (1c.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1c.md",
-    "expect": "| $\\frac{1}{2(1+\\theta\\_0)} = 0.4107675\\dots$ | [BS2020] | Here $\\theta\\_0 = -\\min\\_x \\frac{\\sin x}{x} = 0.2172336\\dots$. Stated as $0.411$ in [BS2020]; the exact form is [MR2020, (1.2)]. [MR2020] show it is not sharp within a restricted class of functions (non-quantitatively), and that dual test-function arguments of this type cannot go below it [MR2020, Thm 4.1]. |",
+    "expect": "| $1643069/4000000 = 0.41076725$* | [Son2026] | **Method:** nonlinear rank-1 spike–bulk dual on the periodized circle $\\mathbb{T}\\_{L\\_0}$ ($L\\_0 = 2\\pi / x^\\*$), bypassing the linear Bochner test-function barrier [MR2020, Thm 4.1] and holding for all non-negative $f \\in L^1(\\mathbb{R})$ with $\\int f = 1$. Strict gain $D\\_0 - 1643069/4000000 \\ge 2.381894 \\times 10^{-7}$ below [BS2020]. **Parameters:** flat-top trapezoid kernel with $r = 1/250$, $\\alpha = 3/10$, $r\\_1 = 13/5000$, $r\\_2 = 7/5000$, $S = 7/500$, $\\rho = 1/625$ ($C\\_\\tau \\le 7378.6687$ over 2048 subintervals); Pass-1 quadratic snapping and Pass-2 Chebyshev core exclusion over 64 rational subintervals rule out $a < 4059/10000$, forcing $a \\in [4059/10000, 4489/10000]$; a contiguous 7-leaf cover (intervals with endpoints $4059, 4064, 4071, 4084, 4109, 4159, 4259, 4489$ divided by $10000$) supplies degree 24 positive-definite kernels $\\phi$ ($w\\_n > 0$, $w\\_0 + 2\\sum\\_{n=1}^{24} w\\_n = 1$) and duals $h$ with center-of-mass Taylor cancellation and finite-polynomial Fubini Cauchy–Schwarz duality, yielding positive contradiction gaps $\\ge +0.0028394226$ on all 7 leaves. **Certificate:** `data/cert_1c_upper_nonlinear.json` (`11,887` bytes, SHA-256 `5eac508a10bbfb7468df671e0f226e81c47dd15a3961e2b7a0f7af4340ed02d1`) in [Son2026] (`gcy-p78-autocorrelation-1c-upper-v1.zip`, SHA-256 `dca7936143822d98585c021277d642903b02e251c92aef0798e1cdc465623671`), certified by both a zero-install pure Python 3 stdlib 160-bit outward-rounded integer-dyadic interval checker (`python3 -B -O -I scripts/verify_bundle.py --exact-stdlib --skip-lean`, ~2 s, `10/10` planted controls rejected) and an independent 256-bit FLINT/Arb checker (`12/12` planted controls), paired with a zero-Mathlib Lean 4.34.1 algebraic and rational-cover guard core (`trustLevel = 0`, `7/7` planted Lean refutations). Marked `*` pending independent third-party replay. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/1c.md",
     "generated": true
   },
@@ -423,7 +423,7 @@
     "id": "pin:1c:L",
     "statement": "Last-listed lower-bound table row for Barnard–Steinerberger autocorrelation constant (1c.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1c.md",
-    "expect": "| $0.4103735$* | [Esc2026] | **Construction:** a step function $f = \\sum\\_i w\\_i 1\\_{[i/K,(i+1)/K)}$ with $K = 98304$ and $98368$ non-negative integer weights (support $[0, 98368/98304)$), scored by the same exact rule as [R2026]. **Exact value:** $1376728953781146098572851250003968/3354819039892156766926073767410361 = 0.41037353651\\dots$, the minimum attained at $k = 15880$. Found from the [Kos2026] certificate by summing cells in pairs to $K = 12288$, re-optimizing with a slow soft-min (log-sum-exp) continuation ($\\beta$ raised from $10^3$ to $10^9$ by a factor $1.02$–$1.035$ per stage), and then refining two-fold three times ($K = 24576, 49152, 98304$), re-optimizing after each refinement; the intermediate values are $0.4103588$, $0.4103672$, $0.4103714$, and the gain per doubling roughly halves. **Certificate:** in [Esc2026], commit `c0bcdfb`, SHA-256 of `K98304_0.4103735.json`: `ff375289fc0eb47d9032d9ebc1307d8c92ba5d18c8be651df3894d70e14e9ead`. A standard-library verifier there obtains every lag from one carry-free big-integer product and re-sums sampled lags term by term; the value was also reproduced by a second exact computation (16-bit limbs, exact float64 FFT products). **Independent replay:** arhancanli (14 Nov 2026) recomputed the same fraction and minimizing lag $k = 15880$ with two separately written exact programs, without running the verifier above ([replay](https://github.com/arhancanli/quantavane-replays/tree/10d24d122c44d537782a0ab7026aaba45fb4c3cc)). |",
+    "expect": "| $0.4103608339$* | [Pat2026e] | **Construction:** a step function on $K = 98304$ cells with $98368$ non-negative integer weights (largest $2^{40}$), scored by the same exact rule as [R2026]. **Exact value:** $2556315663995378551725293568/6229433836731244234885554241 = 0.41036083390473\\ldots$, the minimum attained at $k = 45081$. Found by the soft-minimum continuation of [Pat2026d], restarted from A. Canli's $0.4103598711$\\* certificate (PR #344) and continued to $p = 4\\cdot10^9$, with 5000 L-BFGS-B iterations per stage. This is $9.62\\cdot10^{-7}$ above PR #344 and $3.34\\cdot10^{-7}$ above [Pat2026d]. The value is recomputed exactly by two checkers (128-bit integers over every lag; one big-integer product). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/1c.md",
     "generated": true
   },
@@ -431,7 +431,7 @@
     "id": "pin:1d:U",
     "statement": "Last-listed upper-bound table row for The signed third autocorrelation constant (1d.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1d.md",
-    "expect": "| $1.4513061918499$* | [Can2026b] | Step function with $102400$ equal cells on $[-1/4,1/4]$, integer cell values $v\\_i$ with $\\max\\_i \\lvert v\\_i\\rvert = 2^{56}$. Exact value of $\\max\\_t \\lvert f\\*f\\rvert / (\\int f)^2$ is $5136552493465657446805004533831259136 / 3539261750767002528079406787843004249 = 1.45130619184989692\\dots$, with the knot formula below with $h = 1/204800$ (a single knot, $m = 28802$, attains the maximum). This is $2.088 \\cdot 10^{-7}$ below the certificate of the open pull request #374 (C. Weill, $1.4513064006879361$*), from which it is refined (its published values only) by the $p$-norm continuation ($\\log \\lVert v\\*v\\rVert\\_p - 2 \\log S$, $p$ doubled from $3 \\cdot 10^7$, L-BFGS); it supersedes this row's 10 Nov value $1.4546733414$, which remains a valid bound. **Certificate:** in [Can2026b], SHA-256 of `c1d_upper_n102400_20261121.json`: `3c668a4f5158499b498c84bf955894d05100f01f709e3c5dde149631766ecc9f`. Checked by two exact checkers of ours that share no code: `check.py` (every knot from Kronecker-substituted big-integer products, the sequence confirmed modulo $2^{61}-1$, the deciding knot summed again) and `ntt_check_conv.py` (number-theoretic transforms modulo six primes, Garner's reconstruction with the signed residue range, the maximum taken over exact integers). Self-archived artifact; see the note on the asterisk below. |",
+    "expect": "| $1.451304858253017$* | [Kir2026] | Signed step function with $N = 1{,}638{,}400$ equal cells on $[-1/4,1/4]$ and signed 64-bit integer heights summing to $115{,}292{,}150{,}460{,}684{,}696{,}387$ (extrema $-5{,}887{,}191{,}918{,}963{,}156{,}357{,}536{,}126{,}072{,}068{,}342$ and $+5{,}887{,}191{,}918{,}971{,}460{,}112{,}128{,}178{,}585{,}593{,}926$), warm-started from the published heights of [VH2026]. Exact reduced fraction $19291150480085680495421615589274176716800 / 13292279957849158449339313585182370853769 = 1.45130485825301615805\\dots$ (printed rounded up), improving [VH2026] by $6.1704 \\times 10^{-7}$; companion $204{,}800$-cell witnesses achieve $1.451304858388282$* and $1.451305325981448$*. Checked across all $3{,}276{,}799$ knots by two independent exact integer verifiers (`python-flint` `fmpz_poly` and a compiled C 4-prime 64-bit NTT + Garner CRT + GMP checker), plus [VH2026] calibration and negative controls. [Proof, certificates, and verifiers](https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1d-upper); `record.i64le.gz` SHA-256 `5c518363c8897f908e9127389c195f7e7134606aced9c7f3fc55c7b2a2c1dd3a`. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/1d.md",
     "generated": true
   },
@@ -439,7 +439,7 @@
     "id": "pin:1d:L",
     "statement": "Last-listed lower-bound table row for The signed third autocorrelation constant (1d.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1d.md",
-    "expect": "| $1$ | (trivial) | $(\\int f)^2 = \\int (f\\*f) \\le \\int \\lvert f\\*f\\rvert \\le \\max \\lvert f\\*f\\rvert$, since $f\\*f$ is supported on an interval of length $1$. |",
+    "expect": "| $1.333333333441$* | [Kir2026b] | Exact rational bound $1000000000081 / 750000000000 = 4/3 + 1.08 \\times 10^{-10}$, extending `[Tom2026]`'s published 2,048-part Proposition 6.12 certificate by exploiting the two-sided density cap $1 - g/M \\le 2$ via a two-frequency exact-moment positive-quadrature mass-removal lemma. Both independent interval checkers (`python-flint` Arb and `mpmath.iv`) verify all 107,200 frequency-box pairs, 122 excluded primary arcs, and part 000's SHA-256 (`fcab49af…79e30b`) and shared header, taking `[Tom2026]`'s published verification of all 2,048 parts as input. [Proof, certificate, and verifiers](https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1d-lower); `transfer.json.gz` SHA-256 `e8f93e4f0a639f1a6f271c434c92337529b91befbcf8b3d1cee9e89390a1f210`. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/1d.md",
     "generated": true
   },
@@ -487,7 +487,7 @@
     "id": "pin:20c:L",
     "statement": "Last-listed lower-bound table row for The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures (20c.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/20c.md",
-    "expect": "| $\\sqrt{3}\\approx 1.732051$ | [Pat2026] | $n=1$, $\\mu$ uniform on $[-\\sqrt3,\\sqrt3]$ (isotropic, log-concave), $A=(-\\infty,0]$: $\\mu(A)=1/2$ and $\\mu^+(A)=1/(2\\sqrt3)$, so $\\psi\\_\\mu\\ge\\sqrt3$. |",
+    "expect": "| $\\sqrt{2\\pi} \\approx 2.50663$* | [Jac2026] | Tensorization / CLT lifting for product measures $\\mu\\_n = \\nu^{\\otimes n}$ of a 1D isotropic log-concave law $\\nu$: for any bounded $C^2$ test function $h$ with $\\sigma\\_h = \\sqrt{\\mathrm{Var}\\_\\nu(h)} > 0$ and $D\\_h = \\sqrt{\\mathbb{E}\\_\\nu[(h')^2]} > 0$, level sets of $G\\_n(x) = \\sum\\_{i=1}^n h(x\\_i)$ yield $\\sup\\_{n \\ge 1} \\psi\\_{\\mu\\_n} \\ge \\sqrt{\\pi/2}\\,(\\sigma\\_h / D\\_h)$. Taking $\\nu = \\mathrm{Exp}(1) - 1$ with $h\\_\\alpha(x) = e^{\\alpha(x+1)}$ ($\\alpha \\to (1/2)^-$) gives $\\sigma\\_h / D\\_h \\to 2$ and $C\\_{20c} \\ge \\sqrt{2\\pi} \\approx 2.50662827$; taking the centrally symmetric isotropic Laplace law $\\frac{1}{\\sqrt{2}} e^{-\\sqrt{2}\\lvert x\\rvert}$ with $h\\_\\alpha(x) = \\sinh(\\alpha x)$ ($\\alpha \\to (1/\\sqrt{2})^-$) gives $C\\_{20c}^{\\mathrm{sym}} \\ge \\sqrt{\\pi} \\approx 1.77245385 > \\sqrt{3}$. Proved end-to-end in Lean 4 (`v4.35.0` + Mathlib; theorems `Optim.KLS.klsConstant_ge_sqrt_two_pi`, `klsConstantSym_ge_sqrt_pi`, and calibration `unifIso1_admissible_and_nondegenerate`, standard axioms `[propext, Classical.choice, Quot.sound]` only, zero `sorry`/`native_decide`/`set_option`, verified across all 6 kernels of `lake comparator --paranoid`). Pinned commit `40aa54e` of [Jac2026]; `Challenge.lean` SHA-256 `7824f856017e646ddd728a3f6693c84ce3603392ded2cedcf457871a4429b42f`, `Solution.lean` SHA-256 `77c1cc18e69ad096a481e57c6972b06f90d2604293f7e39a86b99c38b1e24996`. Asterisked pending independent community review or Palomar registration. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/20c.md",
     "generated": true
   },
@@ -495,7 +495,7 @@
     "id": "pin:21a:U",
     "statement": "Last-listed upper-bound table row for de Bruijn–Newman constant (21a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/21a.md",
-    "expect": "| 0.1595* | [MI2026d] | certified record package (collision-exclusion route): no multiple real zero for t in [319/2000, 3/16], anchored at the 0.1875 row; same barrier site, sole RH input [PT2021]; bundle pinned at commit cc81078 |",
+    "expect": "| 0.107964910079* | [Ray2026d] | uses the zero-free half-plane $\\mathrm{Re}\\,s > 7/8$ of [OAI2026] as an input (the zeta statement is formalised in Lean 4 at [OAI2026L]; the source is unrefereed); the release describes its resulting bound as unconditional with that external theorem supplied; exact certified value $\\Lambda \\le 427693072077942473661578098491/3961408125713216879677197516800 = T + Q\\_T/2$ with $T = 22101/204800$, $Q\\_T = 7902377963830536747158643/2^{96}$; 67 source chords reconstructed from their primitive payments with 268 source-field identities (App. B), 221,010 exact comparison arcs, 15-stage replay package; the imported theorem is formalised, the bound itself is not; companion pinned at commit 9d1a340 |",
     "asserts": "ledger/teorth-optimizationproblems/constants/21a.md",
     "generated": true
   },
@@ -511,7 +511,7 @@
     "id": "pin:22a:U",
     "statement": "Last-listed upper-bound table row for Tight knot constant (22a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/22a.md",
-    "expect": "| 10.02*| [Klotz2026] | $T(24,19)$ knot |",
+    "expect": "| 9.9213 | [Giroudin2026] | A $T(24,19)$ torus knot configuration. Independently re-measured for this submission by A. Klotz with [Ridgerunner](https://www.jasoncantarella.com/wordpress/software/ridgerunner/): ropelength $940.11$, giving $9.921296368770685$, slightly above the preprint's own figure, and the knot carries the Alexander polynomial expected of $T(24,19)$ (not by itself a unique identification). The bound is printed rounded up from that measurement, so $9.92$ is **not** recorded: it lies below the verified value. Unasterisked because the replay is by a party other than the author. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/22a.md",
     "generated": true
   },
@@ -527,7 +527,7 @@
     "id": "pin:22b:U",
     "statement": "Last-listed upper-bound table row for Tight alternating knot constant (22b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/22b.md",
-    "expect": "| $7.2012719$* | [Claude2026] | Coaxial double helix with unequal radii, optimised under all thickness constraints (including curvature): outer radius $a\\_1=1.934060$, inner radius $a\\_2=0.075486$, rise $2\\pi b$ with $b=0.322721$ per turn, costing $c^\\* = 7.2012609899\\ldots$ per crossing in the limit. For every odd $n \\geq 59$ an explicit $C^{1,1}$ conformation of $T(2,n)$ (two straight double-helical columns joined by two caps, one of which swaps the radii) is shown by interval arithmetic to have thickness at least $1$, giving $L(T(2,n)) \\leq 7.2012719\\,n + 19.649$; since $C(T(2,n)) = n$, letting $n \\to \\infty$ gives the bound. Computer-assisted (about 40 seconds on one core); code, parameters and verification log at pinned commit [`debf7c9`](https://github.com/YouhuaLi/tight-alternating-knot-constant/tree/debf7c92f93bae64486e6302e565a2d3b1290f9c). Unverified. |",
+    "expect": "| $7.184572832$* | [Pinho2026b] | Limiting upper bound $C\\_{22b}\\leq442972439/62500000=7.087559024$ over the family $T(2,1324n+3)$, up to mirror, which has thickness at least $1$ (radius convention) and length $L\\_n\\leq 7.087559024(1324n)+150$ for every integer $n\\geq1$; the limit follows from the all-$n$ argument. The directly checkable finite value, at $n=1$ for $T(2,1327)$, is $148967627309/20734375000=7.184572831782969\\ldots<7.184572832$. Extends [Pinho2026] using Doldrums / SCiEL's even-radius modulation [SCIEL2026], with six cosine-radius orders and four sine-phase orders, $N=331/6$, $R=2.932410534395$, $b=0.324186853064$, scale $1.000001$, and fixed caps of total length below $150$. Arb checks replay 22 geometry covers (1006199 leaves) and the physical block braid (1088 events, 1868 raw crossings), with action [[1,0],[1324,1]] and identity material permutation; raw crossing counts depend on projection. The interval verifiers were separately written by the same AI agent. A clean-room AI referee on a different model wrote its own checks and found it holds; this is an AI referee, not a human review. Analytic reductions, thickness-theorem use, all-$n$ knot identification, crossing minimality and the limit still need mathematical review. [Proof, exact coefficients, certificates and replay commands](https://github.com/rpinho/math-certificates/tree/e4e7b4b8bfc3654d5a4eb5e6e83491dab24b5a77/c22b/round4). Candidate, verification level L0 for the bound as a whole. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/22b.md",
     "generated": true
   },
@@ -615,7 +615,7 @@
     "id": "pin:25a:L",
     "statement": "Last-listed lower-bound table row for Mahler volume product constant (25a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/25a.md",
-    "expect": "| $\\pi \\approx 3.1416$ | [K2008] | Best known explicit constant to date (Kuperberg). |",
+    "expect": "| $4$* | [OAI2026] | Symmetric Mahler conjecture: $\\mathrm{Vol}\\_n(K)\\,\\mathrm{Vol}\\_n(K^\\circ) \\ge 4^n/n!$ for every $n \\ge 1$ and every compact convex $K = -K \\subset \\mathbb R^n$ with non-empty interior (Comparator statement `OAI.SymmetricMahler.symmetric_mahler`); equality holds exactly for invertible linear images of Hanner bodies (a separate Comparator statement). With the cube this gives $C\\_{25} = 4$. OpenAI Math Release preprint, not refereed. openai/math reports the accompanying Lean formalization as checked against this statement; it has not been replayed here. Asterisk pending a second party. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/25a.md",
     "generated": true
   },
@@ -663,7 +663,7 @@
     "id": "pin:27a:L",
     "statement": "Last-listed lower-bound table row for Chromatic number of the plane (27a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/27a.md",
-    "expect": "| $5$ | [deG2018] | First proof that $\\chi(\\mathbb R^{2})\\ge 5$, via an explicit finite unit-distance graph. |",
+    "expect": "| $6$* | [OAI2026b] | Every map $c:\\mathbb C\\to\\\\{1,\\dots,5\\\\}$ has a monochromatic pair at distance $1$; no measurability is assumed. The proof is non-constructive (Fourier analysis on the plane and a Borel transfer) and gives no explicit finite unit-distance graph. By de Bruijn–Erdős (with choice) a finite $6$-chromatic unit-distance graph exists, but none is known. Lean formalization: `OAI.EuclideanFiveColor.no_proper_five_coloring` in `openai/math` (Comparator challenge `EuclideanFiveColor.lean`). Replayed at commit `f57028540`: builds (8993 jobs), axioms `propext, Classical.choice, Quot.sound` only, statement checked by reading against the Comparator file; Comparator itself was not run [RPL2026b]. Asterisk pending a second party. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/27a.md",
     "generated": true
   },
@@ -687,7 +687,7 @@
     "id": "pin:28a:U",
     "statement": "Last-listed upper-bound table row for Smallest dimension in which Borsuk’s conjecture fails (28a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/28a.md",
-    "expect": "| $9$* | [[OAI2026](#OAI2026)] | The compact set of rank-one orthogonal projectors on $\\mathbb{R}^4$, with the Frobenius metric, sits in a $9$-dimensional affine subspace of the symmetric matrices and satisfies $b(Y) > 10$, so Borsuk fails in dimension $9$. Despite its title the paper proves the partition statement: it notes that \"covers and partitions give the same number: overlaps may be removed without increasing diameters\". The obstruction is combinatorial — an equality case forces a simplicial cycle, ruled out by a triangle-system argument on ten labels. Lean files accompany the preprint; they have not been checked here. |",
+    "expect": "| $9$* | [[OAI2026](#OAI2026)] | The compact set of rank-one orthogonal projectors on $\\mathbb{R}^4$, with the Frobenius metric, sits in a $9$-dimensional affine subspace of the symmetric matrices and satisfies $b(Y) > 10$, so Borsuk fails in dimension $9$. Despite its title the paper proves the partition statement: it notes that \"covers and partitions give the same number: overlaps may be removed without increasing diameters\". The obstruction is combinatorial — an equality case forces a simplicial cycle, ruled out by a triangle-system argument on ten labels. Lean files accompany the preprint. A replay by a second party (not the authors) built them from scratch at `openai/math` commit `f570285` (Lean 4.34.1, Mathlib `d13f23b`): the build succeeds and `euclidean_nine_counterexample` depends only on `propext`, `Classical.choice` and `Quot.sound`; details and limits are in [issue #394](https://github.com/teorth/optimizationproblems/issues/394). The asterisk stays until a maintainer or another replayer confirms. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/28a.md",
     "generated": true
   },
@@ -743,7 +743,7 @@
     "id": "pin:30a:L",
     "statement": "Last-listed lower-bound table row for Stanley–Wilf limit for the permutation pattern 1324 (30a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/30a.md",
-    "expect": "| $10.27$ | [[BBEPP2017](#BBEPP2017)] | Current best rigorous lower bound. <a href=\"#BBEPP2017-t1-thiswork\">[BBEPP2017-t1-thiswork]</a> |",
+    "expect": "| $521/50 = 10.42$* | [[RP2026](#RP2026)] | Candidate; conditional on BBEP and unrefereed Norton v3 ([arXiv:2608.20292v3](https://arxiv.org/abs/2608.20292v3)); first-moment two-leaf bound with value-word lemma; Arb-certified $\\Phi > 1.83 \\times 10^{-4}$. AI-written under Ricardo Pinho's direction; two AI reviews; no human referee. Verification level: L0 (whole bound; finite parts L1-same-agent). Builds on BBEP, Norton v3 and v2 marginal equations; follows maximusrufus's [#313](https://github.com/teorth/optimizationproblems/pull/313). [Certificate and reproduction](https://github.com/rpinho/math-certificates/tree/4f0bbf8d13183432dffd8addfd53811e830916c5/c30/round1). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/30a.md",
     "generated": true
   },
@@ -767,7 +767,7 @@
     "id": "pin:31b:U",
     "statement": "Last-listed upper-bound table row for Chvátal–Sankoff constant for a four-letter alphabet (31b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/31b.md",
-    "expect": "| $0.679701$* | [J2026a] | Same method with $h=6$ (8,502,177 states, $z=0.1570$); the transition table is built and read from disk. |",
+    "expect": "| $0.678862$* | [Kir2026] | Computer assisted ($C\\_{31b} \\le 0.678861544257 < 0.678862$). Single-step untruncated mask-closed canonical-backtrack automaton $S^{\\*\\*}\\_{7,6}$ quotiented by $S\\_4$ symmetry ($282,744,268$ canonical states, $261,585,638$ non-padded, $1,751,235,917$ transitions, $z=79/500$, $\\lambda \\le 258756234/10^9$). Verified independently by a C11 `FE_UPWARD`/`FE_DOWNWARD` checker and an exact `__int128` + Python `flint.arb`/`mpmath.iv` checker, plus a $100,000$-pair covering audit, calibration on Lueker's $M\\_h$ and [J2026a], and $17$ negative controls at commit `ab5bedb47f8814abfc041291aa6f8dc27ed3b259` of [willk30/optimization-certificates](https://github.com/willk30/optimization-certificates/tree/ab5bedb47f8814abfc041291aa6f8dc27ed3b259/c31b-upper). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/31b.md",
     "generated": true
   },
@@ -815,7 +815,7 @@
     "id": "pin:34a:U",
     "statement": "Last-listed upper-bound table row for Falconer distance problem in $\\mathbf{R}^2$ (34a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/34a.md",
-    "expect": "| $5/4=1.25$ | [[GIOW2018](#GIOW2018)] | Guth–Iosevich–Ou–Wang proved that if $\\dim_H(E)>5/4$ then $\\lvert\\Delta(E)\\rvert>0$. <a href=\"#GIOW2018-thm-5-4\">[GIOW2018-thm-5-4]</a> |",
+    "expect": "| $1$* | [[OAI2026](#OAI2026)] | Planar Falconer conjecture: every compact $E \\subset \\mathbb R^2$ with $\\dim\\_H(E) > 1$ has $\\lvert\\Delta(E)\\rvert > 0$ (Comparator statement `OAI.PlanarFalconer.mainTarget_proved`; the preprint proves the threshold $d/2$ in every dimension $d \\ge 2$). With [[Fal1986](#Fal1986)] this gives $C\\_{34} = 1$. OpenAI Math Release preprint, not refereed. openai/math reports the accompanying Lean formalization as checked against this statement; it has not been replayed here. Asterisk pending a second party. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/34a.md",
     "generated": true
   },
@@ -847,7 +847,7 @@
     "id": "pin:36a:U",
     "statement": "Last-listed upper-bound table row for Sphere packing density in $\\mathbf{R}^4$ (36a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/36a.md",
-    "expect": "| $0.644421\\ldots$ | [dLOV2014](#dLOV2014) | [dLOV2014](#dLOV2014) lists the dimension-$4$ **center density** upper bound $\\delta_4\\le 0.130587$ (Table 1). Converting via $\\Delta_4=\\operatorname{vol}(B)\\,\\delta_4$ gives $\\Delta_4\\le \\operatorname{vol}(B)\\cdot 0.130587 = (\\pi^2/2)\\cdot 0.130587\\approx 0.644421$. <a href=\"#dLOV2014-table1-d4-row\">[dLOV2014-table1-d4-row]</a> <a href=\"#dLOV2014-center-density\">[dLOV2014-center-density]</a> |",
+    "expect": "| $0.636108$ | [CdLS2022](#CdLS2022) | [CdLS2022](#CdLS2022) prove a truncated three-point bound $\\Delta\\_3^+$ for sphere packing (Theorem 1.1) and compute it by semidefinite programming. In dimension $4$ their Table 1.1 lists the rigorous upper bound $\\Delta\\_4\\le 0.636108$ (truncation radius $R = 1.664634$), and Table 6.1 lists $0.636107333$ at polynomial degree $9$. This improves the strengthened two-point bound $0.644422$ of [dLOV2014], listed in the same table. <a href=\"#CdLS2022-table1-d4-row\">[CdLS2022-table1-d4-row]</a> <a href=\"#CdLS2022-table61-d4\">[CdLS2022-table61-d4]</a> |",
     "asserts": "ledger/teorth-optimizationproblems/constants/36a.md",
     "generated": true
   },
@@ -879,7 +879,7 @@
     "id": "pin:38a:U",
     "statement": "Last-listed upper-bound table row for Square-lattice self-avoiding walk connective constant $\\mu_{\\mathbb{Z}^2}$ (38a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/38a.md",
-    "expect": "| $2.679193$ | <a href=\"#FV2017\">[FV2017]</a> | Reported as a rigorous upper bound in <a href=\"#FV2017\">[FV2017]</a> (attributed there to <a href=\"#PT2000\">[PT2000]</a>). <a href=\"#FV2017-bounds-square\">[FV2017-bounds-square]</a> <a href=\"#FV2017-ref-277\">[FV2017-ref-277]</a> |",
+    "expect": "| $2.662343$ | <a href=\"#C2022\">[C2022]</a> | Abstract: \"2.662343 as an upper bound for the connective constant in the lattice $\\mathbb{Z}^2$\", from a modified automaton of Pönitz and Tittmann with loops of length up to 26. arXiv preprint v1, 29 November 2022. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/38a.md",
     "generated": true
   },
@@ -887,7 +887,7 @@
     "id": "pin:38a:L",
     "statement": "Last-listed lower-bound table row for Square-lattice self-avoiding walk connective constant $\\mu_{\\mathbb{Z}^2}$ (38a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/38a.md",
-    "expect": "| $2.6273856$ | [Num2026] | Kesten irreducible-bridge renewal exactly as in [Jen2004-lb], extended two span levels past the 2004 computation (span $L=17$, series length $N=260$) by an exact cell-by-cell finite-lattice transfer matrix (CRT big-integer arithmetic); the certificate is a single exact big-integer inequality (self-contained checker included), and secondary certificates at Jensen's own span ($L=15$, $N=260$ gives $2.6256270$) and at $L=16$ ($2.6265705$) independently also exceed $2.625622$. <a href=\"#Num2026-bound\">[Num2026-bound]</a> |",
+    "expect": "| $2.6275696^*$ ($8388608/3192535$) | [C38Span18] | Candidate, unrefereed. Irreducible-bridge renewal bound with span-18 strips and a span 19–30 supplement, extending Numaro's span-17 bridge certificate [Num2026]; Kesten's method as in Jensen [Jen2004-lb]. Exact rational enclosures of generating values; the full expanded coefficient vector is not materialized. [Certificate and reproduction](https://github.com/rpinho/math-certificates/tree/0739e69c9edba7b79ee8fbd289ca72be670e380b/c38/bridges-span18). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/38a.md",
     "generated": true
   },
@@ -919,7 +919,7 @@
     "id": "pin:3a:L",
     "statement": "Last-listed lower-bound table row for The Gyarmati-Hennecart-Ruzsa sum-difference constant (3a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/3a.md",
-    "expect": "| $1.19359680$* | [Syl2026] | Finite instantiation of [K2026b, Prop. 3] at block length $k=3$, applied through the lemma below to $V=2U$: mask $M=\\langle1971,2016,2100,2628,2688,2800\\rangle\\cap[0,26972]$, base $q=27022$, $x=9004879181054557/2^{53}$ (`0x1.ffde3d0d5025dp-1`), $\\ell=10^{24}$ blocks of three digits ($3\\times10^{24}$ digits), no blocks at the self-inverse residue $q^3/2$, type counts $N\\_r=\\lfloor \\ell x^{c\\_3(r)}/Z\\_3(x)\\rfloor$ where $c\\_3(r)$ is the minimum witness cost of the residue $r$ mod $q^3$ (54099 distinct values, computed exactly by a two-state carry automaton), giving $n\\_0=5794476231064238$ blocks at residue $0$ and total cost $C=39290318538006294714264853344$; $\\lvert M\\rvert=5869$, $\\lvert M+M\\rvert=31274$. Directed-rounding certificate (MPFR and Robbins bounds), a secondary interval-arithmetic checker and two histogram builders with byte-identical output. The limit of the same family as $\\ell\\to\\infty$ at this $x$ is $1.19359680913\\dots$*, so $1.19359680$ is the best eight-decimal value of this certificate at $k=3$. The same package also certifies $1.19281555$ at $k=2$. Asterisked: self-archived artefact, [verification package](https://github.com/xSyllaa/c3a-controlled-carry-k2/tree/5ca7cb88820995bf7666096773fd3799f5714b18) (SHA256SUMS sha256 `fb38267cbec0462d47453223aa9e7219ed443e8e4014a3776a7e92f112923c22`). |",
+    "expect": "| $1.21418$ | [O2026] | Lean-formalized explicit finite construction with $N=10^{13}$, $M=\\langle4,5\\rangle\\cap[0,80]$, difference tilt $x=8149/10000$, and sum tilt $y=42571/50000$. Symmetric floored type counts give $n\\_0=1917647564302$ and $2L=76435323145630$. A Bertrand prime above $\\lvert\\mathcal V-\\mathcal V\\rvert+161$, cyclic compression, and dilation $V=2A$ produce one finite GHR seed. Theorem `C3a.c3a_gt_121418` (restated for registration as `PalomarC3a.c3a_gt_121418`) proves the strict bound using [K2026b]'s unchanged definition and proved GHR principle; all finite checks are kernel-checked, and no limit argument is used. Registered as Palomar entry [PALOMAR-2026-10-29-000038 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-10-29-000038&version=1). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/3a.md",
     "generated": true
   },
@@ -927,7 +927,7 @@
     "id": "pin:3b:U",
     "statement": "Last-listed upper-bound table row for Kakeya-type sum-difference constant (3b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/3b.md",
-    "expect": "| $2 - \\frac{1}{6} = 1.83333\\dots$ | [KT1999] | |",
+    "expect": "| $\\frac{209357544569848128}{114631769327023765} = 1.82634836\\dots$* | [F2026] | Weighted entropy inequality $H(X-Y) \\leq a H(X) + b H(Y) + c H(X+Y)$ with $a = \\frac{80908638342740092}{114631769327023765}$, $b = \\frac{74518340847137328}{114631769327023765}$, $c = \\frac{53930565379970708}{114631769327023765}$ and $a+b+c$ equal to the bound, valid in every abelian group without 2-torsion. Proved by a stacked conditional-copy entropy certificate using scalar cross forms and auxiliary information inequalities (the Matúš family and ten Dougherty–Freiling–Zeger inequalities), all with complete proofs included: an exact rational certificate with 42 vertices and 540 proof rows (`record.json`, sha256 `12e2e356274bad4e…`). The same paper proves $\\frac{10304335425987192362}{5641833174538280329} = 1.82641618\\dots$ for a weighted entropy inequality valid in every abelian group (`all-groups.json`, sha256 `798485494f517e1e…`). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/3b.md",
     "generated": true
   },
@@ -983,7 +983,7 @@
     "id": "pin:3e:L",
     "statement": "Last-listed lower-bound table row for Unnormalized single-set sum-difference exponent (3e.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/3e.md",
-    "expect": "| $1.27255802$ | [M2026b] | Explicit finite carry-free projection to $\\mathbb{Z}$ (in base $Q = 2B + 1$) of the two-temperature masked-digit simplex $\\mathcal{V}\\_N = \\\\{a \\in M^N : \\sum\\_{i=0}^{N-1} a\\_i \\le L\\\\}$ of [O2026] on the numerical-semigroup alphabet $M = \\langle 4, 5 \\rangle \\cap [0, B] = (\\mathbb{N}\\_0 \\setminus \\\\{1, 2, 3, 6, 7, 11\\\\}) \\cap [0, B]$. At $B = 160$, $Q = 321$, $N = 10^{15}$ ($\\lvert M\\rvert = 155$, $\\lvert M+M\\rvert = 315$, $\\lvert M-M\\rvert = 321$), symmetric floored counts $n\\_d = \\lfloor N x^{\\kappa(d)}/Z(x)\\rfloor$ at difference tilt $x = 814897/1000000$ ($n\\_0 = 191770127525052$, $L = 3821702190893496$, smallest count $n\\_{158} = 1$) and sum tilt $y = 851418/1000000$ certify $\\log\\lvert A\\_N - A\\_N\\rvert \\ge \\log D\\_N > 3216013485006550.3794$ and $\\log\\lvert A\\_N + A\\_N\\rvert \\le \\log S\\_N(y) < 2527203816196844.6644$, giving $C\\_{3e} \\ge \\log\\lvert A\\_N - A\\_N\\rvert / \\log\\lvert A\\_N + A\\_N\\rvert > 1.27255802020996$. At [O2026]'s exact parameter tuple ($B = 80$, $Q = 161$, $N = 10^{13}$, $x = 8149/10000$, $y = 42571/50000$, $n\\_0 = 1917647564302$, $L = 38217661572815$), the same carry-free projection certifies $\\log D\\_N > 32160395410643.4067$ and $\\log S\\_N(y) < 25272243943117.8189$, giving $C\\_{3e} > 1.27255796845801$. The limiting ratio as $N, B \\to \\infty$ is $\\rho/\\sigma = 1.2725580515\\dots$*. [Certificates and dual-engine verifier](https://github.com/mizopl/ghr-c3a-odd-base-finite-bound/tree/763fd85126b69b72a8f94fdfceae7b6a36e5b1da/c3e_finite_certificate) (`c3e_finite_certificate_160_321.json` sha256 `c011cca3555411ee1878371424637857f17b8937d390c143e6f3c04e30addd4e`; `c3e_finite_certificate_80_161.json` sha256 `21a1203cff2a8cb040794e6149fdbd4a9db6e5b13be8fbfd37d505b551eb1a84`). Independently replayed from Theorems C1–C3 of the folder's README alone (with no code shared) by Arhan Canli [Can2026b]: both certificates reproduce $n\\_0$, $L$, and the 20-digit bounds $1.27255802020996480086$ and $1.27255796845801701855$ in 90-digit Python standard-library decimal interval arithmetic. |",
+    "expect": "| $1.27255802$ | [M2026b] | Explicit finite carry-free projection to $\\mathbb{Z}$ (in base $Q = 2B + 1$) of the two-temperature masked-digit simplex $\\mathcal{V}\\_N = \\\\{a \\in M^N : \\sum\\_{i=0}^{N-1} a\\_i \\le L\\\\}$ of [O2026] on the numerical-semigroup alphabet $M = \\langle 4, 5 \\rangle \\cap [0, B] = (\\mathbb{N}\\_0 \\setminus \\\\{1, 2, 3, 6, 7, 11\\\\}) \\cap [0, B]$. At $B = 160$, $Q = 321$, $N = 10^{15}$ ($\\lvert M\\rvert = 155$, $\\lvert M+M\\rvert = 315$, $\\lvert M-M\\rvert = 321$), symmetric floored counts $n\\_d = \\lfloor N x^{\\kappa(d)}/Z(x)\\rfloor$ at difference tilt $x = 814897/1000000$ ($n\\_0 = 191770127525052$, $L = 3821702190893496$, smallest count $n\\_{158} = 1$) and sum tilt $y = 851418/1000000$ certify $\\log\\lvert A\\_N - A\\_N\\rvert \\ge \\log D\\_N > 3216013485006550.3794$ and $\\log\\lvert A\\_N + A\\_N\\rvert \\le \\log S\\_N(y) < 2527203816196844.6644$, giving $C\\_{3e} \\ge \\log\\lvert A\\_N - A\\_N\\rvert / \\log\\lvert A\\_N + A\\_N\\rvert > 1.27255802020996$. At [O2026]'s exact parameter tuple ($B = 80$, $Q = 161$, $N = 10^{13}$, $x = 8149/10000$, $y = 42571/50000$, $n\\_0 = 1917647564302$, $L = 38217661572815$), the same carry-free projection certifies $\\log D\\_N > 32160395410643.4067$ and $\\log S\\_N(y) < 25272243943117.8189$, giving $C\\_{3e} > 1.27255796845801$. The limiting ratio as $N, B \\to \\infty$ is $\\rho/\\sigma = 1.2725580202134\\dots$*. [Certificates and dual-engine verifier](https://github.com/mizopl/ghr-c3a-odd-base-finite-bound/tree/763fd85126b69b72a8f94fdfceae7b6a36e5b1da/c3e_finite_certificate) (`c3e_finite_certificate_160_321.json` sha256 `c011cca3555411ee1878371424637857f17b8937d390c143e6f3c04e30addd4e`; `c3e_finite_certificate_80_161.json` sha256 `21a1203cff2a8cb040794e6149fdbd4a9db6e5b13be8fbfd37d505b551eb1a84`). Independently replayed from Theorems C1–C3 of the folder's README alone (with no code shared) by Arhan Canli [Can2026b]: both certificates reproduce $n\\_0$, $L$, and the 20-digit bounds $1.27255802020996480086$ and $1.27255796845801701855$ in 90-digit Python standard-library decimal interval arithmetic. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/3e.md",
     "generated": true
   },
@@ -1039,7 +1039,7 @@
     "id": "pin:41b:U",
     "statement": "Last-listed upper-bound table row for Ambidextrous Moving Sofa Constant (41b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/41b.md",
-    "expect": "| $2\\sqrt{2}-1 \\approx 1.8284271$* | [Pat2026] | Hammersley-type argument using both turns. At the moment each turn has rotated by $45^\\circ$, the sofa lies in the strip and in the left and right corridors turned by $45^\\circ$. In coordinates $s=x-y$, $t=x+y$ the strip becomes the band $0\\le t-s\\le 2$ and the two corridors become axis-aligned L-shapes of arm width $\\sqrt2$ opening in opposite directions. A four-case analysis (two $\\sqrt2$-squares, plus a column or row whose width trades off against the squares) bounds the triple intersection by $2\\sqrt2-1$; a turn of less than $45^\\circ$ leaves area below $\\sqrt2$. Uses the standard formulation (monotone rotation by at most $90^\\circ$ in each turn, as in Kallus–Romik). The bound is the exact value of this one-angle relaxation, attained by two hexagons. |",
+    "expect": "| $433/250 = 1.732$* | [Kir2026] | Computer assisted (strictly below $\\sqrt{3} \\approx 1.7320508$, improving [Pat2026] by $\\approx 0.0964$). Two-angles-per-turn relaxation ($\\theta \\in \\{\\arcsin(3/5), \\arccos(3/5)\\}$, rational sine and cosine) covering all continuous rigid motions (monotone or non-monotone, partial or unrestricted rotation) via strip-crossing bounds ($\\le 5/3$) and the horizontal-slice bound ($\\sqrt{2}$) at $-45^\\circ$ and $135^\\circ$. Exact rational branch-and-bound over the $7$-dimensional parameter box using Brunn–Minkowski tangent bounds on the $16$ convex arm intersections closes at $3{,}593{,}466$ leaves (numerical supremum of this relaxation $\\approx 1.7317237$). Verified independently in exact rational arithmetic by a `python-flint` `fmpq` checker (convex splitting) and a C/GMP `mpq_t` checker (inclusion–exclusion), plus $45^\\circ$ [Pat2026] calibration and $10$ negative controls at commit `621a2b015a687491d4b30f5d428d61a380baf2cf` of [willk30/optimization-certificates](https://github.com/willk30/optimization-certificates/tree/621a2b015a687491d4b30f5d428d61a380baf2cf/c41b-upper). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/41b.md",
     "generated": true
   },
@@ -1055,7 +1055,7 @@
     "id": "pin:42a:U",
     "statement": "Last-listed upper-bound table row for Turan's pure power sum constant (42a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/42a.md",
-    "expect": "| 0.686360751 | Vatopoulos [Vat26] | Exact $686360751/10^9$. Harcos's linearization with a phase that varies from the start, and the limit theorem (Theorem A) of V. Bakeas ([turan-c42-bound v1.1.0](https://github.com/Bakeas/turan-c42-bound/tree/dc9c491ccb0a9ee8de753739eb082fa84c25c091), [PR #302](https://github.com/teorth/optimizationproblems/pull/302)), in the arbitrary-knot form of R. Pinho ([c42-certificate](https://github.com/rpinho/c42-certificate/tree/009120a811abd6840a9417e9f1c02cd490c5f608/volterra-quadratic-knots), [PR #305](https://github.com/teorth/optimizationproblems/pull/305)), with a new 33-piece phase profile and a new a posteriori certifier. For $n\\ge2$ take $K=\\lfloor n/2\\rfloor$ and $s\\_k=Te^{i\\varphi(k/n)}$ for $k\\le K$, with $T=0.686360751$ and $\\varphi$ piecewise linear on $[0,1/2]$ with knots $u\\_0,\\dots,u\\_{33}$ = 0, 1/18432, 1/9216, 1/4608, 1/2304, 1/1152, 1/768, 1/576, 1/288, 13/2304, 1/128, 25/2304, 1/72, 41/2304, 25/1152, 1/32, 49/1152, 1/18, 9/128, 25/288, 121/1152, 1/8, 169/1152, 49/288, 25/128, 2/9, 289/1152, 9/32, 361/1152, 25/72, 49/128, 121/288, 529/1152, 1/2 (the quadratic knots $j^2/1152$, six dyadic knots near $0$ and four greedy insertions) and values $\\psi\\_0,\\dots,\\psi\\_{33}$ = -1.422143609677031, -1.388783825383378, -1.381084544438781, -1.368351615437954, -1.354497472120591, -1.33879324681703, -1.32889661088203, -1.319911449156991, -1.297988460091246, -1.28028980383792, -1.266590112297936, -1.251202931199948, -1.238411064787167, -1.224388301760243, -1.211779864148879, -1.186173465289945, -1.161121902414134, -1.136007953927681, -1.110646152046127, -1.084806526597323, -1.058306952419107, -1.030970091538424, -1.002621341389417, -0.9730792935981849, -0.9421494103796814, -0.9096171352870314, -0.8752405215067437, -0.8387413359444171, -0.7997941834415409, -0.7580116838145782, -0.7129266622002852, -0.6639595265100425, -0.610401510709484, -0.5512784196680292. The remaining power sums get equal modulus $F\\_n$ and aligned phases so that $1$ is a root, which gives $R\\_n\\le\\max(T,F\\_n)$. Theorem A gives $F\\_n\\to F=\\lvert p(1)\\rvert/\\int\\_0^{1/2}\\lvert p(t)\\rvert dt/(1-t)$, where $p(t)=t^{-\\gamma}+\\int\\_0^t(t-v)^{-\\gamma}\\rho(v) dv$, $\\gamma=Te^{i\\psi\\_0}$, and $\\rho$ is the bounded solution of $t\\rho(t)=d(t)+\\int\\_0^t d(u)\\rho(t-u) du$, with $d=\\gamma-Te^{i\\varphi}$ on $(0,1/2]$ and $d=\\gamma$ on $(1/2,1]$. Its hypotheses hold: $a=\\mathrm{Re} \\gamma=T\\cos\\psi\\_0=0.1016540\\ldots>0$, and $\\sup\\lvert d\\rvert=T<1$, since $\\lvert d\\rvert\\le2T\\sin(E/2)<0.5791$ on $(0,1/2]$ with $E=\\max\\_j\\lvert\\psi\\_j-\\psi\\_0\\rvert=0.871$. New certifier: the trial function $\\tilde\\rho$ is a discontinuous piecewise polynomial of degree $P$ on $N$ uniform cells aligned with all knots; the residual of the equation for $\\rho$ is computed exactly on every cell from an identity for convolutions of piecewise polynomials, and Bakeas's a posteriori lemma, in Pinho's integrated form, bounds $\\rho-\\tilde\\rho$. Two independently written Arb checkers give $F\\le0.6863607494291$ ($N=73728$, $P=10$; the same run gives $F\\ge0.6863607494206$) and $F\\le0.6863607494249$ ($N=73728$, $P=12$), so $C\\_{42}\\le T=0.686360751$. In floating point the fixed point $T=F$ of this profile is about $0.6863607503$. Profile SHA-256 `d015a8295d809fa26c9f18888ece53d77c9fea71712420313e75911065855652`. Unrefereed; no explicit finite threshold claimed. **Independently replayed** by [Can2026b], whose own standard-library evaluator — written from Bakeas's Theorem A, Lemma 3 and (8) and from this certificate alone, with none of the repository's checkers or search code read or run — gives $F\\le0.6863607495095$, so $C-F\\ge1.49\\times10^{-9}$. The asterisk is removed on that basis. |",
+    "expect": "| 0.6863607438* | [C42rev26] | Exact $T=3431803719/5000000000$. The certificate uses the 99-piece Vatopoulos profile `A_D96_4.json` at height $T$. Bakeas’s Theorem A in Pinho’s arbitrary-knot form gives the limiting second-block modulus $F$. With $N=73728$, trial degree 14, kernel degree 30 and 448-bit Arb, the numerator and a positive denominator give $F<0.686360743542159$. The submission team ran Canli’s decimal code at degree 14 with blocks of 16 cells and obtained $F<0.686360742862292$. Thus $C\\_{42}\\le\\max(T,F)=T$. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/42a.md",
     "generated": true
   },
@@ -1063,7 +1063,7 @@
     "id": "pin:42a:L",
     "statement": "Last-listed lower-bound table row for Turan's pure power sum constant (42a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/42a.md",
-    "expect": "| $1/2+2^{-4096}$* | Pinho [Pin26c] | An explicit value for the constant of [Bir00b], by Biró's own method (first escape, summed Newton identities, attractive fixed point) with every estimate made explicit. The gain over $1/2$ is about $10^{-1233}$. Written proof and an exact-rational checker of its numerical hypotheses, both by one AI agent; two blind AI reviews; unrefereed. **Partially replayed** by [Can2026c]: all 39 numerical steps of the parameter chain decided exactly in $\\mathbb{Q}(\\sqrt2)$, the four polynomial identities expanded exactly, and nine red controls refused as expected. The geometric and analytic steps were read, not computed, so the asterisk stays. |",
+    "expect": "| 0.501* | [C42rev26] | Exact $501/1000$. Suppose the moduli of all first $n$ power sums are at most $q=0.501$. At the first angle exceeding $\\pi/4$, two Newton identities give incompatible bounds on the same weighted means. With $r=1/\\sqrt{2}$ and $c=9657/10000$, a directed-integer check starting from $48\\times32$ boxes excludes 4,229 terminal boxes. A second implementation uses Arb to exclude 29,610 terminal boxes. Thus $R\\_n>q$ for every $n$ and $C\\_{42}\\ge q$. Rational comparisons on one box give the hand proof at $0.5001$. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/42a.md",
     "generated": true
   },
@@ -1087,7 +1087,7 @@
     "id": "pin:44a:U",
     "statement": "Last-listed upper-bound table row for Maximal number of relevant variables in degree-$d$ Boolean functions (44a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/44a.md",
-    "expect": "| $4.3576549226$* | [P2026] | Degree-three weighted cap $5/4$ inserted into Wellens's recurrence, retaining Épi's exact degree-48 data. At horizon 96 the exact upper bound is $172624496193406565421448533795/39614081257132168796771975168$; the gain over the reproduced preceding bound is exactly $1/128$. Two exact checkers by the same AI agent pass at horizons 96 and 72. Unrefereed, without independent human review or formalization; no optimality claimed. |",
+    "expect": "| $1.9916994577$* | [P2026b] | Candidate, unrefereed: $R\\_4=22$, $R\\_5\\le50$, $R\\_6\\le107$, $R\\_7\\le227$, $R\\_8\\le474$. Control-set caps, the round-seven quintic ceiling at $(6,3/2)$, round-nine's 189-case ceiling at $(6,7/4)$, and round-eleven deficit-gap, 22-control and parity exclusions feed Wellens's recurrence. Exact bound $39449672077327653986659243787/19807040628566084398385987584$. Separately written exact checkers by the same agent; written and checked by AI agents under Ricardo Pinho's direction. Claude Opus 5.5 via Claude Science and GPT-6 Astra each found no false step affecting the bound on its stated premises; no human referee or formalization. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/44a.md",
     "generated": true
   },
@@ -1191,7 +1191,7 @@
     "id": "pin:4a:L",
     "statement": "Last-listed lower-bound table row for The cap set constant (4a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/4a.md",
-    "expect": "| $2.2203$ | [ZWLPLZJZZZ2025] |X-evolve",
+    "expect": "| $2.2296$* | [LaV2026] | Lu's construction with three changes: a new $372$-row synchronizer family on the same $14$ points (antichain, 3-sunflower-free), re-optimised head windows, and walk length $L = 17$ with embedding step $8$. Certified $\\Lambda > 2.2296357841$ by a chain of three exact rational spectral certificates; stdlib-only checkers, two independent referee checkers and 43 negative controls at commit `aa3817c` of the linked repository. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/4a.md",
     "generated": true
   },
@@ -1207,7 +1207,7 @@
     "id": "pin:4b:L",
     "statement": "Last-listed lower-bound table row for Furstenberg–Sárközy exponent for square-difference-free sets (4b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/4b.md",
-    "expect": "| $0.7580758$ (exact $473797394875551/625000000000000$) | [Nas2026b] | The interval-moment criterion of [Nas2026a] with new finite witnesses. Lean 4 formalization of the criterion and of the full value on Lean v4.35.0-rc2, registered as version 2 of Palomar entry PALOMAR-2026-09-19-000006 (standard axioms only; exact rational checks by `decide +kernel`); paper on Hexagon. According to Naslund, this is close to the limit of the current approach. |",
+    "expect": "| $0.7580758319355759$* (exact $7580758319355759/10^{16}$) | [Nutz2026] | Precision refinement within the nine-component interval-moment CRT framework of [Nas2026a], [Nas2026b] ($+1.347 \\times 10^{-10}$ over [Nas2026b]): a zero-slack 31-state binary automaton (`122` branches, `380` geometry inequalities, $f\\_{\\mathrm{bin}} = 0.154924791763289060$) plus zero-loss max-path denominator rescaling of the $215^6$ and $437^6$ composite codes. Passes all unmodified standard-library exact rational verifiers from [Nas2026b] across `9/9` components and `244` Paley pairs (global contribution surplus $> 1.677 \\times 10^{-10}$). A standalone Lean 4.33.1 + Mathlib proof (`Sarkozy_C4b_WorldRecord.lean`, standard axioms only, zero `sorry`, zero `native_decide`) verifies a first-principles $2^{64}$ fixed-point `Real.log`/`Real.rpow` evaluator, all `380` binary geometry inequalities, all `31` real Perron rows, $4^{\\alpha} < a$, all `6` Paley prime chains, and the 9-component real budget (while the two large odd DAGs `q215` and `q437` are verified by [Nas2026b]'s unmodified stdlib exact rational verifiers). Candidate and unrefereed. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/4b.md",
     "generated": true
   },
@@ -1335,7 +1335,7 @@
     "id": "pin:57a:L",
     "statement": "Last-listed lower-bound table row for Bloch’s constant (57a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/57a.md",
-    "expect": "| $\\dfrac{\\sqrt{3}}{4}+2\\times 10^{-4}$ | <a href=\"#CG1996\">[CG1996]</a> | Best recorded lower bound (as quoted in the survey literature). <a href=\"#BS2023-bounds-B\">[BS2023-bounds-B]</a> |",
+    "expect": "| $\\dfrac{\\sqrt{3}}{4}+0.0153 = 0.448312701\\ldots$* | [[W2026a](#W2026a)] | Abstract: \"$B \\ge \\frac{\\sqrt{3}}{4}+0.0153 = 0.448312701\\ldots$\"; the abstract compares with Chen--Gauthier ($\\sqrt{3}/4+2\\cdot10^{-4}$) and Xiong ($\\sqrt{3}/4+3\\cdot10^{-4}$) and describes computer-assisted estimates verified with interval arithmetic. arXiv preprint v1, 18 August 2026. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/57a.md",
     "generated": true
   },
@@ -1351,7 +1351,7 @@
     "id": "pin:57b:L",
     "statement": "Last-listed lower-bound table row for Landau's constant (57b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/57b.md",
-    "expect": "| $\\dfrac{1}{2}+10^{-335}$ | <a href=\"#Yan1995\">[Yan1995]</a> | Lower bound attributed to Yanagihara (as summarized in <a href=\"#BS2023\">[BS2023]</a>). <a href=\"#BS2023-bounds-L\">[BS2023-bounds-L]</a> |",
+    "expect": "| $0.51$* | [[W2026b](#W2026b)] | Abstract states $B\\_\\infty \\gt 0.51$ and $L \\gt 0.51$ (display math reformatted), \"where $B\\_\\infty$ is the locally univalent Bloch constant and $L$ is Landau's constant\"; the abstract compares with the bound $\\frac{1}{2}+2\\cdot10^{-8}$ of Chen and Shiba. arXiv preprint v1, 19 September 2026. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/57b.md",
     "generated": true
   },
@@ -1391,7 +1391,7 @@
     "id": "pin:59a:U",
     "statement": "Last-listed upper-bound table row for Bohr radius for the bidisc (59a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/59a.md",
-    "expect": "| $0.302825279490988$* | <a href=\"#T2026\">[T2026]</a> | $f(z,w)=A+B\\Delta(I-D\\Delta)^{-1}C$ with $\\Delta=\\mathrm{diag}(z,w)$, the transfer function of an exactly unitary $3\\times 3$ colligation with blocks $A,B,C,D$ and Gaussian-rational entries over a common 149-digit denominator, so $f$ is a Schur function on the bidisc. Exact integer computation of the 1681 coefficients with $0\\le j,k\\le N=40$ gives a finite majorant $\\sum\\_{j,k\\le 40}\\lvert f\\_{jk}\\rvert r^{j+k}\\ge 1+2.2\\cdot 10^{-42}$ at $r=3028252794909880/10^{16}$. Improves P2026 by about $1.0\\cdot 10^{-12}$. [Certificate and stdlib-Python exact checker, pinned commit](https://github.com/gomyway/c59-bohr-bidisc-certificate/tree/a014dc9455815c2875507017ebcd303b8da27b63); `c59_cert.json` SHA-256: `6d2e39e8741fb5e73593d4db007c68831243d32fe4ae298bc4fe750033ebedab`; `t7428_c59.py` SHA-256: `f78b73aad627ec446af3af00252631c00f482b9eb827109d99a783dc0cac7db4`. <a href=\"#T2026-ub-K2-0-302825279490988\">[T2026-ub-K2-0-302825279490988]</a> |",
+    "expect": "| $0.302825279490987594822$* | <a href=\"#Jac2026\">[Jac2026]</a> | Using the same bidegree $(1,1)$ family as <a href=\"#P2026\">[P2026]</a>, set $U=(1+z)(1-w)$, $V=1+zw$, $P=LU+iTV$, $Q=LV+iTU$, and $f\\_S=(SQ-P)/(SQ+P)$, which satisfies $4\\mathrm{Re}(\\overline{Q}P)=2(L^2+T^2)((1-\\lvert z\\rvert^2)\\lvert 1-w\\rvert^2+(1-\\lvert w\\rvert^2)\\lvert 1+z\\rvert^2)>0$ on $\\mathbb{D}^2$ so $f\\_S\\in S\\_2$. With $13$-digit parameters $L=10^{12}$, $T=1226959270039$ over total degree $1\\le j+k\\le 56$, the exact integer Herglotz sum $\\sum\\_{1\\le j+k\\le 56}\\lvert h\\_{jk}\\rvert r^{j+k}$ strictly exceeds $1$ at $r=302825279490987594822/10^{21}$, improving <a href=\"#T2026\">[T2026]</a> by $4.05178\\times 10^{-16}$ and <a href=\"#P2026\">[P2026]</a> by $1.012405178\\times 10^{-12}$ (bidegree $(1,1)$ Herglotz limit $r^\\*\\approx 0.302825279490987594821834\\ldots$ at $T/L\\approx 1.2269592700391990$; a compact $N=44$ witness $L=10^9$, $T=1226959270$ gives $K\\_2<3028252794909876/10^{16}$). Formalized in Lean 4 (`v4.33.1`, Mathlib) via the Herglotz $S\\to\\infty$ continuity reduction over total degree $1\\le j+k\\le 56$ (and compact $1\\le j+k\\le 44$) matching <a href=\"#P2026\">[P2026]</a>'s `Optim.BohrRadius` definitions verbatim, proving `bohrRadius_lt_302825279490987594822_div_10pow21` and `bohrRadius_lt_3028252794909876_div_10pow16` with zero `native_decide` and axioms `[propext, Classical.choice, Quot.sound]` only; the independent stdlib-Python exact integer checker verifies both this Herglotz reduction and explicit finite Schur witnesses at $S=10^{25}$ ($N=56$) and $S=10^{20}$ ($N=44$). [Lean 4 proof, certificate and exact checker, pinned commit](https://github.com/Jac0xb/c59a-bidisc-bohr-lean/tree/cc352bb1933f15db0ffee7ba0632c93d5b154bb2); `C59a.lean` SHA-256: `1eec9f2a811ccc1c6dc8ae261a5c99cfb572f93f3f7f2c4fb3708c4fea80d08a`; `c59a_world_record_cert.json` SHA-256: `e47a1534f2d0ec46c1f618c7e0d88b5930c6e9719ea56b6cca7a46cac65192b5`; `certify_c59a_world_record.py` SHA-256: `b778a3219ac9428f817db51f697fc9a8a2a31387205e1f079e2c1d9bd2362420`. Asterisked pending independent community replay or Palomar registration. <a href=\"#Jac2026-ub-K2-0-302825279490987594822\">[Jac2026-ub-K2-0-302825279490987594822]</a> |",
     "asserts": "ledger/teorth-optimizationproblems/constants/59a.md",
     "generated": true
   },
@@ -1399,7 +1399,7 @@
     "id": "pin:59a:L",
     "statement": "Last-listed lower-bound table row for Bohr radius for the bidisc (59a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/59a.md",
-    "expect": "| $0.3006$ | <a href=\"#Kne2025\">[Kne2025]</a> | Lower bound for the bidisc: $K_2\\ge 0.3006$. <a href=\"#Kne2025-lb-K2-0-3006\">[Kne2025-lb-K2-0-3006]</a> |",
+    "expect": "| $0.302824532254$* | <a href=\"#Kir2026\">[Kir2026]</a> | Extends the degree-5 truncated Agler–Herglotz SDP / matrix-cube certificate of Bassem Abi-Farah <a href=\"#AF2026\">[AF2026]</a> ($189/625 = 0.3024$, [Zenodo](https://doi.org/10.5281/zenodo.24532559)) to degree 10: 126 cube blocks and 2 main LMIs certified strictly positive definite, proving $K\\_2 \\ge 4192/13843 = 0.302824532254569\\dots$ and closing $99.824\\%$ of the gap between <a href=\"#AF2026\">[AF2026]</a> and <a href=\"#Jac2026\">[Jac2026]</a>. Truncation bound $B = 140734806867031/140737488355328$ plus Newman's discrete-Parseval tail $\\lVert H\\_n \\rVert\\_1 \\le 2\\sqrt{n}$ bounded by $47598637133/2500000000000000$ leaves certified slack $\\ge 293463334041110889/21474836480000000000000000 \\approx 1.366 \\times 10^{-8}$. A companion degree-10 certificate with the elementary $2\\sqrt{n+1}$ tail gives $K\\_2 \\ge 3028243/10000000 = 0.3028243$. Checked by two independent exact verifiers (pure-Python rational LDL/Bareiss and `python-flint` integer characteristic polynomials), plus 12/12 negative controls. [Proof, certificates, and verifiers](https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c59-bohr-lower); `k10_4192-13843from9.json` SHA-256 `14c7022055fd112a59956d3bcee7db0478631e3667b594b3d3105ffbcc2b27c4`. <a href=\"#Kir2026-lb-K2-4192-13843\">[Kir2026-lb-K2-4192-13843]</a> |",
     "asserts": "ledger/teorth-optimizationproblems/constants/59a.md",
     "generated": true
   },
@@ -1407,7 +1407,7 @@
     "id": "pin:5a:U",
     "statement": "Last-listed upper-bound table row for A Sidon set constant (5a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/5a.md",
-    "expect": "| $0.94304$ | [COT26] | Corollary 1.2: a Sidon set $\\mathcal{A}\\subseteq[1,N]$ with $k\\ge 483$ elements satisfies $k \\le N^{1/2} + 0.94304\\,N^{1/4} + 0.44466$, equivalently $\\mathrm{diam}(\\mathcal{A}) \\ge k^2 - 1.88607\\,k^{3/2}$. The fully explicit bound valid for every $k \\ge 1$ is $\\lvert\\mathcal{A}\\rvert \\le N^{1/2} + 0.945\\,N^{1/4} + 0.447$; since $C\\_{5a}$ is asymptotic, the large-$k$ constant is the one recorded. |",
+    "expect": "| $0.942809048611$* | [Nutz26] | Symmetric certificate of the [HZ26] centred uniform smoothing framework at $n=4096$, $m=8192$, $L=12$, $D=10^{18}$ (`sidon_c5a_n4096_cert.json`, SHA-256 `5bf70f6fe8033ac5804ca70b97f99c0bbebc0975fbde74a9d2835a6598c38aa2`), achieving $\\sqrt{ab} < 0.942809048611$ (gap $7.03 \\times 10^{-9}$ above the $2\\sqrt{2}/3$ smoothing barrier, a $63.96\\times$ reduction relative to [Var26]). All $98305$ covering inequalities are verified in exact 256-bit integer arithmetic (`min_slack = 0`); a standalone Lean 4.33.1 + Mathlib file (`Sidon_C5a_ExactBarrier.lean`, standard axioms only, no `sorry`, no `native_decide`) proves the universal all-$n$ Wiener--Hopf factorization, conserved renewal invariant, exact covering identities for all $n \\ge 1$ and all shifts $t \\in \\mathbb{N}$, barrier limit $a\\_n(2-a\\_n) \\to (2\\sqrt{2}/3)^2$, and the final rational bound comparison. Like [Mad26], [Akw26], and [Var26], translating the covering certificate to $C\\_{5a}$ relies on [HZ26, Lemma 2.1]. Unrefereed. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/5a.md",
     "generated": true
   },
@@ -1447,7 +1447,7 @@
     "id": "pin:60a:L",
     "statement": "Last-listed lower-bound table row for Favard-length decay exponent (60a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/60a.md",
-    "expect": "| $1/6$ | <a href=\"#NPV2011\">[NPV2011]</a> | Nazarov–Peres–Volberg prove $\\mathrm{Fav}(K_n)\\le C n^{-1/6+\\delta}$ (equivalently, $\\mathrm{Fav}(K_n)\\le C n^{\\delta-1/6}$) for every $\\delta>0$. <a href=\"#NPV2011-thm1-powerlaw\">[NPV2011-thm1-powerlaw]</a> |",
+    "expect": "| $1/4$ | <a href=\"#Lin2026\">[Lin2026]</a> | A Lean 4 formalization of $\\mathrm{Fav}(K\\_n)\\le C\\_a n^{-a}$ for every $a<1/4$, hence $\\alpha\\_{\\mathrm{Fav}}\\ge 1/4$. It uses an endpoint form of Marshall's marked-cylinder dichotomy (v2, section 7) together with a joint negative moment of the low-frequency product, which supplies the kind of weighted low-frequency input that Marshall's section 8.5 identifies as missing for $1/4$. Registered as [PALOMAR-2026-09-24-000001 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-09-24-000001&version=1); not refereed. `#print axioms Favard.one_quarter_le_decayExponent` reports `propext`, `Classical.choice`, and `Quot.sound` ([pinned proof account](https://github.com/CoolRmal/FavardLength/blob/65f19d4c36d4e576417da893f54cf351aef9d672/docs/proof-account.md); [Comparator replay](https://github.com/CoolRmal/FavardLength/actions/runs/35834311771/job/107093989388)). <a href=\"#Lin2026-statements\">[Lin2026-statements]</a> |",
     "asserts": "ledger/teorth-optimizationproblems/constants/60a.md",
     "generated": true
   },
@@ -1487,7 +1487,7 @@
     "id": "pin:62b:U",
     "statement": "Last-listed upper-bound table row for Burgess-quality subconvexity exponent for Dirichlet $L$-functions (62b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/62b.md",
-    "expect": "| $3/16$ | <a href=\"#Bur1963\">[Bur1963]</a> | Burgess bound (as quoted in modern sources). <a href=\"#PY2020-burgess-3-16\">[PY2020-burgess-3-16]</a> |",
+    "expect": "| $1/6$ | <a href=\"#PY2023\">[PY2023]</a> | Weyl-strength bound for all conductors; $1/6$ is the Weyl exponent as defined on this page. Abstract: \"a Weyl-strength subconvex bound for all Dirichlet $L$-functions with no restrictions on the conductor\". Duke Math. J. **172** (2023), no. 10, 1879--1960. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/62b.md",
     "generated": true
   },
@@ -1503,7 +1503,7 @@
     "id": "pin:63a:U",
     "statement": "Last-listed upper-bound table row for Dirichlet divisor problem exponent (63a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/63a.md",
-    "expect": "| $131/416$ | <a href=\"#Hux2003\">[Hux2003]</a> | Record exponent (as stated in survey literature). <a href=\"#Tsa2010-ub-131-416\">[Tsa2010-ub-131-416]</a> |",
+    "expect": "| $0.3144831759741\\ldots$ | [[LY2023](#LY2023)] | Theorem 1.2: \"$\\Delta(X)=O\\_\\varepsilon(X^{\\theta^\\*+\\varepsilon})$ for all $\\varepsilon>0$\", with $\\theta^\\*=0.3144831759741\\cdots$ from Definition 1.1. The paper attributes the previous exponent to Huxley: \"established by Huxley [15] at $\\theta = 131/416$\". arXiv preprint v2 (v1 28 August 2023). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/63a.md",
     "generated": true
   },
@@ -1519,7 +1519,7 @@
     "id": "pin:64a:U",
     "statement": "Last-listed upper-bound table row for Gauss circle problem exponent (64a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/64a.md",
-    "expect": "| $131/208$ | <a href=\"#Hux2003\">[Hux2003]</a> | Huxley's bound (long-standing record). <a href=\"#CRM2023-ub-131-208\">[CRM2023-ub-131-208]</a> |",
+    "expect": "| $2\\theta^\\* = 0.6289663519\\ldots$ | [[LY2023](#LY2023)] | Theorem 1.2: \"$R(X)=O\\_\\varepsilon(X^{\\theta^\\*+\\varepsilon})$ for all $\\varepsilon>0$\", with $\\theta^\\*=0.3144831759741\\cdots$ from Definition 1.1, where $R(X)=\\sum\\_{m^2+n^2\\le X}1-\\pi X$ (equation (1.1)). Here $X$ is the squared radius, so in the radius normalization of this page the exponent is $2\\theta^\\*$. arXiv preprint v2 (v1 28 August 2023). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/64a.md",
     "generated": true
   },
@@ -1575,7 +1575,7 @@
     "id": "pin:67a:L",
     "statement": "Last-listed lower-bound table row for Brennan's conjecture exponent (67a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/67a.md",
-    "expect": "| $3.422$ | [[HC2015](#HC2015)] | Historical summary attributes this threshold to Bertilsson's dissertation. <a href=\"#HC2015-best-known-3-422\">[HC2015-best-known-3-422]</a> |",
+    "expect": "| $4$* | [[OAI2026](#OAI2026)] | Brennan's conjecture: for every simply connected domain $\\Omega \\subset \\mathbb C$ with at least two boundary points in the Riemann sphere and every conformal map $\\varphi : \\Omega \\to \\mathbb D$, $\\lvert \\varphi' \\rvert^p$ is integrable over $\\Omega$ for all $4/3 < p < 4$ (Comparator statement `OAI.Brennan.main_theorem`). Hence $C\\_{67} \\ge 4$; a companion statement records that the inverse of the Koebe map fails at $p = 4$. OpenAI Math Release preprint, not refereed. openai/math reports the accompanying Lean formalization as checked against this statement; it has not been replayed here. Asterisk pending a second party. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/67a.md",
     "generated": true
   },
@@ -1591,7 +1591,7 @@
     "id": "pin:68a:L",
     "statement": "Last-listed lower-bound table row for Korenblum's constant (68a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/68a.md",
-    "expect": "| $0.432$\\* | [[Pin2026](#Pin2026)] | $c=54/125$, $R=0.999$, and $d\\mu=\\sum\\_{j=1}^{12}w\\_j\\,d\\delta\\_{t\\_j}+\\mathbf1\\_{[R,1]}dt$, with exact terminating-decimal pairs $(t\\_j,w\\_j)$: (0.186624, 0.401004850339305473); (0.587760864611916678, 0.334589004564615711); (0.8229718555012977, 0.152356299682819746); (0.924010443899645262, 0.062924486526793319); (0.965990583618882126, 0.026544759438047238); (0.984044289625064295, 0.011714716766935399); (0.992173624211215355, 0.00540693721877966); (0.995987383331351062, 0.002581897617100729); (0.997819789755709063, 0.001239794794409609); (0.998676970469441039, 0.000541241719003444); (0.998976894402894056, 0.000064073011221399); (0.999, 0.000031938320968273). The weights sum exactly to $R$. Replaces the annular coefficient estimate by a two-zero covering-strip Schwarz bound and classical hyperbolic Jung, retaining Wikström's moment criterion. A lower bound $1/G(t)\\ge(2563746486913/10^{14})(1-t)$ on $[R,1]$ makes the tail integrals elementary. Two separately implemented exact checkers (Arb and standard-library integer intervals) verify first moments through 31278 and second moments through 23999, with analytic tails from 31279 and 24000, respectively; the second tail uses $[0.9998,0.9999]$. Certificate and paper: [repository](https://github.com/rpinho/korenblum-c68-certificate), commit `9d48de64987911f5a07a397323345be8b97770a8`. Asterisked: self-archived, unrefereed, no third-party replay or proof-assistant formalization; the checkers verify quantitative hypotheses, and the analytic proof requires mathematical review. |",
+    "expect": "| $901/2000 = 0.4505$\\* | [[Kir2026](#Kir2026)] | Computer assisted ($c=901/2000$, $R=999/1000$, $12$ exact rational atoms plus Lebesgue tail on $[R,1]$, $K\\_1=14510$, $K\\_2=27308$, $R\\_1=4999/5000$, $R\\_2=9999/10000$, $K\\_{\\mathrm{tail}}=32343969359/10^{12}$). Replaces the two-zero strip and hyperbolic Jung step by the exact annulus Green's-function Möbius pseudodistance, a Minkowski-hyperboloid hyperbolic Kirszbraun bound, and a Case-2 ($g(0)=0$) Minkowski–Jensen $p\\_0$-bonus on $5$ interior atoms combined with unified moment duality ($M\\_0$, $M\\_1$, $M\\_2$ and elementary analytic tails). Verified independently from first principles by a $256$-bit `python-flint` Arb checker and a $320$-bit C99/GMP/MPFR directed-rounding checker, plus $3$ calibrations ($0.4263$, $0.432$, $0.446$) and $12$ negative controls at commit `b3346b5b39db17316d0fc4bc799b99a8bc1ef86b` of [willk30/optimization-certificates](https://github.com/willk30/optimization-certificates/tree/b3346b5b39db17316d0fc4bc799b99a8bc1ef86b/c68-korenblum-lower). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/68a.md",
     "generated": true
   },
@@ -1655,7 +1655,7 @@
     "id": "pin:71a:L",
     "statement": "Last-listed lower-bound table row for Fourier Entropy-Influence constant (71a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/71a.md",
-    "expect": "| $>6.521845710923046575$ | [[Num2026](#Num2026)] | Explicit balanced **logic-monotone** function on 18 variables via the [[OT2013](#OT2013)] amplification rule $C \\ge H/(I-1)$; exact influence $261/128$; obtained from the [[MI2026b](#MI2026b)] function by equalising the auxiliary-variable action (the single 4-cell auxiliary is split 2+2 with the new 18th variable), raising $H$ by exactly twice the moved spectral weight at identical influence — certified gain exactly $1/133$; exact-rational spectrum + interval arithmetic; replayable single-file certificate. The function is monotone, so the same bound holds even restricted to monotone functions. <a href=\"#Num2026-bound\">[Num2026-bound]</a> Independently replayed [[T2026](#T2026)]: from the published truth table, $I = 261/128$ exactly and $H/(I-1) = 6.52184571092304657565\\ldots$ in outward-rounded interval arithmetic; the amplification rule is cited, not re-proved. |",
+    "expect": "| $>6.521851167347822397^\\*$ | [[Vat2026](#Vat2026)] | Explicit finite balanced **logic-monotone** functions via the [[OT2013](#OT2013)] amplification rule $C \\ge H/(I-1)$ applied to Universal Single-Variable Fixing / Edge-Gap Injection on the 2-vs-2 line partition of $\\mathrm{AG}(2,3)$ (realizing the exact $I = 261/128$ and 40-digit ratio of the $n=18$ [[Num2026](#Num2026)] extremizer via 9 core variables, 247/247/18 split, 9 isolated gap edges, and core linear slope $\\alpha = \\frac{d}{d\\mu}H[L\\_0 + \\mu\\Delta]\\rvert\\_{\\mu=0} \\approx +0.00448940 > 0$). Disjoint single-variable-fixed auxiliary blocks preserve balance, monotonicity, and total influence identically while adding positive net entropy: 1-level $F\\_{162}$ ($n=162$, $\\mu=1/256$, $I=68013/32768$) gives $>6.521850083658612443$; 4-step spine $F\\_{621}$ ($n=621$, $\\mu\\_4=(57/256)^4$, $I=1146757521141/549755813888$) gives $>6.521850931662041488$; depth-20 coupled spine $Q\\_{20}$ ($n(Q\\_t) = 36 n(Q\\_{t-1}) - 3$, $\\mu\\_t = ((57+\\mu\\_{t-1})/256)^4$, $n(Q\\_{20}) = 921211337934031044903637042728609$) gives certified finite bound $>6.5218511673478223970843577983347491$ (converging to the coupled fixed-point limit $C\\_{\\*} \\in [6.5218511673478223970843577983347554, 6.5218511673478223970843577983347555]$ at $\\mu\\_{\\*} \\approx 0.0024581845$). Holds even restricted to monotone functions. Certified by exact-rational WHT, two exhaustive $2^{13} = 8192$ brute-force checks of the injection formula, and 100-digit outward-rounded `mpmath.iv` interval arithmetic; $\\mathrm{AG}(2,3)$ anatomy, exact influences, and general monotonicity of single-variable fixing are kernel-checked in pure-core Lean 4.36.0 (zero Mathlib, zero `sorry`, zero `native_decide`). Pinned commit `05323fdfcb458d4d0976400ede79044ab8b019a9` / [doi:10.5281/zenodo.24602034](https://doi.org/10.5281/zenodo.24602034); marked provisional (`*`) pending independent replay. <a href=\"#Vat2026-bound\">[Vat2026-bound]</a> |",
     "asserts": "ledger/teorth-optimizationproblems/constants/71a.md",
     "generated": true
   },
@@ -1703,7 +1703,7 @@
     "id": "pin:74a:L",
     "statement": "Last-listed lower-bound table row for 10-point multi-point Seshadri constant on $\\mathbb{P}^2$ (74a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/74a.md",
-    "expect": "| $\\frac{117}{370}$ | [[Eck2011](#Eck2011)] | Eckl’s improvement on the earlier $55/174$ bound. Record among the tabulated lower bounds. <a href=\"#Eck2011-lb-117-370\">[Eck2011-lb-117-370]</a> |",
+    "expect": "| $\\frac{1}{\\sqrt{10}}$* | [[OAI2026](#OAI2026)] | Nagata's conjecture for $r=10$: outside a countable union of proper Zariski-closed subsets of the space of ten distinct points, every nonzero effective plane curve of degree $d$ (reducible curves and repeated components allowed) with multiplicities at least $m\\_1,\\dots,m\\_{10}$ at the points satisfies $m\\_1+\\cdots+m\\_{10} < d\\sqrt{10}$ (Comparator statement `OAI.Nagata.nagata_conjecture`, which is stated for every $r \\ge 10$). Hence every curve through one of the points has $\\deg C / \\sum\\_i \\operatorname{mult}\\_{x\\_i} C > 1/\\sqrt{10}$, so $\\varepsilon\\_{10} \\ge 1/\\sqrt{10}$, matching the upper bound. OpenAI Math Release preprint, not refereed. openai/math reports the accompanying Lean formalization as checked against this statement; it has not been replayed here. Asterisk pending a second party. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/74a.md",
     "generated": true
   },
@@ -1791,7 +1791,7 @@
     "id": "pin:7a:U",
     "statement": "Last-listed upper-bound table row for The irrationality measure of $\\pi$ (7a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/7a.md",
-    "expect": "| $<7.101862832357$ | [B2026] | Theorem 1.1, with $A\\_1=A\\_2=1857/2785$. Strict fixed-parameter bound; the auxiliary value is $7.1018628323563507957\\dots$. The local-minimizer statement does not assert global optimality. |",
+    "expect": "| $2$* | [OAI2026] | For every $\\nu>2$ there is $Q$ such that $\\lvert \\pi - p/q \\rvert \\ge q^{-\\nu}$ for all integers $p$ and all integers $q \\ge Q$; the same statement also gives the supremum in the definition above as exactly $2$ (Comparator statement `OAI.PiExponent.main`). With [D1842] this gives $C\\_{7a}=2$. OpenAI Math Release preprint, not refereed. openai/math reports the accompanying Lean formalization as checked against this statement; it has not been replayed here. Asterisk pending a second party. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/7a.md",
     "generated": true
   },
@@ -1855,7 +1855,7 @@
     "id": "pin:82a:U",
     "statement": "Last-listed upper-bound table row for Essential minimum of the Zhang-Zagier height (82a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/82a.md",
-    "expect": "| 0.2534449 | [Pin26] | Doche's limit-point construction [Doc01b] on the factor library of [Gri26] and [Epi26], adding $P\\_7$ to the denominator and 25 new numerator factors found by LP-dual-weighted lattice reduction (LLL), with all multiplicities and exponents re-optimised by a linear program ($\\deg Q = 999999992$). Certified upper bound $0.2534446873\\ldots$ by two independently written Arb checkers; the repository includes a self-contained proof that the construction yields infinitely many distinct algebraic numbers with $h\\_Z \\le B$. Certificate SHA-256 `b33626f367b6f52922746c0fee7bb008449cd0bb18efcb983ab20ff073350fce`, repository commit `69d8964`. Independently replayed [T2026c]: $B \\in [0.253444687248, 0.253444687515]$, decided from the certificate's bytes by two implementations sharing no code with its checkers. |",
+    "expect": "| 0.2518731* | [Son2026b] | Exact rational $\\frac{2518731}{10000000}$ via Doche's limit-point construction [Doc01b] using 5 monic irreducible degree-112 denominators in $\\mathbb{Z}[w]$ (`lc = 1`, $\\lvert\\operatorname{Res}(R\\_j, Q\\_k)\\rvert = 1$ for $k = 1, 2, 4, 5$, and $\\lvert\\operatorname{Res}(R\\_j, Q\\_3)\\rvert$ taking values 47, 73, 143, 151, 227) and 19 coprime numerators (95/95 pairs $\\gcd(S\\_i, R\\_j) = 1$, $D = 999999952$, $\\deg A = 956100145585308/1048576$, $\\deg A / D \\approx 0.91180820 < 1$). Provenance-independent of open PR #330 and PR #280 (0 shared denominators or non-classical numerators beyond $Q\\_1, \\dots, Q\\_5$ with PR #330; 0 shared denominators with [Pin26], with one independently recovered degree-16 numerator `P1_0_d16` coinciding mathematically with [Pin26] denominator `P9`). Certified in 384-bit FLINT/Arb (`python-flint 0.9.0`): Mahler upper bound $\\le 0.25186696286224464$ (1,120 lifted $z$-roots, best denominator height $h\\_Z \\in [0.25184730019599940, 0.25184730019599944]$) plus gap-free 3,302-panel dyadic integral over $[0, \\pi]$ $\\le 6.061521600962026 \\times 10^{-6}$ (2,023 zero, 1,198 positive, 81 mixed, 0 singularity panels, max depth 13), total $\\le 0.25187302438384557 < \\frac{2518731}{10000000}$; paired with a pure-Python 3 stdlib verifier (`scripts/verify_bundle.py --exact-stdlib --skip-lean`, 9/9 stdlib + 4/4 Arb planted controls rejected) and standalone zero-Mathlib Lean 4.34.1 structural/arithmetic guard core (`trustLevel = 0`, 16/16 pinned targets, 123/123 pinned local helpers, 8/8 planted Lean controls refuted). Bundled `data/upper_certificate_zz_lll.json` SHA-256 `a4f80e0e935dd7f3445e97d4f21624f595c5aa2e5247a8e896d86d44882d3b65` inside Zenodo `10.5281/zenodo.24651446` (`gcy-p81-zhang-zagier-82a-upper-v1.zip`, 87,857 bytes, SHA-256 `5120f26eed6d60118265100b1a578021e8ca79b2e92558a7adc422ac1cffb505`). Marked `*` pending independent third-party replay. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/82a.md",
     "generated": true
   },
@@ -1863,7 +1863,7 @@
     "id": "pin:82a:L",
     "statement": "Last-listed lower-bound table row for Essential minimum of the Zhang-Zagier height (82a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/82a.md",
-    "expect": "| 0.24874 | [F18] | $h_Z=\\log \\zeta$ in her notation, best known lower bound |",
+    "expect": "| 0.24983225* | [Son2026a] | Exact rational $\\frac{999329}{4000000}$ via $K = 1600$ signed trigonometric measure with 5 primitive integer polynomials (exact budget $5102044669424564/10^{16} < 1$); 256-bit FLINT/Arb outward-rounded global floor $0.24983225070409895\\dots$ across 98,323 panels on $[0,\\pi]$ plus exact large $\\lvert z \\rvert$ tail at $R = 8$ and Lean 4.34.1 structural/arithmetic guard core. Bundled `data/lower_record_K1600.cert` SHA-256 `c282366247ef2db8df4771a7db04025cb7594852f3da8959bba00426505623e5` inside Zenodo `10.5281/zenodo.24638084` (`gcy-p77-zhang-zagier-82a-v1.zip`, SHA-256 `b808ca8ac21eb63ddb3873b0e07373152723871095fdf7a48aa215374db3ca95`). Marked `*` pending independent third-party replay. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/82a.md",
     "generated": true
   },
@@ -1887,7 +1887,7 @@
     "id": "pin:84a:U",
     "statement": "Last-listed upper-bound table row for Erdős unit distance exponent (84a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/84a.md",
-    "expect": "| $4/3 - \\varepsilon$ | [OAI2026] | OpenAI (23 September 2026). Proves $u(n) = O(n^{4/3-\\varepsilon})$ for an absolute constant $\\varepsilon > 0$, which is not made explicit. |",
+    "expect": "| $\\frac{4}{3}-\\frac{2^{-2^{664}}}{514560000000}$* | [CW2026] | Chen and Wang (15 November 2026), Theorem 1.3 and Corollary 1.5. Gives $u(n)\\ll n^{4/3-\\delta}$ with the explicit saving $\\delta=2^{-2^{664}}/514560000000>2^{-2^{665}}$. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/84a.md",
     "generated": true
   },
@@ -1895,7 +1895,7 @@
     "id": "pin:84a:L",
     "statement": "Last-listed lower-bound table row for Erdős unit distance exponent (84a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/84a.md",
-    "expect": "| $1.04317$* | [Nas2026b], [NasCode2026], [Pal2026b] | Naslund (October 2026). Gives $u(n) \\geq n^{1.043171}$ for arbitrarily large $n$, refining the construction of the $1.0427$ entry: an infinite pro-$2$ tower over $\\mathbb{Q}(\\sqrt{241})$ ramified only above $2$, $3$ and $5$, with Frobenius conditions at the two primes above $29$ and at one prime above $41$. The relative zeta value is bounded through the $27$ dihedral quotients of order $8$ of the tower group, a census of split primes up to norm $4\\cdot 10^{13}$, and the $576$ $L$-functions of degrees $4$ and $8$ of a field of degree $8192$, evaluated rigorously at $21$ real points near $1$ and combined through a kernel inequality with coefficients of both signs. Computer-assisted. Version 2 of the Palomar registration proves in Lean the slightly smaller exponent $20863/20000 = 1.04315$ conditional on one explicit zeta inequality $H\\_W$, and a separate interval computation bounds its left side by $0.0509171473 < 0.050969$. See the verification details below. Current best recorded bound. |",
+    "expect": "| $1.0431722305539701$* | [CW2026] | Chen and Wang (15 November 2026), Theorem 1.2 and Corollary 1.5. Gives a sequence $N\\_j\\to\\infty$ with $u(N\\_j)/N\\_j^{1.0431722305539701}\\to\\infty$. See Section 6, especially Algorithm 6.4 and Lemma 6.6, and Appendix A for the numerical certificate. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/84a.md",
     "generated": true
   },
@@ -1903,7 +1903,7 @@
     "id": "pin:84b:U",
     "statement": "Last-listed upper-bound table row for Sum-product exponent for the reals (84b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/84b.md",
-    "expect": "| $1.9993$* | [Al26], [EPF52] | Althoefer (28 May 2026), posted on the Erdős Problems forum [EPF52]; a ChatGPT 5.5 long-thinking optimization of the explicit constant of [BSSZ2026, §5].  The note's theorem is $c \\ge 0.0007$; it adds \"The optimized value suggested by the same calculation is about $0.000719$, but $0.0007$ is the safer quoted constant.\"  This row previously recorded that suggested value, $1.999281$.  For every choice of the chain's parameters $s$, $X$, $Y$ the note's calculation gives $c \\le 0.0007150507$, and $c \\approx 0.000706$ at the note's own choice [T2026].  Unverified. |",
+    "expect": "| $1.9993$* | [Al26], [EPF52] | Althoefer (28 May 2026), posted on the Erdős Problems forum [EPF52]; a ChatGPT 5.5 long-thinking optimization of the explicit constant of [BSSZ2026, §5].  The note's theorem is $c \\ge 0.0007$; it adds \"The optimized value suggested by the same calculation is about $0.000719$, but $0.0007$ is the safer quoted constant.\"  This row previously recorded that suggested value, $1.999281$.  For every choice of the chain's parameters $s$, $X$, $Y$ the note's calculation gives $c \\le 0.0007150508$, and $c \\approx 0.000706$ at the note's own choice [T2026].  Unverified. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/84b.md",
     "generated": true
   },
@@ -1919,7 +1919,7 @@
     "id": "pin:85a:U",
     "statement": "Last-listed upper-bound table row for Exponent for commutators close to the identity (85a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/85a.md",
-    "expect": "| $4$ | [Bil26] | Same nonlinear system as [Tao19], with a sharper *point-source Green function* estimate on the right inverse (norm $O(n)$ on scalar point sources, versus $O(n^2)$ in the worst case), proved by interpreting iterated Cuntz block coefficients as a killed walk and comparing them with binomial incidence matrices.  This upgrades the fixed-point scale from $\\delta \\asymp n^{-5}$ to $\\delta \\asymp n^{-4}$ and improves the exponent from $5$ to $4$.  Result and Lean 4 formalization produced autonomously by GPT-5.6 Sol High (13 min for the proof, ${<}3$ h for the formalization). |",
+    "expect": "| $3$* | [Jac2026] | Refines [Bil26] by keeping the upper boundary-killing barrier in the Narayana/reflection path bound and using a two-scale Banach contraction at $\\delta = (250000 n^3 \\log n)^{-1}$, giving $m\\_H(\\varepsilon) \\le C \\log^3(1/\\varepsilon) \\log(34 \\log(1/\\varepsilon))$ for all $0 < \\varepsilon \\le 1/2$ and every infinite-dimensional complex Hilbert space $H$, hence $C\\_{85} \\le 3$. Proved end-to-end in Lean 4 (`v4.35.0` + Mathlib; theorems `Optim.Commutators.mainTheorem_log3`, `m_H_pos_and_le`, and `c85a_le_three`, standard axioms `[propext, Classical.choice, Quot.sound]` only, zero `sorry`/`native_decide`/`set_option`, verified across all 6 kernels of `lake comparator --paranoid`). Pinned commit `7c12274` of [Jac2026]; `Challenge.lean` SHA-256 `7b269f328065bc9252f8a19bcec688da469ca619fb60157ca87594f701de4237`, `Solution.lean` SHA-256 `86667cee502bbfa4066510a8fbf1e01dc358f05e6b849ff99344404aa79401c3`. Asterisked pending independent community replay or Palomar registration. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/85a.md",
     "generated": true
   },
@@ -1935,7 +1935,7 @@
     "id": "pin:86a:U",
     "statement": "Last-listed upper-bound table row for Schur–Siegel–Smyth trace constant (86a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/86a.md",
-    "expect": "| $1.8084990$ | [Kos2026] | The construction of [SO24] as in [Pin26], with the auxiliary set $A$ chosen by solving the discretised [SO24] primal problem over all $883$ irreducible monic integer polynomials of degree $\\le 7$ with all roots in $[0, 5.3]$ and trace at most twice the degree. $19$ receive positive weight: the eleven of [Pin26]; $x-2$, $x^2-4x+1$, $x^2-4x+2$ and $x^3-6x^2+9x-3$, of trace-to-degree ratio $2$; and $x^6-11x^5+43x^4-73x^3+53x^2-15x+1$, $x^6-11x^5+43x^4-72x^3+51x^2-14x+1$, $x^7-13x^6+64x^5-150x^4+172x^3-89x^2+18x-1$, $x^7-13x^6+63x^5-143x^4+157x^3-78x^2+16x-1$. Auxiliary polynomials whose trace-to-degree ratio exceeds the bound are allowed: [Smi24, Prop. 5.15] and [SO24, Cor. 1.6] place no condition on their traces. The measure $\\mu$ is a step density on cells of width $1/200$, with $633$ nonzero cells, support in $[11/200,\\ 519/100]$ and mass $m = 199999999999999703/200000000000000000$; the bound is $\\int x\\, d\\mu / m = 144679917840593158601/79999999999999881200 = 1.80849897300\\ldots$. Checked in exact rational and arb ball arithmetic (certificate and checkers at commit `90c57242b2f43aa942257154be6731c29898b537`): each $Q \\in A$ is irreducible with only real roots; $\\sum\\_Q b\\_Q \\deg Q \\approx 0.83542\\, m < m$; $\\int \\log\\lvert Q \\rvert\\, d\\mu \\ge 1.99 \\cdot 10^{-6}$ for each $Q \\in A$; and $U\\_\\mu(x) - \\sum\\_Q b\\_Q \\log\\lvert Q(x) \\rvert \\ge 10^{-7}$ for every $x$ in the support (rigorous bisection), hence $\\ge 0$ on all of $\\mathbb{C}$ by the minimum principle. The certificate passes the unmodified checker of [Pin26], and a second checker written from the certificate format and [Smi24], [SO24] only; both certify the margin $10^{-7}$ (the checker of [Pin26] with its positivity test raised to $10^{-7}$). These are the hypotheses of Smith's sufficiency criterion [Smi24], whose theorem then gives $C\\_{86} \\le \\int x\\, d\\mu / m$. Asterisked: a self-archived computer-assisted certificate, not yet independently replayed. |",
+    "expect": "| $1.8054838$\\* | [Pat2026d] | The search of [Pat2026c], continued from its saved state with the cutting planes run to convergence, with the $31$ auxiliaries of the 10 November #298 certificate added as extra columns (data only). The density has $7873$ knots and the certificate $37$ auxiliaries; $\\sum\\_Q b\\_Q \\deg Q \\approx 0.8992\\, m < m$; $\\int \\log\\lvert Q\\rvert\\, d\\mu \\ge 8.4\\cdot10^{-8}$ for each $Q$. Exact bound $260197628230434684107589673124053/144115188075815087401774532788224 = 1.80548373633\\ldots$, $1.03\\cdot10^{-5}$ below the $1.8054939963$\\* of #298. Checked in Arb ball arithmetic: $f > 0$ on all $7871$ support cells ($112{,}583$ intervals, minimum certified lower bound $1.4\\cdot10^{-10}$). Certificate SHA-256 `7b8c14bd7435…`. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/86a.md",
     "generated": true
   },
@@ -1943,7 +1943,7 @@
     "id": "pin:86a:L",
     "statement": "Last-listed lower-bound table row for Schur–Siegel–Smyth trace constant (86a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/86a.md",
-    "expect": "| $1.80203$ | [OSS25] | Adds constraints coming from the logarithmic energy of the limiting measure to Smyth's linear program, sharply reducing the number of variables required. The authors prove existence and uniqueness of an optimal solution, characterize it in terms of polynomials, and solve numerically by gradient descent. Schur's and Siegel's bounds are recovered as the two simplest cases. |",
+    "expect": "| $1.802224664$\\* | [K2026] | Exact rational lower bound $225278083/125000000 = 1.802224664$ (improving on [OSS25], as well as 2026 preprints by Giraudin at $1.80220$ and $1.8022246$ and Tomar at $1.8022225$). Fourteen primitive integer polynomials ($66$ real roots) paired with $8{,}678$ rational hat masses on $8{,}680$ rational nodes ($s \\approx 0.5352582$, $\\beta \\approx 2.722890 < 8$), reweighted from Giraudin's mesh. Certified across $(0, \\infty)$ (analytic tails on $(0, 1/100]$ and $[8, \\infty)$, plus $80{,}651$ accepted panels in $256$-bit `python-flint` Arb and $28{,}093$ accepted panels in standalone C99/GMP/MPFR directed-rounding arithmetic), with Schur, Siegel, Smyth, and Flammang calibrations, $22$ negative controls, byte-for-byte regeneration, and a separate $256$-bit Arb primal witness proving a ceiling below $1.802224705451$ for the entire $128$-polynomial McKee–Liang–Wu family. Certificate `record.cert` SHA-256 `a7eb09434fafb53c65852b77a10052e379179ac4434e48644fd7b9a0b5d16e5c`, commit `ef957ba2ac41b4e8bc748e711f7b478d972b0166`. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/86a.md",
     "generated": true
   },
@@ -1999,7 +1999,7 @@
     "id": "pin:89a:U",
     "statement": "Last-listed upper-bound table row for Ramsey multiplicity constant of $K\\_4$ (89a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/89a.md",
-    "expect": "| $0.0301388794$ | [SK2026] | Exact value $27220838459434583306277336063848530765605851167/903180180540490237232196590042258640992206848000 = 0.030138879313256\\ldots$. Gradient refinement of the [VSJ2026] step graphon: the same $3840$ blocks of equal weight; the red probabilities between blocks, grouped into $16045$ symmetry classes of block pairs, are moved by $120$ projected-gradient steps and rounded to multiples of $2^{-20}$. The density is computed exactly over every block (the integer numerator modulo $9$ primes, combined by CRT, plus a check prime). Data and checker at commit `3d9431a` of [SK2026]. Self-hosted; independently replayed with separate code by C. Toledo and by A. Canli in the thread of PR #255. |",
+    "expect": "| $0.0301388385$* | [Asl2026] | Exact value $6805200387067290866396884884379290943985215243/225795045135122559308049147510564660248051712000 = 0.030138838445258\\ldots$, below [SK2026] by $4.09 \\cdot 10^{-8}$ (exact margin $2460744361322712653101755424465977666013/60212012036032682482146439336150576066147123200$). Further refinement of the [SK2026] step graphon: the same $3840$ blocks of equal weight and entries in $2^{-20}\\mathbb{Z}$. The [SK2026] matrix is preserved by a group of order $16000$ of block permutations with $88352$ orbits on unordered block pairs; each orbit is made a free variable ([SK2026] moved $16045$ groups) and L-BFGS-B is run from the [SK2026] point for $260$ evaluations, then rounded. The density is counted exactly by two integer programs that verify the symmetry entrywise before using it, and by a third written separately from the certificate alone, which also recomputed $220$ random ordered block pairs with no symmetry. A run of the unchanged symmetry-free evaluator of [SK2026] on this certificate is in progress and its outcome will be posted in the certificate repository. Certificate SHA-256 `dfe3d8834c46849ab5ef6c0a887578ab2a3d551c8045af1dc2dc2c77c151fd39`, commit `1337cce` of [Asl2026]. Found by an AI system; no human mathematician has checked it. Asterisked: self-hosted, no outside replay yet. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/89a.md",
     "generated": true
   },
@@ -2015,7 +2015,7 @@
     "id": "pin:89b:U",
     "statement": "Last-listed upper-bound table row for Ramsey multiplicity constant of $K\\_5$ (89b.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/89b.md",
-    "expect": "| $15058298592194934908767847/9131939205947984819238469632 < 0.001648970526$* | [Pin2026r4] | Candidate and unrefereed. A $256$-part binary Cayley step graphon with probabilities $0$, $2648/4041$ and $1$. Two separately written (same agent) exact counters agree on the full-matrix and root-fixed red and blue totals; literal-tuple and rejection controls pass. |",
+    "expect": "| $62996970773869175491/38208246329257435856896 < 0.001648779435$* | [Nutz2026] | Candidate and unrefereed. A $512$-part non-Cayley balanced sign-refinement of the [Pin2026r4] base graphon exploiting the bipartiteness ($\\langle 73, z \\rangle = 1$) of its $16$ fractional XOR offsets, with rank-$2$ bilinear sign rule $s(x,y) = (-1)^{\\langle x, 142\\rangle\\langle y, 135\\rangle \\oplus \\langle x, 9\\rangle\\langle y, 9\\rangle}$ and exact entries $\\\\{0, 141/457, 1\\\\}$ ($p = 299/457$, $a = 158/457$). The finite-$N$ averaging argument and exact $K\\_5$ homomorphism count are formally verified in standalone Pure Lean 4 `Init` (`Erdos_C89b_Breakthrough.lean`, zero Mathlib, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]`; exact comparison against [Pin2026r4] uses zero axioms). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/89b.md",
     "generated": true
   },
@@ -2031,7 +2031,7 @@
     "id": "pin:89c:U",
     "statement": "Last-listed upper-bound table row for Ramsey multiplicity constant of $K\\_6$ (89c.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/89c.md",
-    "expect": "| $0.7422042116 \\cdot 2^{-14}$* | [SCIEL2026] | Exact value $67432845284234356713012367110897548622422530589772294031336898680659579871445572986246952507783885816983659288359622409120016266716137/1488565707357402911845015158554633286356257506687627387456491927921949262056238946972039271861787782268441644249633132407878864135402815488 = 4.530055002002\\ldots \\times 10^{-5} = 0.742204211528\\ldots \\cdot 2^{-14}$. A step graphon on the same $1024$ blocks in which the red density between blocks $x, y$ is $n\\_w / 2^{32}$ with $w = \\lvert x \\triangle y \\rvert$, $(n\\_0, \\ldots, n\\_{10}) = (2^{32}, 1917548695, 0, 2^{32}, 2^{32}, 0, 81376308, 2^{32}, 2^{32}, 0, 0)$: weights $3, 4, 7, 8$ are red, $2, 5, 9, 10$ blue, and $1$ and $6$ fractional. Found by [SCiEL](https://sciel-rsi-cpil.github.io/), a recursive self-improvement (RSI) system built on cultural transmission, running an open language model (Qwen3.8-27B) that writes and refines search programs scored by the exact density; two independent runs reached the same construction. The density was computed exactly by the task's evaluator and by a separately written program (multisets of column types, integer numerator modulo $61$-bit primes, CRT with a check prime), which also reproduces the [SK2026] fraction exactly. Asterisked: self-hosted. |",
+    "expect": "| $0.7406983191 \\cdot 2^{-14}$ | [Jac2026] | Exact value $4757458776713226325231370030032091/105233402846062332139835966609296457728 = 4.520863763830\\ldots \\times 10^{-5} = 0.740698319065961\\ldots \\cdot 2^{-14}$. A $1024$-block Cayley step graphon on $\\mathbb{F}\\_2^{10} = (\\mathbb{F}\\_2^2)^4 \\times \\mathbb{F}\\_2^2$ with red edge density $q(x \\oplus y)$ between equal-weight blocks $x, y$: for $z = (z\\_0, \\ldots, z\\_9) = x \\oplus y \\in \\\\{0,1\\\\}^{10}$, let $n\\_1(z) = \\lvert\\\\{i \\in \\\\{0,1,2,3\\\\} : z\\_{2i}+z\\_{2i+1}=1\\\\}\\rvert$, $n\\_2(z) = \\lvert\\\\{i \\in \\\\{0,1,2,3\\\\} : z\\_{2i}=z\\_{2i+1}=1\\\\}\\rvert$, and $Q(z) = (n\\_2(z) + (z\\_8 \\lor z\\_9)) \\bmod 2$ ($496$ zeros including $0$, $528$ ones); set $q(z) = 0$ on $Q(z)=0$, $q(z) = p$ on the $32$-element bipartite cut $F = \\\\{z : z\\_8=1,\\, n\\_1(z)=0,\\, n\\_2(z) \\equiv 0 \\pmod 2\\\\} \\cup \\\\{z : z\\_8=0,\\, z\\_9=1,\\, n\\_1(z)=4\\\\}$ (all crossing $z\\_0 \\oplus z\\_1 \\oplus z\\_8 = 1$), and $q(z) = 1$ on the remaining $496$ ones. For all $p \\in [0,1]$, the monochromatic $K\\_6$ density is the exact degree $9$ polynomial $f(p) = (931698 - 439335 p + 332640 p^2 - 48990 p^3 + 31500 p^4 - 8667 p^5 + 3180 p^6 - 960 p^7 + 210 p^8 - 20 p^9) / 2^{34}$, evaluated at $p = 1105/1541$ (unique minimizer $p^\\* \\approx 0.7170668274252344$ agrees to 15 significant digits; the 1-digit variant $p = 5/7$ gives $489716756549/10832338896289792 = 0.740700546402\\ldots \\cdot 2^{-14}$). Proved end-to-end in Lean 4 (`v4.33.1`, Mathlib, theorems `Optim.RamseyMultiplicity6.c89c_le_exact` and `c89c_le_07406983191_mul_2pow_neg14`, axioms `[propext, Classical.choice, Quot.sound]` only, zero `sorry` or `native_decide`) and corroborated by exact Python FWHT and zero-symmetry C 5-prime CRT evaluators reproducing [Fra2002], [SK2026], and [SCIEL2026] exactly. Pinned commit `7fbd2cd` of [Jac2026]; `C89c.lean` SHA-256 `ab656a10047c001f31a734358a01fdbf48e08addefa7a7455125ad82af20ba75`, `c89c_vo10_witness.json` SHA-256 `fdfc308364314ad9707dd9967e799bed68a1bc5b283705fbeac1e39e8314a872`. Replayed exactly from the construction text, with no code shared with the submitter, by A. R. Pullagurla ([#412](https://github.com/teorth/optimizationproblems/pull/412#issuecomment-7211093433)) and by J. SK ([#461](https://github.com/teorth/optimizationproblems/pull/461)). |",
     "asserts": "ledger/teorth-optimizationproblems/constants/89c.md",
     "generated": true
   },
@@ -2041,6 +2041,22 @@
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/89c.md",
     "expect": "| $8280981029/250000000000000 = 0.000033123924116$* | [Pin2026r3] | Candidate and unrefereed. An ambient-eight flag-algebra certificate with ordered roots and all type families $(t,m)=(0,4),(2,3),(4,2),(6,1)$; $340$ integer-square PSD blocks. Separately written exact checkers pass all $12346$ classes, with exhaustive labelled coverage and random-colouring normalization. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/89c.md",
+    "generated": true
+  },
+  {
+    "id": "pin:89d:U",
+    "statement": "Last-listed upper-bound table row for Ramsey multiplicity constant of $K\\_7$ (89d.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/89d.md",
+    "expect": "| $0.6825446529 \\cdot 2^{-20}$* | [Dem2026] | Exact value $n \\cdot 2^{-157} \\cdot 5^{-119} = 6.509253052\\ldots \\times 10^{-7} = 0.682544652839519\\ldots \\cdot 2^{-20}$, where $n = 17892498547396301571433305579749092102520027990047780351849883673706825992735643221635982037755183738424912302444299812642873$; the ratio to $2^{-20}$ is $n \\cdot 2^{-137} \\cdot 5^{-119}$. A step graphon on $1024$ blocks of equal weight indexed by $z \\in \\mathbb{F}\\_2^{10}$, with red inside the blocks. For $z = (z\\_0, \\ldots, z\\_9)$, let $n\\_1(z)$ and $n\\_2(z)$ be the numbers of $i \\in \\\\{0,1,2,3\\\\}$ with $z\\_{2i} + z\\_{2i+1} = 1$ and with $z\\_{2i} = z\\_{2i+1} = 1$, and let $Q(z) = (n\\_2(z) + (z\\_8 \\lor z\\_9)) \\bmod 2$, an elliptic quadratic form ($496$ zeros including $0$). The red density between blocks $x, y$ is $q(x \\oplus y)$: $q(z) = 1$ if $Q(z) = 0$ and $q(z) = 0$ if $Q(z) = 1$, except that $q = 93877/500000$ on the $32$ elements of $F = \\\\{z : z\\_8 = 1,\\, n\\_1(z) = 0,\\, n\\_2(z) \\equiv 0 \\pmod 2\\\\} \\cup \\\\{z : z\\_8 = 0,\\, z\\_9 = 1,\\, n\\_1(z) = 4\\\\}$, where $Q = 1$, and $q = 467743/500000$ on the $7$ nonzero elements of the totally singular $3$-space $W = \\\\{z : z\\_8 = z\\_9 = 0,\\, n\\_1(z) = 0,\\, n\\_2(z) \\equiv 0 \\pmod 2\\\\}$. The monochromatic $K\\_7$ density is a polynomial with $182$ terms in these two densities. Two separately written exact evaluators (clique enumeration in the supports, integer coefficients) give the same polynomial term by term, and a third counter checks its four 0/1 corners. They reproduce the referee's $0.715527$ and the $0.6869$ above at $t = 7$, and at $t = 6$ the $0.74444$ of [DFL2012], the $51162598917 \\cdot 2^{-50}$ of [Fra2002] and the exact SK and SCiEL fractions on [C89c](89c.html). The colouring by $Q$ with $F$ fractional is the $K\\_6$ construction of the open pull request [#412](https://github.com/teorth/optimizationproblems/pull/412) (Jacob, @Jac0xb) with the colours swapped; here the density on $F$ is re-optimised for $K\\_7$ and $W$ is added. Data and checkers at commit `96c3554` of [Dem2026]. Asterisked: self-hosted and not independently replayed. |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/89d.md",
+    "generated": true
+  },
+  {
+    "id": "pin:89d:L",
+    "statement": "Last-listed lower-bound table row for Ramsey multiplicity constant of $K\\_7$ (89d.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/89d.md",
+    "expect": "| $1/\\binom{924}{7} \\approx 8.97 \\times 10^{-18}$ | [ES1935] | Averaging: every 2-colouring of $K\\_{924}$ contains a monochromatic $K\\_7$, since $R(7,7) \\le \\binom{12}{6} = 924$. Better Ramsey-number upper bounds improve this slightly. |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/89d.md",
     "generated": true
   },
   {
@@ -2073,6 +2089,86 @@
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/90a.md",
     "expect": "| $44$* | [M2026], theorem `UC85.minimumModulus44` | Lean 4 proof that a covering system with distinct moduli and least modulus exactly 44 exists. The construction starts from a variant of Owens's system, extends it to least modulus 43 and then 44, and has 618,413 families of congruences on 47 primes, completed to a finite system with the fresh prime 223. The axioms used are only `propext`, `Classical.choice` and `Quot.sound`. Coverage was also checked by two independent SAT encodings with checked unsatisfiability proofs. Asterisked: the proof is about 8,000 Lean files (roughly 250 CPU-hours to build), is available only in a personal GitHub repository, and is neither refereed nor registered with a verification service. Commit `c904210`. |",
     "asserts": "ledger/teorth-optimizationproblems/constants/90a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:91a:U",
+    "statement": "Last-listed upper-bound table row for Average edit distance between two random binary strings (91a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/91a.md",
+    "expect": "| $0.315514$ | [R2024] | Computer assisted: Lueker's technique [L2009] adapted to the edit distance, with $h=17$ |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/91a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:91a:L",
+    "statement": "Last-listed lower-bound table row for Average edit distance between two random binary strings (91a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/91a.md",
+    "expect": "| $0.265988$* | [Pin2026] | First-moment count of canonical optimal alignments, extending [J2026]: round 6 adds 4,000 longer exact-DP-verified forbidden words and eight even Walsh input-correlation statistics on round 5's gap-debt frontier with a bit-complement quotient. Exact integer majorant row checks and Arb/rational exponent checks; independently written different-model full finite replay. The bound as a whole remains L0 because the universal bridges are proved only in prose; finite component: L1. |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/91a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:92a:U",
+    "statement": "Last-listed upper-bound table row for Largest probability that X1+X2+X3 < 2X4 for iid X (92a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/92a.md",
+    "expect": "| $0.4006953723\\ldots$ (exact) | [ZB2026] | Four-point flag-algebra certificate over $\\mathbb{Q}(r)$ that also records pairwise ratio comparisons with cutoffs $7/6, 3/2, 2$; 259 patterns, completeness by Gordan certificates; two independent exact verifiers; Lean 4 proof `BeatAvg.Four.C_eq_Bstar`. Additive comparisons only give $0.4025452$ (six points) and $0.4007545$ (seven). Data and verifiers: [github.com/antalez/flag-algebras-iid](https://github.com/antalez/flag-algebras-iid/tree/df94412) (commit df94412; also arXiv ancillary files). |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/92a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:92a:L",
+    "statement": "Last-listed lower-bound table row for Largest probability that X1+X2+X3 < 2X4 for iid X (92a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/92a.md",
+    "expect": "| $0.389$ | [GGSWT2025] | AlphaEvolve search over discrete laws. |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/92a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:93a:U",
+    "statement": "Last-listed upper-bound table row for Positive sign uncertainty constant in dimension one (93a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/93a.md",
+    "expect": "| $0.303490059061597222$* | [BCK2026] | Exact rational bound $151745029530798611/500000000000000000$. The degree-16,384 rational Laguerre polynomial gives a self-Fourier witness, negative at zero and nonnegative for $2\\pi x^2\\geq 1906884279970892581/10^{18}$. The bound rounds this cutoff divided by $2\\pi$ upward. The Lean theorem is `NextProof.projected_rational_upper`. |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/93a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:93a:L",
+    "statement": "Last-listed lower-bound table row for Positive sign uncertainty constant in dimension one (93a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/93a.md",
+    "expect": "| $>0.30272004$* | [Tom2026] | Square of the strict lower bound $A\\_+(1)>0.5502$. |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/93a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:94a:U",
+    "statement": "Last-listed upper-bound table row for Online bin packing asymptotic competitive ratio (94a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/94a.md",
+    "expect": "| $1.570479158429$* | [Kir2026] | Exact rational bound $201431855117992903200674131547545287965417 / 128261399737095411415305145034022600000000 \\approx 1.57047915842864$ (additive constant $\\le 7{,}015$ bins). Extends Advanced Harmonic with tiny cutoff $1/160$, $26$ tiny bands with $9$ tiny reserves and hybrid count/volume closure, $341$ large and $561$ small classes, actual-size reservations for large pairs, a global $y \\le 1/3$ actual-size anchor discount active on $482$ scenarios, and a uniform threshold-class deficit bound ($\\Phi \\ge n - 14$). Independently verified across $2{,}322$ scenarios by separate Python `Fraction` and C/GMP checkers (zero fixed-table LP gap, calibrations on [BBDEL2018], [Mar2026], $1.5761380989$*, $1.572926523027$*, and $1.571839305182$*, stream simulator up to $300{,}000$ items, and $13$ negative controls each). Proof, tables, and checkers at commit `b3346b5b39db17316d0fc4bc799b99a8bc1ef86b` of [willk30/optimization-certificates](https://github.com/willk30/optimization-certificates/tree/b3346b5b39db17316d0fc4bc799b99a8bc1ef86b/online-bin-packing-v4). |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/94a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:94a:L",
+    "statement": "Last-listed lower-bound table row for Online bin packing asymptotic competitive ratio (94a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/94a.md",
+    "expect": "| $1.5427809064\\dots$ | [BBDEL2021] | Adaptive adversary tree with exact limiting value $r\\_\\infty^\\* = (1363 - \\sqrt{1387369})/120 \\approx 1.5427809064729$; finite truncations give $r^\\*(3) \\approx 1.5427541762$ and $r^\\*(4) \\approx 1.5427803609$ (rigidity of ordinary extensions analyzed in [Mar2026]). |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/94a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:95a:U",
+    "statement": "Last-listed upper-bound table row for Schrijver–Seymour–Winkler ring loading constant (95a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/95a.md",
+    "expect": "| $19/14$ | [S2016] | |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/95a.md",
+    "generated": true
+  },
+  {
+    "id": "pin:95a:L",
+    "statement": "Last-listed lower-bound table row for Schrijver–Seymour–Winkler ring loading constant (95a.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/95a.md",
+    "expect": "| $9/8$ | [Mak2026] | Exact certificate with $m = 14$, all entries multiples of $1/16$. Replayed in exact arithmetic by V. Yadav and C. Toledo in [Mak2026], and in [N2026]. K. Däubel gives a $12$-term instance in [Mak2026]. [N2026] found the bound again independently, with an $m = 15$ instance. Unrefereed. |",
+    "asserts": "ledger/teorth-optimizationproblems/constants/95a.md",
     "generated": true
   },
   {

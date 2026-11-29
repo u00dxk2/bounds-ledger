@@ -45,6 +45,7 @@ export const PLAIN_TITLES = new Map([
   ["Ramsey multiplicity constant of $K\\_4$", "Ramsey multiplicity constant of K₄"],
   ["Ramsey multiplicity constant of $K\\_5$", "Ramsey multiplicity constant of K₅"],
   ["Ramsey multiplicity constant of $K\\_6$", "Ramsey multiplicity constant of K₆"],
+  ["Ramsey multiplicity constant of $K\\_7$", "Ramsey multiplicity constant of K₇"],
 ]);
 
 export function plainTitle(title) {

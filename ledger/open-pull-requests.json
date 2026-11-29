@@ -1,30 +1,80 @@
 {
   "purpose": "Open pull requests on teorth/optimizationproblems and the constant files each changes (A-83), read by scripts/open-pulls.mjs --fetch and shown on each constant's c/ page. Numbers, dates and file names only: no titles and no author names.",
   "repository": "teorth/optimizationproblems",
-  "readAt": "2026-11-25T19:59:02Z",
-  "count": 61,
+  "readAt": "2026-11-29T18:41:48Z",
+  "count": 23,
   "pulls": [
     {
-      "number": 404,
-      "createdOn": "2026-11-25",
+      "number": 469,
+      "createdOn": "2026-11-29",
       "constants": [
-        "91a"
+        "1b"
       ],
       "byThisLedger": false
     },
     {
-      "number": 403,
-      "createdOn": "2026-11-25",
+      "number": 468,
+      "createdOn": "2026-11-29",
       "constants": [
-        "59a"
+        "47a",
+        "49a",
+        "9a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 402,
-      "createdOn": "2026-11-25",
+      "number": 467,
+      "createdOn": "2026-11-29",
       "constants": [
-        "89a"
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 443,
+      "createdOn": "2026-11-27",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 430,
+      "createdOn": "2026-11-27",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 429,
+      "createdOn": "2026-11-27",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 428,
+      "createdOn": "2026-11-27",
+      "constants": [
+        "9a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 414,
+      "createdOn": "2026-11-27",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 405,
+      "createdOn": "2026-11-26",
+      "constants": [
+        "47a"
       ],
       "byThisLedger": false
     },
@@ -37,58 +87,10 @@
       "byThisLedger": false
     },
     {
-      "number": 400,
-      "createdOn": "2026-11-25",
-      "constants": [
-        "92a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 399,
-      "createdOn": "2026-11-25",
-      "constants": [
-        "15a"
-      ],
-      "byThisLedger": false
-    },
-    {
       "number": 398,
       "createdOn": "2026-11-25",
       "constants": [
         "9a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 397,
-      "createdOn": "2026-11-24",
-      "constants": [
-        "89a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 396,
-      "createdOn": "2026-11-24",
-      "constants": [
-        "17b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 395,
-      "createdOn": "2026-11-24",
-      "constants": [
-        "28a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 393,
-      "createdOn": "2026-11-24",
-      "constants": [
-        "42a"
       ],
       "byThisLedger": false
     },
@@ -103,39 +105,6 @@
       "byThisLedger": false
     },
     {
-      "number": 389,
-      "createdOn": "2026-11-24",
-      "constants": [
-        "89b",
-        "89c"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 388,
-      "createdOn": "2026-11-23",
-      "constants": [
-        "3e"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 386,
-      "createdOn": "2026-11-23",
-      "constants": [
-        "1a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 385,
-      "createdOn": "2026-11-23",
-      "constants": [
-        "84a"
-      ],
-      "byThisLedger": false
-    },
-    {
       "number": 382,
       "createdOn": "2026-11-22",
       "constants": [
@@ -146,30 +115,6 @@
     {
       "number": 381,
       "createdOn": "2026-11-22",
-      "constants": [
-        "21a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 380,
-      "createdOn": "2026-11-21",
-      "constants": [
-        "89a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 376,
-      "createdOn": "2026-11-20",
-      "constants": [
-        "84b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 375,
-      "createdOn": "2026-11-18",
       "constants": [
         "21a"
       ],
@@ -192,20 +137,6 @@
       "byThisLedger": false
     },
     {
-      "number": 367,
-      "createdOn": "2026-11-14",
-      "constants": [
-        "1a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 364,
-      "createdOn": "2026-11-11",
-      "constants": [],
-      "byThisLedger": false
-    },
-    {
       "number": 359,
       "createdOn": "2026-11-10",
       "constants": [
@@ -222,66 +153,10 @@
       "byThisLedger": false
     },
     {
-      "number": 347,
-      "createdOn": "2026-11-08",
-      "constants": [
-        "22b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 346,
-      "createdOn": "2026-11-08",
-      "constants": [
-        "1a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 342,
-      "createdOn": "2026-11-07",
-      "constants": [
-        "22b"
-      ],
-      "byThisLedger": false
-    },
-    {
       "number": 341,
       "createdOn": "2026-11-06",
       "constants": [
         "47a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 336,
-      "createdOn": "2026-11-05",
-      "constants": [
-        "84a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 330,
-      "createdOn": "2026-11-05",
-      "constants": [
-        "82a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 329,
-      "createdOn": "2026-11-05",
-      "constants": [
-        "3b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 328,
-      "createdOn": "2026-11-04",
-      "constants": [
-        "38a"
       ],
       "byThisLedger": false
     },
@@ -302,91 +177,6 @@
       "byThisLedger": false
     },
     {
-      "number": 319,
-      "createdOn": "2026-11-03",
-      "constants": [
-        "16a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 317,
-      "createdOn": "2026-11-03",
-      "constants": [
-        "17a",
-        "30a",
-        "38a",
-        "57a",
-        "57b",
-        "62b",
-        "63a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 315,
-      "createdOn": "2026-11-03",
-      "constants": [
-        "64a",
-        "84a",
-        "86a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 313,
-      "createdOn": "2026-11-03",
-      "constants": [
-        "30a",
-        "38a",
-        "57a",
-        "57b",
-        "62b",
-        "63a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 306,
-      "createdOn": "2026-11-01",
-      "constants": [
-        "91a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 299,
-      "createdOn": "2026-10-30",
-      "constants": [
-        "68a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 298,
-      "createdOn": "2026-10-30",
-      "constants": [
-        "86a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 294,
-      "createdOn": "2026-10-30",
-      "constants": [
-        "44a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 291,
-      "createdOn": "2026-10-30",
-      "constants": [
-        "21a"
-      ],
-      "byThisLedger": false
-    },
-    {
       "number": 290,
       "createdOn": "2026-10-29",
       "constants": [
@@ -395,120 +185,10 @@
       "byThisLedger": false
     },
     {
-      "number": 288,
-      "createdOn": "2026-10-28",
-      "constants": [
-        "1a",
-        "1c"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 285,
-      "createdOn": "2026-10-27",
-      "constants": [
-        "44a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 282,
-      "createdOn": "2026-10-27",
-      "constants": [
-        "3b"
-      ],
-      "byThisLedger": false
-    },
-    {
       "number": 281,
       "createdOn": "2026-10-27",
       "constants": [
         "45a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 280,
-      "createdOn": "2026-10-27",
-      "constants": [
-        "82a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 275,
-      "createdOn": "2026-10-26",
-      "constants": [
-        "84b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 274,
-      "createdOn": "2026-10-26",
-      "constants": [
-        "68a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 273,
-      "createdOn": "2026-10-26",
-      "constants": [
-        "91a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 270,
-      "createdOn": "2026-10-26",
-      "constants": [
-        "16a",
-        "1a",
-        "1c",
-        "1d",
-        "86a",
-        "89a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 209,
-      "createdOn": "2026-10-02",
-      "constants": [
-        "36a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 203,
-      "createdOn": "2026-10-01",
-      "constants": [
-        "19a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 196,
-      "createdOn": "2026-09-26",
-      "constants": [
-        "10b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 195,
-      "createdOn": "2026-09-23",
-      "constants": [
-        "60a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 148,
-      "createdOn": "2026-08-19",
-      "constants": [
-        "3a"
       ],
       "byThisLedger": false
     }
