@@ -855,7 +855,7 @@
           ],
           "statementRead": true,
           "bears": true,
-          "reason": "Statement read and matched, and shown as a note until 2026-11-29. Since the 2026-11-29 resnap (upstream 6c948db, an upstream sha) the source table lists a stronger claim from the same release, the 2.25* upper-bound row citing [OAI2026] (the equality ω = 9/4 over every field, which implies this bound), and cites github.com/openai/math, so the note's 'not in the source table' became false and it is withdrawn.",
+          "reason": "Statement read and matched, and shown as a note until 2026-11-29. Since the 2026-11-29 resnap (upstream 6c948db, an upstream sha) the source table does not list this theorem (MatrixFields.lean's strict bound) but lists a stronger claim from the same release, the 2.25* upper-bound row citing [OAI2026] (the equality ω = 9/4 over every field, from MatrixExponent.lean, which implies this bound), and the page cites github.com/openai/math. A note saying the claim is not in the source table would now mislead a reader who finds 2.25 there, so it is withdrawn.",
           "familyTitle": "Matrix multiplication with exponent at most 9/4",
           "claim": "that the matrix multiplication exponent is below 2.371054886006746 over every field.",
           "statement": {
@@ -874,7 +874,7 @@
           ],
           "statementRead": true,
           "bears": true,
-          "reason": "Statement read and matched, and shown as a note until 2026-11-29. Since the 2026-11-29 resnap (upstream 6c948db, an upstream sha) the source table lists a stronger claim from the same release, the 2.25* upper-bound row citing [OAI2026] (the equality ω = 9/4 over every field, which includes the complex numbers), and cites github.com/openai/math, so the note's 'not in the source table' became false and it is withdrawn.",
+          "reason": "Statement read and matched, and shown as a note until 2026-11-29. Since the 2026-11-29 resnap (upstream 6c948db, an upstream sha) the source table does not list this theorem (MatrixMultiplication.lean's complex bound) but lists a stronger claim from the same release, the 2.25* upper-bound row citing [OAI2026] (the equality ω = 9/4 over every field, from MatrixExponent.lean, which includes the complex numbers), and the page cites github.com/openai/math. A note saying the claim is not in the source table would now mislead a reader who finds 2.25 there, so it is withdrawn.",
           "familyTitle": "Matrix multiplication with exponent at most 9/4",
           "claim": "that the matrix multiplication exponent over the complex numbers is at most 9/4 = 2.25.",
           "statement": {

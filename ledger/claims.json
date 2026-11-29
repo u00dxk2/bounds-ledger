@@ -8,7 +8,7 @@
   },
   {
     "id": "C-2",
-    "statement": "Tao's curated table lists Haugland's 2016 bound as 0.380927, the proved 0.3809268534330870 rounded up to six places, so it is a valid upper bound at the precision shown. Upstream restored this value on 2026-11-29, after an exact replay reported in upstream issue #348; from 2026-09-05 until then the cell carried the truncation 0.380926, which sits below the proved value and so was not a valid upper bound. The cell again reads as W-2's 2026-07-23 verdict found it.",
+    "statement": "Tao's curated table lists Haugland's 2016 bound as 0.380927: his construction's value, 0.3809268534330870, rounded up to six places, so the row states a bound that construction establishes. Upstream restored this value on 2026-11-29, after an exact replay reported in upstream issue #348. From 2026-09-05 until then the row carried the truncation 0.380926, which sits below that value, so it attributed to Haugland a bound his construction does not establish (0.380926 still bounds the constant, because the table lists smaller bounds from later constructions). The row again reads as W-2's 2026-07-23 verdict found it.",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1b.md",
     "expect": "$0.380927$ | [H2016]",
     "searchAliases": [

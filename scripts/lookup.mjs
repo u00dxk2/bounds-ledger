@@ -154,7 +154,9 @@ export function changeKind(prevExpect, nowExpect) {
 
 // One `git log` per pin, same as before — the sha rides along on the call that was already being
 // made for the date. Rendering 222 pins costs ~26s at one call each and would cost twice that at
-// two, which is why this is folded in rather than added beside.
+// two, which is why this is folded in rather than added beside. Since 2026-11-29 a pin the
+// fixed-string search misses costs a second call (pickaxeLog's regex fallback); at that day's
+// resnap that was 3 of 258 pins.
 export function lastChangeMeta(expect, root = ROOT) {
   try {
     const out = pickaxeLog(JSON.stringify(expect).slice(1, -1), "%H %ad", root);
