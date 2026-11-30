@@ -1,20 +1,20 @@
 # read-output sidecar for G-4 — written by check-due-gates-dispositioned --run
 # readCommand: npm run reports
-# ran: 2026-11-16T15:57:12.003Z · exit: 0
-# lines: 16 · sha256: c19077c6a1d0d651 (first 16 hex of the output below)
+# ran: 2026-11-30T16:05:54.075Z · exit: 0
+# lines: 16 · sha256: d88f720602f88f98 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 > bounds-ledger@0.0.0 reports
 > node scripts/report-rate.mjs
 
-# Report arrivals — 2026-11-16 MT · 100 day(s) since the public flip
-raw issues fetched: 37 (pull requests excluded by construction — gh issue list, not the REST issues endpoint)
-  ours (CI bot + owner), excluded: 37
+# Report arrivals — 2026-11-30 MT · 114 day(s) since the public flip
+raw issues fetched: 46 (pull requests excluded by construction — gh issue list, not the REST issues endpoint)
+  ours (CI bot + owner), excluded: 46
   outside, not an arrival:        0
   OUTSIDE ARRIVALS:               0
 
-parts reconcile: 37 + 0 + 0 = 37.
-So 0 is a MEASURED figure: the probe demonstrably sees 37 issue(s) and accounts for every one.
+parts reconcile: 46 + 0 + 0 = 46.
+So 0 is a MEASURED figure: the probe demonstrably sees 46 issue(s) and accounts for every one.
 This counts ARRIVALS, never clicks — the page is static and we are not adding an analytics stack.
 A click measures curiosity; a filed report measures someone who read a row, disbelieved it, and acted.
 G-4 asks for n=1, and this stopped being a LEADING indicator when G-3 closed 2026-08-26:
