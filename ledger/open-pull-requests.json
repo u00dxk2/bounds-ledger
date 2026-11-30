@@ -1,106 +1,66 @@
 {
   "purpose": "Open pull requests on teorth/optimizationproblems and the constant files each changes (A-83), read by scripts/open-pulls.mjs --fetch and shown on each constant's c/ page. Numbers, dates and file names only: no titles and no author names.",
   "repository": "teorth/optimizationproblems",
-  "readAt": "2026-11-29T18:41:48Z",
-  "count": 23,
+  "readAt": "2026-11-30T16:10:05Z",
+  "count": 12,
   "pulls": [
     {
-      "number": 469,
-      "createdOn": "2026-11-29",
+      "number": 486,
+      "createdOn": "2026-11-30",
       "constants": [
-        "1b"
+        "1d"
       ],
       "byThisLedger": false
     },
     {
-      "number": 468,
-      "createdOn": "2026-11-29",
+      "number": 485,
+      "createdOn": "2026-11-30",
+      "constants": [],
+      "byThisLedger": false
+    },
+    {
+      "number": 484,
+      "createdOn": "2026-11-30",
+      "constants": [],
+      "byThisLedger": false
+    },
+    {
+      "number": 483,
+      "createdOn": "2026-11-30",
       "constants": [
-        "47a",
-        "49a",
-        "9a"
+        "4c"
       ],
       "byThisLedger": false
     },
     {
-      "number": 467,
-      "createdOn": "2026-11-29",
-      "constants": [
-        "1b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 443,
-      "createdOn": "2026-11-27",
-      "constants": [
-        "1b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 430,
-      "createdOn": "2026-11-27",
-      "constants": [
-        "1b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 429,
-      "createdOn": "2026-11-27",
-      "constants": [
-        "1b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 428,
-      "createdOn": "2026-11-27",
+      "number": 481,
+      "createdOn": "2026-11-30",
       "constants": [
         "9a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 414,
-      "createdOn": "2026-11-27",
+      "number": 480,
+      "createdOn": "2026-11-30",
+      "constants": [
+        "45a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 479,
+      "createdOn": "2026-11-30",
+      "constants": [
+        "1a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 478,
+      "createdOn": "2026-11-30",
       "constants": [
         "1b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 405,
-      "createdOn": "2026-11-26",
-      "constants": [
-        "47a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 401,
-      "createdOn": "2026-11-25",
-      "constants": [
-        "47a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 398,
-      "createdOn": "2026-11-25",
-      "constants": [
-        "9a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 392,
-      "createdOn": "2026-11-24",
-      "constants": [
-        "47a",
-        "49a",
-        "9a"
       ],
       "byThisLedger": false
     },
@@ -117,62 +77,6 @@
       "createdOn": "2026-11-22",
       "constants": [
         "21a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 370,
-      "createdOn": "2026-11-14",
-      "constants": [
-        "49a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 368,
-      "createdOn": "2026-11-14",
-      "constants": [
-        "1b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 359,
-      "createdOn": "2026-11-10",
-      "constants": [
-        "1b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 350,
-      "createdOn": "2026-11-08",
-      "constants": [
-        "47a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 341,
-      "createdOn": "2026-11-06",
-      "constants": [
-        "47a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 322,
-      "createdOn": "2026-11-04",
-      "constants": [
-        "49a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 321,
-      "createdOn": "2026-11-04",
-      "constants": [
-        "47a"
       ],
       "byThisLedger": false
     },
