@@ -37,7 +37,7 @@ export function pinsFor(id, claims) {
   return claims.filter((c) => typeof c.id === "string" && c.id.toLowerCase().startsWith(want));
 }
 
-// When the pinned string last changed. `-S<string>` finds the commit that introduced the CURRENT
+// When the pinned string last changed. pickaxeLog() finds the commit that introduced the CURRENT
 // expect value into claims.json, which is exactly "the date this row last moved" — the fact the
 // existing `npm run check` output structurally cannot give you. Returns null rather than throwing:
 // a shallow clone (CI uses depth-1) has no history to walk, and "unknown" is an honest answer
@@ -60,50 +60,76 @@ export function lastChanged(expect, root = ROOT) {
   }
 }
 
-// The one history read both lastChanged() and lastChangeMeta() use. Returns `format` for the newest
-// commit at which the needle occurs MORE often in ledger/claims.json than in that commit's first
-// parent — i.e. the commit that introduced the current string — or "" when no such commit is found.
+// The one history read both lastChanged() and lastChangeMeta() use. The stated rule (2026-12-01):
+// walk the FIRST-PARENT commits that touch ledger/claims.json, newest first, and answer the first
+// commit C at which the exact record `"expect": "<needle>"` occurs more often in C's claims.json than
+// in C's first parent's. That is the commit that brought the current string onto the main line.
+// Returns `format` for C, or "" when no such commit exists or the walk cannot be completed honestly.
 //
-// A PICKAXE HIT IS A CANDIDATE, NEVER AN ANSWER (2026-12-01). `git log -S` failed on long pins twice,
-// in opposite directions. 2026-11-29: for three pins first listed that day (7a:U, 20c:L, 85a:U, 523 to
-// 1580 bytes) fixed-string `-S` returned NO commit, though the needle occurs once at the commit that
-// added them and zero times before it; a regex-escaped `--pickaxe-regex` fallback was added. 2026-12-01:
-// fixed-string `-S` returned a WRONG commit for 20c:L (63a6aa3, the resnap, at which and at whose parent
-// the needle occurs exactly once each), so the page labelled an untouched row "text edited 2026-12-01".
-// Why git's pickaxe misbehaves on these needles is still not established. Second appearance of one
-// class, so the shape changed instead of a second patch: every candidate either mode returns is
-// confirmed by counting the needle in the two blobs, and a candidate that fails is skipped. When no
-// candidate is confirmed the answer is "", which callers render as "date unknown": a refusal, never a
-// date nobody checked. Throws as execFileSync does; callers catch.
-const blobCache = new Map();
-function claimsBlob(rev, root) {
-  const key = `${root}\0${rev}`;
-  if (!blobCache.has(key)) {
-    let text = "";
-    try {
-      text = execFileSync("git", ["show", `${rev}:ledger/claims.json`],
-        { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 });
-    } catch {
-      text = ""; // no parent (root commit) or no claims.json at that revision: zero occurrences
-    }
-    blobCache.set(key, text);
+// WHY NOT `git log -S` (it was used until 2026-12-01). Pickaxe failed on long pins twice, in opposite
+// directions: 2026-11-29 it returned NO commit for 7a:U, 20c:L and 85a:U (523 to 1580 bytes) though
+// each occurs once at the commit that added it, and a regex fallback was added; 2026-12-01 it returned
+// a WRONG commit for 20c:L (63a6aa3, at which and at whose parent the pin occurs once each), so the
+// page labelled an untouched row "text edited 2026-12-01". Why is still not established. A one-day
+// patch that confirmed pickaxe hits against the blobs was refuted by cross-family review the same day
+// (file-wide counts, side-branch candidates, a failed parent read counted as zero), the second
+// appearance of the class, so the matcher was removed rather than patched again.
+//
+// What this rule sees and does not: it matches the WHOLE expect field (key, both quotes), so a copy
+// of the row in a note, or another pin whose expect merely starts with this one, does not count. It
+// still cannot tell two pins with identical expect strings apart (the ASSUMPTION stated at
+// lastChanged()). A parent it cannot read is a REFUSAL, never zero: in a shallow clone (CI checks out
+// at depth 1 in some jobs) the oldest visible commit's parent is missing, and counting it as empty
+// would date every pin to that commit. Only a true root commit, which has no parent at all in a full
+// clone, counts its parent as empty. Throws as execFileSync does; callers catch.
+const CLAIMS = "ledger/claims.json";
+const gitText = (root, args) => execFileSync("git", args,
+  { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 });
+const revCache = new Map();
+function mainLineRevs(root) {
+  if (!revCache.has(root)) {
+    const revs = gitText(root, ["log", "--first-parent", "--format=%H %P", "--", CLAIMS])
+      .split(/\r?\n/).filter(Boolean).map((line) => {
+        const [sha, firstParent = null] = line.trim().split(/\s+/);
+        return { sha, firstParent };
+      });
+    const shallow = gitText(root, ["rev-parse", "--is-shallow-repository"]).trim() === "true";
+    revCache.set(root, { revs, shallow });
   }
+  return revCache.get(root);
+}
+const blobCache = new Map();
+function claimsAt(root, sha) {
+  const key = `${root}\0${sha}`;
+  if (!blobCache.has(key)) blobCache.set(key, gitText(root, ["show", `${sha}:${CLAIMS}`]));
   return blobCache.get(key);
 }
-function occurrences(haystack, needle) {
-  return needle ? haystack.split(needle).length - 1 : 0;
+function occurrences(haystack, record) {
+  return haystack.split(record).length - 1;
 }
 function pickaxeLog(needle, format, root) {
-  const git = (args) => execFileSync("git", args,
-    { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-  const candidates = (args) => git(["log", "--format=%H", ...args, "--", "ledger/claims.json"])
-    .split(/\r?\n/).filter(Boolean);
-  const confirmed = (sha) =>
-    occurrences(claimsBlob(sha, root), needle) > occurrences(claimsBlob(`${sha}^`, root), needle);
-  const modes = [[`-S${needle}`], ["--pickaxe-regex", `-S${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`]];
-  for (const mode of modes) {
-    const hit = candidates(mode).find(confirmed);
-    if (hit) return git(["log", "-1", `--format=${format}`, "--date=short", hit]);
+  if (!needle) return "";
+  const record = `"expect": "${needle}"`;
+  const { revs, shallow } = mainLineRevs(root);
+  for (const { sha, firstParent } of revs) {
+    const now = occurrences(claimsAt(root, sha), record);
+    if (now === 0) continue;
+    let before;
+    if (firstParent) {
+      try {
+        before = occurrences(claimsAt(root, firstParent), record);
+      } catch {
+        // The parent exists but has no claims.json: the file was created here. Any other failure to
+        // read it (a parent object missing from this clone) cannot be told apart cheaply, so refuse.
+        const exists = (() => { try { gitText(root, ["cat-file", "-e", firstParent]); return true; } catch { return false; } })();
+        if (!exists) return "";
+        before = 0;
+      }
+    } else {
+      if (shallow) return ""; // a grafted boundary, not a real root: its true parent is not here
+      before = 0;
+    }
+    if (now > before) return gitText(root, ["log", "-1", `--format=${format}`, "--date=short", sha]).trim();
   }
   return "";
 }
@@ -182,11 +208,10 @@ export function changeKind(prevExpect, nowExpect) {
   return numbersIn(was).join(",") === numbersIn(now).join(",") ? "expression" : "value";
 }
 
-// One `git log` per pin, same as before — the sha rides along on the call that was already being
-// made for the date. Rendering 222 pins costs ~26s at one call each and would cost twice that at
-// two, which is why this is folded in rather than added beside. Since 2026-11-29 a pin the
-// fixed-string search misses costs a second call (pickaxeLog's regex fallback); at that day's
-// resnap that was 3 of 258 pins.
+// The sha rides along on the same history read as the date. Since 2026-12-01 that read is the
+// first-parent walk in pickaxeLog(): the list of commits and each claims.json blob are read once per
+// process and cached, so a render costs one `git log` and one `git show` per main-line commit that
+// touched claims.json, not one pickaxe search per pin.
 export function lastChangeMeta(expect, root = ROOT) {
   try {
     const out = pickaxeLog(JSON.stringify(expect).slice(1, -1), "%H %ad", root);
