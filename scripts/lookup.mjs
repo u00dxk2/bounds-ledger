@@ -44,17 +44,15 @@ export function pinsFor(id, claims) {
 // where a fabricated date would not be.
 export function lastChanged(expect, root = ROOT) {
   try {
-    // Search the JSON-ENCODED form, not the decoded string. claims.json holds escaped bytes, so a
-    // decoded expect containing " or \ — i.e. most LaTeX-bearing rows — occurs in NO revision's raw
-    // bytes and `-S` silently finds nothing. That dated only the 63 escape-free pins of 222 and
-    // returned null for the other 159, while the CLI blamed the checkout. Found by the cross-family
-    // review lane, 2026-08-21. claims.json is written by JSON.stringify, so this escaping is
-    // byte-identical across history. Proven: pin:2a:U (Crouzeix — en-dash, quotes, backslashes)
-    // goes null -> 2026-08-12 under this needle.
+    // Compared as PARSED strings (since 2026-12-01), so escaping no longer matters. History: until
+    // 2026-08-21 a byte search on the decoded string found nothing for any expect containing " or \
+    // (most LaTeX rows: 159 of 222 returned null); the JSON-encoded needle fixed that, and the
+    // first-parent walk in pickaxeLog() makes the question moot. pin:2a:U (Crouzeix — en-dash,
+    // quotes, backslashes) is the regression case: 2026-08-27 at 3907e7a.
     // ASSUMPTION, currently true and worth stating: expect strings are unique across pins, so a
-    // count-change of this needle is a change to THIS row. Verified 2026-08-21 — 0 expect strings
+    // count-change of this string is a change to THIS row. Verified 2026-08-21 — 0 expect strings
     // are shared. If two constants ever pin identical rows, one's change would re-date the other.
-    return pickaxeLog(JSON.stringify(expect).slice(1, -1), "%ad", root) || null;
+    return pickaxeLog(expect, "%ad", root) || null;
   } catch {
     return null;
   }
@@ -62,9 +60,10 @@ export function lastChanged(expect, root = ROOT) {
 
 // The one history read both lastChanged() and lastChangeMeta() use. The stated rule (2026-12-01):
 // walk the FIRST-PARENT commits that touch ledger/claims.json, newest first, and answer the first
-// commit C at which the exact record `"expect": "<needle>"` occurs more often in C's claims.json than
-// in C's first parent's. That is the commit that brought the current string onto the main line.
-// Returns `format` for C, or "" when no such commit exists or the walk cannot be completed honestly.
+// commit C at which more claims have `expect` EQUAL to this string (parsed JSON, compared as strings)
+// in C's claims.json than in C's first parent's. That is the commit that brought the current string
+// onto the main line. Returns `format` for C, or "" when no such commit exists or the walk cannot be
+// completed honestly.
 //
 // WHY NOT `git log -S` (it was used until 2026-12-01). Pickaxe failed on long pins twice, in opposite
 // directions: 2026-11-29 it returned NO commit for 7a:U, 20c:L and 85a:U (523 to 1580 bytes) though
@@ -75,13 +74,16 @@ export function lastChanged(expect, root = ROOT) {
 // (file-wide counts, side-branch candidates, a failed parent read counted as zero), the second
 // appearance of the class, so the matcher was removed rather than patched again.
 //
-// What this rule sees and does not: it matches the WHOLE expect field (key, both quotes), so a copy
-// of the row in a note, or another pin whose expect merely starts with this one, does not count. It
-// still cannot tell two pins with identical expect strings apart (the ASSUMPTION stated at
-// lastChanged()). A parent it cannot read is a REFUSAL, never zero: in a shallow clone (CI checks out
-// at depth 1 in some jobs) the oldest visible commit's parent is missing, and counting it as empty
-// would date every pin to that commit. Only a true root commit, which has no parent at all in a full
-// clone, counts its parent as empty. Throws as execFileSync does; callers catch.
+// What this rule sees and does not: it compares PARSED expect fields, so a copy of the row in a note,
+// another pin whose expect merely starts with this one, and a hand edit spelled `"expect":"…"` or with
+// different JSON escapes are all judged by value, not bytes (Codex r2 on bf2ad0f). It still cannot
+// tell two pins with identical expect strings apart (the ASSUMPTION stated at lastChanged()).
+// A parent it cannot read is a REFUSAL, never zero. The parent counts as having NO claims only when
+// `git ls-tree` shows the path absent there (claims.json was created at f888ade, whose parent exists
+// without it). Any other failure, a parent object missing from a shallow clone, a read error, a blob
+// that does not parse, refuses: in a depth-1 clone (CI checks out at depth 1 in some jobs) counting the
+// missing parent as empty would date pins to the visible tip. A first-parent-less commit counts its
+// parent as empty only in a clone that is not shallow. Throws as execFileSync does; callers catch.
 const CLAIMS = "ledger/claims.json";
 const gitText = (root, args) => execFileSync("git", args,
   { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 });
@@ -98,32 +100,52 @@ function mainLineRevs(root) {
   }
   return revCache.get(root);
 }
-const blobCache = new Map();
-function claimsAt(root, sha) {
+// Each revision's claims.json, parsed once to the list of its string expect fields. Only a
+// successful parse is cached; a failure throws to the caller and is never remembered as empty.
+const expectCache = new Map();
+function expectsAt(root, sha) {
   const key = `${root}\0${sha}`;
-  if (!blobCache.has(key)) blobCache.set(key, gitText(root, ["show", `${sha}:${CLAIMS}`]));
-  return blobCache.get(key);
+  if (!expectCache.has(key)) {
+    const parsed = JSON.parse(gitText(root, ["show", `${sha}:${CLAIMS}`]));
+    const list = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.claims) ? parsed.claims : null;
+    if (!list) throw new Error(`claims.json at ${sha} is not a list of claims`);
+    expectCache.set(key, list.map((c) => (c && typeof c.expect === "string" ? c.expect : null)));
+  }
+  return expectCache.get(key);
 }
-function occurrences(haystack, record) {
-  return haystack.split(record).length - 1;
+function occurrences(expects, expect) {
+  return expects.reduce((n, e) => n + (e === expect ? 1 : 0), 0);
 }
-function pickaxeLog(needle, format, root) {
-  if (!needle) return "";
-  const record = `"expect": "${needle}"`;
+// True only when the commit is readable and has no ledger/claims.json; throws when it cannot be read.
+// Only a successful answer is cached (one ls-tree per commit per process, not per pin).
+const absentCache = new Map();
+function claimsAbsentAt(root, sha) {
+  const key = `${root}\0${sha}`;
+  if (!absentCache.has(key)) absentCache.set(key, gitText(root, ["ls-tree", "--name-only", sha, "--", CLAIMS]).trim() === "");
+  return absentCache.get(key);
+}
+function pickaxeLog(expect, format, root) {
+  if (typeof expect !== "string" || expect === "") return "";
   const { revs, shallow } = mainLineRevs(root);
   for (const { sha, firstParent } of revs) {
-    const now = occurrences(claimsAt(root, sha), record);
+    const now = occurrences(expectsAt(root, sha), expect);
     if (now === 0) continue;
     let before;
     if (firstParent) {
+      let absent;
       try {
-        before = occurrences(claimsAt(root, firstParent), record);
+        absent = claimsAbsentAt(root, firstParent);
       } catch {
-        // The parent exists but has no claims.json: the file was created here. Any other failure to
-        // read it (a parent object missing from this clone) cannot be told apart cheaply, so refuse.
-        const exists = (() => { try { gitText(root, ["cat-file", "-e", firstParent]); return true; } catch { return false; } })();
-        if (!exists) return "";
-        before = 0;
+        return ""; // the parent commit cannot be read here (e.g. missing from a shallow clone)
+      }
+      if (absent) {
+        before = 0; // claims.json was created at this commit
+      } else {
+        try {
+          before = occurrences(expectsAt(root, firstParent), expect);
+        } catch {
+          return ""; // the path exists at the parent but could not be read or parsed
+        }
       }
     } else {
       if (shallow) return ""; // a grafted boundary, not a real root: its true parent is not here
@@ -209,12 +231,12 @@ export function changeKind(prevExpect, nowExpect) {
 }
 
 // The sha rides along on the same history read as the date. Since 2026-12-01 that read is the
-// first-parent walk in pickaxeLog(): the list of commits and each claims.json blob are read once per
-// process and cached, so a render costs one `git log` and one `git show` per main-line commit that
+// first-parent walk in pickaxeLog(): the list of commits and each claims.json blob are read and parsed
+// once per process and cached, so a render costs one `git log` and one `git show` per main-line commit that
 // touched claims.json, not one pickaxe search per pin.
 export function lastChangeMeta(expect, root = ROOT) {
   try {
-    const out = pickaxeLog(JSON.stringify(expect).slice(1, -1), "%H %ad", root);
+    const out = pickaxeLog(expect, "%H %ad", root);
     if (!out) return { date: null, sha: null };
     const bits = out.split(/\s+/);
     return { sha: bits[0] || null, date: bits[1] || null };
