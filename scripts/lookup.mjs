@@ -100,12 +100,26 @@ function mainLineRevs(root) {
   }
   return revCache.get(root);
 }
-// Each revision's claims.json, parsed once to the list of its string expect fields. Only a
-// successful parse is cached; a failure throws to the caller and is never remembered as empty.
+// Each revision's claims.json, read through ONE gate for candidates and parents alike (Codex r4 on
+// b3eddec: the regular-file check had run for parents only, so a symlink at a candidate could still be
+// parsed as data — round 3's class a second time, hence one gate rather than a second check):
+//   path absent at that commit (ls-tree prints nothing)  -> [] (no claims there; a real absence)
+//   path a regular file (mode 100644/100755, type blob)  -> parsed, shape-checked expect list
+//   anything else, or the commit unreadable              -> throws; the caller prints "date unknown"
+// Only a successful result is cached; a failure is never remembered as empty.
 const expectCache = new Map();
 function expectsAt(root, sha) {
   const key = `${root}\0${sha}`;
   if (!expectCache.has(key)) {
+    const entry = gitText(root, ["ls-tree", sha, "--", CLAIMS]).trim();
+    if (entry === "") {
+      expectCache.set(key, []);
+      return expectCache.get(key);
+    }
+    const [mode, type] = entry.split(/\s+/);
+    if (type !== "blob" || (mode !== "100644" && mode !== "100755")) {
+      throw new Error(`${CLAIMS} at ${sha} is not a regular file (mode ${mode}, type ${type})`);
+    }
     // ONE accepted shape, everything else refuses (Codex r3 on f13c497): a JSON array whose every
     // entry is an object with a string `expect`. That is what extract-pins.mjs writes and what all 39
     // main-line revisions hold. A `{claims: [...]}` wrapper, a non-string expect (an array would be
@@ -126,50 +140,18 @@ function expectsAt(root, sha) {
 function occurrences(expects, expect) {
   return expects.reduce((n, e) => n + (e === expect ? 1 : 0), 0);
 }
-// True only when the commit is readable and has no ledger/claims.json; false only when the path is a
-// REGULAR FILE there; throws otherwise, including when the commit cannot be read and when the path is
-// a symlink, a submodule or a directory (Codex r3: a symlink's `git show` is its link text, and a link
-// named `[]` would parse as an empty ledger). Only a successful answer is cached (one ls-tree per
-// commit per process, not per pin).
-const absentCache = new Map();
-function claimsAbsentAt(root, sha) {
-  const key = `${root}\0${sha}`;
-  if (!absentCache.has(key)) {
-    const line = gitText(root, ["ls-tree", sha, "--", CLAIMS]).trim();
-    if (line === "") {
-      absentCache.set(key, true);
-    } else {
-      const [mode, type] = line.split(/\s+/);
-      if (type !== "blob" || (mode !== "100644" && mode !== "100755")) {
-        throw new Error(`${CLAIMS} at ${sha} is not a regular file (mode ${mode}, type ${type})`);
-      }
-      absentCache.set(key, false);
-    }
-  }
-  return absentCache.get(key);
-}
 function pickaxeLog(expect, format, root) {
   if (typeof expect !== "string" || expect === "") return "";
   const { revs, shallow } = mainLineRevs(root);
   for (const { sha, firstParent } of revs) {
-    const now = occurrences(expectsAt(root, sha), expect);
+    const now = occurrences(expectsAt(root, sha), expect); // a candidate that fails the gate throws
     if (now === 0) continue;
     let before;
     if (firstParent) {
-      let absent;
       try {
-        absent = claimsAbsentAt(root, firstParent);
+        before = occurrences(expectsAt(root, firstParent), expect); // [] when claims.json was created here
       } catch {
-        return ""; // the parent commit cannot be read here (e.g. missing from a shallow clone)
-      }
-      if (absent) {
-        before = 0; // claims.json was created at this commit
-      } else {
-        try {
-          before = occurrences(expectsAt(root, firstParent), expect);
-        } catch {
-          return ""; // the path exists at the parent but could not be read or parsed
-        }
+        return ""; // the parent cannot be read here (missing from a shallow clone, not a regular file, bad shape)
       }
     } else {
       if (shallow) return ""; // a grafted boundary, not a real root: its true parent is not here
