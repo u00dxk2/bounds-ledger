@@ -106,22 +106,46 @@ const expectCache = new Map();
 function expectsAt(root, sha) {
   const key = `${root}\0${sha}`;
   if (!expectCache.has(key)) {
+    // ONE accepted shape, everything else refuses (Codex r3 on f13c497): a JSON array whose every
+    // entry is an object with a string `expect`. That is what extract-pins.mjs writes and what all 39
+    // main-line revisions hold. A `{claims: [...]}` wrapper, a non-string expect (an array would be
+    // coerced back to the same text by the renderers) or a non-object entry is not "zero matches", it
+    // is a ledger this reader does not understand, so it throws and the caller prints "date unknown".
     const parsed = JSON.parse(gitText(root, ["show", `${sha}:${CLAIMS}`]));
-    const list = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.claims) ? parsed.claims : null;
-    if (!list) throw new Error(`claims.json at ${sha} is not a list of claims`);
-    expectCache.set(key, list.map((c) => (c && typeof c.expect === "string" ? c.expect : null)));
+    if (!Array.isArray(parsed)) throw new Error(`claims.json at ${sha} is not a JSON array`);
+    const expects = parsed.map((c) => {
+      if (!c || typeof c !== "object" || Array.isArray(c) || typeof c.expect !== "string") {
+        throw new Error(`claims.json at ${sha} holds an entry without a string expect`);
+      }
+      return c.expect;
+    });
+    expectCache.set(key, expects);
   }
   return expectCache.get(key);
 }
 function occurrences(expects, expect) {
   return expects.reduce((n, e) => n + (e === expect ? 1 : 0), 0);
 }
-// True only when the commit is readable and has no ledger/claims.json; throws when it cannot be read.
-// Only a successful answer is cached (one ls-tree per commit per process, not per pin).
+// True only when the commit is readable and has no ledger/claims.json; false only when the path is a
+// REGULAR FILE there; throws otherwise, including when the commit cannot be read and when the path is
+// a symlink, a submodule or a directory (Codex r3: a symlink's `git show` is its link text, and a link
+// named `[]` would parse as an empty ledger). Only a successful answer is cached (one ls-tree per
+// commit per process, not per pin).
 const absentCache = new Map();
 function claimsAbsentAt(root, sha) {
   const key = `${root}\0${sha}`;
-  if (!absentCache.has(key)) absentCache.set(key, gitText(root, ["ls-tree", "--name-only", sha, "--", CLAIMS]).trim() === "");
+  if (!absentCache.has(key)) {
+    const line = gitText(root, ["ls-tree", sha, "--", CLAIMS]).trim();
+    if (line === "") {
+      absentCache.set(key, true);
+    } else {
+      const [mode, type] = line.split(/\s+/);
+      if (type !== "blob" || (mode !== "100644" && mode !== "100755")) {
+        throw new Error(`${CLAIMS} at ${sha} is not a regular file (mode ${mode}, type ${type})`);
+      }
+      absentCache.set(key, false);
+    }
+  }
   return absentCache.get(key);
 }
 function pickaxeLog(expect, format, root) {
