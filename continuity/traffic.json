@@ -595,6 +595,12 @@
       "viewUniques": 0,
       "clones": 48,
       "cloneUniques": 12
+    },
+    "2026-11-30": {
+      "views": 2,
+      "viewUniques": 2,
+      "clones": 35,
+      "cloneUniques": 11
     }
   },
   "rollups": {
@@ -882,6 +888,11 @@
       "window": "14d",
       "viewUniques": 9,
       "cloneUniques": 208
+    },
+    "2026-12-01": {
+      "window": "14d",
+      "viewUniques": 11,
+      "cloneUniques": 182
     }
   }
 }

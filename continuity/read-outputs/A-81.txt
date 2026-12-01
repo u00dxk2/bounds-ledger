@@ -1,7 +1,7 @@
 # read-output sidecar for A-81 — written by check-due-gates-dispositioned --run
 # readCommand: node scripts/arxiv-watch.mjs --check
-# ran: 2026-11-16T15:57:44.236Z · exit: 2
-# lines: 1 · sha256: 0c586e584fa7264c (first 16 hex of the output below)
+# ran: 2026-12-01T15:50:31.693Z · exit: 2
+# lines: 1 · sha256: 70770949223e2612 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-RESULT: UNREADABLE — C:\dev\skylark\bounds-ledger\tmp\arxiv-watch\2026-11-16\papers.json does not exist (exit 2)
+RESULT: UNREADABLE — C:\dev\skylark\bounds-ledger\tmp\arxiv-watch\2026-12-01\papers.json does not exist (exit 2)
