@@ -60,22 +60,52 @@ export function lastChanged(expect, root = ROOT) {
   }
 }
 
-// The one `git log -S` both lastChanged() and lastChangeMeta() use, newest commit first.
-// FALLBACK, only when the fixed-string search finds nothing (2026-11-29). Three pins first listed
-// that day (7a:U, 20c:L, 85a:U, 523 to 1580 bytes) occur once in ledger/claims.json at the commit
-// that added them and zero times before it (`git grep -F` agrees), yet `-S<needle>` returned no
-// commit for any of them, while the same needle regex-escaped under --pickaxe-regex returned that
-// commit. Why fixed-string mode misses them is not established. The fallback can only fill an empty
-// result: an answer the fixed-string search already gives is never replaced, so no row that dated
-// before this change can date differently after it. Throws as execFileSync does; callers catch.
+// The one history read both lastChanged() and lastChangeMeta() use. Returns `format` for the newest
+// commit at which the needle occurs MORE often in ledger/claims.json than in that commit's first
+// parent — i.e. the commit that introduced the current string — or "" when no such commit is found.
+//
+// A PICKAXE HIT IS A CANDIDATE, NEVER AN ANSWER (2026-12-01). `git log -S` failed on long pins twice,
+// in opposite directions. 2026-11-29: for three pins first listed that day (7a:U, 20c:L, 85a:U, 523 to
+// 1580 bytes) fixed-string `-S` returned NO commit, though the needle occurs once at the commit that
+// added them and zero times before it; a regex-escaped `--pickaxe-regex` fallback was added. 2026-12-01:
+// fixed-string `-S` returned a WRONG commit for 20c:L (63a6aa3, the resnap, at which and at whose parent
+// the needle occurs exactly once each), so the page labelled an untouched row "text edited 2026-12-01".
+// Why git's pickaxe misbehaves on these needles is still not established. Second appearance of one
+// class, so the shape changed instead of a second patch: every candidate either mode returns is
+// confirmed by counting the needle in the two blobs, and a candidate that fails is skipped. When no
+// candidate is confirmed the answer is "", which callers render as "date unknown": a refusal, never a
+// date nobody checked. Throws as execFileSync does; callers catch.
+const blobCache = new Map();
+function claimsBlob(rev, root) {
+  const key = `${root}\0${rev}`;
+  if (!blobCache.has(key)) {
+    let text = "";
+    try {
+      text = execFileSync("git", ["show", `${rev}:ledger/claims.json`],
+        { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 28 });
+    } catch {
+      text = ""; // no parent (root commit) or no claims.json at that revision: zero occurrences
+    }
+    blobCache.set(key, text);
+  }
+  return blobCache.get(key);
+}
+function occurrences(haystack, needle) {
+  return needle ? haystack.split(needle).length - 1 : 0;
+}
 function pickaxeLog(needle, format, root) {
-  const run = (args) => execFileSync(
-    "git",
-    ["log", "-1", `--format=${format}`, "--date=short", ...args, "--", "ledger/claims.json"],
-    { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
-  ).trim();
-  return run([`-S${needle}`])
-    || run(["--pickaxe-regex", `-S${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`]);
+  const git = (args) => execFileSync("git", args,
+    { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  const candidates = (args) => git(["log", "--format=%H", ...args, "--", "ledger/claims.json"])
+    .split(/\r?\n/).filter(Boolean);
+  const confirmed = (sha) =>
+    occurrences(claimsBlob(sha, root), needle) > occurrences(claimsBlob(`${sha}^`, root), needle);
+  const modes = [[`-S${needle}`], ["--pickaxe-regex", `-S${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`]];
+  for (const mode of modes) {
+    const hit = candidates(mode).find(confirmed);
+    if (hit) return git(["log", "-1", `--format=${format}`, "--date=short", hit]);
+  }
+  return "";
 }
 
 // ---------------------------------------------------------------------------
