@@ -1273,15 +1273,24 @@ function refuseBadFeedId(id) {
 export function feedXml(r, events) {
   refuseBadFeedId(r.id);
   const list = eventsFor(r.id, events);
-  const fallback = [r.upperChanged, r.lowerChanged].filter(Boolean).sort().pop() || "2026-07-24";
-  // Codex r4 (I1 follow-up): the zero-entry fallback date comes from the page's own git log -S read, not
-  // from the checked history walk, so it is held to the same real-day rule here.
-  if (!realDay(fallback)) throw new Error(`render-constant-pages feed: refusing — constant ${r.id}'s page date ${JSON.stringify(fallback)} is not a real YYYY-MM-DD day with a four-digit year`);
+  // Codex r4 (I1 follow-up): a zero-entry feed is dated by the page's own side dates, which come from the
+  // page's date read, not from the checked history walk, so EVERY side date is held to the real-day rule
+  // before one is picked (the 2026-12-01 read of 063afbc..0fe74d5, findings 3 and 4: checking only the
+  // sort's winner let a malformed date that lost the sort through unrefused, and checking it when the
+  // feed HAS entries refused a feed that never uses it). A feed with entries is dated by its newest entry.
+  let updated;
+  if (list.length) updated = list[0].date;
+  else {
+    const sides = [r.upperChanged, r.lowerChanged].filter(Boolean);
+    const badSide = sides.find((d) => !realDay(d));
+    if (badSide !== undefined) throw new Error(`render-constant-pages feed: refusing — constant ${r.id}'s page date ${JSON.stringify(badSide)} is not a real YYYY-MM-DD day with a four-digit year`);
+    updated = sides.sort().pop() || "2026-07-24";
+  }
   return feedDoc({
     self: feedUrl(r.id),
-    title: `Bounds Ledger: constant ${r.id}, changes to its pinned bound rows`,
+    title: `Bounds Ledger: constant ${r.id}, ${FEED_TITLE_TAIL_ONE}`,
     alt: `${SITE}c/${r.id}.html`,
-    updated: list.length ? list[0].date : fallback,
+    updated,
     entries: list.map((e) => feedEntry(r, e)),
   });
 }
@@ -1297,6 +1306,21 @@ export function allFeedXml(rows, events) {
     updated: all.length ? all[0].e.date : "2026-07-24",
     entries: all.map(({ r, e }) => feedEntry(r, e)),
   });
+}
+
+// main()'s whole feed step, in one place a test can call without building the real rows (the 2026-12-01
+// read of 063afbc..0fe74d5, finding 3): the history walk AND the feed composition run inside one try, so
+// any refusal from either, including a feed's own page-date refusal, comes back as the fixed RESULT line,
+// never an uncaught throw. The pages are already composed in memory when this runs, so the line says only
+// that nothing was written.
+export function composeFeeds(rows, versions) {
+  try {
+    const events = pinEvents(versions);
+    const feeds = new Map(rows.map((r) => [`${r.id}.xml`, feedXml(r, events)]));
+    return { events, feeds, allFeed: allFeedXml(rows, events) };
+  } catch (e) {
+    return { refusal: `RESULT: FAIL — ${e.message}; nothing was written. ${RESNAP_STOPPED}` };
+  }
 }
 
 // Scoped to what the history walk can see (Codex r1: "each time" overpromised; a renamed pin, or a
@@ -1323,12 +1347,16 @@ export function feedSkeleton(doc) {
 // A-108 round 0 (2026-11-27): the subtitle now names the three version shapes that yield no entry, and
 // the all-constants title names the constants on the main list (the hand claims and the Ramsey area
 // have no feed), where it said "every constant on this site".
-export const ALL_FEED_TITLE = "Bounds Ledger: the constants on this site's main list, changes to their pinned bound rows";
-export const feedLinkTitle = (id) => `${id}: recorded changes to its pinned bound rows`;
+// A-116 (2026-12-02): "changes to its pinned bound rows" was REFUTED-AS-WRITTEN for the index head link on
+// 2026-11-28 (a citation edit changes a pinned row and makes no entry); every title now says what an entry
+// records, the bound CELL, in the words the index's reviewed link title already uses (render-site.mjs).
+export const FEED_TITLE_TAIL_ONE = "recorded changes to its pinned bound cells";
+export const ALL_FEED_TITLE = "Bounds Ledger: the constants on this site's main list, recorded changes to their pinned bound cells";
+export const feedLinkTitle = (id) => `${id}: ${FEED_TITLE_TAIL_ONE}`;
 export const FEED_SUBTITLE = "One entry for each change this ledger saw in the bound cell of a pinned row, as this ledger's extractor reads it, comparing each pinned version with the one before it on this ledger's main line. A pin's first appearance, an edit that leaves the bound cell byte for byte the same, and a version in which the pin is missing produce no entry. An entry identifies the constant, the side and the date of this ledger's commit, without quoting the bound cell, and never says what the bound is or whether it moved: a pin selects a row by its listing position in upstream's table, and that position alone says nothing about the bound's strength. The constant's page shows the current pinned rows; the linked commit shows the recorded edit.";
 
 function watchLine(r) {
-  return `<p class="watch"><a href="${esc(feedUrl(r.id))}">Watch this constant</a>: an Atom feed with one entry for each bound-cell change found for one of this constant's pins between consecutive versions of this ledger's claims, as its extractor reads them. An entry says which side changed and on what date, without quoting the bound cell; this page shows the current rows, and each entry links the commit that recorded the change. <a href="${esc(`${SITE}${ALL_FEED}`)}">One feed for all the constants on this site's main list</a>.</p>`;
+  return `<p class="watch"><a href="${esc(feedUrl(r.id))}">Watch this constant</a>: an Atom feed of the changes this ledger records in this constant's pinned bound cells. The feed's own description says what produces an entry and what an entry does not say; no entry quotes a bound cell, and this page shows the current rows. <a href="${esc(`${SITE}${ALL_FEED}`)}">One feed for all the constants on this site's main list</a>.</p>`;
 }
 
 /**
@@ -1520,18 +1548,38 @@ async function selftest() {
     // must equal this template. A title, row, value or comment reaching a feed survives into the
     // skeleton and fails here. It replaced a title denylist and a per-entry template check, both
     // subsumed, so that this guard is the first a title mutation reaches (KP-78: assertion order).
+    // A-116 (2026-12-02), MEANING FIRST, before the byte-for-byte pins below (KP-78: assertion order).
+    // Every reader-facing title and the watch line, through the real page and feed functions, must not
+    // say "changes to its/their pinned bound rows" (refuted 2026-11-28: a citation edit changes a pinned
+    // row and makes no entry) or give an entry's date without saying whose ("on what date"); and the
+    // watch line must send the reader to the feed's own reviewed description instead of restating it.
+    {
+      const surfaces = {
+        "per-constant feed": feedXml(zRow, events),
+        "zero-entry feed": feedXml({ ...row, id: "9w", upperChanged: "2026-07-24", lowerChanged: null }, events),
+        "all-constants feed": allFeedXml([zRow], events),
+        "constant page": renderPage(zRow, "abc1234def"),
+      };
+      for (const [name, text] of Object.entries(surfaces)) {
+        assert.ok(/<title>|class="watch"/.test(text), `positive control: the ${name} renders a title or a watch line`);
+        assert.ok(!/pinned bound rows/.test(text), `the ${name} must not say "pinned bound rows" (A-116: a citation edit changes a row and makes no entry)`);
+        assert.ok(!/on what date/.test(text), `the ${name} must not say "on what date" without whose date (A-116)`);
+      }
+      const watch = (surfaces["constant page"].match(/<p class="watch">[\s\S]*?<\/p>/) || [""])[0];
+      assert.ok(watch.includes("The feed&#39;s own description says what produces an entry") || watch.includes("The feed's own description says what produces an entry"), `the watch line must point at the feed's own description: ${watch}`);
+    }
     {
       const HOSTILE = "A bound improved from 4 to 3 (new record)";
       const SK_HEAD = (title) => `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<id><URL></id>\n<title>${title}</title>\n<subtitle>One entry for each change this ledger saw in the bound cell of a pinned row, as this ledger&apos;s extractor reads it, comparing each pinned version with the one before it on this ledger&apos;s main line. A pin&apos;s first appearance, an edit that leaves the bound cell byte for byte the same, and a version in which the pin is missing produce no entry. An entry identifies the constant, the side and the date of this ledger&apos;s commit, without quoting the bound cell, and never says what the bound is or whether it moved: a pin selects a row by its listing position in upstream&apos;s table, and that position alone says nothing about the bound&apos;s strength. The constant&apos;s page shows the current pinned rows; the linked commit shows the recorded edit.</subtitle>\n<updated><DATE>T00:00:00Z</updated>\n<author><name>Bounds Ledger</name></author>\n<link rel="self" type="application/atom+xml" href="<URL>"/>\n<link rel="alternate" type="text/html" href="<URL>"/>\n`;
       const SK_ENTRY = (side) => `<entry>\n<id><URL></id>\n<title><ID> ${side} bound: pinned bound cell changed <DATE></title>\n<updated><DATE>T00:00:00Z</updated>\n<link rel="alternate" type="text/html" href="<URL>"/>\n<link rel="related" href="<URL>"/>\n<content type="text">This ledger&apos;s pinned copy of the ${side}-bound row of constant <ID>, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated <DATE>.\n\nThis feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.\n\nRead this constant&apos;s page and its source file before citing: <URL>\n\nThe date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: <URL></content>\n</entry>\n`;
       const sides = eventsFor("9z", events).map((e) => (e.pin.endsWith(":U") ? "upper" : "lower"));
       const body = sides.map(SK_ENTRY).join("");
-      const perConstant = SK_HEAD("Bounds Ledger: constant <ID>, changes to its pinned bound rows") + body + "</feed>\n";
-      const allConstants = SK_HEAD("Bounds Ledger: the constants on this site&apos;s main list, changes to their pinned bound rows") + body + "</feed>\n";
+      const perConstant = SK_HEAD("Bounds Ledger: constant <ID>, recorded changes to its pinned bound cells") + body + "</feed>\n";
+      const allConstants = SK_HEAD("Bounds Ledger: the constants on this site&apos;s main list, recorded changes to their pinned bound cells") + body + "</feed>\n";
       assert.deepEqual(sides, ["upper", "upper", "lower", "upper"], "positive control: the fixture's four entries, newest first");
       assert.equal(feedSkeleton(feedXml({ ...zRow, title: HOSTILE }, events)), perConstant, "a per-constant feed must be the fixed template plus ids, dates and built URLs, nothing else (planted title)");
       assert.equal(feedSkeleton(allFeedXml([{ ...zRow, title: HOSTILE }], events)), allConstants, "the all-constants feed must be the fixed template plus ids, dates and built URLs, nothing else (planted title)");
-      assert.equal(feedSkeleton(feedXml({ ...row, id: "9w", title: HOSTILE, upperChanged: "2026-07-24", lowerChanged: null }, events)), SK_HEAD("Bounds Ledger: constant <ID>, changes to its pinned bound rows") + "</feed>\n", "a zero-entry feed is the bare template");
+      assert.equal(feedSkeleton(feedXml({ ...row, id: "9w", title: HOSTILE, upperChanged: "2026-07-24", lowerChanged: null }, events)), SK_HEAD("Bounds Ledger: constant <ID>, recorded changes to its pinned bound cells") + "</feed>\n", "a zero-entry feed is the bare template");
     }
     // A-108 Codex r1 (LOW): the template check above replaces ids, dates and URLs with placeholders, so it
     // cannot see WHICH id, date or commit filled them. Checked directly here: every page/feed URL in 9z's
@@ -1559,6 +1607,33 @@ async function selftest() {
       /pinEvents: refusing — version 5{40} holds the pin id "PIN:9z:U"/, "a case-variant pin id in history must refuse the walk");
     assert.throws(() => feedXml({ ...row, id: "9w", upperChanged: "10000-01-01", lowerChanged: null }, events),
       /page date "10000-01-01" is not a real YYYY-MM-DD day/, "a zero-entry feed's fallback date must pass the real-day rule");
+    // The 2026-12-01 read of 063afbc..0fe74d5, finding 4: EVERY side date of a zero-entry feed is checked,
+    // not only the sort's winner. "2026-02-30" sorts below "2026-08-14" and used to be dropped unrefused.
+    assert.throws(() => feedXml({ ...row, id: "9w", upperChanged: "2026-02-30", lowerChanged: "2026-08-14" }, events),
+      /page date "2026-02-30" is not a real YYYY-MM-DD day/, "a malformed side date that loses the sort must still refuse a zero-entry feed");
+    // ...finding 3: a feed WITH entries is dated by its newest entry and never reads the side dates, so a
+    // malformed side date must not refuse it.
+    {
+      const withEntries = feedXml({ ...zRow, upperChanged: "10000-01-01", lowerChanged: "2026-02-30" }, events);
+      assert.ok(withEntries.includes("<updated>2026-10-20T00:00:00Z</updated>\n<author>") && (withEntries.match(/<entry>/g) || []).length === 4, "a feed with entries renders, dated by its newest entry, whatever its page's side dates say");
+    }
+    // ...and through composeFeeds(), main()'s whole feed step: a feed's own refusal comes back as the fixed
+    // RESULT line, never an uncaught throw, and the line does not claim nothing was composed (the pages
+    // already were). Positive control first: the same rows with a real date compose four entries.
+    {
+      const okRun = composeFeeds([zRow, { ...row, id: "9w", upperChanged: "2026-07-24", lowerChanged: null }], history);
+      assert.ok(!okRun.refusal && okRun.feeds.size === 2 && (okRun.allFeed.match(/<entry>/g) || []).length === 4, `positive control: composeFeeds composes both feeds and the all-constants feed: ${okRun.refusal}`);
+      let threw = null;
+      let badRun = null;
+      try { badRun = composeFeeds([zRow, { ...row, id: "9w", upperChanged: "2026-02-30", lowerChanged: null }], history); }
+      catch (e) { threw = e; }
+      assert.equal(threw, null, `composeFeeds must not throw on a feed refusal: ${threw && threw.message}`);
+      const line = badRun && badRun.refusal;
+      assert.ok(line && line.startsWith("RESULT: FAIL — render-constant-pages feed: refusing — constant 9w's page date \"2026-02-30\""), `a feed refusal must come back as its RESULT line: ${line}`);
+      assert.ok(line.includes("; nothing was written.") && !line.includes("composed"), `the feed refusal must say only that nothing was written: ${line}`);
+      const histRun = composeFeeds([zRow], [history[0], { sha: "3".repeat(40), date: "2026-1-01", claims: history[0].claims }]);
+      assert.ok(histRun.refusal && histRun.refusal.startsWith("RESULT: FAIL — pinEvents: refusing") && histRun.refusal.includes("; nothing was written."), `a history refusal still comes back as its RESULT line: ${histRun.refusal}`);
+    }
     for (const badDate of ["10000-01-01", "2026-02-30", "2026-1-01", "", undefined]) {
       assert.throws(() => pinEvents([history[0], { sha: "3".repeat(40), date: badDate, claims: history[0].claims }]),
         /pinEvents: refusing — version 3{40} has the date/, `a commit date that is not a real four-digit-year day must refuse the walk: ${JSON.stringify(badDate)}`);
@@ -1618,7 +1693,7 @@ async function selftest() {
     }
     // The page links its own feed, in the head and in words, and the all-constants feed.
     const zHtml = renderPage(zRow, "abc1234def");
-    assert.ok(zHtml.includes(`<link rel="alternate" type="application/atom+xml" title="9z: recorded changes to its pinned bound rows" href="${SITE}c/9z.xml">`), "the page head must point feed readers at this constant's feed");
+    assert.ok(zHtml.includes(`<link rel="alternate" type="application/atom+xml" title="9z: recorded changes to its pinned bound cells" href="${SITE}c/9z.xml">`), "the page head must point feed readers at this constant's feed");
     assert.ok(zHtml.includes(`<a href="${SITE}c/9z.xml">Watch this constant</a>`) && zHtml.includes(`href="${SITE}${ALL_FEED}"`), "the page must link its feed in words, and the all-constants feed");
     const all = allFeedXml([zRow, { ...row, id: "9y", title: "Other" }], events);
     assert.equal((all.match(/<entry>/g) || []).length, 4, "the all-constants feed carries every constant's entries (9y has none: its only change straddles a gap)");
@@ -2954,17 +3029,19 @@ export function main({ check = false, storePath = DEFAULT_AUDIT_STORE, buildRows
   // the render again after its commit (AGENTS.md § Commands, resnap).
   const versions = process.argv.includes("--titles") ? [] : claimsVersions(ROOT);
   if (!versions) {
-    console.log("RESULT: FAIL — render-constant-pages: the history of ledger/claims.json could not be read in full (a shallow clone, or git failed), so nothing was composed or written; the feeds need every committed version");
+    console.log("RESULT: FAIL — render-constant-pages: the history of ledger/claims.json could not be read in full (a shallow clone, or git failed), so nothing was written; the feeds need every committed version");
     process.exitCode = 1;
     return;
   }
   // Codex r4: a history refusal (a duplicate or malformed pin id, an impossible date) is a fixed RESULT
-  // line carrying the resnap instruction, never an uncaught throw.
-  let events;
-  try { events = pinEvents(versions); }
-  catch (e) { console.log(`RESULT: FAIL — ${e.message}; nothing was composed or written. ${RESNAP_STOPPED}`); process.exitCode = 1; return; }
-  for (const r of rows) pages.set(`${r.id}.xml`, feedXml(r, events));
-  const allFeed = allFeedXml(rows, events);
+  // line carrying the resnap instruction, never an uncaught throw. The feeds are composed INSIDE the same
+  // try (the 2026-12-01 read of 063afbc..0fe74d5, finding 3), so a feed's own refusal, such as a page date
+  // that is not a real day, also ends in a RESULT line. The pages above are already composed in memory, so
+  // the line says only that nothing was written.
+  const composed = composeFeeds(rows, versions);
+  if (composed.refusal) { console.log(composed.refusal); process.exitCode = 1; return; }
+  const { events, allFeed } = composed;
+  for (const [name, doc] of composed.feeds) pages.set(name, doc);
   const ALL_FEED_PATH = join(ROOT, ALL_FEED);
 
   // --titles: every converted title, for a human read (manager review, 2026-11-05: a check that only
