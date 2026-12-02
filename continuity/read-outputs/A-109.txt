@@ -1,6 +1,6 @@
 # read-output sidecar for A-109 — written by check-due-gates-dispositioned --run
 # readCommand: node scripts/report-rate.mjs --selftest
-# ran: 2026-11-25T19:52:58.403Z · exit: 0
+# ran: 2026-12-02T16:23:52.414Z · exit: 0
 # lines: 1 · sha256: dc9f7ab1d0f72836 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

@@ -1,8 +1,8 @@
 # read-output sidecar for A-89 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/bounds-ledger/scripts/decimal-vs-exact.mjs
-# ran: 2026-11-25T20:01:05.849Z · exit: 1
-# lines: 299 · sha256: b3e6423e83ceb8d5 (first 16 hex of the output below)
-# truncated: false
+# ran: 2026-12-02T16:50:17.415Z · exit: 1
+# lines: 430 · sha256: cf487e005fe9563a (first 16 hex of the output below)
+# truncated: true (cut at the 65536-byte sidecar cap)
 # secretsRedacted: 2 (shapes: long-hex; each replaced by "[redacted:<shape>]" BEFORE the byte cap and the sha256, which describe the redacted bytes below)
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 SHOWN    IN-CELL  10a.md:27 upper — prints 2.30130 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
@@ -14,6 +14,9 @@ SHOWN    IN-CELL  10a.md:43 lower — prints 1.57080 — an irrational exact for
 UNKNOWN  IN-CELL  10a.md:44 lower — prints 1.67696… — the first form is not one this reader evaluates
 SHOWN    IN-CELL  10a.md:47 lower — prints 1.71360 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  10b.md:24 upper — prints 1.52621 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   COMMENT  10b.md:25 upper — prints 1.40491; comment says 1.40490913273579553552… — on the safe side of every value the exact form allows
+AGREES   COMMENT  10b.md:34 lower — prints 1.35584631827168; comment says = 1.35584631827168958596… — on the safe side of every value the exact form allows
+AGREES   COMMENT  10b.md:35 lower — prints 1.4; comment says 1.404898554746 — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  10c.md:38 upper — prints $3.65$* (unpublished) — no ≈ or = before a final decimal, so there is no printed value to judge
 SHOWN    IN-CELL  10c.md:39 upper — prints 3.674235 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  10c.md:47 lower — prints 1.414214 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
@@ -29,7 +32,8 @@ SHOWN    IN-CELL  11b.md:27 upper — prints 0.58496 — an irrational exact for
 UNKNOWN  IN-CELL  12a.md:13 upper — prints $0.92117 - \frac{9}{16} 10^{-6}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  12a.md:14 upper — prints $<0.90304$ — no ≈ or = before a final decimal, so there is no printed value to judge
 AGREES   COMMENT  12a.md:16 upper — prints 0.8618; comment says 0.861715646305 — on the safe side of every value the exact form allows
-AGREES   IN-CELL  12a.md:25 lower — prints 0.6268; exact = 0.6268325617284 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  12a.md:27 lower — prints 0.6268; exact = 0.6268325617284 — on the safe side of every value the exact form allows
+AGREES   COMMENT  12a.md:29 lower — prints 0.643016; comment says > 0.643016472106… — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  13a.md:12 upper — prints 0.7853981633… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  13a.md:13 upper — prints 0.3926990816… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  13a.md:19 upper — prints 0.2617993878… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
@@ -42,6 +46,7 @@ UNKNOWN  IN-CELL  13b.md:15 upper — prints $$\le 0.844137708398$$ — no ≈ o
 UNKNOWN  IN-CELL  13b.md:16 upper — prints $$\le 0.844115297128419059\dots$$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  13b.md:17 upper — prints $$\le 0.8440935944$$ — no ≈ or = before a final decimal, so there is no printed value to judge
 SHOWN    IN-CELL  13b.md:23 lower — prints 0.7853981634… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   COMMENT  13b.md:28 lower — prints 0.83645; comment says 0.8364502000… — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  15a.md:12 upper — prints 2.8074 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  15a.md:13 upper — prints 2.7952 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  15a.md:14 upper — prints 2.7799 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
@@ -49,36 +54,76 @@ SHOWN    IN-CELL  15a.md:15 upper — prints 2.6054 — an irrational exact form
 SHOWN    IN-CELL  15a.md:16 upper — prints 2.7802 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  15a.md:17 upper — prints 2.5218006 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 AGREES   COMMENT  15b.md:40 lower — prints 0.46652506; comment says = 0.4665250614… — on the safe side of every value the exact form allows
-UNKNOWN  IN-CELL  16a.md:29 upper — prints 2.15627 — the first form is not one this reader evaluates
-UNKNOWN  IN-CELL  16a.md:36 lower — prints 1.82283 — the first form is not one this reader evaluates
-AGREES   COMMENT  16a.md:37 lower — prints 2.156224; comment says = 2.1562247… — on the safe side of every value the exact form allows
-AGREES   COMMENT  16a.md:38 lower — prints 2.1562247706; comment says 2.15622477064423579… — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  16a.md:34 upper — prints 2.15627 — the first form is not one this reader evaluates
+AGREES   COMMENT  16a.md:36 upper — prints 2.15622552815422; comment says 2.1562255281542197 — on the safe side of every value the exact form allows
+AGREES   COMMENT  16a.md:37 upper — prints 2.15622552815421296; comment says 2.15622552815421295831 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  16a.md:43 lower — prints 1.82283 — the first form is not one this reader evaluates
+AGREES   COMMENT  16a.md:44 lower — prints 2.156224; comment says = 2.1562247… — on the safe side of every value the exact form allows
+AGREES   COMMENT  16a.md:45 lower — prints 2.1562247706; comment says 2.15622477064423579… — on the safe side of every value the exact form allows
+AGREES   COMMENT  16a.md:46 lower — prints 2.156225504; comment says = 2.15622550442903… — on the safe side of every value the exact form allows
+CUT      COMMENT  16a.md:47 lower — prints 2.15622552815421; comment says 2.1562255281542061… — printed above the exact value, with no mark that it is rounded
+AGREES   COMMENT  16a.md:48 lower — prints 2.156225528154212956; comment says > 2.1562255281542129561 — on the safe side of every value the exact form allows
+AGREES   COMMENT  16a.md:49 lower — prints 2.156225528; comment says 2.1562255281542061 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  17a.md:12 upper — prints 3.9921875; exact = 3.9921875 — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  17a.md:13 upper — prints 3.7992027396… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 UNKNOWN  IN-CELL  17a.md:14 upper — prints $3.791993699438612 < 3.792$ — no ≈ or = before a final decimal, so there is no printed value to judge
-SHOWN    IN-CELL  17a.md:20 lower — prints 1.4142135623… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   COMMENT  17a.md:16 upper — prints 3.7707557191272627; comment says < 3.77075571912726269050 — on the safe side of every value the exact form allows
+SHOWN    IN-CELL  17a.md:22 lower — prints 1.4142135623… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  18a.md:11 upper — prints 11.123… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-UNKNOWN  IN-CELL  19a.md:47 upper — prints 0.4097321837 — the first form is not one this reader evaluates
-UNKNOWN  IN-CELL  19a.md:53 lower — prints 0.4097321837 — the first form is not one this reader evaluates
+AGREES   COMMENT  19a.md:45 upper — prints 0.45; comment says 0.449998514435452506681… — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  19a.md:48 upper — prints 0.4097321837 — the first form is not one this reader evaluates
+UNKNOWN  IN-CELL  19a.md:54 lower — prints 0.4097321837 — the first form is not one this reader evaluates
 SHOWN    IN-CELL  1a.md:15 upper — prints 1.5707963… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   COMMENT  1a.md:22 upper — prints 1.502863; comment says 1.50286285870531082009… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1a.md:23 upper — prints 1.5027435320; comment says 1.50274353195395969900… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1a.md:24 upper — prints 1.5027434868; comment says 1.50274348670958337974… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1a.md:25 upper — prints 1.5027433522; comment says 1.50274335217817… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1a.md:26 upper — prints 1.5027427341; comment says = 1.50274273405473… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1a.md:27 upper — prints 1.5027427280; comment says = 1.50274272798999968… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1a.md:28 upper — prints 1.50266484078; comment says 1.50266484077609912906… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1a.md:29 upper — prints 1.5026648332; comment says = 1.50266483317479627… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1a.md:30 upper — prints 1.502664829454530; comment says = 1.50266482945452972… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1a.md:31 upper — prints 1.502664627574981; comment says = 1.502664627574980616… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1a.md:32 upper — prints 1.502664613439360; comment says = 1.502664613439359822… — on the safe side of every value the exact form allows
+AGREES   IN-CELL  1a.md:46 lower — prints 1.30; exact = 1.3 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  1a.md:47 lower — prints 1.31; exact = 1.31 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  1a.md:48 lower — prints 1.3113; exact = 1.3113 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  1b.md:16 upper — prints 0.5; exact = 0.5 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  1b.md:17 upper — prints 0.4444…; exact = 0.4444444444444 — past the exact value, but marked approximate and the exact value lies within its rounding
 AGREES   IN-CELL  1b.md:18 upper — prints 0.41666…; exact = 0.4166666666667 — past the exact value, but marked approximate and the exact value lies within its rounding
+AGREES   COMMENT  1b.md:22 upper — prints 0.380927; comment says 0.38092685343308697464… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1b.md:27 upper — prints 0.3808585749; comment says 0.38085857485785830914… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1b.md:28 upper — prints 0.3808585504; comment says 0.38085855031642856010… — on the safe side of every value the exact form allows
-AGREES   IN-CELL  1b.md:34 lower — prints 0.25; exact = 0.25 — on the safe side of every value the exact form allows
-SHOWN    IN-CELL  1b.md:35 lower — prints 0.292893 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-SHOWN    IN-CELL  1b.md:36 lower — prints 0.310102 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-SHOWN    IN-CELL  1b.md:37 lower — prints 0.356393 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   COMMENT  1b.md:29 upper — prints 0.3808585498; comment says = 0.38085854975166311714… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:30 upper — prints 0.3808564712; comment says = 0.38085647111543024238… — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  1b.md:31 upper — prints $U=\frac{2462273619527794579322422405079}{6465103708838880000000000000000} < 0.38085601258978320592$* — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   COMMENT  1b.md:32 upper — prints 0.3808556354300539; comment says = 0.38085563543005381796… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:33 upper — prints 0.3808556354299993; comment says = 0.38085563542999923993… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:34 upper — prints 0.3808556354299966; comment says = 0.38085563542999654197523760067143895… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:35 upper — prints 0.3808556354252174; comment says = 0.380855635425217376737542882932… — on the safe side of every value the exact form allows
+AGREES   IN-CELL  1b.md:41 lower — prints 0.25; exact = 0.25 — on the safe side of every value the exact form allows
+SHOWN    IN-CELL  1b.md:42 lower — prints 0.292893 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+SHOWN    IN-CELL  1b.md:43 lower — prints 0.310102 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+SHOWN    IN-CELL  1b.md:44 lower — prints 0.356393 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   COMMENT  1b.md:47 lower — prints 0.38059; comment says 0.38059129176 — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:48 lower — prints 0.380623402716; comment says 0.3806234027168730165245169 — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:49 lower — prints 0.380629230443; comment says 0.3806292304436695 — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:50 lower — prints 0.3806317749; comment says 0.38063177492070689062 — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:51 lower — prints 0.3806331159581849; comment says 0.38063311595818494 — on the safe side of every value the exact form allows
+AGREES   COMMENT  1b.md:52 lower — prints 0.3806350250521232; comment says 0.38063502505212322447470830770649724 — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  1c.md:20 upper — prints 0.4107675… — the first form is not one this reader evaluates
-AGREES   COMMENT  1c.md:27 lower — prints 0.4103287; comment says = 0.41032871754… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1c.md:28 lower — prints 0.4103333; comment says = 0.41033335274… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1c.md:29 lower — prints 0.4103538918; comment says = 0.41035389181… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1c.md:30 lower — prints 0.4103780000; comment says = 0.41037800003882… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1c.md:31 lower — prints 0.410378195; comment says 0.410378195722515456620959705443384843306… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1c.md:32 lower — prints 0.4103735; comment says = 0.41037353651… — on the safe side of every value the exact form allows
+AGREES   IN-CELL  1c.md:21 upper — prints 0.41076725; exact = 0.41076725 — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:28 lower — prints 0.4103287; comment says = 0.41032871754… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:29 lower — prints 0.4103333; comment says = 0.41033335274… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:30 lower — prints 0.4103538918; comment says = 0.41035389181… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:31 lower — prints 0.4103780000; comment says = 0.41037800003882… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:32 lower — prints 0.410378195; comment says 0.410378195722515456620959705443384843306… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:33 lower — prints 0.4103735; comment says = 0.41037353651… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:34 lower — prints 0.4103432812; comment says = 0.41034328129923… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:35 lower — prints 0.4103540676; comment says = 0.41035406762757… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:36 lower — prints 0.4103596512; comment says = 0.41035965124998… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:37 lower — prints 0.4103604995; comment says = 0.41036049951765… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1c.md:38 lower — prints 0.4103608339; comment says = 0.41036083390473… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1d.md:19 upper — prints 1.4630715826075594; comment says 1.46307158260755932746… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1d.md:20 upper — prints 1.460217284022874; comment says 1.4602172840228739… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1d.md:21 upper — prints 1.459989046905384; comment says 1.4599890469053831… — on the safe side of every value the exact form allows
@@ -87,10 +132,14 @@ AGREES   COMMENT  1d.md:23 upper — prints 1.455682936505816; comment says 1.45
 AGREES   COMMENT  1d.md:24 upper — prints 1.4556234448; comment says 1.45562344470022455… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1d.md:25 upper — prints 1.4591562211596491; comment says 1.4591562211596490211… — on the safe side of every value the exact form allows
 AGREES   COMMENT  1d.md:26 upper — prints 1.454727664528751; comment says 1.4547276645287506488477… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1d.md:27 upper — prints 1.4546676818; comment says = 1.45466768170409998698… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1d.md:28 upper — prints 1.4540711000681049; comment says 1.45407110006810483548… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1d.md:29 upper — prints 1.4513064006879361; comment says = 1.45130640068793609879… — on the safe side of every value the exact form allows
-AGREES   COMMENT  1d.md:30 upper — prints 1.4513061918499; comment says = 1.45130619184989692… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1d.md:27 upper — prints 1.4546733458; comment says = 1.45467334576751… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1d.md:28 upper — prints 1.4546676818; comment says = 1.45466768170409998698… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1d.md:29 upper — prints 1.4540711000681049; comment says 1.45407110006810483548… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1d.md:30 upper — prints 1.4513064006879361; comment says = 1.45130640068793609879… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1d.md:31 upper — prints 1.4513061918499; comment says = 1.45130619184989692… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1d.md:32 upper — prints 1.451305475292589; comment says = 1.4513054752925889347… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1d.md:33 upper — prints 1.451304858253017; comment says = 1.45130485825301615805… — on the safe side of every value the exact form allows
+AGREES   COMMENT  1d.md:34 upper — prints 1.451300424491136; comment says = 1.451300424491135751005305520020… — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  20a.md:59 upper — prints $\sigma_n \le O(\log^{2.23\ldots} n)$ — no ≈ or = before a final decimal, so there is no printed value to judge
 AGREES   IN-CELL  20a.md:70 lower — prints 0.8; exact = 0.8 — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  20b.md:78 upper — prints $L_{n}^{\mathrm{body}} \le C\,(\log n)^{2.223\ldots}$ — no ≈ or = before a final decimal, so there is no printed value to judge
@@ -101,22 +150,31 @@ UNKNOWN  IN-CELL  20c.md:63 upper — prints $\psi_n \le C(\log n)^{3.2226\ldots
 UNKNOWN  IN-CELL  20c.md:64 upper — prints $\psi_n \le C(\log n)^{3.082\ldots}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 SHOWN    IN-CELL  20c.md:73 lower — prints 1.25331 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  20c.md:74 lower — prints 1.732051 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+SHOWN    IN-CELL  20c.md:75 lower — prints 2.50663 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 UNKNOWN  IN-CELL  21a.md:20 upper — prints < 0.5 — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  21a.md:36 lower — prints $-5.895 \cdot 10 ^ {-9}$ — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  21a.md:37 lower — prints $-2.7 \cdot 10 ^ {-9}$ — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  21a.md:38 lower — prints $-1.1 \cdot 10 ^{-11}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   COMMENT  21a.md:27 upper — prints 0.149396; comment says = 0.149395073827688 — on the safe side of every value the exact form allows
+AGREES   COMMENT  21a.md:32 upper — prints 0.148612; comment says = 0.148611789321711 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  21a.md:42 lower — prints $-5.895 \cdot 10 ^ {-9}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  21a.md:43 lower — prints $-2.7 \cdot 10 ^ {-9}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  21a.md:44 lower — prints $-1.1 \cdot 10 ^{-11}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   COMMENT  22a.md:21 upper — prints 9.9213; comment says 9.921296368770685 — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  22a.md:28 lower — prints 1.105 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  22b.md:16 upper — prints 8.28 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  22b.md:19 upper — prints 7.36 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-AGREES   IN-CELL  22b.md:27 lower — prints 0.017; exact = 0.01680672268908 — past the exact value, but marked approximate and the exact value lies within its rounding
+AGREES   COMMENT  22b.md:22 upper — prints 7.090412; comment says = 7.090411071612 — on the safe side of every value the exact form allows
+AGREES   COMMENT  22b.md:23 upper — prints 7.087662112; comment says 7.08766211189 — on the safe side of every value the exact form allows
+AGREES   COMMENT  22b.md:24 upper — prints 7.184572832; comment says = 7.184572831782969… — on the safe side of every value the exact form allows
+AGREES   IN-CELL  22b.md:30 lower — prints 0.017; exact = 0.01680672268908 — past the exact value, but marked approximate and the exact value lies within its rounding
 AGREES   IN-CELL  23b.md:45 lower — prints 0.18478; exact = 0.1847826086957 — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  24a.md:39 upper — prints 7.5199 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 AGREES   COMMENT  24a.md:41 upper — prints 6.9013; comment says ≈ 6.9012574 — on the safe side of every value the exact form allows
-SHOWN    IN-CELL  25a.md:51 lower — prints 1.9379 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-SHOWN    IN-CELL  25a.md:52 lower — prints 3.1416 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+SHOWN    IN-CELL  25a.md:53 lower — prints 1.9379 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+SHOWN    IN-CELL  25a.md:54 lower — prints 3.1416 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  2a.md:34 upper — prints 2.41421 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   IN-CELL  30a.md:48 lower — prints 10.42; exact = 10.42 — on the safe side of every value the exact form allows
 AGREES   COMMENT  31a.md:15 upper — prints 0.825101; comment says < 0.8251002730 — on the safe side of every value the exact form allows
 AGREES   COMMENT  31a.md:16 upper — prints 0.824120; comment says < 0.8241195407 — on the safe side of every value the exact form allows
+AGREES   COMMENT  31b.md:18 upper — prints 0.678862; comment says < 0.678861544257 — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  32a.md:24 upper — prints 0.76 — the first form is not one this reader evaluates
 SHOWN    IN-CELL  32a.md:33 lower — prints -0.53 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  33a.md:31 upper — prints 2.82843 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
@@ -130,12 +188,16 @@ AGREES   IN-CELL  34a.md:25 upper — prints 1.3333; exact = 1.333333333333 — 
 AGREES   IN-CELL  34a.md:26 upper — prints 1.25; exact = 1.25 — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  35a.md:14 upper — prints 1.2716 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  35a.md:22 lower — prints 1.271 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-SHOWN    IN-CELL  36a.md:50 lower — prints 0.616850 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   COMMENT  36a.md:44 upper — prints 0.636108; comment says 0.636107333 — on the safe side of every value the exact form allows
+SHOWN    IN-CELL  36a.md:51 lower — prints 0.616850 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  37a.md:54 lower — prints 1.58496 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  37a.md:55 lower — prints 1.63093 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+UNKNOWN  IN-CELL  38a.md:44 lower — prints $2.6275696^*$ ($8388608/3192535$) — no ≈ or = before a final decimal, so there is no printed value to judge
 AGREES   IN-CELL  3a.md:14 upper — prints 1.333…; exact = 1.333333333333 — past the exact value, but marked approximate and the exact value lies within its rounding
 SHOWN    IN-CELL  3a.md:15 upper — prints 1.312373302115… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  3a.md:22 lower — prints 1.0792… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   COMMENT  3a.md:27 lower — prints 1.1479; comment says 1.14798889650927569576… — on the safe side of every value the exact form allows
+AGREES   COMMENT  3a.md:28 lower — prints 1.1584; comment says 1.15841728155689613316… — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  3a.md:35 lower — prints $1.19102809$ ($1.19519192$*) — no ≈ or = before a final decimal, so there is no printed value to judge
 AGREES   COMMENT  3a.md:36 lower — prints 1.19230254; comment says > 1.1923025406835 — on the safe side of every value the exact form allows
 AGREES   COMMENT  3a.md:37 lower — prints 1.19281555; comment says 1.19281555778… — on the safe side of every value the exact form allows
@@ -143,10 +205,11 @@ AGREES   COMMENT  3a.md:38 lower — prints 1.19359680; comment says 1.193596809
 AGREES   IN-CELL  3b.md:15 upper — prints 1.92857…; exact = 1.928571428571 — past the exact value, but marked approximate and the exact value lies within its rounding
 AGREES   IN-CELL  3b.md:16 upper — prints 1.92307…; exact = 1.923076923077 — past the exact value, but marked approximate and the exact value lies within its rounding
 AGREES   IN-CELL  3b.md:17 upper — prints 1.83333…; exact = 1.833333333333 — past the exact value, but marked approximate and the exact value lies within its rounding
-SHOWN    IN-CELL  3b.md:24 lower — prints 1.58496… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-SHOWN    IN-CELL  3b.md:25 lower — prints 1.72598… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-UNKNOWN  IN-CELL  3b.md:27 lower — prints $>1.77898$ — no ≈ or = before a final decimal, so there is no printed value to judge
-AGREES   COMMENT  3b.md:28 lower — prints 1.77898884; comment says 1.77898884142069354980… — on the safe side of every value the exact form allows
+AGREES   IN-CELL  3b.md:18 upper — prints 1.82634836…; exact = 1.826348365719 — past the exact value, but marked approximate and the exact value lies within its rounding
+SHOWN    IN-CELL  3b.md:25 lower — prints 1.58496… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+SHOWN    IN-CELL  3b.md:26 lower — prints 1.72598… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+UNKNOWN  IN-CELL  3b.md:28 lower — prints $>1.77898$ — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   COMMENT  3b.md:29 lower — prints 1.77898884; comment says 1.77898884142069354980… — on the safe side of every value the exact form allows
 AGREES   IN-CELL  3c.md:19 upper — prints 1.75; exact = 1.75 — on the safe side of every value the exact form allows
 AGREES   COMMENT  3c.md:34 lower — prints 1.6747338950414058; comment says > 1.[redacted:long-hex] — on the safe side of every value the exact form allows
 AGREES   COMMENT  3c.md:35 lower — prints 1.674894211307116; comment says 1.67489421130711622876434373706… — on the safe side of every value the exact form allows
@@ -158,12 +221,18 @@ SHOWN    IN-CELL  3e.md:27 lower — prints 1.2715… — an irrational exact fo
 UNKNOWN  IN-CELL  3e.md:28 lower — prints 1.21 — the first form is not one this reader evaluates
 AGREES   COMMENT  3e.md:29 lower — prints 1.27255802; comment says > 1.27255802020996 — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  41b.md:15 upper — prints 1.8284271 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+AGREES   IN-CELL  41b.md:16 upper — prints 1.732; exact = 1.732 — on the safe side of every value the exact form allows
 AGREES   COMMENT  42a.md:17 upper — prints 0.688983; comment says 0.68898209850406074 — on the safe side of every value the exact form allows
 AGREES   COMMENT  42a.md:20 upper — prints 0.68637; comment says < 0.6863660 — on the safe side of every value the exact form allows
 AGREES   COMMENT  42a.md:21 upper — prints 0.686360751; comment says 0.6863607503 — on the safe side of every value the exact form allows
+CUT      COMMENT  42a.md:34 lower — prints 0.501; comment says 0.5001 — printed above the exact value, with no mark that it is rounded
 SHOWN    IN-CELL  43a.md:15 upper — prints 0.866 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 AGREES   IN-CELL  45a.md:11 upper — prints 0.5; exact = 0.5 — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  45a.md:12 upper — prints $<0.5$ — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   COMMENT  45a.md:17 upper — prints 0.489596115074071; comment says = 0.48959611507407010687… — on the safe side of every value the exact form allows
+AGREES   COMMENT  45a.md:18 upper — prints 0.489481743486002; comment says = 0.48948174348600104752999373053459010942… — on the safe side of every value the exact form allows
+AGREES   COMMENT  45a.md:19 upper — prints 0.489473818147233; comment says = 0.48947381814723275919828409928792897470… — on the safe side of every value the exact form allows
+AGREES   COMMENT  45a.md:20 upper — prints 0.489440909905826; comment says = 0.48944090990582567951473617427079243852… — on the safe side of every value the exact form allows
 AGREES   IN-CELL  46a.md:18 upper — prints 3.86667; exact = 3.866666666667 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  46a.md:19 upper — prints 3.81818; exact = 3.818181818182 — past the exact value, but marked approximate and the exact value lies within its rounding
 AGREES   IN-CELL  46a.md:20 upper — prints 3.77778; exact = 3.777777777778 — on the safe side of every value the exact form allows
@@ -173,9 +242,18 @@ AGREES   IN-CELL  46a.md:23 upper — prints 3.25; exact = 3.25 — on the safe 
 AGREES   IN-CELL  46a.md:24 upper — prints 3.23077; exact = 3.230769230769 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  46a.md:25 upper — prints 3.21429; exact = 3.214285714286 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  46a.md:26 upper — prints 3.142857; exact = 3.142857142857 — past the exact value, but marked approximate and the exact value lies within its rounding
-SHOWN    IN-CELL  47a.md:43 lower — prints 1.6211915 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-SHOWN    IN-CELL  47a.md:44 lower — prints 1.5675208 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-UNKNOWN  IN-CELL  47a.md:45 lower — prints 1.6855099933 — the first form is not one this reader evaluates
+AGREES   COMMENT  47a.md:38 upper — prints 3.59123; comment says 3.5912243275064523 — on the safe side of every value the exact form allows
+AGREES   COMMENT  47a.md:39 upper — prints 3.590869; comment says 3.59086883149213462394… — on the safe side of every value the exact form allows
+SHOWN    IN-CELL  47a.md:45 lower — prints 1.6211915 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+SHOWN    IN-CELL  47a.md:46 lower — prints 1.5675208 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+UNKNOWN  IN-CELL  47a.md:47 lower — prints 1.6855099933 — the first form is not one this reader evaluates
+AGREES   COMMENT  47a.md:48 lower — prints 1.7027237335; comment says 1.7027237335962937… — on the safe side of every value the exact form allows
+AGREES   COMMENT  47a.md:49 lower — prints 1.70311; comment says 1.7031163455127832… — on the safe side of every value the exact form allows
+AGREES   COMMENT  47a.md:50 lower — prints 1.7032090736; comment says = 1.70320907363… — on the safe side of every value the exact form allows
+AGREES   COMMENT  47a.md:51 lower — prints 1.7055913150; comment says = 1.705591315000… — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  47a.md:52 lower — prints $>1.7061645367065$\* — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   COMMENT  47a.md:53 lower — prints 1.6863860747; comment says 1.68638607478… — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  47a.md:54 lower — prints $>1.7069150840375$\* — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  48a.md:37 upper — prints 5.33386 — the first form is not one this reader evaluates
 UNKNOWN  IN-CELL  48a.md:44 lower — prints 5.33386 — the first form is not one this reader evaluates
 SHOWN    IN-CELL  49a.md:65 upper — prints 1.8898815748 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
@@ -189,7 +267,11 @@ UNKNOWN  IN-CELL  49a.md:78 lower — prints $\ge 1.5666969$ — no ≈ or = bef
 UNKNOWN  IN-CELL  49a.md:79 lower — prints $\ge 1.5675517$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  49a.md:80 lower — prints $\ge 1.5678015$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  49a.md:81 lower — prints $\ge 1.5678599$* — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  49a.md:82 lower — prints $\ge 1.567866388204975$\* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  49a.md:82 lower — prints $\ge 1.5678643$* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  49a.md:83 lower — prints $\ge 1.567866388204975$\* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  49a.md:84 lower — prints $>1.567868436047630$\* — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   COMMENT  4a.md:25 lower — prints 2.2292; comment says > 2.229206468135 — on the safe side of every value the exact form allows
+AGREES   COMMENT  4a.md:26 lower — prints 2.2296; comment says > 2.2296357841 — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  4b.md:19 lower — prints 0.733077 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  4b.md:20 lower — prints 0.733412 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 UNKNOWN  IN-CELL  4b.md:21 lower — prints 0.752796 — the first form is not one this reader evaluates
@@ -197,6 +279,10 @@ UNKNOWN  IN-CELL  4b.md:22 lower — prints 0.753742 — the first form is not o
 AGREES   IN-CELL  4b.md:23 lower — prints 0.75806746; exact = 0.75806746 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  4b.md:24 lower — prints 0.75806770413; exact = 0.75806770413 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  4b.md:25 lower — prints 0.7580758; exact = 0.7580758318009 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  4b.md:26 lower — prints $0.7580758319355759$* (exact $7580758319355759/10^{16}$) — no ≈ or = before a final decimal, so there is no printed value to judge
+SHOWN    IN-CELL  4c.md:15 upper — prints 2.828427 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+UNKNOWN  IN-CELL  4c.md:16 upper — prints 2.666539 — the first form is not one this reader evaluates
+UNKNOWN  IN-CELL  4c.md:17 upper — prints 2.665303 — the first form is not one this reader evaluates
 SHOWN    IN-CELL  51a.md:24 upper — prints 0.6366197724 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 AGREES   IN-CELL  51a.md:30 lower — prints 0.5; exact = 0.5 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  51a.md:32 lower — prints 0.5714285714; exact = 0.5714285714286 — on the safe side of every value the exact form allows
@@ -204,35 +290,57 @@ AGREES   IN-CELL  56a.md:43 upper — prints 0.3; exact = 0.3 — on the safe si
 AGREES   IN-CELL  56a.md:44 upper — prints 0.11111; exact = 0.1111111111111 — past the exact value, but marked approximate and the exact value lies within its rounding
 AGREES   IN-CELL  56a.md:45 upper — prints 0.109375; exact = 0.109375 — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  57a.md:32 upper — prints 0.4719 — the first form is not one this reader evaluates
+SHOWN    IN-CELL  57a.md:39 lower — prints 0.448312701… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 UNKNOWN  IN-CELL  57b.md:32 upper — prints 0.5433 — the first form is not one this reader evaluates
 AGREES   COMMENT  57c.md:39 upper — prints 0.6562681; comment says 0.656268014 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  57c.md:47 lower — prints 0.612242; exact = 0.612242 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  57c.md:48 lower — prints 0.61230; exact = 0.6123 — on the safe side of every value the exact form allows
+AGREES   COMMENT  59a.md:62 upper — prints 0.302825279490987594822; comment says ≈ 0.302825279490987594821834… — on the safe side of every value the exact form allows
+AGREES   COMMENT  59a.md:71 lower — prints 0.302824532254; comment says = 0.302824532254569… — on the safe side of every value the exact form allows
 AGREES   COMMENT  5a.md:17 upper — prints 0.9435; comment says = 0.94349… — on the safe side of every value the exact form allows
 AGREES   COMMENT  5a.md:18 upper — prints 0.94325; comment says = 0.943244449828… — on the safe side of every value the exact form allows
 AGREES   COMMENT  5a.md:19 upper — prints 0.9428095; comment says < 0.942809493 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  5b.md:12 upper — prints 0.6; exact = 0.6 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  5b.md:13 upper — prints 0.5714; exact = 0.5714285714286 — past the exact value, but marked approximate and the exact value lies within its rounding
-AGREES   IN-CELL  5b.md:20 lower — prints 0.500093; exact = 0.5000933184024 — on the safe side of every value the exact form allows
-AGREES   IN-CELL  5b.md:21 lower — prints 0.5294; exact = 0.5294117647059 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  5b.md:14 upper — prints 0.5556; exact = 0.5555555555556 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  5b.md:21 lower — prints 0.500093; exact = 0.5000933184024 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  5b.md:22 lower — prints 0.5294; exact = 0.5294117647059 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  5b.md:23 lower — prints 0.52947; exact = 0.5294705882353 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  64a.md:41 upper — prints 0.6289663519… — the first form is not one this reader evaluates
+AGREES   COMMENT  68a.md:68 lower — prints 0.446; comment says = 0.44605 — on the safe side of every value the exact form allows
+CUT      COMMENT  68a.md:69 lower — prints 0.447; comment says 0.44685 — printed above the exact value, with no mark that it is rounded
+AGREES   IN-CELL  68a.md:70 lower — prints 0.4505; exact = 0.4505 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  6a.md:11 upper — prints 0.5; exact = 0.5 — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  6a.md:19 lower — prints 0.381966… — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 AGREES   COMMENT  70a.md:55 lower — prints 1.20194336; comment says 1.20194336844315056699 — on the safe side of every value the exact form allows
-UNKNOWN  IN-CELL  71a.md:71 lower — prints $>6.4547837$ — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  71a.md:72 lower — prints $>6.4901128435233943$ — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  71a.md:73 lower — prints $>6.514326913930565372$ — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  71a.md:74 lower — prints $>6.521845710923046575$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  71a.md:73 lower — prints $>6.4547837$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  71a.md:74 lower — prints $>6.4901128435233943$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  71a.md:75 lower — prints $>6.514326913930565372$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  71a.md:76 lower — prints $>6.521845710923046575$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  71a.md:77 lower — prints $>6.521851167347822397^\*$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  75a.md:43 upper — prints $3/2 - 2.18 \cdot 10^{-34}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 AGREES   IN-CELL  77a.md:36 upper — prints 3.25; exact = 3.25 — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  7a.md:26 upper — prints $<7.101862832357$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  7b.md:33 upper — prints $3.24 \times 10^{26}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  7b.md:34 upper — prints $909688988913294915201$ ($< 9.10 \times 10^{20}$) — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  7b.md:35 upper — prints $701934971139715373915$* ($< 7.02 \times 10^{20}$) — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  80a.md:25 upper — prints 0.833 — the first form is not one this reader evaluates
 UNKNOWN  IN-CELL  80a.md:33 lower — prints 0.833 — the first form is not one this reader evaluates
-UNKNOWN  IN-CELL  82a.md:35 lower — prints 0.2406059… — the first form is not one this reader evaluates
+AGREES   COMMENT  81a.md:15 upper — prints 2.28105; comment says 2.2810409776… — on the safe side of every value the exact form allows
+AGREES   COMMENT  82a.md:28 upper — prints 0.2534350402; comment says 0.25343504013 — on the safe side of every value the exact form allows
+AGREES   COMMENT  82a.md:29 upper — prints 0.2524177045; comment says 0.25241770444734 — on the safe side of every value the exact form allows
+AGREES   COMMENT  82a.md:30 upper — prints 0.2520591386; comment says < 0.25205913852601 — on the safe side of every value the exact form allows
+AGREES   COMMENT  82a.md:31 upper — prints 0.2520079724; comment says < 0.25200797232846 — on the safe side of every value the exact form allows
+AGREES   COMMENT  82a.md:32 upper — prints 0.2519889614; comment says < 0.25198896138704 — on the safe side of every value the exact form allows
+AGREES   COMMENT  82a.md:33 upper — prints 0.2519694883; comment says < 0.25196948827272 — on the safe side of every value the exact form allows
+AGREES   COMMENT  82a.md:35 upper — prints 0.2518731; comment says < 0.25187302438384557 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  82a.md:43 lower — prints 0.2406059… — the first form is not one this reader evaluates
+AGREES   COMMENT  82a.md:47 lower — prints 0.24983225; comment says 0.24983225070409895… — on the safe side of every value the exact form allows
 SHOWN    IN-CELL  83a.md:27 upper — prints 0.38197 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 UNKNOWN  IN-CELL  83a.md:29 upper — prints $0.30366300289873265859\!\ldots\!4764297 + 10^{-175}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  83a.md:36 lower — prints $0.30366300289873265859\!\ldots\!4764297 - 10^{-175}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 AGREES   IN-CELL  84a.md:18 upper — prints 1.333…; exact = 1.333333333333 — past the exact value, but marked approximate and the exact value lies within its rounding
-AGREES   COMMENT  84a.md:38 lower — prints 1.04317; comment says 1.043171 — on the safe side of every value the exact form allows
+AGREES   COMMENT  84a.md:40 lower — prints 1.04317; comment says 1.043171 — on the safe side of every value the exact form allows
 AGREES   COMMENT  84b.md:19 upper — prints 1.9993; comment says 1.999281 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  84b.md:26 lower — prints 1.25; exact = 1.25 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  84b.md:27 lower — prints 1.2727; exact = 1.272727272727 — on the safe side of every value the exact form allows
@@ -246,8 +354,12 @@ AGREES   COMMENT  86a.md:32 upper — prints 1.89831; comment says < 1.898304 �
 AGREES   COMMENT  86a.md:33 upper — prints 1.8216; comment says 1.8215998 — on the safe side of every value the exact form allows
 AGREES   COMMENT  86a.md:34 upper — prints 1.8117251; comment says = 1.81172509515… — on the safe side of every value the exact form allows
 AGREES   COMMENT  86a.md:35 upper — prints 1.8084990; comment says = 1.80849897300… — on the safe side of every value the exact form allows
-SHOWN    IN-CELL  86a.md:42 lower — prints 1.6487 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
-UNKNOWN  IN-CELL  86a.md:43 lower — prints 1.73361 — the first form is not one this reader evaluates
+AGREES   COMMENT  86a.md:36 upper — prints 1.8077686; comment says = 1.80776853686… — on the safe side of every value the exact form allows
+AGREES   COMMENT  86a.md:37 upper — prints 1.8055311; comment says = 1.80553107320… — on the safe side of every value the exact form allows
+AGREES   COMMENT  86a.md:38 upper — prints 1.8054956; comment says = 1.80549551525… — on the safe side of every value the exact form allows
+AGREES   COMMENT  86a.md:40 upper — prints 1.8054838; comment says = 1.80548373633… — on the safe side of every value the exact form allows
+SHOWN    IN-CELL  86a.md:47 lower — prints 1.6487 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+UNKNOWN  IN-CELL  86a.md:48 lower — prints 1.73361 — the first form is not one this reader evaluates
 SHOWN    IN-CELL  87a.md:17 upper — prints 1058.565066 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 AGREES   COMMENT  87a.md:19 upper — prints 913.493; comment says < 913.4927 — on the safe side of every value the exact form allows
 AGREES   COMMENT  87a.md:20 upper — prints 857.567; comment says < 857.5662… — on the safe side of every value the exact form allows
@@ -259,28 +371,54 @@ UNKNOWN  IN-CELL  89a.md:23 upper — prints $4551721 \cdot 2^{-24} \cdot 3^{-2}
 AGREES   COMMENT  89a.md:24 upper — prints 0.0301388876; comment says = 0.030138887566… — on the safe side of every value the exact form allows
 AGREES   COMMENT  89a.md:25 upper — prints 0.0301388857; comment says = 0.0301388856953… — on the safe side of every value the exact form allows
 AGREES   COMMENT  89a.md:26 upper — prints 0.0301388794; comment says = 0.030138879313256… — on the safe side of every value the exact form allows
-AGREES   IN-CELL  89a.md:32 lower — prints 0.0217; exact = 0.02173913043478 — on the safe side of every value the exact form allows
-AGREES   IN-CELL  89a.md:33 lower — prints 0.02857; exact = 0.02857142857143 — on the safe side of every value the exact form allows
-UNKNOWN  IN-CELL  89a.md:34 lower — prints $204603019/7112448000 > 0.0287$ — no ≈ or = before a final decimal, so there is no printed value to judge
-AGREES   IN-CELL  89a.md:35 lower — prints 0.0296; exact = 0.02961208172935 — on the safe side of every value the exact form allows
+AGREES   COMMENT  89a.md:27 upper — prints 0.0301388585; comment says = 0.0301388584653… — on the safe side of every value the exact form allows
+AGREES   COMMENT  89a.md:28 upper — prints 0.0301388757; comment says = 0.030138875647032… — on the safe side of every value the exact form allows
+AGREES   COMMENT  89a.md:29 upper — prints 0.0301388366; comment says = 0.0301388365448629… — on the safe side of every value the exact form allows
+AGREES   COMMENT  89a.md:30 upper — prints 0.0301388385; comment says = 0.030138838445258… — on the safe side of every value the exact form allows
+AGREES   IN-CELL  89a.md:36 lower — prints 0.0217; exact = 0.02173913043478 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  89a.md:37 lower — prints 0.02857; exact = 0.02857142857143 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  89a.md:38 lower — prints $204603019/7112448000 > 0.0287$ — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   IN-CELL  89a.md:39 lower — prints 0.0296; exact = 0.02961208172935 — on the safe side of every value the exact form allows
 AGREES   IN-CELL  89b.md:17 upper — prints 0.001953; exact = 0.001953125 — past the exact value, but marked approximate and the exact value lies within its rounding
 UNKNOWN  IN-CELL  89b.md:20 upper — prints $2320651 \cdot 2^{-24} \cdot 3^{-4} < 0.001708$ — no ≈ or = before a final decimal, so there is no printed value to judge
 AGREES   COMMENT  89b.md:21 upper — prints 0.0016870052; comment says = 0.0016870051344094… — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  89b.md:22 upper — prints $2405659597/1427496763392 < 0.00168523$* — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  89b.md:23 upper — prints $10014541091180996983/6058287395472553279488 < 0.001653032$* — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  89b.md:24 upper — prints $15058298592194934908767847/9131939205947984819238469632 < 0.001648970526$* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89b.md:25 upper — prints $62996970773869175491/38208246329257435856896 < 0.001648779435$* — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  89c.md:17 upper — prints $2^{-14} \approx 6.1035 \times 10^{-5}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  89c.md:18 upper — prints $0.936 \cdot 2^{-14}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  89c.md:19 upper — prints $0.7641 \cdot 2^{-14}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  89c.md:20 upper — prints $51162598917 \cdot 2^{-50} = 0.744513802303 \cdot 2^{-14}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  89c.md:21 upper — prints $0.7445 \cdot 2^{-14}$ — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  89c.md:22 upper — prints $0.7422548616 \cdot 2^{-14}$* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89c.md:22 upper — prints $0.7422548616 \cdot 2^{-14}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  89c.md:23 upper — prints $0.7422042116 \cdot 2^{-14}$* — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  89c.md:29 lower — prints $1/\binom{252}{6} \approx 3.0 \times 10^{-12}$ — no ≈ or = before a final decimal, so there is no printed value to judge
-UNKNOWN  IN-CELL  89c.md:30 lower — prints $0.000025987181439 = 0.4258 \cdot 2^{-14}$* — no ≈ or = before a final decimal, so there is no printed value to judge
-AGREES   IN-CELL  89c.md:31 lower — prints 0.000033123924116; exact = 0.000033123924116 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  89c.md:24 upper — prints $0.7411769017 \cdot 2^{-14}$* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89c.md:25 upper — prints $0.7406983191 \cdot 2^{-14}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89c.md:31 lower — prints $1/\binom{252}{6} \approx 3.0 \times 10^{-12}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89c.md:32 lower — prints $0.000025987181439 = 0.4258 \cdot 2^{-14}$* — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   IN-CELL  89c.md:33 lower — prints 0.000033123924116; exact = 0.000033123924116 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  89d.md:17 upper — prints $2^{-20} \approx 9.5367 \times 10^{-7}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89d.md:18 upper — prints $0.835 \cdot 2^{-20}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89d.md:19 upper — prints $0.715527 \cdot 2^{-20}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89d.md:20 upper — prints $0.6869 \cdot 2^{-20}$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89d.md:21 upper — prints $0.686660 \cdot 2^{-20}$* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89d.md:22 upper — prints $0.6825446529 \cdot 2^{-20}$* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  89d.md:28 lower — prints $1/\binom{924}{7} \approx 8.97 \times 10^{-18}$ — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  IN-CELL  8a.md:20 upper — prints 0.755106 — the first form is not one this reader evaluates
 UNKNOWN  IN-CELL  8a.md:27 lower — prints 0.755106 — the first form is not one this reader evaluates
+AGREES   IN-CELL  92a.md:22 upper — prints 0.4667; exact = 0.4666666666667 — on the safe side of every value the exact form allows
+AGREES   IN-CELL  92a.md:24 upper — prints 0.4167; exact = 0.4167182662539 — past the exact value, but marked approximate and the exact value lies within its rounding
+UNKNOWN  IN-CELL  92a.md:26 upper — prints $0.4006953723\ldots$ (exact) — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   IN-CELL  92a.md:34 lower — prints 0.3668; exact = 0.3668430335097 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  93a.md:18 lower — prints $>0.30272004$* — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   IN-CELL  94a.md:17 upper — prints 1.66667; exact = 1.666666666667 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  94a.md:19 upper — prints $< 1.636$ — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  94a.md:20 upper — prints $< 1.61562$ — no ≈ or = before a final decimal, so there is no printed value to judge
+AGREES   COMMENT  94a.md:23 upper — prints 1.57828956; comment says ≈ 1.5782895556 — on the safe side of every value the exact form allows
+AGREES   COMMENT  94a.md:25 upper — prints 1.570479158429; comment says ≈ 1.57047915842864 — on the safe side of every value the exact form allows
+AGREES   COMMENT  94a.md:32 lower — prints 1.5427809064…; comment says ≈ 1.5427809064729 — on the safe side of every value the exact form allows
+UNKNOWN  IN-CELL  95a.md:23 lower — prints $1.11905$ ($\approx 47/42$) — no ≈ or = before a final decimal, so there is no printed value to judge
 AGREES   IN-CELL  9a.md:27 upper — prints 3.5; exact = 3.5 — on the safe side of every value the exact form allows
 UNKNOWN  IN-CELL  9a.md:28 upper — prints 3.3177 — the first form is not one this reader evaluates
 SHOWN    IN-CELL  9a.md:37 lower — prints 3.2141 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
@@ -288,19 +426,12 @@ SHOWN    IN-CELL  9a.md:38 lower — prints 3.2237 — an irrational exact form 
 SHOWN    IN-CELL  9a.md:39 lower — prints 3.2271 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  9a.md:40 lower — prints 3.2578 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
 SHOWN    IN-CELL  9a.md:41 lower — prints 3.258020 — an irrational exact form printed beside a decimal marked approximate; the reader sees both, and it is not judged
+UNKNOWN  IN-CELL  9a.md:46 lower — prints $>3.25883916095583330$\* — no ≈ or = before a final decimal, so there is no printed value to judge
+UNKNOWN  IN-CELL  9a.md:48 lower — prints $>3.258840600867091819$\* — no ≈ or = before a final decimal, so there is no printed value to judge
 UNKNOWN  SOURCE   A-47-0075 87a.md:17 lower — prints | $1058.565$ | [Mar1978] | Martinet's original construction of infinite $2$-class field towers of totally real number fields. |; source states 4\sqrt{70035} — the audited row is no longer at its recorded line (see check-audit-lines)
 UNKNOWN  SOURCE   A-47-0009 17a.md:14 upper — prints $3.791993699438612 < 3.792$; source states 3.79199369943861119289059156483… (in [3.791993699439, 3.791993699439]) — the value cell is not a plain decimal
 AGREES   SOURCE   A-47-0017 1b.md:25 upper — prints 0.380871; source states 0.380870310586220 (= 0.3808703105862) — on the safe side of every value the exact form allows
-CUT      SOURCE   A-47-0019 1b.md:22 upper — prints 0.380926; source states 0.3809268534330870 (= 0.3809268534331) — printed below the exact value, with no mark that it is rounded
-UNKNOWN  SOURCE   A-47-0033 71a.md:72 lower — prints $>6.4901128435233943$; source states 6.[redacted:long-hex] (= 6.490112843523) — the value cell is not a plain decimal
+UNKNOWN  SOURCE   A-47-0019 1b.md:22 lower — prints | $0.380926$ | [H2016] | |; source states 0.3809268534330870 — the audited row is no longer at its recorded line (see check-audit-lines)
+UNKNOWN  SOURCE   A-47-0033 71a.md:72 lower — prints | $>6.4901128435233943$ | [[MI2026](#MI2026)] | finite balanced **logic-monotone** function on 14 variables (explicit truth table), via O'Donnell–Tan amplification $C \ge H/(I-1)$; certified by exact-rational spectrum + interval arithmetic. The seed is monotone and composition preserves monotonicity, so the same bound holds even restricted to monotone functions. <a href="#MI2026-bound">[MI2026-bound]</a> |; source states 6.[redacted:long-hex] — the audited row is no longer at its recorded line (see check-audit-lines)
 UNKNOWN  SOURCE   A-47-0045 4b.md:21 lower — prints $\approx 0.752796$; source states 0.752796455874514… (in [0.7527964558745, 0.7527964558745]) — the value cell is not a plain decimal
-UNKNOWN  SOURCE   A-47-0059 80a.md:25 lower — prints | $\alpha_{\star} \approx 0.833$ | [H2024] | Conditional on an explicit numerical maximization hypothesis for a two-variable function $\mathscr{S}_{\star}(\lambda_1,\lambda_2)$. |; source states 0.833078600 — the audited row is no longer at its recorded line (see check-audit-lines)
-UNKNOWN  SOURCE   A-47-0069 43a.md:23 lower — prints 0.577; source states 1/\sqrt{3} — an irrational closed form with no source decimal beside it, which this census does not decide in floating point
-UNKNOWN  SOURCE   A-47-0038 13b.md:25 lower — prints 0.8271; source states ¼ · 3[tan(π/6) + Σ_{i≥0} 2^i tan(π/(18·3^i))] — the source's closed form is one this evaluator does not read
-AGREES   SOURCE   A-47-0070 4a.md:22 lower — prints 2.2180; source states 2.218021… (in [2.218021, 2.218022]) — on the safe side of every value the exact form allows
-search space: 975 bound row(s) across 123 file(s) of ledger/teorth-optimizationproblems/constants (depth-audit.mjs boundRowsOf, the --corpus definition)
-IN-CELL  (a value cell holding a decimal that is not a plain decimal; only a rational first form is decided): 227 found, 66 decided — 66 agree, 0 cut against the exact value, 77 exact form shown beside a decimal marked approximate (not judged), 84 unknown
-COMMENT  (a bare decimal whose Comments cell prints a longer decimal agreeing to its last place): 56 found, 56 decided — 56 agree, 0 cut, 0 unknown
-SOURCE   (ledger/source-exact-values.json, keyed to depth-audit entries): 10 listed, 3 decided — 2 agree, 1 cut against the source, 7 unknown; drawn from 109 value-vs-source entries, the other 99 carry no exact value on record (11 of them considered and not entered, each with its reason in the table)
-not looked at: 687 of 975 bound row(s) are in none of the three populations — UNKNOWN by construction, never counted as agreeing
-RESULT: CUT — 1 member(s) print a decimal past the exact value in the overstating direction; each is a question for upstream about display convention, through the outward gate (exit 1)
+UNKNOWN  SOURCE   A-47-0059 80a.md:25 lower — prints | $\alpha_{\star} \approx 0.833$ | [H2024] | Conditional on an explicit numerical maximization hypothe
