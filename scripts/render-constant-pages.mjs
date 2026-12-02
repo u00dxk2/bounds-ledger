@@ -1356,7 +1356,7 @@ export const feedLinkTitle = (id) => `${id}: ${FEED_TITLE_TAIL_ONE}`;
 export const FEED_SUBTITLE = "One entry for each change this ledger saw in the bound cell of a pinned row, as this ledger's extractor reads it, comparing each pinned version with the one before it on this ledger's main line. A pin's first appearance, an edit that leaves the bound cell byte for byte the same, and a version in which the pin is missing produce no entry. An entry identifies the constant, the side and the date of this ledger's commit, without quoting the bound cell, and never says what the bound is or whether it moved: a pin selects a row by its listing position in upstream's table, and that position alone says nothing about the bound's strength. The constant's page shows the current pinned rows; the linked commit shows the recorded edit.";
 
 function watchLine(r) {
-  return `<p class="watch"><a href="${esc(feedUrl(r.id))}">Watch this constant</a>: an Atom feed of the changes this ledger records in this constant's pinned bound cells. The feed's own description says what produces an entry and what an entry does not say; no entry quotes a bound cell, and this page shows the current rows. <a href="${esc(`${SITE}${ALL_FEED}`)}">One feed for all the constants on this site's main list</a>.</p>`;
+  return `<p class="watch"><a href="${esc(feedUrl(r.id))}">Watch this constant</a> in an Atom feed. The feed's own description says what produces an entry and what an entry does not say; no entry quotes a bound cell, and this page shows the current rows. <a href="${esc(`${SITE}${ALL_FEED}`)}">One feed for all the constants on this site's main list</a>.</p>`;
 }
 
 /**
@@ -1561,9 +1561,15 @@ async function selftest() {
         "constant page": renderPage(zRow, "abc1234def"),
       };
       for (const [name, text] of Object.entries(surfaces)) {
-        assert.ok(/<title>|class="watch"/.test(text), `positive control: the ${name} renders a title or a watch line`);
+        // Positive control on the surface the guards judge (Codex r1 on a3993a3: the page's own <title>
+        // used to satisfy this with its feed link deleted): a feed's <title>, the page's watch line AND
+        // its head feed link.
+        assert.ok(name === "constant page" ? text.includes('class="watch"') && text.includes('type="application/atom+xml" title=') : /<feed [\s\S]*<title>/.test(text), `positive control: the ${name} renders the surface judged here`);
         assert.ok(!/pinned bound rows/.test(text), `the ${name} must not say "pinned bound rows" (A-116: a citation edit changes a row and makes no entry)`);
         assert.ok(!/on what date/.test(text), `the ${name} must not say "on what date" without whose date (A-116)`);
+        // Codex r1 on a3993a3, REFUTED-AS-WRITTEN: "the changes this ledger records" read as complete, and
+        // a pin that is missing from one version and returns with a different cell produces no entry.
+        assert.ok(!/the changes this ledger records/.test(text), `the ${name} must not present the feed as every recorded change`);
       }
       const watch = (surfaces["constant page"].match(/<p class="watch">[\s\S]*?<\/p>/) || [""])[0];
       assert.ok(watch.includes("The feed&#39;s own description says what produces an entry") || watch.includes("The feed's own description says what produces an entry"), `the watch line must point at the feed's own description: ${watch}`);
