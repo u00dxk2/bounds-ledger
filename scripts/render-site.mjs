@@ -268,7 +268,9 @@ export function loadReports(root = ROOT) {
 // a value this ledger pinned and then saw change twice was in nothing the search reads. Measured the
 // day this was written: check-resolvability.mjs read "384 of 387", and all three misses ($1.502862$ on
 // 1a, 2.288513 on 81a, $1.999281$ on 84b) were first pinned 2026-07-24 and had moved twice since.
-// A reader who cited one of them and pasted it got the empty state: the page's headline move, failed.
+// A reader who pasted one of them got no exact match in its own row. The A-80 shortened-number retry
+// then reached the right constant on its first digits (Codex r2 reproduced this for all three), under
+// a notice that the match may not be the one meant, and with no word on why that row matched.
 //
 // This returns, per generated pin id, the bound cell (boundCell: the first table cell) of every expect
 // that pin has carried in any version along the main line, oldest first, without duplicates. It reads
@@ -280,10 +282,9 @@ export function pastPinnedCells(versions) {
   for (const v of versions || []) {
     for (const c of Array.isArray(v.claims) ? v.claims : []) {
       if (!c || typeof c.id !== "string" || !/^pin:[^:]+:[UL]$/.test(c.id) || typeof c.expect !== "string") continue;
-      // Codex r1 (2026-12-03): only a pipe-table row. boundCell() returns a non-table string whole, and
-      // the card sentence says the value was pinned "as the last-listed row of this constant's table",
-      // which only a table row can back. Every generated pin to date is one; a future one that is not
-      // stays out of the search rather than under a sentence it cannot support.
+      // Codex r1 (2026-12-03): only an expect that begins with a pipe. boundCell() returns any other
+      // string whole, which would put a whole prose expect into the search. This is narrowing, not
+      // provenance: the card sentence (pinnedLine) claims only that the text appears in an earlier pin.
       if (!c.expect.trimStart().startsWith("|")) continue;
       const cellText = boundCell(c.expect).trim();
       if (!cellText) continue;
@@ -733,14 +734,16 @@ function olderAttrs(r) {
 }
 
 // A-45 (2026-12-03): the sentence for a match through a value THIS LEDGER PINNED earlier, which the
-// table sentence above cannot give (that value is often no longer in the mirrored file at all: 81a's
-// 2.288513 is not). Same discipline: it says only what a committed pin backs, that this ledger once
-// pinned a cell holding the typed text as the last-listed row of this constant's table. It never says
-// improved, superseded, older or the record. The table sentence wins when both could fire, because a
-// value still in the file is the stronger, checkable statement.
+// table sentence above cannot give, because that sentence reads only the first cells of the mirrored
+// tables (81a's 2.288513 is in no first cell; it survives only in a comment cell). It claims only that
+// the typed text appears in an earlier pin this ledger kept for the constant: Codex r1 and r2 each
+// refuted a provenance claim ("pinned as the last-listed row of this constant's table") that the pin
+// history alone cannot back, so the sentence claims less rather than growing a filter (portable rule
+// 2). It never says improved, superseded, older or the record. The table sentence wins when both could
+// fire, because a value still in a first cell of the mirrored tables is the stronger, checkable statement.
 function pinnedLine(r) {
   if (!(r.pinnedValues || []).length) return "";
-  return `<p class="older" data-pinned-line hidden>“<span data-pinned-q></span>” is in a bound this ledger once pinned as the last-listed row of this constant's table, but not in the last-listed rows shown here now. <a href="${esc(REPO)}/blob/main/ledger/teorth-optimizationproblems/constants/${esc(r.id)}.md">Read the file</a> before citing it.</p>`;
+  return `<p class="older" data-pinned-line hidden>“<span data-pinned-q></span>” appears in an earlier pin this ledger kept for this constant, but not in the last-listed rows shown here now. <a href="${esc(REPO)}/blob/main/ledger/teorth-optimizationproblems/constants/${esc(r.id)}.md">Read the file</a> before citing it.</p>`;
 }
 
 // Round 0 (2026-11-08) narrowed the wording to what tableValuesFor reads: the first cell of EVERY
@@ -3041,7 +3044,7 @@ async function selftest() {
   assert.ok(pv81.includes("2.288513"), "a value pinned TWO changes back must be kept for the search");
   assert.ok(!pv81.includes("2.28105*"), "the cell shown now must not be listed as a past one");
   assert.ok(![...past81.keys()].includes("C-1"), "a hand claim's history is not read here");
-  assert.ok(!pv81.some((v) => v.includes("9.87654")), "a pin expect that is not a table row must not be offered as a pinned last-listed row (Codex r1)");
+  assert.ok(!pv81.some((v) => v.includes("9.87654")), "a pin expect that does not begin with a pipe must not enter the search whole (Codex r1)");
   // The REAL row-building path carries it (Codex r1: a test that sets pinnedValues by hand cannot see
   // buildRows drop the history).
   const built81 = buildRows([{ id: "pin:81a:U", statement: "Last-listed upper-bound table row for Brun's constant (81a.md)",
@@ -3066,6 +3069,9 @@ async function selftest() {
   for (const s of ["'[data-pinned-line]'", "'[data-pinned-q]'", "lines('data-pinned')"]) assert.ok(script.includes(s), `the shipped script must read ${s}`);
   const PINNED_TAIL = ((tr81.match(/<span data-pinned-q><\/span>([\s\S]*?)<\/p>/) || [, ""])[1]).replace(/<[^>]+>/g, "");
   assert.ok(PINNED_TAIL.length > 0, "positive control: the rendered sentence's text after the quote must be readable");
+  const pinnedPara = ((tr81.match(/<p class="older" data-pinned-line hidden>[\s\S]*?<\/p>/) || [""])[0]).replace(/<[^>]+>/g, "");
+  assert.ok(pinnedPara.length > 0, "positive control: the whole rendered paragraph must be readable");
+  assert.doesNotMatch(pinnedPara, /\b(improved|superseded|older|newer|record)\b/i, "the pinned sentence says listing position only, anywhere in its paragraph (Codex r2)");
   // Executed against the page's own script.
   const pinRow = (id, find, texts, pinnedVals, shown, table = null) => {
     const q2 = fakeEl("span");
@@ -3117,8 +3123,10 @@ async function selftest() {
   // Exact values and wording, last.
   assert.deepEqual(pv81, ["2.288513", "2.288490"], "the past cells, oldest first, without duplicates");
   assert.ok(tr81.includes(" data-pinned=\"2.288513&#10;2.288490\""), "the row's pinned attribute, &#10;-separated");
-  assert.ok(tr81.includes("” is in a bound this ledger once pinned as the last-listed row of this constant's table, but not in the last-listed rows shown here now. <a href=\"https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/81a.md\">Read the file</a> before citing it."),
-    "the pinned sentence's wording, and its link to our mirrored copy");
+  // The WHOLE paragraph, from its opening tag: a span moved out of it, or words added before the quote,
+  // both change this string (Codex r2).
+  assert.ok(tr81.includes("<p class=\"older\" data-pinned-line hidden>“<span data-pinned-q></span>” appears in an earlier pin this ledger kept for this constant, but not in the last-listed rows shown here now. <a href=\"https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/81a.md\">Read the file</a> before citing it.</p>"),
+    "the pinned sentence's whole paragraph, its wording, and its link to our mirrored copy");
 
   // --- A-104 (2026-11-14): the answer line under the search box. Executed against the page's own
   // script. Meaning guards first (what the line may and may not say, when it shows), exact text last.
