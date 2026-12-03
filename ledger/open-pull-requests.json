@@ -1,9 +1,225 @@
 {
   "purpose": "Open pull requests on teorth/optimizationproblems and the constant files each changes (A-83), read by scripts/open-pulls.mjs --fetch and shown on each constant's c/ page. Numbers, dates and file names only: no titles and no author names.",
   "repository": "teorth/optimizationproblems",
-  "readAt": "2026-12-01T15:57:14Z",
-  "count": 13,
+  "readAt": "2026-12-03T17:25:36Z",
+  "count": 40,
   "pulls": [
+    {
+      "number": 532,
+      "createdOn": "2026-12-03",
+      "constants": [
+        "4c"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 531,
+      "createdOn": "2026-12-03",
+      "constants": [
+        "71a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 530,
+      "createdOn": "2026-12-03",
+      "constants": [
+        "3b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 529,
+      "createdOn": "2026-12-03",
+      "constants": [
+        "22a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 528,
+      "createdOn": "2026-12-03",
+      "constants": [
+        "59a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 527,
+      "createdOn": "2026-12-03",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 526,
+      "createdOn": "2026-12-03",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 525,
+      "createdOn": "2026-12-03",
+      "constants": [
+        "4a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 524,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "3e"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 523,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "21a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 522,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "22a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 521,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "97a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 520,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 519,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "89d"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 518,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "10c"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 517,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "41b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 516,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "87a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 515,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "31b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 514,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "86a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 513,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 512,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "9a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 510,
+      "createdOn": "2026-12-02",
+      "constants": [
+        "47a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 509,
+      "createdOn": "2026-12-01",
+      "constants": [
+        "1c"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 508,
+      "createdOn": "2026-12-01",
+      "constants": [
+        "96a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 507,
+      "createdOn": "2026-12-01",
+      "constants": [
+        "78a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 506,
+      "createdOn": "2026-12-01",
+      "constants": [
+        "22b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 505,
+      "createdOn": "2026-12-01",
+      "constants": [
+        "1a"
+      ],
+      "byThisLedger": false
+    },
     {
       "number": 504,
       "createdOn": "2026-12-01",
