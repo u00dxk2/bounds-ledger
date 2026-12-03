@@ -1,7 +1,20 @@
 # read-output sidecar for A-2 — written by check-due-gates-dispositioned --run
 # readCommand: node scripts/reverify.mjs --check
-# ran: 2026-11-26T16:27:09.612Z · exit: 0
-# lines: 1 · sha256: 944c72831c7818a4 (first 16 hex of the output below)
+# ran: 2026-12-03T16:06:31.007Z · exit: 1
+# lines: 14 · sha256: 8b68e2f534223e6d (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-No drift. 124 files match upstream 83e93c372e2e4889b12e5ada3a7c3422521e7baf.
+# Drift report — teorth/optimizationproblems (constants/ + README.md) — 2026-12-03T16:06:29.580Z
+Snapshot: 8a8e5dcb30960214023bb6597c82504662cbc988 · Live: 42eb84da5fe389cd8f5a5f2a7e5f797e2bd12f7d
+
+CHANGED README.md
+  - | [44](https://teorth.github.io/optimizationproblems/constants/44a.html) | Maximal number of relevant variables in Boolean functions of degree $d$ | 1.5 | 1.9916994577* |
+  + | [44](https://teorth.github.io/optimizationproblems/constants/44a.html) | Maximal number of relevant variables in Boolean functions of degree $d$ | 1.5 | 1.5 |
+  + - [44](https://teorth.github.io/optimizationproblems/constants/44a.html) **solved:** $C\_{44} = 3/2$ (previously $C\_{44} \le 1.9916994577$*) by [F. Barthe, P. Ivanisvili, A. Malliaris and X. Xie](https://paatai.github.io/papers/maximal-relevant-variables.pdf), 3 Dec 2026 (unrefereed preprint, shared in its current form; a fuller, polished, human-readable version is planned for arXiv): $R\_d = 2R\_{d-1}+2$ for $d \ge 2$, so the maximal number of relevant variables of a Boolean function of degree $d$ is exactly $R\_d = 3 \cdot 2^{d-1} - 2$, matching the [CHS2020] lower bound. The proof is formalized in Lean 4 (standard axioms only, `lake comparator` passes; [Lean 4 formalization](https://github.com/paatai/MaximalRelevantVariables/tree/41ce784520960cafa1d8132f8fa00d0c483cbc34)). Prepared with AI assistance.
+CHANGED constants/44a.md
+  - * Best currently-known interval: $\frac{3}{2}\le C\_{44}\le 1.9916994577$ (upper bound candidate, unrefereed; marked *).
+  + | $3/2$ | [BIMX2026] | Solves the problem: $C\_{44} = 3/2$. Theorem 1 of [BIMX2026] proves $R\_d = 2R\_{d-1}+2$ for every $d\ge 2$, hence $R\_d = 3\cdot 2^{d-1}-2$ for every $d\ge 1$, matching the [CHS2020] construction. So $R\_d/2^d = 3/2 - 2^{1-d}$ increases strictly to $3/2$, and the supremum is not attained. Values: $R\_1=1$, $R\_2=4$, $R\_3=10$, $R\_4=22$, $R\_5=46$. The paper works with $f:\\{-1,1\\}^n\to\\{-1,1\\}$, which is equivalent to the $\\{0,1\\}$ setting above by an affine change of variables that preserves degree and relevance. The proof is formalized in Lean 4: `theorem_1` in `Challenge.lean` states both parts of Theorem 1, and `lake comparator` accepts the solution with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Unrefereed preprint, shared in its current form; a fuller, polished version is planned for arXiv. |
+  + * $C\_{44} = 3/2$ exactly, and $R\_d = 3\cdot 2^{d-1}-2$ for every $d\ge 1$ [[BIMX2026](#BIMX2026)], with a Lean 4 formalization of the proof. Before this, the best interval was $\frac{3}{2}\le C\_{44}\le 1.9916994577$ (upper bound candidate, unrefereed; marked *).
+  + - **[BIMX2026]** Barthe, F.; Ivanisvili, P.; Malliaris, A.; Xie, X. *The maximal number of relevant variables of a Boolean function.* Unrefereed preprint, 3 December 2026. The authors share the proof in its current form and plan to prepare a fuller, polished, human-readable version for arXiv; the Lean formalization verifies Theorem 1. [PDF](https://paatai.github.io/papers/maximal-relevant-variables.pdf); [Lean 4 formalization](https://github.com/paatai/MaximalRelevantVariables/tree/41ce784520960cafa1d8132f8fa00d0c483cbc34) (commit `41ce784`; the same PDF is in `paper/`). Prepared with AI assistance, as the paper's remark describes; the Lean formalization was also produced with AI assistance.
+
+2 file(s) drifted. Re-verify against primary sources, then run --snapshot and commit.

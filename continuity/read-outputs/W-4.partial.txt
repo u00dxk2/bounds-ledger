@@ -1,0 +1,73 @@
+# PARTIAL read-output capture for W-4 — written by check-due-gates-dispositioned --run
+# ⚠ PARTIAL: the child was KILLED at its timeout cap. These bytes are NOT a reading and NOT an answer.
+#   The row was deliberately NOT stamped (no readCommandLastRun, no readCommandLastExit, no ref).
+#   This file exists so a human can see how far the command got; nothing resolves it.
+# readCommand: node scripts/reverify.test.mjs
+# attempted: 2026-12-03T16:12:31.618Z · killed at cap: 300000ms · elapsed: 300306ms
+# bytesBeforeKill: 6229
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+Retrying https://example.invalid/a20-transient: attempt 2/3 after HTTP 502
+A-20 transient recovery assertion: PASS (injected HTTP 502, read completed on attempt 2, retry logged)
+Retrying https://example.invalid/a20-persistent: attempt 2/3 after HTTP 503
+Retrying https://example.invalid/a20-persistent: attempt 3/3 after HTTP 503
+# Claim check — 2026-12-03T16:07:33.383Z
+UNREACHABLE A-20-test  persistent transport failure
+            https://example.invalid/a20-persistent — HTTP 503
+
+1 claim(s): 0 hold, 1 broken/unreachable, 0 unverified (manual).
+
+A broken claim means a cited surface moved. Re-verify against primary sources, update the claim (and the note that asserts it), then commit.
+A-20 persistent failure assertion: PASS (injected HTTP 503 three times, UNREACHABLE, exit 1)
+A-20 non-retryable assertion: PASS (403 and 404 each returned on attempt 1, no sleep, no retry line)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2000ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 5000ms, Retry-After: 5)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8000ms, Retry-After: 5)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 30000ms, Retry-After: 600)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 30000ms, Retry-After: 600)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2000ms, Retry-After: not-a-date)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8000ms, Retry-After: not-a-date)
+Retrying https://example.invalid/a39-exhausted: attempt 2/3 after HTTP 429 (rate limited; waiting 2000ms)
+Retrying https://example.invalid/a39-exhausted: attempt 3/3 after HTTP 429 (rate limited; waiting 8000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2154ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8053ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2117ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9880ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2116ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9117ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2124ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9111ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2379ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8153ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2206ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9483ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2428ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8675ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2252ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9372ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2143ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8953ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2372ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9264ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
+A-39 rate-limit assertion: PASS (429 on its own ladder; Retry-After honoured at 5s and capped at 30s; unparseable header falls back; exhausted 429 still returned RED; ten jittered delays spread, and the constant-rng control lands on one value)
+A-20 F1 junction assertion: PASS (through a junction reverify reaches main and exits 2 with usage; check-claims --selftest runs and prints its PASS line)

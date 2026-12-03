@@ -1,6 +1,6 @@
 # read-output sidecar for A-47 — written by check-due-gates-dispositioned --run
 # readCommand: node scripts/depth-audit.mjs
-# ran: 2026-11-26T16:28:07.650Z · exit: 0
+# ran: 2026-12-03T16:04:24.933Z · exit: 0
 # lines: 267 · sha256: 8f835ff6463d80e1 (first 16 hex of the output below)
 # truncated: true (cut at the 65536-byte sidecar cap)
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
