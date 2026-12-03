@@ -25,7 +25,7 @@ import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, rmSync
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { pinsFor, lastChanged, changeFor, changeKind, boundCell } from "./lookup.mjs";
+import { pinsFor, lastChanged, changeFor, changeKind, boundCell, claimsVersions } from "./lookup.mjs";
 import { loadAudits, badgeFor, settledIds, attemptDate, refuseDroppedAudits, DEFAULT_AUDIT_STORE, ALL_FEED } from "./render-constant-pages.mjs";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -262,7 +262,49 @@ export function loadReports(root = ROOT) {
   return Array.isArray(parsed.reports) ? parsed.reports : [];
 }
 
-export function buildRows(claims, { withDates = true, root = ROOT, reports = null, audits = null, oaiMap = undefined } = {}) {
+// A-45 (2026-12-03): THE READER HOLDING A NUMBER WE PINNED TWO OR MORE CHANGES AGO.
+//
+// findKey() carried a row's current cells and ONE previous value per side (changeFor's prevExpect), so
+// a value this ledger pinned and then saw change twice was in nothing the search reads. Measured the
+// day this was written: check-resolvability.mjs read "384 of 387", and all three misses ($1.502862$ on
+// 1a, 2.288513 on 81a, $1.999281$ on 84b) were first pinned 2026-07-24 and had moved twice since.
+// A reader who cited one of them and pasted it got the empty state: the page's headline move, failed.
+//
+// This returns, per generated pin id, the bound cell (boundCell: the first table cell) of every expect
+// that pin has carried in any version along the main line, oldest first, without duplicates. It reads
+// only GENERATED pins (pin:<id>:U|L): a hand claim's history is curated through aliasesFor instead.
+// It asserts nothing about which value is the record or whether one superseded another; it is what
+// this ledger pinned, which is the only thing the sentence it feeds may say.
+export function pastPinnedCells(versions) {
+  const out = new Map();
+  for (const v of versions || []) {
+    for (const c of Array.isArray(v.claims) ? v.claims : []) {
+      if (!c || typeof c.id !== "string" || !/^pin:[^:]+:[UL]$/.test(c.id) || typeof c.expect !== "string") continue;
+      const cellText = boundCell(c.expect).trim();
+      if (!cellText) continue;
+      if (!out.has(c.id)) out.set(c.id, []);
+      const seen = out.get(c.id);
+      if (!seen.includes(cellText)) seen.push(cellText);
+    }
+  }
+  return out;
+}
+
+// The past cells of ONE row, both sides, minus any cell the row shows now. Lowercased, because the
+// filter compares lowercased text and the attribute is read, never displayed.
+export function pinnedValuesFor(id, upper, lower, past) {
+  const now = [upper, lower].filter(Boolean).map((s) => boundCell(s).trim().toLowerCase());
+  const vals = [];
+  for (const pid of [`pin:${id}:U`, `pin:${id}:L`]) {
+    for (const cellText of past.get(pid) || []) {
+      const low = cellText.toLowerCase();
+      if (!now.includes(low) && !vals.includes(low)) vals.push(low);
+    }
+  }
+  return vals;
+}
+
+export function buildRows(claims, { withDates = true, root = ROOT, reports = null, audits = null, oaiMap = undefined, history = null } = {}) {
   const filed = reports ?? loadReports(root);
   const store = audits ?? loadAudits();
   // A-78: preprint claims from OpenAI's math release, statement-checked pairs only. Kept OUT of
@@ -271,6 +313,10 @@ export function buildRows(claims, { withDates = true, root = ROOT, reports = nul
   // A note renders only if its record passes the map's own validation against this tree (Codex r2,
   // 2026-10-30): the renderers never call validateMap, so the rule is applied per record here.
   const oaiCheck = recordCheck(root);
+  // A-45 (2026-12-03): every bound cell a row's own pins have EVER carried, read once from the main
+  // line of ledger/claims.json. Gated on withDates like every other git read here, and an explicit
+  // `history` (a Map from pastPinnedCells) is how the selftest supplies one without git.
+  const past = history ?? (withDates ? pastPinnedCells(claimsVersions(root)) : new Map());
   return constantIds(claims).map((id) => {
     const pins = pinsFor(id, claims);
     const upper = pins.find((p) => p.id.endsWith(":U"));
@@ -295,6 +341,7 @@ export function buildRows(claims, { withDates = true, root = ROOT, reports = nul
       audit: badgeFor(id, store, [upper && upper.expect, lower && lower.expect]),
       tableValues: tableValuesFor(id, root),
       aliases: aliasesFor(id, claims),
+      pinnedValues: pinnedValuesFor(id, upper && upper.expect, lower && lower.expect, past),
       oai: notesFor(id, oai, oaiCheck),
     };
   }).map((r) => ({
@@ -644,7 +691,7 @@ export function findKey(r) {
   // The raw title AND, when it differs, the reviewed plain one (2026-11-05): a reader may paste
   // either upstream's LaTeX or the name as this page now prints it.
   const plain = plainTitle(r.title);
-  const base = [r.title, ...(plain !== r.title ? [plain] : []), r.id, ...cells, ...(r.tableValues || []), ...(r.aliases || [])]
+  const base = [r.title, ...(plain !== r.title ? [plain] : []), r.id, ...cells, ...(r.tableValues || []), ...(r.aliases || []), ...(r.pinnedValues || [])]
     .filter(Boolean).join(" ").toLowerCase();
   const typed = [...fractionAliases(base), ...radicalAliases(base), ...powerAliases(base)];
   const extra = [...new Set(typed)].filter((f) => !base.includes(f));
@@ -672,11 +719,23 @@ export function findKey(r) {
 // row also suppresses the sentence, which fails toward silence. A row with no table values carries neither attribute and no sentence.
 function olderAttrs(r) {
   const table = r.tableValues || [];
-  if (!table.length) return "";
+  const pinned = r.pinnedValues || [];
+  if (!table.length && !pinned.length) return "";
   const shown = [r.upper, r.lower].filter(Boolean).map((s) => String(s).toLowerCase());
   // The separator is written as &#10; so index.html stays one line per row; getAttribute decodes it.
   const attr = (a) => esc(a.join("\n")).replace(/\n/g, "&#10;");
-  return ` data-table="${attr(table)}" data-shown="${attr(shown)}"`;
+  return `${table.length ? ` data-table="${attr(table)}"` : ""}${pinned.length ? ` data-pinned="${attr(pinned)}"` : ""} data-shown="${attr(shown)}"`;
+}
+
+// A-45 (2026-12-03): the sentence for a match through a value THIS LEDGER PINNED earlier, which the
+// table sentence above cannot give (that value is often no longer in the mirrored file at all: 81a's
+// 2.288513 is not). Same discipline: it says only what a committed pin backs, that this ledger once
+// pinned a cell holding the typed text as the last-listed row of this constant's table. It never says
+// improved, superseded, older or the record. The table sentence wins when both could fire, because a
+// value still in the file is the stronger, checkable statement.
+function pinnedLine(r) {
+  if (!(r.pinnedValues || []).length) return "";
+  return `<p class="older" data-pinned-line hidden>“<span data-pinned-q></span>” is in a bound this ledger once pinned as the last-listed row of this constant's table, but not in the last-listed rows shown here now. <a href="${esc(REPO)}/blob/main/ledger/teorth-optimizationproblems/constants/${esc(r.id)}.md">Read the file</a> before citing it.</p>`;
 }
 
 // Round 0 (2026-11-08) narrowed the wording to what tableValuesFor reads: the first cell of EVERY
@@ -937,7 +996,7 @@ export function renderHtml(rows, manifest, generatedOn, manualCount = null, quie
 <th scope="row"><a href="${esc(REPO)}/blob/main/ledger/teorth-optimizationproblems/constants/${esc(r.id)}.md" data-mark>${esc(name)}</a><a class="id" href="#c-${esc(r.id)}" aria-label="Permalink to ${esc(name)}" data-mark>${esc(r.id)}</a>${badges}</th>
 ${cell(r.upper, r.upperChanged, r.upperKind, UPPER_LABEL, historyUrl(r.url, sha))}
 ${cell(r.lower, r.lowerChanged, r.lowerKind, LOWER_LABEL, historyUrl(r.url, sha))}
-<td class="src">${badges ? `<div class="later">${badges}</div>` : ""}${olderLine(r)}<a href="${esc(readable(r.url))}">source</a> · <a href="c/${esc(r.id)}.html" aria-label="The page for ${esc(name)}">page</a> · <a href="${esc(flagUrl(r, sha))}" aria-label="Report a problem with ${esc(name)}">looks wrong?</a> · <details class="cite"><summary aria-label="How to cite ${esc(name)}">cite</summary><code>${esc(citation(r, sha))}</code></details></td>
+<td class="src">${badges ? `<div class="later">${badges}</div>` : ""}${olderLine(r)}${pinnedLine(r)}<a href="${esc(readable(r.url))}">source</a> · <a href="c/${esc(r.id)}.html" aria-label="The page for ${esc(name)}">page</a> · <a href="${esc(flagUrl(r, sha))}" aria-label="Report a problem with ${esc(name)}">looks wrong?</a> · <details class="cite"><summary aria-label="How to cite ${esc(name)}">cite</summary><code>${esc(citation(r, sha))}</code></details></td>
 </tr>`;
   }).join("\n");
 
@@ -1188,12 +1247,23 @@ ${body}
   var ol=null;
   function olders(){
     if(!ol)ol=trs.map(function(t){
-      var p=t.querySelectorAll('[data-older]')[0];
-      if(!p)return null;
+      // A-45: a row may carry the table sentence, the pinned sentence (data-pinned-line), both or neither.
+      var p=t.querySelectorAll('[data-older]')[0],p2=t.querySelectorAll('[data-pinned-line]')[0];
+      if(!p&&!p2)return null;
       var lines=function(a){return (t.getAttribute(a)||'').split('\\n').filter(function(x){return x;});};
-      return {e:p,q:p.querySelectorAll('[data-older-q]')[0],tv:lines('data-table'),sh:lines('data-shown')};
+      return {e:p||null,q:p?p.querySelectorAll('[data-older-q]')[0]:null,tv:lines('data-table'),sh:lines('data-shown'),
+        e2:p2||null,q2:p2?p2.querySelectorAll('[data-pinned-q]')[0]:null,pv:lines('data-pinned')};
     });
     return ol;
+  }
+  // A-45: true only when v is inside a value this ledger pinned for the row earlier, inside neither
+  // shown row, and inside none of the row's table values (the table sentence answers those).
+  function pinned(x,v){
+    if(!x||!x.q2)return false;
+    for(var j=0;j<x.sh.length;j++)if(x.sh[j].indexOf(v)>-1)return false;
+    for(j=0;j<x.tv.length;j++)if(x.tv[j].indexOf(v)>-1)return false;
+    for(j=0;j<x.pv.length;j++)if(x.pv[j].indexOf(v)>-1)return true;
+    return false;
   }
   // True only when v is inside one of the row's table values and inside neither shown row.
   function older(x,v){
@@ -1219,6 +1289,11 @@ ${body}
         var say=!!(raw&&hit&&v&&!k&&older(O[i],v));
         O[i].e.hidden=!say;
         O[i].q.textContent=say?raw:'';
+      }
+      if(O[i]&&O[i].q2){
+        var say2=!!(raw&&hit&&v&&!k&&pinned(O[i],v));
+        O[i].e2.hidden=!say2;
+        O[i].q2.textContent=say2?raw:'';
       }
     }
     return [n,u];
@@ -1284,13 +1359,13 @@ ${body}
     answer.textContent='';
     var show=!!v&&w===v&&n>0&&n<=3,T=targets(),O=olders(),k=0,word=/\\p{L}/u.test(v)&&!/\\p{N}/u.test(v);
     for(var i=0;show&&i<trs.length;i++){
-      var o=O[i],ol=!!(o&&o.e&&!o.e.hidden);
+      var o=O[i],oe=o&&o.e&&!o.e.hidden?o.e:o&&o.e2&&!o.e2.hidden?o.e2:null,ol=!!oe;
       if(trs[i].hidden||!((word&&marked[i])||ol))continue;
       var p=document.createElement('p'),a=document.createElement('a');
       a.href='#'+trs[i].id;
       a.textContent=T[i][0].t+' ('+T[i][1].t+')';
       p.appendChild(a);
-      p.appendChild(document.createTextNode((ol?'':', matched in its name')+' — '+(trs[i].getAttribute('data-when')||'')+(ol?' '+o.e.textContent:'')));
+      p.appendChild(document.createTextNode((ol?'':', matched in its name')+' — '+(trs[i].getAttribute('data-when')||'')+(ol?' '+oe.textContent:'')));
       answer.appendChild(p);k++;
     }
     answer.hidden=!k;
@@ -2944,6 +3019,83 @@ async function selftest() {
   // Wording, last: listing position only.
   assert.ok(olderTr.includes("” appears in a table row of this constant's mirrored file, but not in the last-listed rows shown here. <a href=\"https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/1b.md\">Read the file</a> before citing it."),
     "the sentence's wording, and its link to our mirrored copy");
+
+  // --- A-45 (2026-12-03): a value this ledger pinned two or more changes ago must still find its row,
+  // and the card must say why it matched. The measured case: 81a's 2.288513, pinned 2026-07-24, then
+  // 2.288490, then 2.28105*. Meaning guards first (it is searchable, the sentence fires, it stays
+  // silent where another answer exists), wording and exact values last.
+  const v81 = [
+    { sha: "a", date: "2026-07-24", claims: [{ id: "pin:81a:U", expect: "| 2.288513 | [old] |" }, { id: "C-1", expect: "| 9.87654 | [hand] |" }] },
+    { sha: "b", date: "2026-08-23", claims: [{ id: "pin:81a:U", expect: "| 2.288490 | [mid] |" }] },
+    { sha: "c", date: "2026-08-23", claims: [{ id: "pin:81a:U", expect: "| 2.288490 | [mid, text edit] |" }] },
+    { sha: "d", date: "2026-12-01", claims: [{ id: "pin:81a:U", expect: "| 2.28105* | [new] |" }] },
+  ];
+  const past81 = pastPinnedCells(v81);
+  const pv81 = pinnedValuesFor("81a", "| 2.28105* | [new] |", null, past81);
+  assert.ok(pv81.includes("2.288513"), "a value pinned TWO changes back must be kept for the search");
+  assert.ok(!pv81.includes("2.28105*"), "the cell shown now must not be listed as a past one");
+  assert.ok(![...past81.keys()].includes("C-1"), "a hand claim's history is not read here");
+  const row81 = { id: "81a", title: "Brun's constant", url: "https://example.invalid/81a.md",
+    upper: "| 2.28105* | [new] |", lower: null, upperPrev: "| 2.288490 | [mid] |", lowerPrev: null,
+    upperChanged: "2026-12-01", lowerChanged: null, upperKind: "value", lowerKind: null, changed: "2026-12-01",
+    tableValues: [], pinnedValues: pv81 };
+  assert.ok(findKey(row81).includes("2.288513"), "the row's search text must carry the value two changes back");
+  assert.ok(!findKey({ ...row81, pinnedValues: [] }).includes("2.288513"), "positive control: without the past values it is absent, as measured on 2026-12-03");
+  const page81 = renderHtml([row81], manifest, "2026-12-03");
+  const tr81 = (page81.match(/<tr id="c-81a"[\s\S]*?<\/tr>/) || [""])[0];
+  assert.ok(tr81.length > 0, "positive control: the 81a row must render");
+  assert.match((tr81.match(/data-find="([^"]*)"/) || [, ""])[1], /2\.288513/, "the BUILT row's data-find must carry it");
+  assert.match(tr81, /<p class="older" data-pinned-line hidden>/, "and a pinned-value sentence hidden until a search fires it");
+  assert.doesNotMatch(tr81, /data-older |data-table=/, "a row with no table values carries no table sentence");
+  assert.ok(!/\n/.test(tr81.match(/<tr [^>]*>/)[0]), "the row's opening tag must stay on one line");
+  // Executed against the page's own script.
+  const pinRow = (id, find, texts, pinnedVals, shown, table = null) => {
+    const q2 = fakeEl("span");
+    const p2 = { hidden: true, q: q2, querySelectorAll: (sel) => (sel === "[data-pinned-q]" ? [q2] : []) };
+    let p = null;
+    if (table) { const q = fakeEl("span"); p = { hidden: true, q, querySelectorAll: (sel) => (sel === "[data-older-q]" ? [q] : []) }; }
+    const targets = texts.map((t) => fakeEl("code", t));
+    const attrs = { "data-find": find, "data-pinned": pinnedVals.join("\n"), "data-shown": shown.join("\n"), ...(table ? { "data-table": table.join("\n") } : {}) };
+    return { id, hidden: false, targets, p, p2, getAttribute: (k) => attrs[k] || "",
+      querySelectorAll: (sel) => (sel === "[data-mark]" ? targets : sel === "[data-pinned-line]" ? [p2] : sel === "[data-older]" && p ? [p] : []) };
+  };
+  const pr81 = pinRow("c-81a", "brun's constant 81a | 2.28105* | [new] | 2.288490 2.288513 2.288490",
+    ["Brun's constant", "81a", "| 2.28105* | [new] |"], ["2.288513", "2.288490"], ["| 2.28105* | [new] |"]);
+  const pr1b = pinRow("c-1b", "erdos 1b | $0.3808585504$ | [x] | $0.380868$ $0.380868$",
+    ["Erdos", "1b", "| $0.3808585504$ | [x] |"], ["$0.380868$"], ["| $0.3808585504$ | [x] |"], ["$0.380868$", "$0.3808585504$"]);
+  const pq = el({ value: "" });
+  const pnodes = { q: pq, sort: el({ value: "id" }), rows: el({ getElementsByTagName: () => [pr81, pr1b], appendChild() {} }),
+    count: el({ textContent: "" }), empty: el({ hidden: true }), emptyq: el({ textContent: "" }), emptyask: el({ href: "" }), ...nearStub() };
+  new Function("document", script)({ getElementById: (i) => pnodes[i], createElement: (t) => fakeEl(t), createTextNode: fakeText });
+  const psearch = (s) => { pq.value = s; pq.oninput(); };
+  // (1) FIRES: the value two changes back finds its row and the card says why.
+  psearch("2.288513");
+  assert.equal(pr81.hidden, false, "positive control: the value two changes back must find 81a");
+  assert.equal(pr81.p2.hidden, false, "a match through a value this ledger pinned earlier must say so on its card");
+  assert.equal(pr81.p2.q.textContent, "2.288513", "the sentence must quote the reader's own text");
+  assert.equal(pr1b.hidden, true, "and another row must not match it");
+  // (2) SILENT on the value shown now: it is highlighted instead.
+  psearch("2.28105");
+  assert.equal(pr81.hidden, false, "positive control: the shown value finds 81a");
+  assert.equal(pr81.p2.hidden, true, "a value in the shown row must not get the pinned sentence");
+  // (3) The table sentence wins when the value is still in the mirrored file.
+  psearch("0.380868");
+  assert.equal(pr1b.p.hidden, false, "positive control: the table sentence fires for a value still in the file");
+  assert.equal(pr1b.p2.hidden, true, "and the pinned sentence stays silent beside it");
+  // (4) SILENT on a shortened (A-80) match: the matched term is not the reader's number.
+  psearch("2.2885139");
+  assert.equal(pnodes.near.hidden, false, "positive control: this search took the shortened path");
+  assert.equal(pr81.p2.hidden, true, "a shortened match must not quote the reader's number as pinned");
+  // (5) Clearing resets.
+  psearch("2.288513");
+  psearch("");
+  assert.equal(pr81.p2.hidden, true, "clearing the box must hide the pinned sentence");
+  assert.equal(pr81.p2.q.textContent, "", "and empty its quote");
+  // Exact values and wording, last.
+  assert.deepEqual(pv81, ["2.288513", "2.288490"], "the past cells, oldest first, without duplicates");
+  assert.ok(tr81.includes(" data-pinned=\"2.288513&#10;2.288490\""), "the row's pinned attribute, &#10;-separated");
+  assert.ok(tr81.includes("” is in a bound this ledger once pinned as the last-listed row of this constant's table, but not in the last-listed rows shown here now. <a href=\"https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/81a.md\">Read the file</a> before citing it."),
+    "the pinned sentence's wording, and its link to our mirrored copy");
 
   // --- A-104 (2026-11-14): the answer line under the search box. Executed against the page's own
   // script. Meaning guards first (what the line may and may not say, when it shows), exact text last.
