@@ -280,6 +280,11 @@ export function pastPinnedCells(versions) {
   for (const v of versions || []) {
     for (const c of Array.isArray(v.claims) ? v.claims : []) {
       if (!c || typeof c.id !== "string" || !/^pin:[^:]+:[UL]$/.test(c.id) || typeof c.expect !== "string") continue;
+      // Codex r1 (2026-12-03): only a pipe-table row. boundCell() returns a non-table string whole, and
+      // the card sentence says the value was pinned "as the last-listed row of this constant's table",
+      // which only a table row can back. Every generated pin to date is one; a future one that is not
+      // stays out of the search rather than under a sentence it cannot support.
+      if (!c.expect.trimStart().startsWith("|")) continue;
       const cellText = boundCell(c.expect).trim();
       if (!cellText) continue;
       if (!out.has(c.id)) out.set(c.id, []);
@@ -3028,6 +3033,7 @@ async function selftest() {
     { sha: "a", date: "2026-07-24", claims: [{ id: "pin:81a:U", expect: "| 2.288513 | [old] |" }, { id: "C-1", expect: "| 9.87654 | [hand] |" }] },
     { sha: "b", date: "2026-08-23", claims: [{ id: "pin:81a:U", expect: "| 2.288490 | [mid] |" }] },
     { sha: "c", date: "2026-08-23", claims: [{ id: "pin:81a:U", expect: "| 2.288490 | [mid, text edit] |" }] },
+    { sha: "c2", date: "2026-09-01", claims: [{ id: "pin:81a:U", expect: "Status: pending 9.87654" }] },
     { sha: "d", date: "2026-12-01", claims: [{ id: "pin:81a:U", expect: "| 2.28105* | [new] |" }] },
   ];
   const past81 = pastPinnedCells(v81);
@@ -3035,6 +3041,12 @@ async function selftest() {
   assert.ok(pv81.includes("2.288513"), "a value pinned TWO changes back must be kept for the search");
   assert.ok(!pv81.includes("2.28105*"), "the cell shown now must not be listed as a past one");
   assert.ok(![...past81.keys()].includes("C-1"), "a hand claim's history is not read here");
+  assert.ok(!pv81.some((v) => v.includes("9.87654")), "a pin expect that is not a table row must not be offered as a pinned last-listed row (Codex r1)");
+  // The REAL row-building path carries it (Codex r1: a test that sets pinnedValues by hand cannot see
+  // buildRows drop the history).
+  const built81 = buildRows([{ id: "pin:81a:U", statement: "Last-listed upper-bound table row for Brun's constant (81a.md)",
+    url: "https://example.invalid/81a.md", expect: "| 2.28105* | [new] |" }], { withDates: false, history: past81, reports: [], audits: { audits: [] } });
+  assert.ok(built81.length === 1 && built81[0].pinnedValues.includes("2.288513"), "buildRows must hand the past pinned cells to the row");
   const row81 = { id: "81a", title: "Brun's constant", url: "https://example.invalid/81a.md",
     upper: "| 2.28105* | [new] |", lower: null, upperPrev: "| 2.288490 | [mid] |", lowerPrev: null,
     upperChanged: "2026-12-01", lowerChanged: null, upperKind: "value", lowerKind: null, changed: "2026-12-01",
@@ -3048,10 +3060,17 @@ async function selftest() {
   assert.match(tr81, /<p class="older" data-pinned-line hidden>/, "and a pinned-value sentence hidden until a search fires it");
   assert.doesNotMatch(tr81, /data-older |data-table=/, "a row with no table values carries no table sentence");
   assert.ok(!/\n/.test(tr81.match(/<tr [^>]*>/)[0]), "the row's opening tag must stay on one line");
+  // The fake DOM below uses these names, so prove the rendered card and the shipped script use them too
+  // (Codex r1: renaming the span in pinnedLine() alone left this block green while the real card went silent).
+  assert.ok(tr81.includes("<span data-pinned-q></span>"), "the rendered sentence must carry the quote span the script fills");
+  for (const s of ["'[data-pinned-line]'", "'[data-pinned-q]'", "lines('data-pinned')"]) assert.ok(script.includes(s), `the shipped script must read ${s}`);
+  const PINNED_TAIL = ((tr81.match(/<span data-pinned-q><\/span>([\s\S]*?)<\/p>/) || [, ""])[1]).replace(/<[^>]+>/g, "");
+  assert.ok(PINNED_TAIL.length > 0, "positive control: the rendered sentence's text after the quote must be readable");
   // Executed against the page's own script.
   const pinRow = (id, find, texts, pinnedVals, shown, table = null) => {
     const q2 = fakeEl("span");
     const p2 = { hidden: true, q: q2, querySelectorAll: (sel) => (sel === "[data-pinned-q]" ? [q2] : []) };
+    Object.defineProperty(p2, "textContent", { get() { return "“" + q2.textContent + PINNED_TAIL; } });
     let p = null;
     if (table) { const q = fakeEl("span"); p = { hidden: true, q, querySelectorAll: (sel) => (sel === "[data-older-q]" ? [q] : []) }; }
     const targets = texts.map((t) => fakeEl("code", t));
@@ -3064,8 +3083,9 @@ async function selftest() {
   const pr1b = pinRow("c-1b", "erdos 1b | $0.3808585504$ | [x] | $0.380868$ $0.380868$",
     ["Erdos", "1b", "| $0.3808585504$ | [x] |"], ["$0.380868$"], ["| $0.3808585504$ | [x] |"], ["$0.380868$", "$0.3808585504$"]);
   const pq = el({ value: "" });
+  const pans = fakeEl("div"); pans.hidden = true;
   const pnodes = { q: pq, sort: el({ value: "id" }), rows: el({ getElementsByTagName: () => [pr81, pr1b], appendChild() {} }),
-    count: el({ textContent: "" }), empty: el({ hidden: true }), emptyq: el({ textContent: "" }), emptyask: el({ href: "" }), ...nearStub() };
+    count: el({ textContent: "" }), empty: el({ hidden: true }), emptyq: el({ textContent: "" }), emptyask: el({ href: "" }), answer: pans, ...nearStub() };
   new Function("document", script)({ getElementById: (i) => pnodes[i], createElement: (t) => fakeEl(t), createTextNode: fakeText });
   const psearch = (s) => { pq.value = s; pq.oninput(); };
   // (1) FIRES: the value two changes back finds its row and the card says why.
@@ -3074,6 +3094,9 @@ async function selftest() {
   assert.equal(pr81.p2.hidden, false, "a match through a value this ledger pinned earlier must say so on its card");
   assert.equal(pr81.p2.q.textContent, "2.288513", "the sentence must quote the reader's own text");
   assert.equal(pr1b.hidden, true, "and another row must not match it");
+  // The phone answer line carries the showing sentence (Codex r1: the e2 branch had no test).
+  assert.equal(pans.hidden, false, "the answer line must show for a pinned-value match");
+  assert.ok(pans.kids.length === 1 && pans.kids[0].textContent.includes("“2.288513" + PINNED_TAIL), "and carry the pinned sentence with the reader's text");
   // (2) SILENT on the value shown now: it is highlighted instead.
   psearch("2.28105");
   assert.equal(pr81.hidden, false, "positive control: the shown value finds 81a");
