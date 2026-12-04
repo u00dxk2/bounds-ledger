@@ -99,3 +99,12 @@ HYPOTHESIS, not checked by a second reader: none of the three is a printed bound
 - **Due-gate verification:** `check-due-gates-dispositioned.mjs` "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT.
 - **Pending reads:** `A-81` (the Ramsey watcher run, owed since 12-01) and `W-17`'s weekly run on 2026-12-05; `A-89`, `A-93`, `A-98`, `A-102` and `G-4`'s reports read on 2026-12-11; `A-2`, `A-45`, `A-47` (including the local `check:lines` red), `A-77`, `A-118` and `W-4` (prove each new detector can fail) on 2026-12-10.
 - **Receipt:** the P3 line stands; no bracket changed.
+
+### Session close (11:55 MT)
+
+- **Shipped live:** `ef3a1c8` with fixes `b59311a`, `c4f0616`, `d03f1df`. A reader whose search finds nothing is offered a report titled "Searched for: <term>" (near matches: "... (near matches shown)"), no longer "Constant not tracked: <term>". Proved live by a fetch of the served index at 2026-12-04T18:28:34Z after the Pages build of `d03f1df`.
+- **Held:** nothing. **Unpushed:** nothing after the close commit.
+- **Codex runs** (read-only, `gpt-6.2-sol`, banner workdir this repo; prompts and verdicts in `tmp/codex-1204/`): round 1 on `ef3a1c8`, high, verdict "FIX FIRST", tokens used 81,171; round 2 on `b59311a`, high, "FIX FIRST", 43,300; round 3 on `c4f0616`, medium, "FIX FIRST" (wording only, no destination bypass), 39,812.
+- **Engineering zero:** `check-engineering-zero.mjs --project bounds-ledger` "RESULT: PASS — lane bounds-ledger: 0 findings, 0 unreadable"; `gh api .../dependabot/alerts?state=open --jq length` printed 0.
+- **Board:** no card of this lane open or answered today.
+- **Permission classifier refusal today:** the hygiene helper's `check-due-gates-dispositioned.mjs --run` for the five due rows ("Destructive or Unwanted Actions"); not retried by the helper; the close ran the same reads, as the P3 review asked ("Run the five due hygiene reads the classifier refused at P3").
