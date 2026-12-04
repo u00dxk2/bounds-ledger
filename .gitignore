@@ -8,3 +8,5 @@ continuity/health.json
 .playwright-cli/
 continuity/continuity-disposition-events.jsonl
 .claude/p7-*
+# A timed-out readCommand's partial capture (check-due-gates-dispositioned --run): diagnostic only, nothing resolves it
+continuity/read-outputs/*.partial.txt
