@@ -2756,8 +2756,10 @@ async function selftest() {
   // moving outside reports into "not an arrival" in npm run reports. The wording pin is last.
   const { arrivalKind } = await import("./report-rate.mjs");
   const filed = (href) => { const u = new URL(href); return { title: u.searchParams.get("title") ?? "", body: u.searchParams.get("body") ?? "" }; };
-  // The link must open a NEW issue draft, not the issues list (Codex r1: the query alone could pass).
-  const opensDraft = (href) => new URL(href).pathname === "/u00dxk2/bounds-ledger/issues/new";
+  // The link must open a NEW issue draft on THIS repository: the href must begin with exactly the
+  // draft address built from REPO (Codex r1: the query alone could pass; r2: a pathname check
+  // passed on another host). One stated rule, not a parser of URL parts.
+  const opensDraft = (href) => href.startsWith(`${REPO}/issues/new?`);
   assert.equal(opensDraft(askEl.href), true, "the empty state's link must open a new issue draft");
   assert.equal(arrivalKind(filed(askEl.href)), "empty-state",
     "the issue the empty state's link files must be counted by report-rate.mjs as an empty-state arrival");
