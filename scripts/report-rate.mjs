@@ -60,8 +60,10 @@ export function isOurs(issue) {
 // titles count: a draft opened from a cached page still carries the old one. The body's OPENING
 // ("I searched the ledger for: ", written by render-site.mjs askHref as its first line) catches a
 // retitled draft; it is anchored to the start of the body after any leading whitespace (blank
-// lines and indentation included), with no /m, so an outside issue that QUOTES the phrase after
-// other text is not counted, but one that opens with it after only whitespace is. This reads issue TEXT and
+// lines and indentation included), with no /m, so the BODY rule does not count an issue that
+// quotes the phrase after other text, but does count one that opens with it after only
+// whitespace. The title rules run first: an issue titled "Searched for: X" counts whatever its
+// body says. This reads issue TEXT and
 // author only: it cannot see which link a reader used, so an unrelated issue that happens to open
 // with one of these prefixes would be counted too (Codex r1, 2026-12-04; accepted as the cost of
 // counting retitled reports). render-site.mjs's selftest runs its own links through this
@@ -138,7 +140,7 @@ async function selftest() {
   // FIRES: each arrival shape is recognised, including the retitled one via its body marker.
   assert.equal(arrivalKind(rowReport), "row-link", "the prefilled row title must be recognised");
   assert.equal(arrivalKind(retitled), "row-link", "a RETITLED report must still be caught by its body marker");
-  assert.equal(arrivalKind(searchRetitled), "empty-state", "a RETITLED empty-state draft must still be caught by its body's first line");
+  assert.equal(arrivalKind(searchRetitled), "empty-state", "a RETITLED empty-state draft must still be caught by its body's opening");
   assert.equal(arrivalKind(searched), "empty-state", "the current empty-state prefill must be recognised");
   assert.equal(arrivalKind(nearSearched), "empty-state", "the near-match prefill must be recognised");
   assert.equal(arrivalKind(notTracked), "empty-state", "the OLD empty-state prefill must still be recognised (a draft opened from a cached page)");
@@ -146,7 +148,7 @@ async function selftest() {
   assert.equal(arrivalKind(oldTitleOnly), "empty-state", "the old title must count on its own, with the body rewritten");
   assert.equal(arrivalKind(indentedBody), "empty-state", "a body whose first line carries leading whitespace must still count");
   assert.equal(arrivalKind({ ...indentedBody, body: "   I searched the ledger for: Freiman" }), "empty-state", "indentation on the body's very first line must still count");
-  assert.equal(arrivalKind(quotesPhrase), null, "an issue that quotes the body phrase after other text is not an arrival");
+  assert.equal(arrivalKind(quotesPhrase), null, "an issue with an unrelated title that quotes the body phrase after other text is not an arrival");
   assert.equal(arrivalKind(ramsey), "row-link", "a report from the Small Ramsey Numbers page must be recognised");
   assert.equal(arrivalKind(ramseyRetitled), "row-link", "a RETITLED Small Ramsey Numbers report must still be caught by its body marker");
 
@@ -179,7 +181,7 @@ async function selftest() {
   assert.equal(daysSince("2026-08-08", "2026-08-25"), 17, "day arithmetic");
 
   console.log("report-rate selftest: PASS (recognises the prefilled row title, a RETITLED report via its body marker, the empty-state prefill under its current and its old title, " +
-    "and a retitled empty-state draft by its body's opening (after any leading whitespace), never by a quote of it after other text; " +
+    "and a retitled empty-state draft by its body's opening (after any leading whitespace), and not by a quote of it after other text under an unrelated title; " +
     "silent on an unrelated outside issue; excludes the CI bot and the owner by author; parts sum to the raw count; " +
     "a measured zero still reports its denominator and reconciles; an empty fetch is distinguishable from a measured zero)");
 }
