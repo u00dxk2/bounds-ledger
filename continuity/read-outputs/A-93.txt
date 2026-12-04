@@ -1,8 +1,7 @@
 # read-output sidecar for A-93 — written by check-due-gates-dispositioned --run
-# readCommand: node scripts/anthropic-formal-math.mjs --upstream
-# ran: 2026-11-27T16:31:44.385Z · exit: 0
-# lines: 2 · sha256: 44d7ce8e3b896784 (first 16 hex of the output below)
+# readCommand: gh api repos/anthropics/formal-math/commits/HEAD --jq .sha
+# ran: 2026-12-04T18:40:00.276Z · exit: 0
+# lines: 1 · sha256: 137fcf2377761249 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-map holds at anthropics/formal-math@16a5ce41304fcdaea4e0be7c132e1c361dc26da5 (an upstream sha): 3 project(s), 30 comparator theorem(s), 7 pair(s): states 0, implies 0, bears-without-number 0, does-not-bear 7
-upstream at the pinned sha: the README's project folders equal the map's, every comparator configuration in the tree is mapped or excluded, and every mapped theorem list equals the map's
+6bb031d7ecd6f25331359cd20e5d4333f389da9b
