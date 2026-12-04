@@ -1651,7 +1651,7 @@ https://u00dxk2.github.io/bounds-ledger/c/95a.html</code></details></td>
       nearmsg.textContent='Nothing matches “'+raw+'” exactly, so '+(n===1?'this shows the constant':'these are the '+n+' constants')+
         ' matching its first digits, “'+w+'”. '+(n===1?'It is':'They are')+' not necessarily the one you meant. '+
         'A number you cite is often rounded, so its last digit can differ from the row: check the row before citing it.';
-      nearask.href=askHref(raw,'It matched nothing exactly. The page showed what matched its first digits, '+w+'.\n\n');
+      nearask.href=askHref(raw,'It matched nothing exactly. The page showed what matched its first digits, '+w+'.\n\n',' (near matches shown)');
     }
     // A row can match on text no single marked element contains (another row of its table, a typed
     // form such as 117/370 for a LaTeX fraction, or a name and id typed together), so the line says
@@ -1705,9 +1705,11 @@ https://u00dxk2.github.io/bounds-ledger/c/95a.html</code></details></td>
     }
     answer.hidden=!k;
   }
-  // Both ask links file the same title, so report-rate.mjs counts either as an empty-state arrival.
-  function askHref(raw,note){
-    return 'https://github.com/u00dxk2/bounds-ledger/issues/new?title='+encodeURIComponent('Constant not tracked: '+raw)+
+  // The title states the search and nothing about coverage: a search that found nothing cannot
+  // show the constant is untracked (A-109). report-rate.mjs counts both titles, and the body's
+  // first line, as an empty-state arrival; the selftest runs this link through its classifier.
+  function askHref(raw,note,tail){
+    return 'https://github.com/u00dxk2/bounds-ledger/issues/new?title='+encodeURIComponent('Searched for: '+raw+(tail||''))+
       '&body='+encodeURIComponent('I searched the ledger for: '+raw+'\n\n'+note+'What I was trying to check:\n\nWhere the record lives (link or citation):\n');
   }
   function order(){

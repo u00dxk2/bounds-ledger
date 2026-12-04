@@ -1324,7 +1324,7 @@ ${body}
       nearmsg.textContent='Nothing matches “'+raw+'” exactly, so '+(n===1?'this shows the constant':'these are the '+n+' constants')+
         ' matching its first digits, “'+w+'”. '+(n===1?'It is':'They are')+' not necessarily the one you meant. '+
         'A number you cite is often rounded, so its last digit can differ from the row: check the row before citing it.';
-      nearask.href=askHref(raw,'It matched nothing exactly. The page showed what matched its first digits, '+w+'.\\n\\n');
+      nearask.href=askHref(raw,'It matched nothing exactly. The page showed what matched its first digits, '+w+'.\\n\\n',' (near matches shown)');
     }
     // A row can match on text no single marked element contains (another row of its table, a typed
     // form such as 117/370 for a LaTeX fraction, or a name and id typed together), so the line says
@@ -1378,9 +1378,11 @@ ${body}
     }
     answer.hidden=!k;
   }
-  // Both ask links file the same title, so report-rate.mjs counts either as an empty-state arrival.
-  function askHref(raw,note){
-    return '${REPO}/issues/new?title='+encodeURIComponent('Constant not tracked: '+raw)+
+  // The title states the search and nothing about coverage: a search that found nothing cannot
+  // show the constant is untracked (A-109). report-rate.mjs counts both titles, and the body's
+  // first line, as an empty-state arrival; the selftest runs this link through its classifier.
+  function askHref(raw,note,tail){
+    return '${REPO}/issues/new?title='+encodeURIComponent('Searched for: '+raw+(tail||''))+
       '&body='+encodeURIComponent('I searched the ledger for: '+raw+'\\n\\n'+note+'What I was trying to check:\\n\\nWhere the record lives (link or citation):\\n');
   }
   function order(){
@@ -2748,7 +2750,19 @@ async function selftest() {
   // FIRES: a miss explains itself and offers a route that names what they searched for.
   assert.equal(emptyEl.hidden, false, "a search matching nothing must reveal the empty state");
   assert.equal(emptyqEl.textContent, "“not-a-constant”", "the empty state must quote the term back");
-  assert.match(askEl.href, /issues\/new\?title=Constant%20not%20tracked%3A%20not-a-constant/,
+  // A-109, 2026-12-04: the issue the link files must still be COUNTED, and its title must state the
+  // search and claim nothing about coverage. Meaning first, through report-rate.mjs's own
+  // classifier, so a retitle here that the counter cannot read fails HERE instead of silently
+  // moving outside reports into "not an arrival" in npm run reports. The wording pin is last.
+  const { arrivalKind } = await import("./report-rate.mjs");
+  const filed = (href) => { const u = new URL(href); return { title: u.searchParams.get("title") ?? "", body: u.searchParams.get("body") ?? "" }; };
+  assert.equal(arrivalKind(filed(askEl.href)), "empty-state",
+    "the issue the empty state's link files must be counted by report-rate.mjs as an empty-state arrival");
+  assert.equal(arrivalKind({ title: "retitled by the reader", body: filed(askEl.href).body }), "empty-state",
+    "a reader who retitles that issue must still be counted, by the body's first line");
+  assert.doesNotMatch(filed(askEl.href).title, /not tracked|untracked|not watch/i,
+    "a search that found nothing cannot show the constant is untracked, so the title must not say so");
+  assert.equal(filed(askEl.href).title, "Searched for: not-a-constant",
     "the ask link must prefill with the visitor's own search term");
 
   // A term carrying markup must reach the link percent-encoded and the page as text, never markup.
@@ -2914,14 +2928,18 @@ async function selftest() {
   assert.deepEqual(marksIn(rA.targets[2]), ["1.502"], "the shortened form must be marked where the row shows it");
   assert.equal(rnodes.near.hidden, false, "the reader must be told the match was on a shortened form");
   assert.match(rnodes.nearmsg.textContent, /not necessarily the one you meant/, "a shortened match must never read as 'this is yours'");
-  assert.match(rnodes.nearask.href, /title=Constant%20not%20tracked%3A%201\.5029/,
+  assert.equal(arrivalKind(filed(rnodes.nearask.href)), "empty-state",
     "the notice must keep a way to ask, titled so report-rate counts it as an empty-state arrival");
+  assert.doesNotMatch(filed(rnodes.nearask.href).title, /not tracked|untracked|not watch/i,
+    "a near match cannot show the constant is untracked either");
+  assert.equal(filed(rnodes.nearask.href).title, "Searched for: 1.5029 (near matches shown)",
+    "the near-match ask names the search and says near matches were shown, so a report can tell the two moments apart");
   // (2) Several constants share the shortened form: the line counts them and still disclaims.
   rsearch("0.38077");
   assert.equal(!rB.hidden && !rC.hidden, true, "both constants matching the shortened form must be shown");
   assert.match(rnodes.nearmsg.textContent, /these are the 2 constants/, "a multi-match must say how many it shows");
   assert.match(rnodes.nearmsg.textContent, /They are not necessarily/, "and disclaim all of them");
-  assert.match(rnodes.nearask.href, /title=Constant%20not%20tracked%3A%200\.38077/,
+  assert.match(rnodes.nearask.href, /title=Searched%20for%3A%200\.38077%20/,
     "a second shortened match must carry ITS term in the ask link, not the first search's (Codex r1)");
   // (2b) A shortened form landing only on an UNRELATED constant (1.50999 shortens to 1.50, which
   // 1a's 1.502862 contains) still disclaims the match and still offers the ask link (manager review).
@@ -2929,7 +2947,7 @@ async function selftest() {
   assert.equal(rA.hidden, false, "positive control: the shortened form 1.50 matches 1a");
   assert.equal(rnodes.near.hidden, false, "a match on an unrelated constant must still show the notice");
   assert.match(rnodes.nearmsg.textContent, /not necessarily the one you meant/, "and must not read as the reader's constant");
-  assert.match(rnodes.nearask.href, /title=Constant%20not%20tracked%3A%201\.50999/, "and must keep the way to ask");
+  assert.match(rnodes.nearask.href, /title=Searched%20for%3A%201\.50999%20/, "and must keep the way to ask");
   // (3) SILENT: an exact match never shows the notice.
   rsearch("1.50");
   assert.equal(rnodes.near.hidden, true, "an exact substring match must not show the shortened-match notice");
@@ -2941,7 +2959,7 @@ async function selftest() {
   // (5) A number no shortened form matches still gets the empty state and its ask link.
   rsearch("9.87612");
   assert.equal(rempty.hidden, false, "a number found at no length must reveal the empty state");
-  assert.match(rask.href, /title=Constant%20not%20tracked%3A%209\.87612/, "with the reader's own term in the ask");
+  assert.equal(filed(rask.href).title, "Searched for: 9.87612", "with the reader's own term in the ask, and no near-match suffix");
   // (6) Wording, last.
   rsearch("1.5029");
   assert.equal(rcount.textContent, "1 constant matching “1.502” — highlighted where it appears");

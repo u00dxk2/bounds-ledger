@@ -54,11 +54,21 @@ export function isOurs(issue) {
 // the arrival count while the sum-check still reconciled, so nothing would have shown the loss.
 // Found by adversarial review, which retitled a real report link from that page and watched the
 // arrival count fall from one to zero.
+//
+// The empty-state links were retitled on 2026-12-04 (A-109) from "Constant not tracked:" to
+// "Searched for:", because a search that found nothing cannot show a constant is untracked. Both
+// titles count: a draft opened from a cached page still carries the old one. The body's FIRST line
+// ("I searched the ledger for: ", written by render-site.mjs askHref) catches a retitled draft; it
+// is anchored to the start of the body, with no /m, so an outside issue that merely QUOTES that
+// phrase further down is not counted. render-site.mjs's selftest runs its own links through this
+// function, so a retitle there that this cannot read fails that selftest.
 export function arrivalKind(issue) {
   const title = String(issue?.title ?? "");
   const body = String(issue?.body ?? "");
   if (/^Row looks wrong:/.test(title)) return "row-link";
+  if (/^Searched for: /.test(title)) return "empty-state";
   if (/^Constant not tracked:/.test(title)) return "empty-state";
+  if (/^I searched the ledger for: /.test(body)) return "empty-state";
   if (/^Ledger mirror: upstream /m.test(body)) return "row-link";
   if (/^Survey: Small Ramsey Numbers \(EJC dynamic survey DS1\), revision /m.test(body)) return "row-link";
   return null;
@@ -108,6 +118,11 @@ async function selftest() {
   const retitled = { number: 4, title: "this bound moved in June", author: { login: "a-stranger" }, body: "Constant: X (12a)\nLedger mirror: upstream 5c4aeee\n" };
   const notTracked = { number: 5, title: "Constant not tracked: Freiman", author: { login: "a-stranger" }, body: "" };
   const unrelated = { number: 6, title: "typo in the readme", author: { login: "a-stranger" }, body: "" };
+  // A-109 (2026-12-04): the current empty-state titles, a retitled draft, and a quote that must NOT count.
+  const searched = { number: 9, title: "Searched for: Freiman", author: { login: "a-stranger" }, body: "I searched the ledger for: Freiman\n\nWhat I was trying to check:\n" };
+  const nearSearched = { number: 10, title: "Searched for: 1.5029 (near matches shown)", author: { login: "a-stranger" }, body: "I searched the ledger for: 1.5029\n\n" };
+  const searchRetitled = { number: 11, title: "is Freiman's constant here?", author: { login: "a-stranger" }, body: "I searched the ledger for: Freiman\n\nWhat I was trying to check:\n" };
+  const quotesPhrase = { number: 12, title: "suggestion for the search page", author: { login: "a-stranger" }, body: "The draft starts with\nI searched the ledger for: X\nwhich could be shorter." };
   // A-54's second watched area: the same two shapes, prefilled by render-ramsey.mjs.
   const ramsey = { number: 7, title: "Row looks wrong: Small Ramsey Numbers R(5, 5)", author: { login: "a-stranger" }, body: "Survey: Small Ramsey Numbers (EJC dynamic survey DS1), revision #18\nEntry: R(5, 5)\n" };
   const ramseyRetitled = { number: 8, title: "R(3,3) source disagreement", author: { login: "a-stranger" }, body: "Survey: Small Ramsey Numbers (EJC dynamic survey DS1), revision #18\nEntry: R(3, 3)\n" };
@@ -115,7 +130,11 @@ async function selftest() {
   // FIRES: each arrival shape is recognised, including the retitled one via its body marker.
   assert.equal(arrivalKind(rowReport), "row-link", "the prefilled row title must be recognised");
   assert.equal(arrivalKind(retitled), "row-link", "a RETITLED report must still be caught by its body marker");
-  assert.equal(arrivalKind(notTracked), "empty-state", "the empty-state prefill must be recognised");
+  assert.equal(arrivalKind(searchRetitled), "empty-state", "a RETITLED empty-state draft must still be caught by its body's first line");
+  assert.equal(arrivalKind(searched), "empty-state", "the current empty-state prefill must be recognised");
+  assert.equal(arrivalKind(nearSearched), "empty-state", "the near-match prefill must be recognised");
+  assert.equal(arrivalKind(notTracked), "empty-state", "the OLD empty-state prefill must still be recognised (a draft opened from a cached page)");
+  assert.equal(arrivalKind(quotesPhrase), null, "an issue that quotes the body phrase below its first line is not an arrival");
   assert.equal(arrivalKind(ramsey), "row-link", "a report from the Small Ramsey Numbers page must be recognised");
   assert.equal(arrivalKind(ramseyRetitled), "row-link", "a RETITLED Small Ramsey Numbers report must still be caught by its body marker");
 
@@ -126,11 +145,11 @@ async function selftest() {
   assert.equal(isOurs(rowReport), false, "a stranger is not ours");
 
   // The whole-corpus behaviour, including the sum-check.
-  const c = classify([bot, mine, rowReport, retitled, notTracked, unrelated, ramsey, ramseyRetitled]);
-  assert.equal(c.raw, 8);
+  const c = classify([bot, mine, rowReport, retitled, notTracked, unrelated, ramsey, ramseyRetitled, searched, nearSearched, searchRetitled, quotesPhrase]);
+  assert.equal(c.raw, 12);
   assert.equal(c.ours, 2, "both of ours must be excluded by author");
-  assert.equal(c.outsideArrivals.length, 5, "five outside arrivals");
-  assert.equal(c.outsideOther, 1, "one unrelated outside issue");
+  assert.equal(c.outsideArrivals.length, 8, "eight outside arrivals");
+  assert.equal(c.outsideOther, 2, "two outside issues that are not arrivals (one unrelated, one quoting the phrase)");
   assert.equal(c.reconciles, true, "parts must sum to the raw count");
 
   // THE MEASURED-ZERO CASE, which is the state this repo is actually in: issues exist, all ours,
@@ -147,7 +166,8 @@ async function selftest() {
 
   assert.equal(daysSince("2026-08-08", "2026-08-25"), 17, "day arithmetic");
 
-  console.log("report-rate selftest: PASS (recognises the prefilled row title, a RETITLED report via its body marker, and the empty-state prefill; " +
+  console.log("report-rate selftest: PASS (recognises the prefilled row title, a RETITLED report via its body marker, the empty-state prefill under its current and its old title, " +
+    "and a retitled empty-state draft by its body's first line, never by a quote of it further down; " +
     "silent on an unrelated outside issue; excludes the CI bot and the owner by author; parts sum to the raw count; " +
     "a measured zero still reports its denominator and reconciles; an empty fetch is distinguishable from a measured zero)");
 }

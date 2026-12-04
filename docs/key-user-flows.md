@@ -594,7 +594,7 @@ order, so the rotation critiques the shipped flow and not only the step it last 
 4. **Older-row match**: a pasted number found only in a value outside the two shown rows. Today this
    shows the `nothing highlighted` count line and no explanation at the card. **Weakest step of the
    walk** (`A-100`).
-5. **Empty state** with the "not tracked" issue link.
+5. **Empty state** with the issue link, titled "Searched for: <term>" (before 2026-12-04, "Constant not tracked: <term>", `A-109`).
 6. **Card**: two last-listed rows, change labels, audit line, `source · page · looks wrong? · cite`.
 7. **cite disclosure** with Copy citation.
 8. **"Also watched, on its own page"** link to the Ramsey page, then the notes section ("Read this
