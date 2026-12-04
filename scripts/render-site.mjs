@@ -2756,6 +2756,9 @@ async function selftest() {
   // moving outside reports into "not an arrival" in npm run reports. The wording pin is last.
   const { arrivalKind } = await import("./report-rate.mjs");
   const filed = (href) => { const u = new URL(href); return { title: u.searchParams.get("title") ?? "", body: u.searchParams.get("body") ?? "" }; };
+  // The link must open a NEW issue draft, not the issues list (Codex r1: the query alone could pass).
+  const opensDraft = (href) => new URL(href).pathname === "/u00dxk2/bounds-ledger/issues/new";
+  assert.equal(opensDraft(askEl.href), true, "the empty state's link must open a new issue draft");
   assert.equal(arrivalKind(filed(askEl.href)), "empty-state",
     "the issue the empty state's link files must be counted by report-rate.mjs as an empty-state arrival");
   assert.equal(arrivalKind({ title: "retitled by the reader", body: filed(askEl.href).body }), "empty-state",
@@ -2928,8 +2931,11 @@ async function selftest() {
   assert.deepEqual(marksIn(rA.targets[2]), ["1.502"], "the shortened form must be marked where the row shows it");
   assert.equal(rnodes.near.hidden, false, "the reader must be told the match was on a shortened form");
   assert.match(rnodes.nearmsg.textContent, /not necessarily the one you meant/, "a shortened match must never read as 'this is yours'");
+  assert.equal(opensDraft(rnodes.nearask.href), true, "the near-match link must open a new issue draft");
   assert.equal(arrivalKind(filed(rnodes.nearask.href)), "empty-state",
     "the notice must keep a way to ask, titled so report-rate counts it as an empty-state arrival");
+  assert.equal(arrivalKind({ title: "retitled by the reader", body: filed(rnodes.nearask.href).body }), "empty-state",
+    "a reader who retitles the near-match issue must still be counted, by the body's first line");
   assert.doesNotMatch(filed(rnodes.nearask.href).title, /not tracked|untracked|not watch/i,
     "a near match cannot show the constant is untracked either");
   assert.equal(filed(rnodes.nearask.href).title, "Searched for: 1.5029 (near matches shown)",

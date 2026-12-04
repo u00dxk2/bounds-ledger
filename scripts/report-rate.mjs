@@ -59,8 +59,11 @@ export function isOurs(issue) {
 // "Searched for:", because a search that found nothing cannot show a constant is untracked. Both
 // titles count: a draft opened from a cached page still carries the old one. The body's FIRST line
 // ("I searched the ledger for: ", written by render-site.mjs askHref) catches a retitled draft; it
-// is anchored to the start of the body, with no /m, so an outside issue that merely QUOTES that
-// phrase further down is not counted. render-site.mjs's selftest runs its own links through this
+// is anchored to the start of the body (leading whitespace allowed), with no /m, so an outside
+// issue that merely QUOTES that phrase further down is not counted. This reads issue TEXT and
+// author only: it cannot see which link a reader used, so an unrelated issue that happens to open
+// with one of these prefixes would be counted too (Codex r1, 2026-12-04; accepted as the cost of
+// counting retitled reports). render-site.mjs's selftest runs its own links through this
 // function, so a retitle there that this cannot read fails that selftest.
 export function arrivalKind(issue) {
   const title = String(issue?.title ?? "");
@@ -68,7 +71,7 @@ export function arrivalKind(issue) {
   if (/^Row looks wrong:/.test(title)) return "row-link";
   if (/^Searched for: /.test(title)) return "empty-state";
   if (/^Constant not tracked:/.test(title)) return "empty-state";
-  if (/^I searched the ledger for: /.test(body)) return "empty-state";
+  if (/^\s*I searched the ledger for: /.test(body)) return "empty-state";
   if (/^Ledger mirror: upstream /m.test(body)) return "row-link";
   if (/^Survey: Small Ramsey Numbers \(EJC dynamic survey DS1\), revision /m.test(body)) return "row-link";
   return null;
@@ -122,6 +125,10 @@ async function selftest() {
   const searched = { number: 9, title: "Searched for: Freiman", author: { login: "a-stranger" }, body: "I searched the ledger for: Freiman\n\nWhat I was trying to check:\n" };
   const nearSearched = { number: 10, title: "Searched for: 1.5029 (near matches shown)", author: { login: "a-stranger" }, body: "I searched the ledger for: 1.5029\n\n" };
   const searchRetitled = { number: 11, title: "is Freiman's constant here?", author: { login: "a-stranger" }, body: "I searched the ledger for: Freiman\n\nWhat I was trying to check:\n" };
+  // Each rule alone (Codex r1): a title with a rewritten body, and a body opening with whitespace.
+  const searchedTitleOnly = { number: 13, title: "Searched for: Freiman", author: { login: "a-stranger" }, body: "rewrote the whole body" };
+  const oldTitleOnly = { number: 14, title: "Constant not tracked: Freiman", author: { login: "a-stranger" }, body: "rewrote the whole body" };
+  const indentedBody = { number: 15, title: "retitled", author: { login: "a-stranger" }, body: "\r\n  I searched the ledger for: Freiman\r\n" };
   const quotesPhrase = { number: 12, title: "suggestion for the search page", author: { login: "a-stranger" }, body: "The draft starts with\nI searched the ledger for: X\nwhich could be shorter." };
   // A-54's second watched area: the same two shapes, prefilled by render-ramsey.mjs.
   const ramsey = { number: 7, title: "Row looks wrong: Small Ramsey Numbers R(5, 5)", author: { login: "a-stranger" }, body: "Survey: Small Ramsey Numbers (EJC dynamic survey DS1), revision #18\nEntry: R(5, 5)\n" };
@@ -134,6 +141,9 @@ async function selftest() {
   assert.equal(arrivalKind(searched), "empty-state", "the current empty-state prefill must be recognised");
   assert.equal(arrivalKind(nearSearched), "empty-state", "the near-match prefill must be recognised");
   assert.equal(arrivalKind(notTracked), "empty-state", "the OLD empty-state prefill must still be recognised (a draft opened from a cached page)");
+  assert.equal(arrivalKind(searchedTitleOnly), "empty-state", "the current title must count on its own, with the body rewritten");
+  assert.equal(arrivalKind(oldTitleOnly), "empty-state", "the old title must count on its own, with the body rewritten");
+  assert.equal(arrivalKind(indentedBody), "empty-state", "a body whose first line carries leading whitespace must still count");
   assert.equal(arrivalKind(quotesPhrase), null, "an issue that quotes the body phrase below its first line is not an arrival");
   assert.equal(arrivalKind(ramsey), "row-link", "a report from the Small Ramsey Numbers page must be recognised");
   assert.equal(arrivalKind(ramseyRetitled), "row-link", "a RETITLED Small Ramsey Numbers report must still be caught by its body marker");
