@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// catch-rate.mjs (`npm run catches`, `--selftest`): prints, per week, how many distinct generated
+// pins in ledger/claims.json had their `expect` change, derived from that file's git history.
+// Read-only. That count is a ceiling on catches, as the next paragraph says.
 // RULEBOOK DERIVATION (relocated from CLAUDE.md Layout): A catch is a GENERATED
 // pin whose `expect` changed. Count DISTINCT records per week, never movements;
 // 2026-08-12's three edits to pin:2a:U show why. Positive counts are an UPPER
