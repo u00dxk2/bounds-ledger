@@ -12,8 +12,8 @@
     "dependencies": "ZERO by design. package-lock.json is committed and CI installs with `npm ci`, so the empty dependency set is a ratchet rather than a coincidence: adding a package becomes a visible, reviewable diff."
   },
   "deploy": {
-    "target": "none",
-    "note": "Nothing deploys. There is no service, no runtime host and no build artifact — the repo IS the product, and the only automation is a scheduled GitHub Actions job that re-fetches the stewarded surfaces and fails when a cited record moves.",
+    "target": "GitHub Pages (legacy build from main at /), https://u00dxk2.github.io/bounds-ledger/",
+    "note": "Every push to main triggers a GitHub Pages build of the push's tip, and a successful build serves the committed pages (index.html, c/, ramsey.html and the rest) as they are. That build does not wait for CI. There is no service and no runtime host. The GitHub Actions workflows are reverify.yml (on a daily schedule, on push and pull request to main, and on dispatch: re-fetches the stewarded surfaces and fails when a cited record moves), page-check.yml (on push and pull request to main, and on dispatch: compares the committed index page with its generator, and on push and dispatch also the constant pages and their feeds) and history-sweep.yml (on a daily schedule and on dispatch).",
     "rollback": "git revert + push"
   },
   "datastores": [
