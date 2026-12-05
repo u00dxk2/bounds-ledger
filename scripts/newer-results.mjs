@@ -157,7 +157,13 @@ export function validateStore(store, { shown = constantsShown(), constantExists 
 // elsewhere is not outside the search). Its code review bound two fields to facts: `tools` must equal the
 // watcher's own query terms, in order, so a changed query refuses a stale store; and both dates must be
 // real calendar dates. `papersFound` stays a reviewed data write: the run's papers.json is never committed.
-const SEARCH_FIELDS = ["windowFrom", "tools", "papersFound"];
+// `searched` (2026-12-05, Codex r1 on the c767b97 resnap): the constant ids the search's reading COVERED.
+// Without it, every page rendered "None of them reports a value for this constant" from an ABSENT
+// perConstant entry, including pages for constants added AFTER the search, which no reader ever read the
+// papers against (seven pages from 2026-11-29 to 12-03, twelve after the 2026-12-05 batch). A stated rule
+// whose failure is silence, not a converter: a constant outside `searched` gets NO newer-papers line, so the
+// page claims nothing about a search that did not cover it. The next run's store write lists its own roster.
+const SEARCH_FIELDS = ["windowFrom", "tools", "papersFound", "searched"];
 // The watcher's query terms, read from its exported query string (a fixed constant of ours, not input).
 // Codex r2: reading the terms alone discarded the Boolean structure, so an AND query read the same as the
 // OR query the line describes. Rather than a third patch, a stated rule whose failure is a refusal: the
@@ -187,6 +193,11 @@ function searchFieldErrors(store, constantExists = onMirror) {
   if (!QUERY_TERMS.length) errs.push("the watcher's query is not of the form (abs:T OR abs:T …), so this line cannot describe it");
   else if (!Array.isArray(store.tools) || store.tools.length !== QUERY_TERMS.length || !store.tools.every((t, i) => t === QUERY_TERMS[i])) errs.push(`tools must be the watcher's query terms, in order: ${QUERY_TERMS.join(", ")}`);
   if (!Number.isInteger(store.papersFound) || store.papersFound < 0) errs.push("papersFound must be a whole number, zero or more");
+  const s = store.searched;
+  if (!Array.isArray(s) || s.length === 0 || !s.every((id) => typeof id === "string" && id.length > 0) || new Set(s).size !== s.length) errs.push("searched must be a non-empty list of distinct constant ids (the constants the search's reading covered)");
+  else if (store.perConstant && typeof store.perConstant === "object") {
+    for (const id of Object.keys(store.perConstant)) if (!s.includes(id)) errs.push(`perConstant ${id}: not in searched, so no reading covered it`);
+  }
   errs.push(...perConstantErrors(store, constantExists));
   return errs;
 }
@@ -274,6 +285,8 @@ export function searchLine(store, id, { constantExists = onMirror } = {}) {
   const n = store.papersFound;
   // A nonzero count renders only for a named constant, with what the papers mean for it (W-17, 2026-10-31).
   if (n > 0 && typeof id !== "string") return "";
+  // A constant the search did not cover gets no line at all (2026-12-05; see `searched` above).
+  if (typeof id === "string" && !store.searched.includes(id)) return "";
   const found = n === 0 ? "It found no papers." : `It found ${n} paper${n === 1 ? "" : "s"}, and we read each one. ${perConstantSentence(store, id)}`;
   return `<dt>Newer papers</dt><dd>On ${esc(store.checkedThrough)} we ran one search for all the constants on this site's main list, not this one alone: arXiv papers submitted from ${esc(store.windowFrom)} to ${esc(store.checkedThrough)} that matched an abstract search for ${esc(orList(store.tools))}. ${found} We searched no source other than arXiv, and papers matching none of these names were outside the search.</dd>`;
 }
@@ -358,6 +371,8 @@ export async function boundCellGuard(store = loadStore()) {
       const line = searchLine(store, p.id);
       const a = pages.renderPage(p, manifest.sha, undefined, store);
       const b = pages.renderPage(p, manifest.sha, undefined, null);
+      // 2026-12-05: a constant outside `searched` gets no line, so its page must equal its no-store render.
+      if (!line) { if (a !== b) errs.push(`${p.id}: a constant the search did not cover still differs from its no-store render`); continue; }
       if (!a.includes(line)) errs.push(`${p.id}: a page with no entry does not carry the newer-papers line`);
       else if (a.replace(line, "") !== b) errs.push(`${p.id}: a page with no entry differs from its no-store render by more than the newer-papers line`);
       else if (!insideDl(a, line)) errs.push(`${p.id}: the newer-papers line is not inside the page's <dl>`);
@@ -398,7 +413,7 @@ export async function selftest() {
   // mutation names the property it broke instead of only "the string differs".
   check("A-86: the watcher's query terms are read as the four names, in order (the positive control for the tools binding)", QUERY_TERMS.join("|") === "AlphaEvolve|ThetaEvolve|TTT-Discover|OpenEvolve");
   check("A-86: a query of any other shape gives no terms (AND, a mixed AND/OR, a NOT, trailing text), so the line is refused rather than describing it", ['(abs:A AND abs:B)', '(abs:A OR abs:B AND abs:C)', '(abs:A OR NOT abs:B)', '(abs:A OR abs:B) AND cat:math.CO', 'abs:A OR abs:B'].every((q) => queryTermsOf(q).length === 0) && queryTermsOf('(abs:A OR abs:"B-C")').join("|") === "A|B-C");
-  const searched = { ...good, checkedThrough: "2026-10-30", windowFrom: "2026-10-28", tools: [...QUERY_TERMS], papersFound: 0 };
+  const searched = { ...good, checkedThrough: "2026-10-30", windowFrom: "2026-10-28", tools: [...QUERY_TERMS], papersFound: 0, searched: ["t1", "1a", "1d", "2a"] };
   const sl = searchLine(searched);
   check("A-86: the line says the search was one run for every constant, not this one alone", sl.includes("we ran one search for all the constants on this site's main list, not this one alone"));
   check("A-86: the line names every query term, as an abstract SEARCH, so the scope sits beside the date", QUERY_TERMS.every((t) => sl.includes(t)) && sl.includes("that matched an abstract search for"));
@@ -412,6 +427,11 @@ export async function selftest() {
   const EVO = "https://arxiv.org/abs/2609.40340v1";
   check("W-17: a nonzero count with NO perConstant is refused and renders nothing (never a bare count)", validateStore({ ...searched, papersFound: 3 }, { shown, constantExists: exists }).length > 0 && SL({ ...searched, papersFound: 3 }, "t1") === "");
   check("W-17: a nonzero count renders nothing without a constant to speak about", SL(found(3, {}), undefined) === "");
+  // 2026-12-05 (Codex r1 on the c767b97 resnap): a constant the search did not cover gets NO line, never
+  // "None of them reports a value". Meaning first; the control (a covered constant still renders) beside it.
+  check("searched: a constant OUTSIDE searched gets no line at all, while a covered one in the same store still renders (control)", SL(found(3, {}), "t2") === "" && SL(found(3, {}), "t1") !== "" && SL(found(0, undefined), "t2") === "" && SL(found(0, undefined), "t1") !== "");
+  check("searched: a perConstant id not in searched is refused (no reading covered it)", validateStore({ ...found(3, { "1b": { papers: 1, stronger: "none" } }), entries: [] }).length > 0 && validateStore({ ...found(3, { "1b": { papers: 1, stronger: "none" } }), searched: ["1b"], entries: [] }).length === 0);
+  check("searched: missing, empty, duplicated or non-string is refused and renders nothing", [undefined, [], ["t1", "t1"], ["t1", 2], ["t1", ""], "t1"].every((v) => { const s = { ...found(0, undefined) }; if (v === undefined) delete s.searched; else s.searched = v; return validateStore(s, { shown, constantExists: exists }).length > 0 && SL(s, "t1") === ""; }));
   check("W-17: a constant no paper bears on is told so", SL(found(3, {}), "t1").includes("It found 3 papers, and we read each one. None of them reports a value for this constant."));
   check("W-17: one paper, compared, none stronger: 'one or more bounds', since papers counts papers not bounds", SL(found(1, { t1: { papers: 1, stronger: "none" } }), "t1").includes("It found 1 paper, and we read each one. One of them reports one or more values for this constant, and none of those values is stronger than the strongest bound on its side in this page's tables."));
   check("W-17: several papers, compared, none stronger (plural)", SL(found(15, { t1: { papers: 3, stronger: "none" } }), "t1").includes("3 of them report values for this constant, and none of those values is stronger than the strongest bound on its side in this page's tables."));
@@ -541,8 +561,8 @@ export async function selftest() {
   // A-86 WIRING: the same guard on a store that also carries the search fields. It requires renderPage to
   // put the newer-papers line on the page, and nothing else to change because of it.
   // W-17: a nonzero count needs perConstant, or no line renders and the guard below would check nothing.
-  const searchFixture = { ...guardStore, checkedThrough: "2026-10-30", windowFrom: "2026-10-28", tools: [...QUERY_TERMS], papersFound: 2, perConstant: { "1b": { papers: 1, stronger: "none" } } };
-  check("W-17: the guard's fixture renders a per-constant line on a noted page AND on a plain one (positive control, so the guard below checks something)", searchLine(searchFixture, "1b").includes("One of them reports one or more values for this constant") && searchLine(searchFixture, "2a").includes("None of them reports a value for this constant"));
+  const searchFixture = { ...guardStore, checkedThrough: "2026-10-30", windowFrom: "2026-10-28", tools: [...QUERY_TERMS], papersFound: 2, searched: readdirSync(CONSTANTS).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)).filter((id) => id !== "98a"), perConstant: { "1b": { papers: 1, stronger: "none" } } };
+  check("W-17: the guard's fixture renders a per-constant line on a noted page AND on a plain one, and none on the one constant left out of searched (positive control, so the guard below checks both branches)", searchLine(searchFixture, "1b").includes("One of them reports one or more values for this constant") && searchLine(searchFixture, "2a").includes("None of them reports a value for this constant") && searchLine(searchFixture, "98a") === "");
   const wired = await boundCellGuard(searchFixture);
   check(`A-86: renderPage carries the newer-papers line, and the page differs from its no-store render by exactly the block and the line (${wired.length} problem(s)${wired.length ? ": " + wired.join("; ") : ""})`, wired.length === 0);
   // r6 #1, through main() itself: render-constant-pages --check must REFUSE an invalid store before it

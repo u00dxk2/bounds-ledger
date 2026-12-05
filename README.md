@@ -8,7 +8,7 @@ It is not a record-search engine. On a schedule, it compares its mirror with the
 
 ## Is your number in here?
 
-**Look it up on the index: [u00dxk2.github.io/bounds-ledger](https://u00dxk2.github.io/bounds-ledger/).** All 130 tracked constants are on that one page, filtered as you type. For each constant it shows:
+**Look it up on the index: [u00dxk2.github.io/bounds-ledger](https://u00dxk2.github.io/bounds-ledger/).** All 135 tracked constants are on that one page, filtered as you type. For each constant it shows:
 
 - the last-listed upper and lower rows of its bounds table, from our copy, with citation keys simplified for display;
 - a short label on each row saying what the ledger has seen of it, for example "value changed" or "text edited — bound unchanged", with its date when the ledger has one;
@@ -28,7 +28,7 @@ node scripts/reverify.mjs --check && node scripts/check-claims.mjs
 
 The first command compares our copy with upstream. If that passes, the second re-checks the pinned claims, and its output names any claim it reports as UNVERIFIED. How to read the result is under **Check any of that yourself, in about a minute** below. `npm run check` runs those two and more.
 
-The short answer to "is my number in here?" is "maybe, and you can check in one click". **130 named constants** are tracked. Twelve of them are below, chosen because you may recognise them. Each link goes to this repository's mirrored copy, which GitHub renders as the bounds table itself, so you can read the upper and lower rows in this snapshot without cloning anything.
+The short answer to "is my number in here?" is "maybe, and you can check in one click". **135 named constants** are tracked. Twelve of them are below, chosen because you may recognise them. Each link goes to this repository's mirrored copy, which GitHub renders as the bounds table itself, so you can read the upper and lower rows in this snapshot without cloning anything.
 
 | Constant | The bounds table we watch |
 |---|---|
@@ -159,8 +159,8 @@ It has also caught itself. [`docs/findings/`](docs/findings/) holds both kinds o
 Generated from committed state by `scripts/render-state-block.mjs`. For the **live** verdict —
 whether every claim still holds right now — run `npm run check` and read its exit code.
 
-- **131** mirrored files — 130 constant files plus upstream's repo-root `README.md` — identical as text (CRLF folded to LF) to upstream [`teorth/optimizationproblems`](https://github.com/teorth/optimizationproblems) at `42eb84d` (an upstream sha; it does not exist in this repo). The README is in scope because it is where upstream declares which bounds it stands behind: a bound demoted to "verification at minimal levels" leaves every constants file unchanged.
-- **274 pinned claims** — 260 generated (one per bounds table, asserting the last-listed row's **position**, never "the record") and 14 hand-written. 2 are `manual: true` and therefore report UNVERIFIED by design: their source blocks automated fetch from CI runners.
+- **136** mirrored files — 135 constant files plus upstream's repo-root `README.md` — identical as text (CRLF folded to LF) to upstream [`teorth/optimizationproblems`](https://github.com/teorth/optimizationproblems) at `6fd9131` (an upstream sha; it does not exist in this repo). The README is in scope because it is where upstream declares which bounds it stands behind: a bound demoted to "verification at minimal levels" leaves every constants file unchanged.
+- **284 pinned claims** — 270 generated (one per bounds table, asserting the last-listed row's **position**, never "the record") and 14 hand-written. 2 are `manual: true` and therefore report UNVERIFIED by design: their source blocks automated fetch from CI runners.
 - Checks run daily in CI (09:17 UTC), on push, and on demand
 
 <!-- state-block:end -->
