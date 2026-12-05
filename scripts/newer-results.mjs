@@ -198,6 +198,11 @@ function searchFieldErrors(store, constantExists = onMirror) {
   else if (store.perConstant && typeof store.perConstant === "object") {
     for (const id of Object.keys(store.perConstant)) if (!s.includes(id)) errs.push(`perConstant ${id}: not in searched, so no reading covered it`);
   }
+  // Codex r2 (2026-12-05): a construction note's text refers to "the search below"; a constant outside
+  // `searched` has no such line, so a note there would point at nothing. Refused rather than reworded.
+  if (Array.isArray(s) && Array.isArray(store.entries)) {
+    for (const e of store.entries) if (!s.includes(e?.id)) errs.push(`entry for ${e?.id}: not in searched, so its page has no newer-papers line for the note's "search below"`);
+  }
   errs.push(...perConstantErrors(store, constantExists));
   return errs;
 }
@@ -421,7 +426,9 @@ export async function selftest() {
   check("A-86: the line states the window from AND through, and the day it ran", sl.includes("submitted from 2026-10-28 to 2026-10-30") && sl.startsWith("<dt>Newer papers</dt><dd>On 2026-10-30 "));
   check("A-86: the line never says 'checked through' or 'record'", !/checked through/i.test(sl) && !FORBIDDEN.test(sl));
   // W-17 (2026-10-31): a nonzero count renders only with what the papers mean for THIS constant.
-  const found = (n, pc) => ({ ...searched, papersFound: n, perConstant: pc });
+  // Codex r2 (2026-12-05): the fixture's roster includes its own perConstant ids, so a refusal of an unknown or
+  // path-shaped id below can only come from the mirror-membership check those tests isolate, not from `searched`.
+  const found = (n, pc) => ({ ...searched, papersFound: n, perConstant: pc, searched: [...new Set([...searched.searched, ...Object.keys(pc ?? {})])] });
   const fx = { constantExists: exists };
   const SL = (s, id) => searchLine(s, id, fx);
   const EVO = "https://arxiv.org/abs/2609.40340v1";
@@ -430,7 +437,8 @@ export async function selftest() {
   // 2026-12-05 (Codex r1 on the c767b97 resnap): a constant the search did not cover gets NO line, never
   // "None of them reports a value". Meaning first; the control (a covered constant still renders) beside it.
   check("searched: a constant OUTSIDE searched gets no line at all, while a covered one in the same store still renders (control)", SL(found(3, {}), "t2") === "" && SL(found(3, {}), "t1") !== "" && SL(found(0, undefined), "t2") === "" && SL(found(0, undefined), "t1") !== "");
-  check("searched: a perConstant id not in searched is refused (no reading covered it)", validateStore({ ...found(3, { "1b": { papers: 1, stronger: "none" } }), entries: [] }).length > 0 && validateStore({ ...found(3, { "1b": { papers: 1, stronger: "none" } }), searched: ["1b"], entries: [] }).length === 0);
+  check("searched: a perConstant id not in searched is refused (no reading covered it)", validateStore({ ...found(3, { "1b": { papers: 1, stronger: "none" } }), searched: ["1a", "2a"], entries: [] }).length > 0 && validateStore({ ...found(3, { "1b": { papers: 1, stronger: "none" } }), searched: ["1b"], entries: [] }).length === 0);
+  check("searched (Codex r2): a construction entry for a constant outside searched is refused (its note says 'the search below')", validateStore({ ...found(0, undefined), searched: ["1a"] }, { shown, constantExists: exists }).some((e) => e.includes("entry for t1")) && validateStore(found(0, undefined), { shown, constantExists: exists }).length === 0);
   check("searched: missing, empty, duplicated or non-string is refused and renders nothing", [undefined, [], ["t1", "t1"], ["t1", 2], ["t1", ""], "t1"].every((v) => { const s = { ...found(0, undefined) }; if (v === undefined) delete s.searched; else s.searched = v; return validateStore(s, { shown, constantExists: exists }).length > 0 && SL(s, "t1") === ""; }));
   check("W-17: a constant no paper bears on is told so", SL(found(3, {}), "t1").includes("It found 3 papers, and we read each one. None of them reports a value for this constant."));
   check("W-17: one paper, compared, none stronger: 'one or more bounds', since papers counts papers not bounds", SL(found(1, { t1: { papers: 1, stronger: "none" } }), "t1").includes("It found 1 paper, and we read each one. One of them reports one or more values for this constant, and none of those values is stronger than the strongest bound on its side in this page's tables."));
