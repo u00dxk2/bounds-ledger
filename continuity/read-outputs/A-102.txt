@@ -1,20 +1,21 @@
 # read-output sidecar for A-102 — written by check-due-gates-dispositioned --run
 # readCommand: npm run reports
-# ran: 2026-12-04T18:40:24.068Z · exit: 0
-# lines: 16 · sha256: cd6220d32990a9a5 (first 16 hex of the output below)
+# ran: 2026-12-05T16:17:21.088Z · exit: 0
+# lines: 16 · sha256: 95fd73b62307ce19 (first 16 hex of the output below)
 # truncated: false
+# stampedVia: A-103 (one execution, shared byte-identical readCommand — this row was not spawned)
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 > bounds-ledger@0.0.0 reports
 > node scripts/report-rate.mjs
 
-# Report arrivals — 2026-12-04 MT · 118 day(s) since the public flip
-raw issues fetched: 48 (pull requests excluded by construction — gh issue list, not the REST issues endpoint)
-  ours (CI bot + owner), excluded: 48
+# Report arrivals — 2026-12-05 MT · 119 day(s) since the public flip
+raw issues fetched: 49 (pull requests excluded by construction — gh issue list, not the REST issues endpoint)
+  ours (CI bot + owner), excluded: 49
   outside, not an arrival:        0
   OUTSIDE ARRIVALS:               0
 
-parts reconcile: 48 + 0 + 0 = 48.
-So 0 is a MEASURED figure: the probe demonstrably sees 48 issue(s) and accounts for every one.
+parts reconcile: 49 + 0 + 0 = 49.
+So 0 is a MEASURED figure: the probe demonstrably sees 49 issue(s) and accounts for every one.
 This counts ARRIVALS, never clicks — the page is static and we are not adding an analytics stack.
 A click measures curiosity; a filed report measures someone who read a row, disbelieved it, and acted.
 G-4 asks for n=1, and this stopped being a LEADING indicator when G-3 closed 2026-08-26:

@@ -601,6 +601,30 @@
       "viewUniques": 2,
       "clones": 35,
       "cloneUniques": 11
+    },
+    "2026-12-01": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 475,
+      "cloneUniques": 22
+    },
+    "2026-12-02": {
+      "views": 3,
+      "viewUniques": 3,
+      "clones": 83,
+      "cloneUniques": 24
+    },
+    "2026-12-03": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 49,
+      "cloneUniques": 18
+    },
+    "2026-12-04": {
+      "views": 0,
+      "viewUniques": 0,
+      "clones": 90,
+      "cloneUniques": 26
     }
   },
   "rollups": {
@@ -893,6 +917,11 @@
       "window": "14d",
       "viewUniques": 11,
       "cloneUniques": 182
+    },
+    "2026-12-05": {
+      "window": "14d",
+      "viewUniques": 13,
+      "cloneUniques": 177
     }
   }
 }
