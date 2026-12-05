@@ -64,6 +64,14 @@ node scripts/sky.mjs gen-primer-first-action.mjs --repo . --target-date <MT-date
 
 Generated: the banner slot, the first-action block (the fence under `<!-- primer:first-action -->` in `docs/daily-config.md`, copied verbatim — re-point it by moving that marker, never by editing the primer), the owed-gates LIST, what shipped (from git log), and State rows as `value · as of <stamp> — release: <command>`. Hand prose goes ONLY inside `<!-- hand:begin narrative -->` … `<!-- hand:end narrative -->` (the banner/INVARIANT inside `hand:begin banner`, rewritten in place, never appended under); everything outside the markers is replaced on the next run, and a dropped region is printed, never silent. A file that already holds prose with no markers makes the generator REFUSE — wrap that prose in the narrative markers and re-run; it merges back. `--check` exits 3 on a failed generation-time check: fix the flagged line and re-run. Why (8/26 retro, 11 of 14 lanes): the hand-authored half of a primer drifts, the generated half does not. Fleet read: `node scripts/sky.mjs check-primer-generated.mjs`.
 
+**The week-ahead "Owed, dated" line in the narrative is PASTED OUTPUT, never typed** (2026-12-05, Q12 #19). The generator's owed-gates list covers what is due TODAY; the narrative's longer list (the next seven days) was hand-built, and the 2026-12-04 hand list missed `A-78` and thirteen rows due 12-09. At close, run this and paste its first line verbatim into the narrative (and its second line, if it prints one):
+
+```bash
+node scripts/owed-rows.mjs --through <MT-date + 7>
+```
+
+It resolves each not-closed row's date with the fleet's own resolver (`cc-due-gates.mjs` `resolveSignalDate`), so it agrees with the due scan by construction, and the line it prints names its own command and read date. It is local-only (it needs the skylark-site checkout) and exits 2 rather than printing an empty list when it cannot run.
+
 ## P5 close order (three-stage day)
 
 Re-homed for the three-stage day (P1 → P3 → P5) on 2026-09-25 by the orchestrator; P2/P4 no longer run.
