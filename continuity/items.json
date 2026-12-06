@@ -4310,6 +4310,22 @@
       "closeWhen": "A selftest leg for each of the three paths fails with the chokepoint removed and passes with it, the commit shows both outputs, and a cross-family review of the chokepoint returns no HIGH.",
       "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/history-sweep.mjs --selftest",
       "notes": "Minted 2026-12-06 on the orchestrator's answer 5 (bus 2a462134) to this lane's status 4c0442e5. Origin: Codex round 2 (gpt-6.2-sol, high, read-only, banner workdir checked) on a1ae6db's sweep changes found three PRE-EXISTING output-leak paths, the same defect class r1 found (fixed in a1ae6db: --staged and the no-flag sweep echoed the matched line). Per portable rule 2 the class was not patched a third time. (1) HIGH, reproduced: a file label carrying a bare value that only matches a pattern in context (e.g. after API_KEY=) passes publicLabel() and prints in every mode, scheduled included. (2) HIGH, reproduced: the top-level catch (history-sweep.mjs:554 at a1ae6db) prints an exception message, which can carry a diff line; execFileSync also forwards child stderr. (3) MEDIUM, reproduced: --scheduled prints a disposition's reason, dispositionedOn and (stale branch) pattern verbatim into the PUBLIC Actions log. a1ae6db is committed and held unpushed until the open upstream drift burst (issues #62-#70) is resolved, per the orchestrator's answer 4."
+    },
+    {
+      "id": "A-120",
+      "title": "Analytics capture (stdlib PostHog sender, --send on three readers) is built, reviewed and STASHED: land it once skylark-site renames SAFE_TOKEN_RE",
+      "type": "action",
+      "status": "open",
+      "owner": "bounds-ledger",
+      "created": "2026-12-06",
+      "updated": "2026-12-06",
+      "expectedSignalBy": "2026-12-10",
+      "nextCheckDate": "2026-12-08",
+      "links": "scripts/lib/analytics-job.mjs scripts/lib/analytics-capture/SYNC.md docs/commands.md",
+      "onTrigger": "When the orchestrator reports skylark-site's analytics-capture/scrub.mjs no longer has a constant named like a secret assignment (SAFE_TOKEN_RE, line 39 at 58cffb64b): `git stash list` and pop the entry named 'analytics capture (stdlib sender)' (backup patch: tmp/an2/capture-uncommitted.patch, local only); re-copy scrub.mjs from the new commit with tmp/an2/vendor-scrub.mjs and update SYNC.md (commit, bytes, sha256); rerun `node scripts/lib/analytics-job.mjs --selftest` and the red-arm (tmp/an2/red-arm-analytics-job.mjs); npm test; commit with the message in tmp/an2/commit-msg-capture.txt (update the scrub commit it names). Push only with or after a1ae6db (leak fixes, held for the drift burst, issues #62-#70). Then, before the first real event: re-read the cap receipt, send ONE positive control (`node scripts/lib/analytics-job.mjs --send-control`) and read it back through skylark-site's posthog-read; then run the three readers with --send; book the parity read +3 days after the first real event.",
+      "closeWhen": "The capture commit is on origin/main, the synthetic control has been read back from PostHog (command and result recorded), and the parity read is booked with its date.",
+      "readCommand": "git -C C:/dev/skylark/bounds-ledger stash list",
+      "notes": "Minted 2026-12-06 during analytics session 2 (orchestrator ruling 'B', bus c15deae5). The pre-commit sweep's generic secret-assignment pattern matches line 39 of the vendored scrub.mjs (`const SAFE_TOKEN_RE = <a 30-character regex>`), a false positive. Not dispositioned and not edited: editing the copy breaks 'copy unedited', and the staged scan does not read the dispositions file, so honoring one would mean changing the security gate to let this commit through. Asked skylark-site to rename the constant instead, which also clears it for every public lane that vendors the file. Review record: Codex gpt-6.2-sol high read-only, two rounds (verdicts tmp/an2/capture-codex-r1-verdict.md and -r2-verdict.md, local); all findings dispositioned in the prepared commit message. 23 mutations each red."
     }
   ],
   "meta": {
