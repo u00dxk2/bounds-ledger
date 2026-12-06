@@ -4333,6 +4333,27 @@
         "a1ae6db",
         "b3b7a15"
       ]
+    },
+    {
+      "id": "A-121",
+      "title": "The shared table-row rule: 22c shipped on it; move the remaining table readers to it",
+      "type": "action",
+      "status": "open",
+      "owner": "bounds-ledger",
+      "expectedSignalBy": "2026-12-13",
+      "nextCheckDate": "2026-12-13",
+      "links": [
+        "scripts/lib/table-row.mjs",
+        "scripts/extract-pins.mjs",
+        "scripts/lookup.mjs",
+        "scripts/render-constant-pages.mjs"
+      ],
+      "onTrigger": "By 2026-12-13, or at once if a second mirrored file writes its bounds tables without leading pipes: move the remaining readers that test 'a line begins with a pipe' to scripts/lib/table-row.mjs, each with a selftest that goes red when reverted. Readers named by the 2026-12-06 manager review and Codex: render-site's table-value search (tableValues, around line 603) and pastPinnedCells filter (around line 288); render-constant-pages identityVerified (around line 302); gap-table, depth-audit, arxiv-watch, decimal-vs-exact, check-resolvability; and the reference-entry matcher, which reads only two bullet forms, so 22c's '* [Key]' entries read as 'could not match to exactly one entry'. For a no-leading-pipe table these readers see fewer rows, never a wrong one. Also: 22c's lower row [Schoen2026v9] is a preprint revised several times a week; its drift falls under the burst rule. OPEN SHAPE QUESTION from Codex round 3 on 6cb7369 (two HIGH, STATIC, both PRE-EXISTING in the old extractor and absent from the mirror: 0 lone CR, 0 <pre>/<code> lines, the 17 indented pipe lines all quote prose outside the bounds tables): a table inside an HTML <pre> block or an indented code block is read as a bounds table, and a lone carriage return joins two rows into one pin. This is the third round to find the parser class, so per portable rule 2 it was not patched again: decide the shape (refusals in scripts/lib/mirror-shape.mjs for indentation, HTML blocks and a lone CR, or a real CommonMark table parse) before touching the scan.",
+      "closeWhen": "CLOSES WHEN every reader listed in onTrigger uses the shared rule (or is shown not to need it, with the reason in this row), and a grep for startsWith(\"|\") over scripts/ names only lines that do not read mirrored bounds tables.",
+      "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/extract-pins.mjs --selftest",
+      "notes": "Minted 2026-12-06 P3. The 22c row and page shipped on the rule in d872536 (rule, pins, renders), bd25234 (second render), b5b6dda (Codex r1 fixes: three shapes refuse) and 6cb7369 (Codex r2: the row-style rule replaces a list of block starts, per portable rule 2). Pins 272 from 136 files; the only change to claims.json was ADDED pin:22c:U and pin:22c:L. Red-armed with tmp/redarm-a121.cjs (seven mutations).",
+      "created": "2026-12-06",
+      "updated": "2026-12-06"
     }
   ],
   "meta": {

@@ -8,7 +8,7 @@ It is not a record-search engine. On a schedule, it compares its mirror with the
 
 ## Is your number in here?
 
-**Look it up on the index: [u00dxk2.github.io/bounds-ledger](https://u00dxk2.github.io/bounds-ledger/).** All 135 tracked constants are on that one page, filtered as you type. For each constant it shows:
+**Look it up on the index: [u00dxk2.github.io/bounds-ledger](https://u00dxk2.github.io/bounds-ledger/).** All 136 tracked constants are on that one page, filtered as you type. For each constant it shows:
 
 - the last-listed upper and lower rows of its bounds table, from our copy, with citation keys simplified for display;
 - a short label on each row saying what the ledger has seen of it, for example "value changed" or "text edited — bound unchanged", with its date when the ledger has one;
@@ -28,7 +28,7 @@ node scripts/reverify.mjs --check && node scripts/check-claims.mjs
 
 The first command compares our copy with upstream. If that passes, the second re-checks the pinned claims, and its output names any claim it reports as UNVERIFIED. How to read the result is under **Check any of that yourself, in about a minute** below. `npm run check` runs those two and more.
 
-The short answer to "is my number in here?" is "maybe, and you can check in one click". **135 named constants** are tracked. Twelve of them are below, chosen because you may recognise them. Each link goes to this repository's mirrored copy, which GitHub renders as the bounds table itself, so you can read the upper and lower rows in this snapshot without cloning anything.
+The short answer to "is my number in here?" is "maybe, and you can check in one click". **136 named constants** are tracked. Twelve of them are below, chosen because you may recognise them. Each link goes to this repository's mirrored copy, which GitHub renders as the bounds table itself, so you can read the upper and lower rows in this snapshot without cloning anything.
 
 | Constant | The bounds table we watch |
 |---|---|
