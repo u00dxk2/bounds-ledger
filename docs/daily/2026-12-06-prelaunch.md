@@ -54,6 +54,14 @@ node C:/dev/skylark/bounds-ledger/scripts/extract-pins.mjs --selftest
   - (b) owed child rows in the orchestrator's ledger: none (kickoff read: 0 of 865).
   - (c) state reads marked CROSSED: none (kickoff reads: stale-actionable 0 of 34; missingLinkedCommits swept nothing, 0 of 0, which licenses nothing; queued rows 0).
 
+### P3 — the 22c row and page (`A-121`, the shared table-row rule)
+
+- Shipped and live. `scripts/lib/table-row.mjs` holds one rule: a header line, then a separator line, with leading pipes optional, and rows that must match the header's style. Both `extract-pins` and `boundCell`/`compareCell` use it, and so does `citedKeys`. Commits: `d872536`, `bd25234` (second render), `b5b6dda` and `6cb7369` (Codex fixes), `4fb5912` (README count 136, `A-121` minted). Pushed `8103a3e..4fb5912`.
+- Pins: 272 from 136 files. The only change to `ledger/claims.json` was ADDED `pin:22c:U` and `pin:22c:L`, both verbatim lines of the mirrored file.
+- Live read, after Pages built `4fb5912` at 22:47:45Z: `/c/22c.html` returned 200 and shows `upper bound: $32.7429345$` and `lower bound: $32.20121853$*`; the live index has 136 rows (it had 135). CI at `4fb5912`: reverify run 47712257514 success, page-check run 47712257367 success.
+- Review: three Codex rounds (gpt-6.2-sol, high, read-only; each banner's workdir checked). Round 1: three findings fixed as refusals, one deliberate. Round 2: the same class again, so the scan now claims less (the row-style rule) instead of listing block starts. Round 3: two more shapes in the same class, both pre-existing in the old extractor and absent from the mirror. Under portable rule 2 they were not patched a third time; the shape decision is on `A-121`, due 2026-12-13.
+- Red-arm: seven mutations, each turns its selftest red, and each restore is green (`tmp/redarm-a121.cjs`).
+
 ## Inputs (controllable)
 
 - One drift cycle, nine commits pushed, ten issues closed.
