@@ -1,9 +1,73 @@
 {
   "purpose": "Open pull requests on teorth/optimizationproblems and the constant files each changes (A-83), read by scripts/open-pulls.mjs --fetch and shown on each constant's c/ page. Numbers, dates and file names only: no titles and no author names.",
   "repository": "teorth/optimizationproblems",
-  "readAt": "2026-12-05T17:39:48Z",
-  "count": 2,
+  "readAt": "2026-12-06T19:11:05Z",
+  "count": 10,
   "pulls": [
+    {
+      "number": 573,
+      "createdOn": "2026-12-06",
+      "constants": [
+        "9a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 572,
+      "createdOn": "2026-12-06",
+      "constants": [
+        "4c"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 571,
+      "createdOn": "2026-12-06",
+      "constants": [
+        "98a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 570,
+      "createdOn": "2026-12-06",
+      "constants": [
+        "5b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 569,
+      "createdOn": "2026-12-06",
+      "constants": [
+        "22c"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 568,
+      "createdOn": "2026-12-06",
+      "constants": [
+        "22a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 567,
+      "createdOn": "2026-12-06",
+      "constants": [
+        "22b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 566,
+      "createdOn": "2026-12-06",
+      "constants": [
+        "97a"
+      ],
+      "byThisLedger": false
+    },
     {
       "number": 554,
       "createdOn": "2026-12-05",
