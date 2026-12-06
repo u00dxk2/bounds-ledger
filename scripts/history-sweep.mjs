@@ -59,6 +59,12 @@ const PATTERNS = [
   ["google-api-key", /\bAIza[0-9A-Za-z_-]{35}/],
   ["render-api-key", /\brnd_[A-Za-z0-9]{20,}/],
   ["posthog-personal-key", /\bphx_[A-Za-z0-9]{30,}/],
+  // Added 2026-12-05 (analytics session 2): the PROJECT capture token. PostHog designs it for
+  // client-side use, but this lane sends from local jobs only and its rule is that the token never
+  // appears in the repo, so a match is a possible disclosure under that rule. Red-armed before the
+  // pattern existed. No leading \b (Codex r1, MEDIUM): a key glued to an identifier
+  // ("X_phc_...") must still fire; the other patterns keep theirs.
+  ["posthog-project-key", /phc_[A-Za-z0-9]{30,}/],
   // assignment shapes: KEY=<20+ non-space chars>, excluding obvious placeholders
   // Keyword set is deliberately broader than SECRET/PASSWORD: the portfolio's own credentials
   // include CC_PROMPTS_PIN, which the first draft of this pattern could not see. Caught by this
@@ -131,7 +137,8 @@ function scan(text, label) {
   return hits;
 }
 
-function sweep() {
+function sweep({ log: out = console.log } = {}) {
+  const console = { log: out }; // eslint-disable-line no-shadow -- lets the selftest read it
   const log = git(LOG_ARGS);
   const commits = git(["rev-list", "--all", "--count"]).trim();
   const hits = scan(log, "reachable-history");
@@ -141,8 +148,8 @@ function sweep() {
     console.log(`CLEAN — no secret-shaped content in reachable history.`);
     return 0;
   }
-  console.log(`FOUND ${hits.length} secret-shaped hit(s):`);
-  for (const h of hits) console.log(`  [${h.name}] ${h.file}\n      ${h.line}`);
+  console.log(`FOUND ${hits.length} secret-shaped hit(s) (matched text withheld; find each line with --list-keys):`);
+  for (const h of hits) console.log(`  [${h.name}] ${publicLabel(h.file)}\n      line sha256 ${lineKey(h)}`);
   return 1;
 }
 
@@ -194,7 +201,7 @@ function listKeys() {
     const key = lineKey(h);
     if (seen.has(key)) continue;
     seen.add(key);
-    console.log(`${h.name}\t${h.file}\t${key}`);
+    console.log(`${h.name}\t${publicLabel(h.file)}\t${key}`);
   }
   console.log(`# ${hits.length} hit(s), ${seen.size} distinct line(s)`);
   return 0;
@@ -282,8 +289,8 @@ function staged({ log: out = console.log } = {}) {
     console.log(`pre-commit sweep — CLEAN (${PATTERNS.length} pattern(s) over the staged diff).`);
     return 0;
   }
-  console.log(`pre-commit sweep — COMMIT BLOCKED, ${hits.length} secret-shaped hit(s) staged:`);
-  for (const h of hits) console.log(`  [${h.name}] ${h.file}\n      ${h.line}`);
+  console.log(`pre-commit sweep — COMMIT BLOCKED, ${hits.length} secret-shaped hit(s) staged (matched text withheld: this output reaches terminals and transcripts):`);
+  for (const h of hits) console.log(`  [${h.name}] ${publicLabel(h.file)}\n      line sha256 ${lineKey(h)}`);
   console.log(`Nothing was committed. Credentials come from the operator's environment at run time,`);
   console.log(`never from a repo file — remove the value and re-stage. This repo is PUBLIC.`);
   return 1;
@@ -318,6 +325,8 @@ function selftest() {
     ["google-api-key", "key=AI§zaSyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q"],
     ["render-api-key", "Authorization: Bearer rn§d_AbCdEfGhIjKlMnOpQrStUvWx"],
     ["posthog-personal-key", "ph§x_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789AbCd"],
+    ["posthog-project-key", "api_key: 'ph§c_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789AbCdEfG'"],
+    ["posthog-project-key", "POSTHOG_ph§c_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789AbCdEfG"],
   ];
   // Every pattern must own a fixture. Without this, adding a pattern with no fixture leaves it
   // untested and the sweep still prints CLEAN — which is how two broken patterns (sentry-auth-token,
@@ -466,8 +475,8 @@ function selftest() {
     console.error(`history-sweep selftest FAIL: ${real}`);
     return 1;
   }
-  console.log("history-sweep selftest: real-history legs PASS (a secret introduced ONLY in a merge commit's conflict resolution is found; a clean history reads CLEAN; --drill exits 1; the scheduled output never prints the matched text; the staged scan passes a removal and refuses an addition; a shallow clone is refused)");
-  console.log(`history-sweep selftest: PASS (${FIRE.length} patterns each fired on their fixture; ${SILENT.length} realistic lines stayed silent; a dispositioned hit passes, a different secret in the same file still fires, and a disposition matching nothing reads as stale)`);
+  console.log("history-sweep selftest: real-history legs PASS (a secret introduced ONLY in a merge commit's conflict resolution is found; a clean history reads CLEAN; --drill exits 1; the scheduled output never prints the matched text; the staged scan passes a removal and refuses an addition without printing it; the no-flag sweep finds it without printing it; a shallow clone is refused)");
+  console.log(`history-sweep selftest: PASS (${covered.size} patterns covered by ${FIRE.length} positive fixtures, each fired; ${SILENT.length} realistic lines stayed silent; a dispositioned hit passes, a different secret in the same file still fires, and a disposition matching nothing reads as stale)`);
   return 0;
 }
 
@@ -513,7 +522,15 @@ function realHistoryLegs() {
     write("x.txt", "clean\n"); sh(["add", "x.txt"]);
     if (staged({ log: () => {} }) !== 0) return "the staged scan refused a commit that only REMOVES a secret-shaped line";
     write("y.txt", `${TOKEN}\n`); sh(["add", "y.txt"]);
-    if (staged({ log: () => {} }) !== 1) return "the staged scan passed a commit that ADDS a secret-shaped line";
+    lines.length = 0;
+    if (staged(quiet) !== 1) return "the staged scan passed a commit that ADDS a secret-shaped line";
+    // A blocked commit's output lands in the committer's terminal, which for an agent IS a
+    // transcript (Codex r1 on the phc_ pattern, 2026-12-05, HIGH, reproduced): refusing the secret
+    // must not print it. Same for the no-flag sweep, run over the history the merge leg built.
+    if (lines.some((l) => l.includes(TOKEN))) return "the staged scan printed the secret it blocked";
+    lines.length = 0;
+    if (sweep(quiet) !== 1) return "the no-flag sweep did not find the committed secret";
+    if (lines.some((l) => l.includes(TOKEN))) return "the no-flag sweep printed the matched secret";
     sh(["reset", "-q", "--hard"]);
     const clone = join(root, "shallow");
     sh(["clone", "-q", "--depth", "1", `file://${repo.replace(/\\/g, "/")}`, clone], root);
