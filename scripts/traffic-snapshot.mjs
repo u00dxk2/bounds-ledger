@@ -160,7 +160,24 @@ function selftest() {
   console.log("traffic-snapshot selftest: PASS (pre-window history survives merge and a truncating merge is caught; views/clones share a row; no day invented; restatement updates in place; sumSince boundary inclusive; return-rate rises above 1 when a viewer returns, reads exactly 1 when none do on a proven-different fixture, and refuses on a missing rollup, an empty window and day rows short of the rollup's window; and the N_min floor flags a 2-viewer read INAPPLICABLE while leaving a 3-viewer read readable, without blanking the arithmetic)");
 }
 
-function main() {
+// --send (analytics session 2, 2026-12-06): ONE aggregate event for THIS run, so PostHog's figure
+// and continuity/traffic.json come from the same responses (the parity row). Referrers and paths
+// are fetched only here and go to PostHog only, never into the committed store (orchestrator
+// answer 3, bus 2a462134: they are visible today only to the repo owner). Without --send nothing
+// below runs and this reader behaves exactly as before. A send that does not happen exits 4.
+async function sendTraffic(api, views, clones) {
+  try {
+    const { sendFromReader, trafficValues, UNREAD } = await import("./lib/analytics-job.mjs");
+    const read = (path) => { try { return api(path); } catch { throw UNREAD; } };
+    const r = await sendFromReader("repo_traffic_sampled", () => trafficValues({ views, clones, referrers: read("traffic/popular/referrers"), paths: read("traffic/popular/paths") }));
+    if (!r.sent) process.exitCode = 4;
+  } catch {
+    console.log("analytics: NOT SENT repo_traffic_sampled — internal");
+    process.exitCode = 4;
+  }
+}
+
+async function main() {
   const gh = process.platform === "win32" ? "gh.exe" : "gh";
   const api = (path) => JSON.parse(execFileSync(gh, ["api", `repos/${REPO}/${path}`], { encoding: "utf8" }));
 
@@ -221,6 +238,7 @@ function main() {
   // REPOSITORY on github.com. The published Pages site has no analytics at all (G-4 note4), so
   // this says nothing about how many people READ the ledger — only about repo visitors.
   console.log(`Scope: this ratio is REPO views on github.com. The published page has no analytics, so page readership stays unmeasured and no figure here is a proxy for it.`);
+  if (process.argv.includes("--send")) await sendTraffic(api, views, clones);
 }
 
-process.argv.includes("--selftest") ? selftest() : main();
+process.argv.includes("--selftest") ? selftest() : await main();

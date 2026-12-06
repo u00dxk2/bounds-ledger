@@ -15,7 +15,7 @@
 // has ever counted those.
 //
 // WHY IT COUNTS ARRIVALS, NOT CLICKS. The page is static on GitHub Pages: we have no server
-// logs and are not adding an analytics stack to get them. That constraint turns out to be an
+// logs and are not adding analytics to the page to get them. That constraint turns out to be an
 // improvement — a click measures curiosity, a filed report measures someone who read a row,
 // disbelieved it, and did something. The second is what G-3 actually asks about.
 //
@@ -200,6 +200,25 @@ async function main() {
   }
 
   const c = classify(issues);
+  // --send (analytics session 2, 2026-12-06): one aggregate event for THIS run. Counts only: the
+  // titles and numbers printed below for an outside arrival are never sent. Send rules fixed
+  // before day 1: COULD NOT RUN and DENOMINATOR IS ZERO send nothing (UNREAD is never 0); a failed
+  // reconcile sends reconciled:false, because its parts are the evidence. A send that does not
+  // happen exits 4 on an otherwise clean run.
+  const send = async (reconciled) => {
+    if (!process.argv.includes("--send")) return true;
+    try {
+      const { sendFromReader } = await import("./lib/analytics-job.mjs");
+      const r = await sendFromReader("report_arrivals_counted", () => ({
+        raw_issues: c.raw, ours_excluded: c.ours, outside_not_arrival: c.outsideOther,
+        outside_arrivals: c.outsideArrivals.length, reconciled,
+      }));
+      return r.sent;
+    } catch {
+      console.log("analytics: NOT SENT report_arrivals_counted — internal");
+      return false;
+    }
+  };
   console.log(`# Report arrivals — ${today} MT · ${daysSince(PUBLIC_SINCE, today)} day(s) since the public flip`);
   console.log(`raw issues fetched: ${c.raw} (pull requests excluded by construction — gh issue list, not the REST issues endpoint)`);
   console.log(`  ours (CI bot + owner), excluded: ${c.ours}`);
@@ -210,6 +229,7 @@ async function main() {
   if (!c.reconciles) {
     console.log(`\nRECONCILE FAILED: ${c.ours} + ${c.outsideArrivals.length} + ${c.outsideOther} != ${c.raw}.`);
     console.log("Do NOT quote any component above — the classifier is not accounting for every row.");
+    if (c.raw > 0) await send(false);
     process.exit(3);
   }
   if (c.raw === 0) {
@@ -219,11 +239,12 @@ async function main() {
 
   console.log(`\nparts reconcile: ${c.ours} + ${c.outsideArrivals.length} + ${c.outsideOther} = ${c.raw}.`);
   console.log(`So ${c.outsideArrivals.length} is a MEASURED figure: the probe demonstrably sees ${c.raw} issue(s) and accounts for every one.`);
-  console.log("This counts ARRIVALS, never clicks — the page is static and we are not adding an analytics stack.");
+  console.log("This counts ARRIVALS, never clicks — the page is static and carries no analytics.");
   console.log("A click measures curiosity; a filed report measures someone who read a row, disbelieved it, and acted.");
   console.log("G-4 asks for n=1, and this stopped being a LEADING indicator when G-3 closed 2026-08-26:");
   console.log("an issue arriving through a per-row link has no artifact we authored in its causal path,");
   console.log("which is G-4's whole condition — so this is the thing itself. It renders no verdict.");
+  if (!(await send(true))) process.exitCode = 4;
 }
 
 const entry = process.argv[1] ? pathToFileURL(realpathSync(process.argv[1])).href : null;

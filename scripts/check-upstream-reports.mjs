@@ -66,7 +66,24 @@ function fetchLive(repo) {
   return JSON.parse(out);
 }
 
-function main() {
+// --send (analytics session 2, 2026-12-06): one aggregate event for THIS run, counts only (no
+// issue number, path or state is sent). The ERROR and UNREACHABLE exits send nothing: an unread
+// listing is UNREAD, never 0. A send that does not happen exits 4 on an otherwise clean run.
+async function sendStates(recorded, changed, unrecorded, missing) {
+  if (!process.argv.includes("--send")) return true;
+  try {
+    const { sendFromReader } = await import("./lib/analytics-job.mjs");
+    const r = await sendFromReader("upstream_report_states_read", () => ({
+      recorded: recorded.length, transitions: changed.length, unrecorded: unrecorded.length, not_in_listing: missing.length,
+    }));
+    return r.sent;
+  } catch {
+    console.log("analytics: NOT SENT upstream_report_states_read — internal");
+    return false;
+  }
+}
+
+async function main() {
   let store;
   try {
     store = JSON.parse(readFileSync(STORE, "utf8"));
@@ -104,9 +121,17 @@ function main() {
 
   if (!changed.length && !unrecorded.length && !missing.length) {
     console.log(`\nNo state transitions. Every recorded report still reads as it did when the baseline was taken.`);
-    console.log(`RESULT: PASS — 0 transition(s) across ${recorded.length} recorded report(s) (exit 0)`);
+    // The send runs BEFORE the RESULT line so the exit code that line states is the real one.
+    const sent = await sendStates(recorded, changed, unrecorded, missing);
+    if (sent) {
+      console.log(`RESULT: PASS — 0 transition(s) across ${recorded.length} recorded report(s) (exit 0)`);
+    } else {
+      console.log(`RESULT: PASS — 0 transition(s) across ${recorded.length} recorded report(s); the analytics send did not happen (exit 4)`);
+      process.exitCode = 4;
+    }
     return;
   }
+  await sendStates(recorded, changed, unrecorded, missing);
   console.log(`\nRESULT: ATTENTION — ${changed.length} transition(s), ${unrecorded.length} unrecorded, ${missing.length} not in listing (exit 1)`);
   process.exit(1);
 }
@@ -169,7 +194,7 @@ const entry = process.argv[1] ? pathToFileURL(realpathSync(process.argv[1])).hre
 const isMain = entry === import.meta.url;
 if (isMain) {
   if (process.argv.includes("--selftest")) selftest();
-  else main();
+  else await main();
 } else if (process.argv[1]?.endsWith("check-upstream-reports.mjs")) {
   console.error("check-upstream-reports: COULD NOT RUN — invoked as main but module identity did not match");
   process.exit(2);

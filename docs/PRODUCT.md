@@ -110,6 +110,14 @@ Figures carry an as-of date. Read the source again before printing one.
 - The page needs no account and has no analytics. Its self-test guards against loading a
   third-party asset or fetching at runtime (`node scripts/render-site.mjs --selftest`); those are
   guards, not a proof against every route.
+- The maintainers' local jobs, run with `--send`, send aggregate counts to a private analytics
+  project: repository traffic from GitHub's API (views, clones, and counts for the top referring
+  sites, reduced to their last two domain labels or a search-engine name, and for the kinds of
+  repository page viewed, such as "an issue" or "a file", never which one), how many issues the
+  report counter read and how it classified them, and how many reports we filed upstream changed
+  state. No field carries an issue title, number or author, and nothing describes page visitors;
+  a referring site's domain can still name that site or its owner. The page itself sends
+  nothing. The send step refuses to run in CI (`scripts/lib/analytics-job.mjs`).
 - The repository is public, and its core checks can be run from a clone (`README.md`).
 - Since the design rollout (2026-11-17, `FIRST_SCREEN = "handbook"` in `scripts/render-site.mjs`)
   the page's main heading counts the constants it lists, under a "Bounds Ledger" masthead. The
