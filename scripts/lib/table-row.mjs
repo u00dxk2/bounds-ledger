@@ -33,16 +33,21 @@ export function isSeparatorLine(line) {
 // and `extraSeparators` counts further separator lines: a caller that must name ONE last row refuses
 // on either, because then "the last row of the table" is not well defined.
 //
-// REFUSALS (Codex r1 on d872536, 2026-12-06). Three shapes where GitHub would read the table differently
-// from a "lines with a pipe" scan are not interpreted; they set `problem`, and a caller that must name
-// ONE last row refuses on it. (1) The header and separator have different cell counts: GitHub draws
-// no table there. (2) A line inside the scanned block is a separator, a heading, a fence or a quote:
-// it ends GitHub's table, so a second table glued on without a blank line would otherwise be read as
-// more rows. (3) The line right after the last row is non-blank text with no pipe: GitHub reads it as
-// one more row, so the row before it is NOT the last-listed one. A table must end at a blank line or
-// at the end of the section.
+// REFUSALS. Shapes where GitHub might read the table differently from this scan are not interpreted;
+// they set `problem`, and a caller that must name ONE last row refuses on it.
+// (1) The header and separator have different cell counts: GitHub draws no table there (Codex r1).
+// (2) The line right after the last row is non-blank text with no pipe: GitHub reads it as one more
+//     row, so the row before it is NOT the last-listed one (Codex r1). A table ends at a blank line or
+//     at the end of its section.
+// (3) THE ROW-STYLE RULE (Codex r2, 2026-12-06, the SECOND round to find a line that ends GitHub's table
+//     being read as a row: r1 a heading or second table, r2 an HTML block). Per portable rule 2 this is
+//     not patched with a third list of block starts. The scan claims less instead: every row must match
+//     the header's style. A header that begins with a pipe needs rows that begin with a pipe, which is
+//     every table in the mirror but 22c's. A header without one needs rows whose first cell opens with
+//     `$`, a math cell, which is every 22c row. Any other row refuses. A table GitHub would render
+//     normally can therefore be refused (a bare row such as `#1 | [A]`); that costs one resnap and a
+//     decision, while reading a non-row as the last-listed bound would publish a wrong pin.
 const cellCount = (line) => String(line).trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, "").split(/(?<!\\)\|/).length;
-const BLOCK_START = /^(#|```|~~~|>)/;
 
 export function tableIn(section) {
   const lines = String(section ?? "").replace(/\r\n/g, "\n").split("\n");
@@ -57,6 +62,7 @@ export function tableIn(section) {
     out.problem = `its header has ${cellCount(header)} cells and its separator ${cellCount(lines[sep])}, so GitHub draws no table there`;
     return out;
   }
+  const piped = header.startsWith("|");
   let end = sep;
   for (let i = sep + 1; i < lines.length; i++) {
     const t = lines[i].trim();
@@ -65,8 +71,9 @@ export function tableIn(section) {
       out.problem = `the line after its last row has no pipe and no blank line before it, so GitHub reads it as one more row`;
       break;
     }
-    if (isSeparatorLine(t) || BLOCK_START.test(t)) {
-      out.problem = `a separator, heading, fence or quote follows its rows with no blank line, so the table's end is not well defined`;
+    const styled = piped ? t.startsWith("|") : t.startsWith("$");
+    if (isSeparatorLine(t) || !styled) {
+      out.problem = `a line after its separator does not match the table's row style (${piped ? "a leading pipe" : "a first cell opening with $"}), so the last-listed row is not one this scan can name`;
       break;
     }
     out.rows.push(t);
@@ -143,6 +150,16 @@ export function selftest() {
   const lazy = tableIn("Bound | Ref\n--- | ---\n$1$ | [A]\n$2$\n\nafter\n");
   check(lazy && lazy.problem && /one more row/.test(lazy.problem), "a pipe-free line directly after the last row is refused: GitHub reads it as another row");
   check(tableIn(bare).problem === null && tableIn(piped).problem === null, "positive control: both well-formed shapes carry no problem");
+  // Codex r2: an HTML block glued to the rows is not a row, in either style.
+  const divBare = tableIn("Bound | Ref\n--- | ---\n$1$ | [A]\n<div>Editorial note | [Z]</div>\n");
+  check(divBare && /row style/.test(divBare.problem || "") && divBare.rows.length === 1, "an HTML line glued to a no-leading-pipe table is refused by the row-style rule");
+  const divPiped = tableIn("| Bound | Ref |\n| --- | --- |\n| $1$ | [A] |\n<div>note | [Z]</div>\n");
+  check(divPiped && /row style/.test(divPiped.problem || ""), "an HTML line glued to a leading-pipe table is refused by the row-style rule");
+  const mixed = tableIn("Bound | Ref\n--- | ---\n$1$ | [A]\n| $2$ | [B] |\n");
+  check(mixed && /row style/.test(mixed.problem || ""), "a leading-pipe row inside a no-leading-pipe table is refused (mixed style)");
+  // The stated cost of claiming less: a bare row GitHub would render, but whose first cell is not math, refuses.
+  const hashRow = tableIn("Bound | Ref\n--- | ---\n#1 | [A]\n");
+  check(hashRow && /row style/.test(hashRow.problem || ""), "a bare row whose first cell does not open with $ refuses (the rule's stated cost)");
   check(isSeparatorLine("--- | --- | ---") && isSeparatorLine("| :--- | ---: |") && !isSeparatorLine("-- text | ---") && !isSeparatorLine("---"), "separator lines: dashes and colons only, and a pipe required");
   return fails;
 }

@@ -181,8 +181,15 @@ function selftest() {
   assert(/not one contiguous table/.test(refusalOf("88t", strayBare) || ""), "a pipe-led line after a no-leading-pipe table is refused, never pinned");
   // Codex r1 (HIGH): a second table glued to the first with no blank line must refuse through the real
   // extractPins path, never pin the second table's last row.
-  const gluedBare = bare.replace("$32.7429345$ | [PP2014] | b\n", "$32.7429345$ | [PP2014] | b\n### Example | notes\nx | y | z\n--- | --- | ---\n$0.1$ | [Z] | glued\n");
-  assert(/not well defined/.test(refusalOf("87t", gluedBare) || ""), "a table glued to another with no blank line must be refused by extractPins, never pinned");
+  // The glued line is an HTML block with pipes and NO separator (Codex r2's shape), so only the row-style
+  // rule can refuse it; a glued second table would also trip the separator branch and prove less.
+  const gluedBare = bare.replace("$32.7429345$ | [PP2014] | b\n", "$32.7429345$ | [PP2014] | b\n<div>Editorial note | [Z] | glued</div>\n");
+  // Codex r2 (LOW): match the ROW-STYLE refusal itself, so this cannot pass on the extra-separator guard.
+  assert(/row style/.test(refusalOf("87t", gluedBare) || ""), "a table glued to another with no blank line must be refused by extractPins through the row-style rule, never pinned");
+  const narrowBare = bare.replace("Bound | Reference | Comments\n--- | --- | ---\n$32.8$", "Bound | Reference | Comments\n--- | ---\n$32.8$");
+  assert(narrowBare !== bare && /3 cells and its separator 2/.test(refusalOf("86t", narrowBare) || ""), "a separator narrower than its header must be refused by extractPins itself");
+  const lazyBare = bare.replace("$32.7429345$ | [PP2014] | b\n", "$32.7429345$ | [PP2014] | b\n$32.7$\n");
+  assert(/one more row/.test(refusalOf("85t", lazyBare) || ""), "a pipe-free line right after the last row must be refused by extractPins itself");
   const tableFails = tableRowSelftest();
   assert(tableFails.length === 0, `the shared table rule (scripts/lib/table-row.mjs): ${tableFails.join(" | ")}`);
 
