@@ -76,6 +76,7 @@ function lastDataRow(section, label = "section") {
     if (section.split("\n").some((l) => l.trim().startsWith("|"))) throw new Error(`${label}: its pipe lines are not one contiguous table, so the last-listed row is not well defined`);
     return null;
   }
+  if (t.problem) throw new Error(`${label}: ${t.problem}; the last-listed row is not well defined`);
   if (t.extraPipeLines || t.extraSeparators) throw new Error(`${label}: its pipe lines are not one contiguous table, so the last-listed row is not well defined`);
   return t.rows.length ? t.rows[t.rows.length - 1] : null;
 }
@@ -178,6 +179,10 @@ function selftest() {
   assert(b.pins[0].expect === "$32.7429345$ | [PP2014] | b" && b.pins[1].expect === "$32.20121853$* | [S] | d", "a no-leading-pipe table pins its last row verbatim");
   const strayBare = bare.replace("\n## Known lower bounds", "\nExample:\n\n| 0.0001 | [Z] |\n\n## Known lower bounds");
   assert(/not one contiguous table/.test(refusalOf("88t", strayBare) || ""), "a pipe-led line after a no-leading-pipe table is refused, never pinned");
+  // Codex r1 (HIGH): a second table glued to the first with no blank line must refuse through the real
+  // extractPins path, never pin the second table's last row.
+  const gluedBare = bare.replace("$32.7429345$ | [PP2014] | b\n", "$32.7429345$ | [PP2014] | b\n### Example | notes\nx | y | z\n--- | --- | ---\n$0.1$ | [Z] | glued\n");
+  assert(/not well defined/.test(refusalOf("87t", gluedBare) || ""), "a table glued to another with no blank line must be refused by extractPins, never pinned");
   const tableFails = tableRowSelftest();
   assert(tableFails.length === 0, `the shared table rule (scripts/lib/table-row.mjs): ${tableFails.join(" | ")}`);
 

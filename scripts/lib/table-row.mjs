@@ -32,6 +32,18 @@ export function isSeparatorLine(line) {
 // header-plus-separator pair. `extraPipeLines` counts lines outside the table that begin with a pipe,
 // and `extraSeparators` counts further separator lines: a caller that must name ONE last row refuses
 // on either, because then "the last row of the table" is not well defined.
+//
+// REFUSALS (Codex r1 on d872536, 2026-12-06). Three shapes where GitHub would read the table differently
+// from a "lines with a pipe" scan are not interpreted; they set `problem`, and a caller that must name
+// ONE last row refuses on it. (1) The header and separator have different cell counts: GitHub draws
+// no table there. (2) A line inside the scanned block is a separator, a heading, a fence or a quote:
+// it ends GitHub's table, so a second table glued on without a blank line would otherwise be read as
+// more rows. (3) The line right after the last row is non-blank text with no pipe: GitHub reads it as
+// one more row, so the row before it is NOT the last-listed one. A table must end at a blank line or
+// at the end of the section.
+const cellCount = (line) => String(line).trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, "").split(/(?<!\\)\|/).length;
+const BLOCK_START = /^(#|```|~~~|>)/;
+
 export function tableIn(section) {
   const lines = String(section ?? "").replace(/\r\n/g, "\n").split("\n");
   let sep = -1;
@@ -39,22 +51,33 @@ export function tableIn(section) {
     if (isSeparatorLine(lines[i]) && lines[i - 1].trim() !== "" && lines[i - 1].includes("|")) { sep = i; break; }
   }
   if (sep < 0) return null;
-  const rows = [];
+  const header = lines[sep - 1].trim();
+  const out = { header, rows: [], extraPipeLines: 0, extraSeparators: 0, problem: null };
+  if (cellCount(header) !== cellCount(lines[sep])) {
+    out.problem = `its header has ${cellCount(header)} cells and its separator ${cellCount(lines[sep])}, so GitHub draws no table there`;
+    return out;
+  }
   let end = sep;
   for (let i = sep + 1; i < lines.length; i++) {
     const t = lines[i].trim();
-    if (t === "" || !t.includes("|")) break;
-    rows.push(t);
+    if (t === "") break;
+    if (!t.includes("|")) {
+      out.problem = `the line after its last row has no pipe and no blank line before it, so GitHub reads it as one more row`;
+      break;
+    }
+    if (isSeparatorLine(t) || BLOCK_START.test(t)) {
+      out.problem = `a separator, heading, fence or quote follows its rows with no blank line, so the table's end is not well defined`;
+      break;
+    }
+    out.rows.push(t);
     end = i;
   }
-  let extraPipeLines = 0;
-  let extraSeparators = 0;
   lines.forEach((l, i) => {
     if (i >= sep - 1 && i <= end) return;
-    if (l.trim().startsWith("|")) extraPipeLines++;
-    if (isSeparatorLine(l)) extraSeparators++;
+    if (l.trim().startsWith("|")) out.extraPipeLines++;
+    if (isSeparatorLine(l)) out.extraSeparators++;
   });
-  return { header: lines[sep - 1].trim(), rows, extraPipeLines, extraSeparators };
+  return out;
 }
 
 // The FIRST CELL of a table row, untrimmed. A row with a leading pipe gives the text between its
@@ -112,6 +135,14 @@ export function selftest() {
   check(after && after.extraPipeLines === 1, "a pipe line after the table is counted, so a caller can refuse");
   const two = tableIn(bare + "\nx | y\n--- | ---\n1 | 2\n");
   check(two && two.extraSeparators === 1, "a second table is counted, so a caller can refuse");
+  // Codex r1 refusals, meaning first: each shape GitHub reads differently from a pipe scan sets `problem`.
+  const glued = tableIn("Bound | Ref\n--- | ---\n$1$ | [A]\n### Example | notes\nx | y\n--- | ---\n$9$ | [Z]\n");
+  check(glued && glued.problem && glued.rows.length === 1, "a heading or second table glued to the rows with no blank line is refused, never read as more rows");
+  const narrow = tableIn("Bound | Reference | Comments\n--- | ---\n$1$ | [A] | c\n");
+  check(narrow && narrow.problem && /cells/.test(narrow.problem) && narrow.rows.length === 0, "a separator narrower than its header is refused: GitHub draws no table there");
+  const lazy = tableIn("Bound | Ref\n--- | ---\n$1$ | [A]\n$2$\n\nafter\n");
+  check(lazy && lazy.problem && /one more row/.test(lazy.problem), "a pipe-free line directly after the last row is refused: GitHub reads it as another row");
+  check(tableIn(bare).problem === null && tableIn(piped).problem === null, "positive control: both well-formed shapes carry no problem");
   check(isSeparatorLine("--- | --- | ---") && isSeparatorLine("| :--- | ---: |") && !isSeparatorLine("-- text | ---") && !isSeparatorLine("---"), "separator lines: dashes and colons only, and a pipe required");
   return fails;
 }
