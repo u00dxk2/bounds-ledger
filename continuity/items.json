@@ -4294,6 +4294,22 @@
       "closeWhen": "The heading no longer claims what a reader sees, the commit shows the before and after line, and the A-45 row cites it.",
       "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/check-resolvability.mjs",
       "notes": "Minted 2026-12-03 P5 on the manager's close instruction (P5 prompt, bus c991187b). Origin: Codex round 1 on 9b117d1 (read-only, gpt-6.2-sol at xhigh), finding 3, reproduced by round 2: before 0165162 the three A-45 misses (1.502862, 2.288513, 1.999281) each reached their own constant through the A-80 shortened-number retry under a may-be-wrong notice, so \"gets the empty state\" was false for them. The P1 packet repeated the same wording; the report's findings block corrects it. Today the misses list is empty (387 of 387 after 0165162), so the heading prints nothing now; the wording is owed before the next miss appears."
+    },
+    {
+      "id": "A-119",
+      "title": "history-sweep.mjs output can still print a secret: route every printed line through one chokepoint",
+      "type": "action",
+      "status": "open",
+      "owner": "bounds-ledger",
+      "created": "2026-12-06",
+      "updated": "2026-12-06",
+      "expectedSignalBy": "2026-12-13",
+      "nextCheckDate": "2026-12-08",
+      "links": "scripts/history-sweep.mjs .github/workflows/history-sweep.yml",
+      "onTrigger": "Next rail session: change the SHAPE of the sweep's output rather than patching paths one by one. Every line any mode prints (no-flag, --staged, --list-keys, --scheduled, --drill, and the top-level catch) goes through one function that may print only fixed text, pattern names, hashes and labels that pass publicLabel(); any other content is withheld. Red-arm each of the three Codex r2 paths below as its own selftest assertion (meaning-carrying guards first), then the chokepoint.",
+      "closeWhen": "A selftest leg for each of the three paths fails with the chokepoint removed and passes with it, the commit shows both outputs, and a cross-family review of the chokepoint returns no HIGH.",
+      "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/history-sweep.mjs --selftest",
+      "notes": "Minted 2026-12-06 on the orchestrator's answer 5 (bus 2a462134) to this lane's status 4c0442e5. Origin: Codex round 2 (gpt-6.2-sol, high, read-only, banner workdir checked) on a1ae6db's sweep changes found three PRE-EXISTING output-leak paths, the same defect class r1 found (fixed in a1ae6db: --staged and the no-flag sweep echoed the matched line). Per portable rule 2 the class was not patched a third time. (1) HIGH, reproduced: a file label carrying a bare value that only matches a pattern in context (e.g. after API_KEY=) passes publicLabel() and prints in every mode, scheduled included. (2) HIGH, reproduced: the top-level catch (history-sweep.mjs:554 at a1ae6db) prints an exception message, which can carry a diff line; execFileSync also forwards child stderr. (3) MEDIUM, reproduced: --scheduled prints a disposition's reason, dispositionedOn and (stale branch) pattern verbatim into the PUBLIC Actions log. a1ae6db is committed and held unpushed until the open upstream drift burst (issues #62-#70) is resolved, per the orchestrator's answer 4."
     }
   ],
   "meta": {
