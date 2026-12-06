@@ -572,6 +572,22 @@
     "generated": true
   },
   {
+    "id": "pin:22c:U",
+    "statement": "Last-listed upper-bound table row for Minimum Length of Nontrivial Knots (22c.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/22c.md",
+    "expect": "$32.7429345$ | [PP2014] | Numerical trefoil configuration with 200640 vertices; modified finite element method.",
+    "asserts": "ledger/teorth-optimizationproblems/constants/22c.md",
+    "generated": true
+  },
+  {
+    "id": "pin:22c:L",
+    "statement": "Last-listed lower-bound table row for Minimum Length of Nontrivial Knots (22c.md)",
+    "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/22c.md",
+    "expect": "$32.20121853$* | [Schoen2026v9] | Claimed computer-assisted improvement; unrefereed preprint, version 9 (May be out of date, updated several times per week in Nov/Dec 2026).",
+    "asserts": "ledger/teorth-optimizationproblems/constants/22c.md",
+    "generated": true
+  },
+  {
     "id": "pin:23a:U",
     "statement": "Last-listed upper-bound table row for Smallest unsolved instance of the Hadamard conjecture (23a.md)",
     "url": "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/23a.md",

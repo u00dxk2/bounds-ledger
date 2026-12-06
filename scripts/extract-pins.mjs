@@ -26,6 +26,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isConstantId, firstBadConstantId, constantIdRefusal } from "./lib/constant-id.mjs";
 import { mirrorShapeRefusal, RESNAP_STOPPED } from "./lib/mirror-shape.mjs";
+import { tableIn, selftest as tableRowSelftest } from "./lib/table-row.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MIRROR = join(ROOT, "ledger", "teorth-optimizationproblems", "constants");
@@ -65,17 +66,18 @@ const RAW_BASE = "https://raw.githubusercontent.com/teorth/optimizationproblems/
 // contiguous block. Anything else throws, and run() refuses before claims.json is written. Measured
 // 2026-11-27: 0 of 246 bounds sections in 123 files break it. (Comments cannot split a table: a file
 // holding one is refused before this runs, by the shape rule in extractPins.)
-export function tableIsContiguous(section) {
-  const idx = section.split("\n").map((l, i) => (l.trim().startsWith("|") ? i : -1)).filter((i) => i >= 0);
-  return idx.length === 0 || idx[idx.length - 1] - idx[0] + 1 === idx.length;
-}
-
+// A-121 (2026-12-06): the table is found by the ONE rule in scripts/lib/table-row.mjs (a header line,
+// then a separator line; leading pipes optional), because 22c.md writes its tables without them and
+// the old "lines that begin with a pipe" test pinned nothing there. The refusal above still stands, now
+// stated on that rule: a pipe-led line outside the table, or a second separator, refuses.
 function lastDataRow(section, label = "section") {
-  if (!tableIsContiguous(section)) throw new Error(`${label}: its pipe lines are not one contiguous table, so the last-listed row is not well defined`);
-  const lines = section.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|"));
-  const isSep = (l) => l.replace(/^\|/, "").replace(/\|$/, "").split("|").every((c) => /^[-: ]*$/.test(c));
-  const data = lines.slice(1).filter((l) => !isSep(l));
-  return data.length ? data[data.length - 1] : null;
+  const t = tableIn(section);
+  if (!t) {
+    if (section.split("\n").some((l) => l.trim().startsWith("|"))) throw new Error(`${label}: its pipe lines are not one contiguous table, so the last-listed row is not well defined`);
+    return null;
+  }
+  if (t.extraPipeLines || t.extraSeparators) throw new Error(`${label}: its pipe lines are not one contiguous table, so the last-listed row is not well defined`);
+  return t.rows.length ? t.rows[t.rows.length - 1] : null;
 }
 
 function extractPins(base, body) {
@@ -168,11 +170,22 @@ function selftest() {
   assert(fenceAfter !== fixture && refusalOf("90t", fenceAfter) === null, "a fence after the bounds region (10c.md's certificate shape) is allowed");
   assert(extractPins("97t", fixture.replace(/\n/g, "\r\n")).pins[0].expect === "| $\\|\\|A\\|\\|_2 \\le 0.41$ | [B] |", "CRLF input pins the same row");
 
+  // A-121: 22c.md's shape, a table with no leading pipes. Both sides must be pinned, verbatim, and the
+  // old pipe-led fixture above must still pin exactly what it did.
+  const bare = "# Bare\n\n## Known upper bounds\n\nBound | Reference | Comments\n--- | --- | ---\n$32.8$ | [K] | a\n$32.7429345$ | [PP2014] | b\n\n## Known lower bounds\n\nBound | Reference | Comments\n--- | --- | ---\n$31.32$ | [DDS2006] | c\n$32.20121853$* | [S] | d\n\n## References\n";
+  const b = extractPins("89t", bare);
+  assert(b.pins.length === 2, `a table with no leading pipes must be pinned on both sides (got ${b.pins.length}; notes: ${b.notes.join("; ")})`);
+  assert(b.pins[0].expect === "$32.7429345$ | [PP2014] | b" && b.pins[1].expect === "$32.20121853$* | [S] | d", "a no-leading-pipe table pins its last row verbatim");
+  const strayBare = bare.replace("\n## Known lower bounds", "\nExample:\n\n| 0.0001 | [Z] |\n\n## Known lower bounds");
+  assert(/not one contiguous table/.test(refusalOf("88t", strayBare) || ""), "a pipe-led line after a no-leading-pipe table is refused, never pinned");
+  const tableFails = tableRowSelftest();
+  assert(tableFails.length === 0, `the shared table rule (scripts/lib/table-row.mjs): ${tableFails.join(" | ")}`);
+
   const hit = firstBadConstantId(["1a", "2b", "Bad", "3c"]);
   assert(hit && hit.index === 2 && hit.id === "Bad", "the refusal names the first bad stem and its position");
   assert(firstBadConstantId(["1a", "10c"]) === null, "every good stem: no refusal");
 
-  console.log("extract-pins selftest: PASS (5 extraction cases, the constant-id rule both ways)");
+  console.log("extract-pins selftest: PASS (6 extraction cases incl. a table with no leading pipes, the shared table rule, the constant-id rule both ways)");
 }
 
 async function run() {

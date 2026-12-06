@@ -23,6 +23,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { buildRows, flagUrl, citation, reportLinks, whenLabel, whenHtml, historyUrl, displayCell, readable } from "./render-site.mjs";
 import { boundCell, pinEvents, claimsVersions, realDay } from "./lookup.mjs";
+import { cellAt } from "./lib/table-row.mjs";
 import crypto from "node:crypto";
 import { REPO, esc, unesc, copyCiteScript, ogMeta, ogMismatch } from "./lib/html.mjs";
 import { noteBlock } from "./openai-math.mjs";
@@ -527,7 +528,9 @@ const CITATION_PATTERN = /\[([A-Za-z][A-Za-z0-9_.+-]*)\](?!\((?!#))/g;
 const URL_BODY = String.raw`(?:[^\s()<>"'\]]|\([^\s()<>"'\]]*\))+`;
 export function citedKeys(row) {
   if (typeof row !== "string") return [];
-  const cell = row.split(/(?<!\\)\|/)[2];
+  // A-121: the reference column by the shared table rule, so a row without a leading pipe (22c) reads
+  // its second column, not its third.
+  const cell = cellAt(row, 1);
   if (cell === undefined) return [];
   return [...new Set([...cell.matchAll(CITATION_PATTERN)].map((m) => m[1]))];
 }
@@ -2241,6 +2244,8 @@ async function selftest() {
     assert.ok(noEntry.includes("[ZZ9], which we could not match to exactly one entry") && !noEntry.includes("<a "), "a key we cannot match must say it is OUR matching that failed, unlinked (Codex r1 finding 1)");
     assert.ok(!/has no (single )?entry/.test(noEntry), "never claim upstream lacks an entry: the rule reads only two bullet forms");
     assert.equal(citedHtml(CITE, "| 1 | Trivial | x |", dupRoot), `<span class="refs">We read no reference key in this row&#39;s reference column.</span>`, "a cell with no key says what WE read, and only about the reference column (Codex r1 finding 3)");
+    // A-121: a row with no leading pipe (22c.md's shape) cites from its SECOND column, not its third.
+    assert.deepEqual(citedKeys("$32.7429345$ | [PP2014] | Numerical trefoil [NOTAKEY]"), ["PP2014"], "a row with no leading pipe must read its reference column, not its comment column (A-121)");
     assert.deepEqual(citedKeys("| a | [certificate](https://example.org/c.json) | n |"), [], "a markdown link label is not a key (16a, Codex r1 finding 2)");
     assert.deepEqual(citedKeys("| a | [[CD2](#CD2)], [certificate](https://x.org/c) | n |"), ["CD2"], "the anchor form [[K](#K)] stays a key beside a real link label");
     assert.deepEqual(entryLinks("DOI: [10.1016/S0012-365X(02)00833-6](https://doi.org/10.1016/S0012-365X(02)00833-6)"), [{ label: "10.1016/S0012-365X(02)00833-6", href: "https://doi.org/10.1016/S0012-365X(02)00833-6" }], "a URL with balanced parentheses is kept whole (28a HR2003, Codex r1 finding 4)");

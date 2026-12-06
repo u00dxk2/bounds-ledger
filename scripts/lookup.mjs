@@ -25,6 +25,7 @@ import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { CONSTANT_ID } from "./lib/constant-id.mjs";
+import { firstCell } from "./lib/table-row.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -188,11 +189,12 @@ function pickaxeLog(expect, format, root) {
 // The first cell of a pipe table row. A row that is not a pipe table falls back to the whole
 // string rather than to an empty one: comparing everything is a weaker claim than comparing
 // nothing, and "nothing" would silently report every such row as text-only.
+// A-121 (2026-12-06): a row WITHOUT a leading pipe (22c.md's tables) is a table row too, and its first
+// cell is the text before its first pipe. Until this date such a row came back whole, so the 22c row
+// and page would have shown value, reference and comment as "the bound". The rule lives in
+// scripts/lib/table-row.mjs, shared with extract-pins; a leading-pipe row reads exactly as before.
 export function boundCell(row) {
-  const s = String(row == null ? "" : row);
-  if (!s.trimStart().startsWith("|")) return s;
-  const parts = s.split("|");
-  return parts.length > 1 ? parts[1] : s;
+  return firstCell(row, { escaped: "split" });
 }
 
 export function numbersIn(text) {
@@ -213,10 +215,7 @@ export function numbersIn(text) {
 // equal (Codex r1). This splits only on unescaped pipes. boundCell() itself is left alone: it also
 // feeds display and search, and its truncation there is a separate, pre-existing question.
 export function compareCell(row) {
-  const s = String(row == null ? "" : row);
-  if (!s.trimStart().startsWith("|")) return s;
-  const parts = s.split(/(?<!\\)\|/);
-  return parts.length > 1 ? parts[1] : s;
+  return firstCell(row, { escaped: "keep" });
 }
 
 // Three verdicts, and null:
