@@ -4382,9 +4382,9 @@
       "expectedSignalBy": "2026-12-07",
       "nextCheckDate": "2026-12-07",
       "links": "scripts/check-audit-lines.mjs continuity/depth-audit.json",
-      "onTrigger": "Run npm run check:lines > tmp/check-lines.txt 2>&1 and read it. For each MOVED entry, re-point rowLine to the line the checker names, keeping the old line in a dated rowLineBefore field (the checker's own instruction); for each CHANGED entry the checker says the verdict is historical by design, so read whether that leg should exit non-zero or whether the row's text moved for a reason a human must judge (A-47's depth audit). Re-run until exit 0, then npm run verify.",
+      "onTrigger": "Run node scripts/check-audit-lines.mjs and read its output (one line per MOVED / CHANGED entry against continuity/depth-audit.json). For each MOVED entry, re-point rowLine to the line the checker names, keeping the old line in a dated rowLineBefore field (the checker's own instruction); for each CHANGED entry the checker says the verdict is historical by design, so judge whether the row's text moved for a reason a human must read (A-47's depth audit). Re-run until exit 0, then npm run verify.",
       "closeWhen": "npm run check:lines exits 0 at HEAD, with each re-point committed and the CHANGED entries dispositioned in the commit body.",
-      "readCommand": "npm run check:lines",
+      "readCommand": "node scripts/check-audit-lines.mjs",
       "notes": "Found 2026-12-06 by the A-120 verify run at c07315b (tmp/verify-out.txt; receipt exit 1, failedGates check:lines): 109 entries checked, 85 at their line, 13 moved, 11 changed. Not caused by c07315b (git diff --stat ba09f61 c07315b touches only the five analytics/wiring files); the mirror last changed at b190611, the 12-06 resnap. CI does not run this leg (reverify.yml runs only check-audit-lines --selftest), so CI stays green while the local gate is red. Every later verify:steps leg was run on its own the same evening and exited 0 (check:ramsey, check:deferrals, check:brief).",
       "created": "2026-12-06",
       "updated": "2026-12-06"
