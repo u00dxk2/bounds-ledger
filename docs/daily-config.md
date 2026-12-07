@@ -14,8 +14,9 @@ git rev-parse HEAD origin/main
 git rev-list --count origin/main...HEAD
 npm run verify > tmp/verify-out.txt 2>&1
 node scripts/sky.mjs check-ci-status.mjs --workflow reverify.yml
-npm run upstream
-npm run traffic
+npm run upstream -- --send
+npm run traffic -- --send
+npm run reports -- --send
 node scripts/open-pulls.mjs --fetch
 node scripts/render-constant-pages.mjs
 node scripts/render-constant-pages.mjs --check
@@ -58,6 +59,12 @@ public issue, was not chosen: it adds an automation that writes to a public surf
 population is three issues). Exit 1 names an issue whose state moved; read it before anything else.
 `npm run traffic` keeps the 14-day GitHub traffic window from being lost (it had not run from 09-25 to
 11-05, and those days are gone); commit `continuity/traffic.json` with the day's close.
+
+**`-- --send` on those two, and `npm run reports -- --send` beside them, joined on 2026-12-06 (`A-120`).**
+Each makes one attempt to send that run's aggregate event to PostHog (`docs/commands.md`, the `--send`
+entry). The first three real events and a synthetic control were read back from PostHog by uuid that
+day. A send that did not happen exits 4 on an otherwise-0 run; read the line, do not re-run in a loop.
+The parity read of these events against the readers' own records is `A-122`.
 
 Run from the repo root, one command per line, **no leading `cd`** and no `&&` chain — a compound the
 permission classifier cannot statically resolve parks the pane at a silent prompt that reads exactly
