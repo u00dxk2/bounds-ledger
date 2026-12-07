@@ -286,6 +286,11 @@ jobs:
       # the event shape. In CI the skylark-site test-kit leg reports SKIPPED, by design.
       - name: Self-test analytics job sender (no network)
         run: node scripts/lib/analytics-job.mjs --selftest
+      # A-120: parity of that sender against skylark-site's server.mjs on the same input. It needs
+      # the skylark-site checkout (posthog-node), so here it prints SKIPPED and exits 0; the local
+      # npm test runs it for real.
+      - name: Parity of analytics job sender vs server.mjs (SKIPPED in CI, no network)
+        run: node scripts/lib/analytics-parity.mjs
       # A-78: the OpenAI-release map validates over every family, and a noted page or index row
       # differs from its no-note render by exactly the note, so no bound cell can move with it.
       - name: Self-test OpenAI-release map and its bound-cell guard (no network)

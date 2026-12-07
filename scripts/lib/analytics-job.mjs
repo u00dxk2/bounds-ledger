@@ -21,7 +21,7 @@
 // (which stays tracker-free).
 //
 // REFUSALS made before the PostHog request (a reader's own GitHub reads run first): under CI or GITHUB_ACTIONS (CI output is published into
-// public issues); an event object this module did not build; without the capture token; a token
+// public issues); under NODE_ENV set to anything but "production"; an event object this module did not build; without the capture token; a token
 // that is not a project capture key; a project id other than 454749; required properties that fail
 // the standard's check; an unknown value key; any property the scrub would drop. Then ONE request,
 // `redirect: "error"`, no retry; a network failure or a non-200 is reported after that attempt.
@@ -195,6 +195,13 @@ export function trafficValues({ views, clones, referrers, paths }, now = new Dat
 const stableJson = (o) => JSON.stringify(Object.keys(o).sort().reduce((a, k) => ((a[k] = o[k]), a), {}));
 const BUILT = new WeakSet(); // only objects buildJobEvent returned may be sent
 
+/** The provider event id an event's uuid is seeded on (exported for the A-120 parity test, which
+ *  hands the same id to server.mjs). */
+export function jobEventId({ values, now, synthetic = false }) {
+  const day = now.toISOString().slice(0, 10);
+  return synthetic === true ? `${day}.control` : `${day}.${createHash("sha256").update(stableJson(values)).digest("hex").slice(0, 12)}`;
+}
+
 /**
  * Build one event, or refuse. Pure: no env, no network.
  * eventId = <UTC day>.<12 hex of the values>, so an identical re-run on the same day is the same
@@ -219,9 +226,12 @@ export function buildJobEvent({ event, values, appVersion, synthetic = false, no
   const props = { ...values, ...required, $geoip_disable: true, $process_person_profile: false, $lib: "bounds-ledger-job" };
   const s = scrubProperties(ctx, props);
   if (s.dropped.length) return { refused: "scrub-dropped", n: s.dropped.length };
-  const day = now.toISOString().slice(0, 10);
-  const eventId = synthetic ? `${day}.control` : `${day}.${createHash("sha256").update(stableJson(values)).digest("hex").slice(0, 12)}`;
-  const built = Object.freeze({ event, distinct_id: distinctId, uuid: captureUuid(eventId, event), timestamp: now.toISOString(), properties: Object.freeze(s.props) });
+  const eventId = jobEventId({ values, now, synthetic });
+  // Stamped AFTER the scrub, as server.mjs does (A-120 parity): `has_click_id` is a reserved
+  // derived key the scrub would drop from caller input, and a job has no click id; `$is_server`
+  // is what posthog-node adds to every server event.
+  const properties = Object.freeze({ ...s.props, has_click_id: false, $is_server: true });
+  const built = Object.freeze({ event, distinct_id: distinctId, uuid: captureUuid(eventId, event), timestamp: now.toISOString(), properties });
   BUILT.add(built);
   return built;
 }
@@ -266,6 +276,10 @@ export async function sendJobEvent(built, deps = {}) {
       return refuse(code ? `${code}${n}` : "unbuilt");
     }
     if (env.CI !== undefined || env.GITHUB_ACTIONS !== undefined) return refuse("ci-refused");
+    // "Outside production" (A-120, Codex r1 HIGH): a local --send run IS this lane's production job,
+    // so the rule is stated as a refusal — an environment that declares itself something else
+    // (NODE_ENV set to any value but "production") sends nothing.
+    if (env.NODE_ENV !== undefined && env.NODE_ENV !== "production") return refuse("not-production");
     if (projectId !== PROJECT_ID) return refuse("project-id");
     const tok = token === undefined ? readToken({ env }) : token;
     if (typeof tok !== "string" || tok.length === 0) return refuse("token-absent");
@@ -382,7 +396,7 @@ export async function selftest() {
   const ev = buildJobEvent({ event: "repo_traffic_sampled", values: tv, appVersion: "a1ae6db7b8b1", now: NOW });
   assert.ok(!ev.refused, `a well-formed traffic event must build (refused: ${ev.refused})`);
   assert.equal(ev.distinct_id, "bounds-ledger:job:traffic-snapshot");
-  for (const [k, v] of Object.entries({ app: APP, env: "production", platform: "job", site_area: "ops", is_internal: false, is_synthetic: false, $geoip_disable: true, $process_person_profile: false })) {
+  for (const [k, v] of Object.entries({ app: APP, env: "production", platform: "job", site_area: "ops", is_internal: false, is_synthetic: false, $geoip_disable: true, $process_person_profile: false, has_click_id: false, $is_server: true })) {
     assert.equal(ev.properties[k], v, `property ${k}`);
   }
   assert.ok(!("$ip" in ev.properties));
@@ -417,6 +431,9 @@ export async function selftest() {
     ["GITHUB_ACTIONS set to an empty string", { ...clean, GITHUB_ACTIONS: "" }, FIX_TOKEN, PROJECT_ID, 0, "ci-refused"],
     ["another allowed project (urban-beaver's)", clean, FIX_TOKEN, 541050, 0, "project-id"],
     ["UT's project", clean, FIX_TOKEN, 458228, 0, "project-id"],
+    ["NODE_ENV development", { ...clean, NODE_ENV: "development" }, FIX_TOKEN, PROJECT_ID, 0, "not-production"],
+    ["NODE_ENV empty", { ...clean, NODE_ENV: "" }, FIX_TOKEN, PROJECT_ID, 0, "not-production"],
+    ["NODE_ENV production", { ...clean, NODE_ENV: "production" }, FIX_TOKEN, PROJECT_ID, 1, null],
     ["token absent", clean, "", PROJECT_ID, 0, "token-absent"],
     ["token not a project key", clean, "phx_" + "SelftestOnlyToken0000000000000000000", PROJECT_ID, 0, "token-shape"],
     ["clean local run", clean, FIX_TOKEN, PROJECT_ID, 1, null],
@@ -508,7 +525,7 @@ export async function selftest() {
     kitLine = "test-kit leg PASS (skylark-site's findLeaks: clean event ok and non-vacuous, leaky event red)";
   }
 
-  console.log(`analytics-job selftest: PASS (uuid equals server.mjs's on 2 executed vectors and depends on its namespace; paths reduce to route families and referrers to two labels or a known label, with outside paths, dotless non-labels and bad counts withheld and counted, issue numbers, handles and a token-shaped segment never surviving; a non-list response is unread and an empty window still an event; job event carries the required properties, $geoip_disable and $process_person_profile:false and no $ip; same values same uuid, a changed count a new one; unknown or inherited keys, bad value, missing version, unknown or inherited event refused; CI or GITHUB_ACTIONS (set or empty), another project, UT's project, an absent token and a personal-key token each make 0 requests while a clean run makes 1 with redirect "error"; an unbuilt object is refused; the token reaches no output line across ${allLogs.length} captured; registry fallback read only on win32 and only without the env var) · scrub CAPTURE_VERSION ${CAPTURE_VERSION}`);
+  console.log(`analytics-job selftest: PASS (uuid equals server.mjs's on 2 executed vectors and depends on its namespace; paths reduce to route families and referrers to two labels or a known label, with outside paths, dotless non-labels and bad counts withheld and counted, issue numbers, handles and a token-shaped segment never surviving; a non-list response is unread and an empty window still an event; job event carries the required properties, $geoip_disable and $process_person_profile:false and no $ip; same values same uuid, a changed count a new one; unknown or inherited keys, bad value, missing version, unknown or inherited event refused; CI or GITHUB_ACTIONS (set or empty), NODE_ENV other than production (set or empty), another project, UT's project, an absent token and a personal-key token each make 0 requests while a clean run makes 1 with redirect "error"; an unbuilt object is refused; the token reaches no output line across ${allLogs.length} captured; registry fallback read only on win32 and only without the env var) · scrub CAPTURE_VERSION ${CAPTURE_VERSION}`);
   console.log(`analytics-job selftest: ${kitLine}`);
 }
 
