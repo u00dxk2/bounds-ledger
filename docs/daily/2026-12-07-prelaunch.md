@@ -95,3 +95,16 @@ The change landed on top of a refresh that brought in 31 changed upstream files.
 - At P3: pushed `2ca5a68..5df4754`; Pages build row for `5df4754` (20:31:07Z).
 - Issue #72 `Drift:` (opened 09:25Z by the scheduled run) closed by hand at P3 with a comment naming `3cd51c8`.
 - `check-due-gates-dispositioned --snapshot`: "2 gate(s) due on/before 2026-12-07" (`A-123`, `A-78`).
+- At the close (13:44 MT, clock read): `git rev-list --count origin/main..HEAD` → 0 before the close commit; `gh issue list -R u00dxk2/bounds-ledger --state open` → none; `grep -c '<tr id=' index.html` → 136.
+
+### Close
+
+ACTION: COMPLETED · item A-121 · P3 7fbbed87 (posted P3 message; the manager review of the P3 work reads COMPLETED against the P1 acceptance, including its added before/after condition).
+
+- Changed since the P3 post: the docs commit `c28f160` pushed; nothing else.
+- Hygiene draft: 1 line, 0 accepted · 1 amended · 0 rejected. `A-78` re-dated to 2026-12-14, amended only to add the post-resnap re-run (`openai-math.mjs` exit 0 VALID, same figures; `--selftest` PASS). READ-MUTATED lines: 2 (`README.md`, `ledger/claims.json`), both this lane's own resnap, posted at P3. Wait-justification: "RESULT: PASS — 3 of 147 row(s) carry `waitJustification`; 0 warn / 0 info". Engineering zero: "RESULT: PASS — lane bounds-ledger: 0 findings, 0 unreadable".
+- Ledger delta today: `A-123` closed (`b882463`); `A-121` note (part 1 done in `cfca170`); `A-47` note (11 CHANGED entries and the coverage-sentence wording); `A-78` re-dated to 12-14.
+- Due-gate verification: "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-07).
+- Pending reads: `A-122` 2026-12-09, `A-59` 2026-12-09, `A-47` 2026-12-10, `A-121` parts 2-3 2026-12-13, `A-78` 2026-12-14.
+- Receipt: the P3 receipt stands unchanged (exposure blind, outcome open).
+- UNRESOLVED: the pushed commit body of `3cd51c8` describes three upstream text defects that the P1 packet said would stay local and the P1 review confirmed would. It was written after that review and pushed before the check that caught it. The commit is on the protected `main`; removing the text means rewriting history, which needs the branch ruleset disabled and is David's call. Nobody upstream was contacted.
