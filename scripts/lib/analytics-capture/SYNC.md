@@ -1,10 +1,16 @@
 # analytics-capture (vendored, partial)
 
 `scrub.mjs` here is a byte-for-byte copy of skylark-site `src/lib/analytics-capture/scrub.mjs` at
-commit `19a628e60a03e8525997a05f23672f8180d4090a` (CAPTURE_VERSION 1.1.4), copied from the git
-blob on `origin/main`, not a working tree. 49743 bytes, sha256
-`1de22da5cacfaea9298357de8eb61f007431104a1c6db83f24edf6596fb3fd8f`. Never edit it here: a change
+commit `a50c464052ec551e18d9cef29a233c628e7c48d5` (CAPTURE_VERSION 1.1.8), copied from the git
+blob on `origin/main` (blob `8f2e43859180bd31d62916c400d8bc30c99eec00`, checked with
+`git hash-object --no-filters` on the copied bytes), not a working tree. 50398 bytes, sha256
+`524cfa217aed81161bc935d56d47436dc48d43577bd9e3d22ce984646f2711f6`. Never edit it here: a change
 is made in skylark-site and re-copied, and this note is updated with the new commit and hash.
+
+Re-copied 2026-12-07 from 1.1.4 (commit `19a628e60`) because the analytics-parity leg of
+`npm test` refused the stale copy. The change between the two reads every value of a repeated URL
+parameter (`notrack`, `synthetic`, `preview`, `ref`, `utm_campaign`, `internal`) instead of only
+the first. That reading is browser-side; this lane's three job events carry no URL.
 
 This note is a separate file so that the copy itself stays identical to its source.
 

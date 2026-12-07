@@ -12,7 +12,7 @@
 // unknown path is sent as the literal family `/:unmatched`, never as itself. A URL that does not
 // parse is dropped. A property this module does not know is dropped.
 
-export const CAPTURE_VERSION = "1.1.4";
+export const CAPTURE_VERSION = "1.1.8";
 
 /** Projects a capture token may be bound to (§12.1). Drift-tested against
  *  skylark-site scripts/lib/posthog-account.mjs ALLOWED_PROJECT_IDS. UT 458228 is never allowed. */
@@ -828,6 +828,15 @@ export const SYNTHETIC_MARKER_VALUES = Object.freeze(["1", "true", "probe", "per
 const SYNTHETIC_MARKER_PATTERN = /^jw-\d{8}$/;
 
 /**
+ * The ONE `notrack` rule (§5), used by every browser check (startup, navigation, send time) and
+ * by server.mjs: refuse when ANY `notrack` value is `1`, not only the first (1.1.8, agentic-dir
+ * Codex r2: `?notrack=0&notrack=1` started capture in the browser). Takes a URLSearchParams.
+ */
+export function notrackRequested(searchParams) {
+  return searchParams.getAll("notrack").includes("1");
+}
+
+/**
  * Synthetic / internal markers from a URL + user agent (§5).
  * `{urlSwitches: false}` (an app whose ruling retired the public URL label switches, e.g.
  * urban-beaver S3) ignores EVERY URL marker (`?internal=`, `?synthetic=`, `?preview=1`,
@@ -838,14 +847,15 @@ export function labelMarkers(url, userAgent, { urlSwitches = true } = {}) {
   if (urlSwitches !== false) try {
     const u = new URL(url);
     const sp = u.searchParams;
-    const sv = (sp.get("synthetic") ?? "").toLowerCase();
-    if (SYNTHETIC_MARKER_VALUES.includes(sv) || SYNTHETIC_MARKER_PATTERN.test(sv)) m.synthetic = true;
-    if (sp.get("preview") === "1") m.synthetic = true;
-    if (sp.get("ref") === "agent-verify") m.synthetic = true;
-    const camp = sp.get("utm_campaign") ?? "";
-    if (/-(proof|agent)$/i.test(camp)) m.synthetic = true;
-    if (sp.get("internal") === "1") m.internal = true;
-    if (sp.get("internal") === "0") m.internal = false;
+    // 1.1.8: EVERY value of a repeated parameter is read (getAll), never only the first, so
+    // `?preview=0&preview=1` labels like `?preview=1`. `internal`: any `1` wins over any `0`.
+    if (sp.getAll("synthetic").some((v) => { const s = v.toLowerCase(); return SYNTHETIC_MARKER_VALUES.includes(s) || SYNTHETIC_MARKER_PATTERN.test(s); })) m.synthetic = true;
+    if (sp.getAll("preview").includes("1")) m.synthetic = true;
+    if (sp.getAll("ref").includes("agent-verify")) m.synthetic = true;
+    if (sp.getAll("utm_campaign").some((c) => /-(proof|agent)$/i.test(c))) m.synthetic = true;
+    const internal = sp.getAll("internal");
+    if (internal.includes("1")) m.internal = true;
+    else if (internal.includes("0")) m.internal = false;
   } catch { /* unparsable URL: no markers */ }
   if (typeof userAgent === "string" && /(SkylarkProbe|SkylarkPersona)\//.test(userAgent)) m.synthetic = true;
   return m;
