@@ -455,7 +455,7 @@ const claimFieldsOk = (a) => claimText(a.claimReader) && claimText(a.claimResult
  * - the entry's file must be THIS constant's own mirror file, because that is where the check reads.
  * And one rule that is NOT a refusal: the sentence is WITHHELD unless the quoted entry text stands on the
  * entry's OWN reference line in the References section (see referenceEntryLine: the bold key, or since
- * 2026-10-14 evening the plain `- [<citedRef>] ` form), and exactly one line is that entry. The reading
+ * 2026-10-14 evening a plain entry line, see plainEntryKey), and exactly one line is that entry. The reading
  * is unchanged when upstream edits the entry, but "the entry gives X" would no longer
  * be true, and refusing would stop every render on an upstream edit (see auditStoreRefusal). The first form
  * searched the whole file, so an old wording surviving in another reference or a table row kept the
@@ -476,12 +476,26 @@ const referenceNoteOk = (a) => {
  * be is a stated rule, not a pattern over the whole file: a line in the file's References section, which
  * is the lines after its one `## References` (or `Bibliography`) heading and before the next heading. A
  * file with no such heading, or more than one, finds no line. Inside that section an entry is a line
- * carrying the exact bold key `**[<citedRef>]**`, or a line whose first characters after any indentation
- * are the plain key `- [<citedRef>] ` (most of the mirror is written the second way). The section rule
+ * carrying the exact bold key `**[<citedRef>]**`, or a plain entry line whose bullet opens with the key
+ * (plainEntryKey: `- [K] …`, `* [K] …`, `- [K]. …`; most of the mirror is written this way). The section rule
  * exists because a bullet in the file's comments can open with the same key ("- [K2026] generalizes …",
  * 3a.md; cross-family review r1 on c5a5dd2, 2026-10-14): that bullet cites the reference and is not its
  * entry. Bold and plain hits are counted together, so a key whose entry is written twice finds none.
  */
+/**
+ * The key a PLAIN entry line opens with, or null (A-121 part 1, 2026-12-07). The rule: after any
+ * indentation, a list marker (`-` or `*`) and one space, then the bracketed key as the bullet's FIRST
+ * token, then the end of the line or any character except `(` and `[`. That reads the three plain forms
+ * the mirror writes (`- [K] …`, `* [K] …` as in 19a, 22c and 25a, `- [K]. …` as in 22b) by one rule
+ * instead of a list of shapes, and it still refuses a markdown link label (`- [K](https://…)`) and a
+ * reference-style link (`- [K][1]`). `**[K]**` is a different form, handled by the caller. The section
+ * rule in referenceEntry still decides WHERE such a line may count: a bullet of this shape in the
+ * comments, or under a later heading such as `## Contribution notes` (21a, 89c), is never an entry.
+ */
+export function plainEntryKey(line) {
+  const m = /^\s*[-*] \[([^\]\s]+)\](?![([])/.exec(line);
+  return m ? m[1] : null;
+}
 export function referenceEntryLine(file, citedRef, root = ROOT) {
   return referenceEntry(file, citedRef, root)?.text ?? null;
 }
@@ -495,10 +509,9 @@ export function referenceEntry(file, citedRef, root = ROOT) {
   const next = lines.findIndex((l, i) => i > heads[0] && /^#/.test(l));
   const end = next < 0 ? lines.length : next;
   const bold = `**[${citedRef}]**`;
-  const plain = `- [${citedRef}] `;
   const hits = [];
   for (let i = heads[0] + 1; i < end; i++) {
-    if (lines[i].includes(bold) || lines[i].trimStart().startsWith(plain)) hits.push(i);
+    if (lines[i].includes(bold) || plainEntryKey(lines[i]) === citedRef) hits.push(i);
   }
   return hits.length === 1 ? { text: lines[hits[0]], line: hits[0] + 1 } : null;
 }
@@ -556,8 +569,9 @@ function citedHtml(file, row, root = ROOT) {
   if (keys.length === 0) return `<span class="refs">We read no reference key in this row&#39;s reference column.</span>`;
   const parts = keys.map((k) => {
     const e = referenceEntry(file, k, root);
-    // "could not match", not "has no entry" (Codex r1 finding 1): the entry rule reads two bullet forms,
-    // and 19a writes some entries as `* [Key]`, so a null here is a fact about our matching only.
+    // "could not match", not "has no entry" (Codex r1 finding 1): the entry rule reads the bold form and
+    // the plain bullet forms inside the References section only (21a and 89c put an entry under a later
+    // heading), so a null here is a fact about our matching only.
     if (!e) return `[${esc(k)}], which we could not match to exactly one entry in upstream&#39;s reference list`;
     const links = entryLinks(e.text);
     const keyLink = `<a href="${esc(mirrorLineHref(file, e.line))}">[${esc(k)}]</a>`;
@@ -2191,6 +2205,7 @@ async function selftest() {
       "## Additional comments",
       "- [PLN1] also generalizes [PLN2] in a comment bullet.",
       "- [CMT1] opens a comment bullet and has no entry anywhere.",
+      "* [CMT2] opens a STAR comment bullet and has no entry anywhere.",
       "- Progress came via [PLN1] and [PLN2].",
       "- Compare the list form - [PLN1] used mid-line.",
       "## References",
@@ -2204,6 +2219,13 @@ async function selftest() {
       "  - [IDUP] Indented duplicate, *B*.",
       "- [MIX1] Plain form.",
       "- **[MIX1]** Bold form.",
+      "* [STAR1] Star-bulleted entry, *Star form*.",
+      "- [DOT1]. Key then a full stop, *Dot form*.",
+      "- [LNK1](https://example.org) a link label, not an entry.",
+      "* [SDUP] Star first, *One*.",
+      "- [SDUP] Dash second, *Two*.",
+      "## Contribution notes",
+      "* [LATE1] A star entry under a later heading is outside the section.",
       "## Later section",
       "- [AFTER1] A bullet after the References section ends.",
       "",
@@ -2219,6 +2241,23 @@ async function selftest() {
     assert.equal(referenceEntryLine(PLAIN, "MIX1", dupRoot), null, "a key with one plain and one bold entry line is two lines, so no line");
     assert.equal(referenceEntryLine(PLAIN, "SOLO1", dupRoot), null, "a key that is only a PREFIX of exactly one longer key (SOLO1 of SOLO11) must find no line");
     assert.ok(referenceEntryLine(PLAIN, "PLN11", dupRoot)?.includes("Longer key"), "positive control: a longer key sharing a prefix finds its own line");
+    // A-121 part 1 (2026-12-07): the plain entry is one rule, a list marker `-` or `*` then the key as the
+    // bullet's first token (plainEntryKey), so 19a/22c/25a's `* [K] …` and 22b's `- [K]. …` are found.
+    // MEANING FIRST: a star entry is found; a star bullet in the comments or under a later heading is not
+    // an entry; one key written once with each marker is two entries; a link label is never an entry.
+    assert.ok(referenceEntryLine(PLAIN, "STAR1", dupRoot)?.includes("Star form"), "a `* [Key] ` entry line inside the References section must be found (22c's [PP2014], 19a's [E1956])");
+    assert.ok(referenceEntryLine(PLAIN, "DOT1", dupRoot)?.includes("Dot form"), "a `- [Key]. ` entry line (22b's [KlotzGPT2026]) must be found");
+    assert.equal(referenceEntryLine(PLAIN, "CMT2", dupRoot), null, "a STAR comment bullet OUTSIDE the References section that opens with a key is never its entry");
+    assert.equal(referenceEntryLine(PLAIN, "LATE1", dupRoot), null, "a star bullet under a later heading (21a's and 89c's Contribution notes) is outside the section, so no line");
+    assert.equal(referenceEntryLine(PLAIN, "SDUP", dupRoot), null, "a key with one star and one dash entry line is two entries, so no line");
+    assert.equal(referenceEntryLine(PLAIN, "LNK1", dupRoot), null, "a bullet opening with a markdown link label `[Key](url)` is not an entry");
+    assert.equal(plainEntryKey("* [K1] text"), "K1", "pin: star form");
+    assert.equal(plainEntryKey("  - [K2]. text"), "K2", "pin: indented dash form with a full stop");
+    assert.equal(plainEntryKey("- [K3]"), "K3", "pin: a key that ends the line");
+    assert.equal(plainEntryKey("- [K4](https://x)"), null, "pin: link label refused");
+    assert.equal(plainEntryKey("- [K5][1]"), null, "pin: reference-style link refused");
+    assert.equal(plainEntryKey("- **[K6]** bold"), null, "pin: the bold form is the caller's, not this rule's");
+    assert.equal(plainEntryKey("*[K7] no space"), null, "pin: a marker with no space is not a bullet");
     // A-99 (2026-11-07): what a bound row cites, and where the reader can go from it. MEANING FIRST —
     // every cited key is listed (no first-key-only credit), each link is called upstream's, never "the
     // paper", and the three no-link cases say so in words — then the parsing shapes, then one exact pin.
@@ -2242,7 +2281,7 @@ async function selftest() {
     assert.ok(citedHtml(CITE, "| 1 | [NL3] | x |", dupRoot).includes("gives no web link"), "an entry whose DOI has no URL must say it gives no web link");
     const noEntry = citedHtml(CITE, "| 1 | [ZZ9] | x |", dupRoot);
     assert.ok(noEntry.includes("[ZZ9], which we could not match to exactly one entry") && !noEntry.includes("<a "), "a key we cannot match must say it is OUR matching that failed, unlinked (Codex r1 finding 1)");
-    assert.ok(!/has no (single )?entry/.test(noEntry), "never claim upstream lacks an entry: the rule reads only two bullet forms");
+    assert.ok(!/has no (single )?entry/.test(noEntry), "never claim upstream lacks an entry: the rule reads only the References section's bullet forms");
     assert.equal(citedHtml(CITE, "| 1 | Trivial | x |", dupRoot), `<span class="refs">We read no reference key in this row&#39;s reference column.</span>`, "a cell with no key says what WE read, and only about the reference column (Codex r1 finding 3)");
     // A-121: a row with no leading pipe (22c.md's shape) cites from its SECOND column, not its third.
     assert.deepEqual(citedKeys("$32.7429345$ | [PP2014] | Numerical trefoil [NOTAKEY]"), ["PP2014"], "a row with no leading pipe must read its reference column, not its comment column (A-121)");
