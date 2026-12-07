@@ -1,6 +1,6 @@
 # read-output sidecar for A-78 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/bounds-ledger/scripts/openai-math.mjs
-# ran: 2026-11-30T16:07:02.271Z · exit: 0
+# ran: 2026-12-07T16:41:17.567Z · exit: 0
 # lines: 2 · sha256: 321abc4a507634f6 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
