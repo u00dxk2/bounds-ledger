@@ -1120,7 +1120,7 @@ export function auditBlock(id, store, shown = []) {
   if (boundHere > 0) {
     const split = `${boundHere} bound row(s) here have been checked against material for their cited source (${sysHere} drawn by position, ${susHere} chosen because something already looked wrong).`;
     parts.push(citedOk
-      ? `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table, against ${esc(String(cited))} rows that ${when ? `named a source when the corpus was counted on ${esc(when)}` : "name a source"}: ${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all. ${susAll} more that still match were chosen for suspicion and checked; they are counted apart, because a set selected for suspicion carries no rate.`
+      ? `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table, against ${esc(String(cited))} rows that ${when ? `named a source when the corpus was counted on ${esc(when)}` : "named a source when the corpus was last counted"}: ${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all. ${susAll} more that still match were chosen for suspicion and checked; they are counted apart, because a set selected for suspicion carries no rate.`
       : `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table (${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all) and ${susAll} more that still match were chosen for suspicion and checked. The size of the corpus they came from is not recorded, so this is a count and not a proportion.`);
   }
   // NAMED, NOT COUNTED (2026-09-29, round 3): "1 further bound row(s) here were attempted" did not say
@@ -3012,6 +3012,9 @@ async function selftest() {
   assert.ok(audited.includes("Checked against material for its cited source"), "positive control: the heading IS present when there are audits");
 
   // (k) A missing corpus renders a COUNT and explicitly refuses to imply a proportion.
+  const undated = renderPage(row, "abc1234def", { audits: [store.audits[0]], corpus: { citedRows: 999 } });
+  assert.ok(/against 999 rows that named a source when the corpus was last counted:/.test(undated),
+    "an undated stored count is still a snapshot, so it is stated in the past tense too (Codex r2, 2026-12-08)");
   const noCorpus = renderPage(row, "abc1234def", { audits: [store.audits[0]], corpus: null });
   assert.ok(noCorpus.includes("not recorded"), "with no denominator the block must say so rather than showing verdicts alone");
   // The filed-report disclosure appears only when the record maps this constant.
