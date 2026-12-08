@@ -1090,11 +1090,15 @@ export function auditBlock(id, store, shown = []) {
    * source could be read (adversarial review, 2026-09-21). It had counted read rows only and called
    * them "drawn by position", which dropped every unreachable draw from the sampling history. By row:
    * drawn = any reading drawn by position; read = any reading that read the source. A row the ladder
-   * reached stays a draw even if a suspicion read later settled it, the same rule splitRows applies.
+   * reached stays a draw even if a suspicion read later settled it. (splitRows, the page-local count,
+   * differs on purpose: it classifies only rows that were READ, so a row whose systematic attempt
+   * could not reach the source and which a suspicion read later settled counts as suspicion there and
+   * as a drawn-and-read row here.)
    *
    * BUT ONLY DRAWS THAT STILL MATCH THE CURRENT TABLE ARE COUNTED (A-47, Codex r1 on cfca170,
-   * 2026-12-07): `!isStale` drops every draw whose recorded row no longer stands at its recorded line
-   * in today's mirror (inMirror is recomputed on every render by loadAudits). On 2026-12-07 that left
+   * 2026-12-07): `!isStale` drops every draw whose identity cannot be proved against today's mirror:
+   * identityVerified needs the stored row text, its hash, and inMirror (the row still standing at its
+   * recorded line, recomputed on every render by loadAudits). On 2026-12-07 that left
    * 92 of 102 distinct draws, and the sentence said "92 row(s) have been drawn by position", which
    * read as the whole sampling history. It now says the count is of draws that still match, which is
    * what the filter measures; the historical draws stay in the store and are not counted here.
@@ -1116,7 +1120,7 @@ export function auditBlock(id, store, shown = []) {
   if (boundHere > 0) {
     const split = `${boundHere} bound row(s) here have been checked against material for their cited source (${sysHere} drawn by position, ${susHere} chosen because something already looked wrong).`;
     parts.push(citedOk
-      ? `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table, against ${esc(String(cited))} rows that name a source${when ? `, counted on ${esc(when)}` : ""}: ${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all. ${susAll} more that still match were chosen for suspicion and checked; they are counted apart, because a set selected for suspicion carries no rate.`
+      ? `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table, against ${esc(String(cited))} rows that ${when ? `named a source when the corpus was counted on ${esc(when)}` : "name a source"}: ${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all. ${susAll} more that still match were chosen for suspicion and checked; they are counted apart, because a set selected for suspicion carries no rate.`
       : `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table (${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all) and ${susAll} more that still match were chosen for suspicion and checked. The size of the corpus they came from is not recorded, so this is a count and not a proportion.`);
   }
   // NAMED, NOT COUNTED (2026-09-29, round 3): "1 further bound row(s) here were attempted" did not say
@@ -2866,8 +2870,10 @@ async function selftest() {
   const drawnStaleNoCorpus = renderPage(row, "abc1234def", { audits: drawnStaleAudits, corpus: null });
   assert.ok(/ledger 1 row\(s\) drawn by position still match the current table, against 999 rows/.test(drawnStale),
     "with a corpus: one fresh and one stale draw count as ONE draw that still matches the current table");
-  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table \(1 were checked/.test(drawnStaleNoCorpus),
+  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table \(1 were checked against material for their cited sources and for 0 the cited source could not be read at all\)/.test(drawnStaleNoCorpus),
     "without a corpus: the same population, the same words");
+  assert.ok(/against 999 rows that named a source when the corpus was counted on 2026-01-02:/.test(drawnStale),
+    "the stored corpus size is a dated snapshot and must be stated in the past tense with its date");
   assert.ok(!/have been drawn by position/.test(drawnStale) && !/have been drawn by position/.test(drawnStaleNoCorpus),
     "the retired wording, which read as every draw ever made, must not come back in either branch");
 

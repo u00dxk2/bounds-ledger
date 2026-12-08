@@ -115,7 +115,7 @@ export function run(storePath, { live = null } = {}) {
 }
 
 // THE STORED DENOMINATOR AGAINST THE LIVE ONE (2026-09-27). The store's meta.corpus is what every
-// audited public page prints ("against N rows that name a source, counted on <date>"), and it is a
+// audited public page prints ("against N rows that named a source when the corpus was counted on <date>"), and it is a
 // snapshot: the upstream burst resolved in ce5a57c took the live count from 673 to 691 while the
 // store, the read above it and 22 public pages went on saying 673 — and this read's own denominator
 // line called that figure "COMPUTED, not remembered". Nothing compared the two, so a person had to
