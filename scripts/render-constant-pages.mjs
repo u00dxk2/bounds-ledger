@@ -1091,6 +1091,13 @@ export function auditBlock(id, store, shown = []) {
    * them "drawn by position", which dropped every unreachable draw from the sampling history. By row:
    * drawn = any reading drawn by position; read = any reading that read the source. A row the ladder
    * reached stays a draw even if a suspicion read later settled it, the same rule splitRows applies.
+   *
+   * BUT ONLY DRAWS THAT STILL MATCH THE CURRENT TABLE ARE COUNTED (A-47, Codex r1 on cfca170,
+   * 2026-12-07): `!isStale` drops every draw whose recorded row no longer stands at its recorded line
+   * in today's mirror (inMirror is recomputed on every render by loadAudits). On 2026-12-07 that left
+   * 92 of 102 distinct draws, and the sentence said "92 row(s) have been drawn by position", which
+   * read as the whole sampling history. It now says the count is of draws that still match, which is
+   * what the filter measures; the historical draws stay in the store and are not counted here.
    */
   const readKeys = new Set(all.filter(isBoundRead).map(rowKey));
   const drawnKeys = new Set(all.filter((a) => a.leg === "value-vs-source" && !isStale(a) && isSystematic(a)).map(rowKey));
@@ -1109,8 +1116,8 @@ export function auditBlock(id, store, shown = []) {
   if (boundHere > 0) {
     const split = `${boundHere} bound row(s) here have been checked against material for their cited source (${sysHere} drawn by position, ${susHere} chosen because something already looked wrong).`;
     parts.push(citedOk
-      ? `${split} Across this whole ledger ${drawnAll} row(s) have been drawn by position, against ${esc(String(cited))} rows that name a source${when ? `, counted on ${esc(when)}` : ""}: ${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all. ${susAll} more were chosen for suspicion and checked; they are counted apart, because a set selected for suspicion carries no rate.`
-      : `${split} Across this whole ledger ${drawnAll} row(s) have been drawn by position (${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all) and ${susAll} more were chosen for suspicion and checked. The size of the corpus they came from is not recorded, so this is a count and not a proportion.`);
+      ? `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table, against ${esc(String(cited))} rows that name a source${when ? `, counted on ${esc(when)}` : ""}: ${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all. ${susAll} more that still match were chosen for suspicion and checked; they are counted apart, because a set selected for suspicion carries no rate.`
+      : `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table (${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all) and ${susAll} more that still match were chosen for suspicion and checked. The size of the corpus they came from is not recorded, so this is a count and not a proportion.`);
   }
   // NAMED, NOT COUNTED (2026-09-29, round 3): "1 further bound row(s) here were attempted" did not say
   // which row, and with nothing read there was nothing for "further" to be further than.
@@ -2640,7 +2647,7 @@ async function selftest() {
   //     check must be reported separately rather than folded into that ratio.
   assert.ok(/1 bound row\(s\) here/.test(audited), "bound rows are counted on their own against the bound-row denominator");
   assert.ok(/1 reference entry here was also checked/.test(audited), "a reference-entry check must be named as a different population");
-  assert.ok(/ledger 2 row\(s\) have been drawn by position/.test(audited), "the ledger-wide figure counts bound rows only (2 of the 3 fixtures), never every audit row");
+  assert.ok(/ledger 2 row\(s\) drawn by position still match the current table/.test(audited), "the ledger-wide figure counts bound rows only (2 of the 3 fixtures), never every audit row");
 
   // (h2) THE EXTREME CASE, and the fixture above could not show it: a constant with a reference
   //      check and NO bound rows. The first version said "also checked ... not counted against
@@ -2771,9 +2778,9 @@ async function selftest() {
   assert.ok(mixed.includes("chosen because something already looked wrong"), "a suspicion-drawn row must say so on the page, not only in the store");
   assert.ok(/carries no rate/.test(mixed), "the page must say why a suspicion-drawn set is counted apart");
   assert.ok(/1 drawn by position, 1 chosen because/.test(mixed), "the per-page count names both populations");
-  assert.ok(/ledger 1 row\(s\) have been drawn by position, against 999 rows/.test(mixed),
+  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table, against 999 rows/.test(mixed),
     "the ledger-wide coverage figure counts ONLY the rows drawn by position");
-  assert.ok(/1 more were chosen for suspicion and checked; they are counted apart/.test(mixed), "and the suspicion-drawn rows are stated beside it, not hidden");
+  assert.ok(/1 more that still match were chosen for suspicion and checked; they are counted apart/.test(mixed), "and the suspicion-drawn rows are stated beside it, not hidden");
 
   // ...and ONE ROW AUDITED TWICE under different selections is ONE row, in ONE group. Found by
   // adversarial review 2026-09-13: counting each group's rows independently printed "1 bound row(s)
@@ -2791,8 +2798,8 @@ async function selftest() {
   assert.ok(/\(1 drawn by position, 0 chosen because/.test(rechecked),
     "a row read twice under different selections lands in ONE group — a row the ladder reached stays coverage");
   assert.ok(!/1 drawn by position, 1 chosen because/.test(rechecked), "negative control: the double-counted split must not appear");
-  assert.ok(/ledger 1 row\(s\) have been drawn by position/.test(rechecked), "and the ledger-wide figure counts it once");
-  assert.ok(/0 more were chosen for suspicion/.test(rechecked), "with nothing left over in the suspicion set");
+  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table/.test(rechecked), "and the ledger-wide figure counts it once");
+  assert.ok(/0 more that still match were chosen for suspicion/.test(rechecked), "with nothing left over in the suspicion set");
   // A row read twice says so on the reading listed SECOND only, and claims no chronology (A-47 slice 14,
   // Codex r3). The ids are deliberately out of order so an id sort would move the label.
   const againLabel = "Another reading of this same row is listed above.";
@@ -2831,8 +2838,8 @@ async function selftest() {
     audits: [{ id: "T-N", constant: "9z", citedRef: "RN", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/n", rowFile: "ledger/x/9z.md", rowLine: 12, rowTextSha256: "n1", ...pinId("| $4.444444$ | [RN] | x |") }],
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
-  assert.ok(/ledger 0 row\(s\) have been drawn by position/.test(unlabelled), "an unlabelled row must NOT count as systematic coverage");
-  assert.ok(/1 more were chosen for suspicion/.test(unlabelled), "an unlabelled row is counted with the suspicion set");
+  assert.ok(/ledger 0 row\(s\) drawn by position still match the current table/.test(unlabelled), "an unlabelled row must NOT count as systematic coverage");
+  assert.ok(/1 more that still match were chosen for suspicion/.test(unlabelled), "an unlabelled row is counted with the suspicion set");
 
   // ...and the ledger-wide DRAW counts every drawn row, read or not (adversarial review, 2026-09-21).
   // The sentence counted only rows whose source was read and called them "drawn by position", so
@@ -2845,8 +2852,24 @@ async function selftest() {
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
   assert.ok(drawnUnread.includes("<dt>Checked or tried against material for its cited source</dt>"), "positive control: the drawn-but-unread fixture renders a block, headed as both");
-  assert.ok(/ledger 2 row\(s\) have been drawn by position/.test(drawnUnread), "a drawn row whose source could not be read is still a draw, and is counted as one");
+  assert.ok(/ledger 2 row\(s\) drawn by position still match the current table/.test(drawnUnread), "a drawn row whose source could not be read is still a draw, and is counted as one");
   assert.ok(/1 were checked against material for their cited sources and for 1 the cited source could not be read at all/.test(drawnUnread), "the sentence says how many drawn rows were read and how many were not");
+  // ...and it counts only draws that STILL MATCH the current table, and says so (A-47, Codex r1 on
+  // cfca170, 2026-12-07). `!isStale` drops a draw whose row no longer stands at its recorded line, so
+  // the sentence must not read as the whole sampling history. Both branches carry the words; the
+  // meaning guards run first and the absence of the retired wording last.
+  const drawnStaleAudits = [
+    { id: "T-D1", constant: "9z", citedRef: "RD", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/d1", rowFile: "ledger/x/9z.md", rowLine: 30, selection: "systematic", ...pinId("| $5.515151$ | [RD] | x |") },
+    { id: "T-D3", constant: "9z", citedRef: "RS", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/d3", rowFile: "ledger/x/9z.md", rowLine: 32, selection: "systematic", ...pinId("| $7.717171$ | [RS] | x |"), inMirror: false },
+  ];
+  const drawnStale = renderPage(row, "abc1234def", { audits: drawnStaleAudits, corpus: { citedRows: 999, measuredAt: "2026-01-02" } });
+  const drawnStaleNoCorpus = renderPage(row, "abc1234def", { audits: drawnStaleAudits, corpus: null });
+  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table, against 999 rows/.test(drawnStale),
+    "with a corpus: one fresh and one stale draw count as ONE draw that still matches the current table");
+  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table \(1 were checked/.test(drawnStaleNoCorpus),
+    "without a corpus: the same population, the same words");
+  assert.ok(!/have been drawn by position/.test(drawnStale) && !/have been drawn by position/.test(drawnStaleNoCorpus),
+    "the retired wording, which read as every draw ever made, must not come back in either branch");
 
   // ...and the prohibition runs on THIS new surface too, which is the guard that was missing when
   // the audit block itself was added (2026-09-10) and again when a second render path appeared.
