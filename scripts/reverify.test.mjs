@@ -52,8 +52,8 @@ function runCheck(env = {}) {
   const findingWriters = reverifyWf.split("\n").filter((l) => /(?:\btee\b[^|]*|>>?\s*)finding\.txt/.test(l)).map((l) => l.trim());
   assert.deepEqual(findingWriters, ["run: node scripts/reverify.mjs --check 2>&1 | tee -a finding.txt", "run: node scripts/check-claims.mjs 2>&1 | tee -a finding.txt", "run: node scripts/extract-ds1.mjs --check 2>&1 | tee -a finding.txt"], "doc fact 2: the steps writing finding.txt changed; that file is published verbatim (AGENTS.md § Hard invariants)");
 
-  // 3. AGENTS.md § Commands: the six resnap steps, in order.
-  assert.deepEqual(scripts.resnap.split("&&").map((c) => c.trim()), ["node scripts/reverify.mjs --snapshot", "node scripts/extract-pins.mjs", "node scripts/render-state-block.mjs", "node scripts/render-site.mjs", "node scripts/open-pulls.mjs --fetch", "node scripts/render-constant-pages.mjs"], "doc fact 3: the resnap steps differ from AGENTS.md § Commands");
+  // 3. AGENTS.md § Commands: the seven resnap steps, in order.
+  assert.deepEqual(scripts.resnap.split("&&").map((c) => c.trim()), ["node scripts/reverify.mjs --snapshot", "node scripts/extract-pins.mjs", "node scripts/render-state-block.mjs", "node scripts/render-site.mjs", "node scripts/open-pulls.mjs --fetch", "node scripts/render-constant-pages.mjs", "node scripts/render-agent-index.mjs"],"doc fact 3: the resnap steps differ from AGENTS.md § Commands");
 
   // 4. AGENTS.md and CLAUDE.md: which claims are hand-edited.
   const claimsDoc = JSON.parse(await docFile("ledger/claims.json"));

@@ -1,0 +1,19 @@
+# Bounds Ledger
+
+> A mirror of teorth/optimizationproblems, a community table of upper and lower bounds on mathematical constants, re-checked against upstream by a scheduled job every day. When a row this ledger pins changes upstream, the check fails and opens a public issue.
+
+## What a row means
+
+Each constant has a page showing two rows: the row upstream lists last in its upper-bound table and the row it lists last in its lower-bound table, copied as text. That is a listing position, not necessarily the best bound: upstream keeps superseded and weaker rows because the tables are histories, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Read the row with its notes, and the upstream source file, before citing it.
+
+## How to cite a constant
+
+Cite the source the row names, not this ledger. Each constant page links upstream's source file and has a "Cite this row" block naming the constant, the upstream commit the rows were mirrored at, and the page's address. Upstream may have changed since that commit; the page says when the mirror was taken.
+
+## Files
+
+- [Index of all constants](https://u00dxk2.github.io/bounds-ledger/index.html): one row per constant, with links to each constant's page.
+- [constants.json](https://u00dxk2.github.io/bounds-ledger/constants.json): the same constants as JSON, with each page's address, its feed, upstream's source file at the mirrored commit, and each last-listed row as text. It holds no bound values as numbers; read its "meaning" field first.
+- [changes.xml](https://u00dxk2.github.io/bounds-ledger/changes.xml): an Atom feed with an entry each time this ledger saw the first cell of a pinned row change. Each constant page links its own feed too.
+- [sitemap.xml](https://u00dxk2.github.io/bounds-ledger/sitemap.xml): every page on this site.
+- [Source repository](https://github.com/u00dxk2/bounds-ledger): the code, the mirror and the daily check.

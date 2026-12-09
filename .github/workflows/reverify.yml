@@ -235,6 +235,12 @@ jobs:
       # record-claiming wording reaches it. Generation itself is checked by `npm run check`.
       - name: Self-test per-constant page renderer (no network)
         run: node scripts/render-constant-pages.mjs --selftest
+      # 2026-12-09: constants.json and the llms.txt check, for AI agents. The selftest proves each
+      # refusal fires (a numeric field, a field outside the shape, "record" in our own wording, a
+      # dropped meaning clause, a missing page, a missing llms.txt link target). The --check runs in
+      # page-check.yml, which has full history; this job is shallow on purpose.
+      - name: Self-test agent index renderer (no network)
+        run: node scripts/render-agent-index.mjs --selftest
       # A-54, the second watched area. The extractor must REFUSE a survey layout it cannot place
       # with certainty rather than emit a partial table; its selftest shows every refusal firing on
       # a synthetic ruled PDF and the well-formed table reading. Network-free.

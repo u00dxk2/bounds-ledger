@@ -70,7 +70,7 @@ jobs:
         if: github.event_name != 'pull_request'
         shell: bash
         run: |
-          bad=$(git ls-files -s -- c changes.xml sitemap.xml | awk '$1 != "100644" && $1 != "100755" {print $1, $4}')
+          bad=$(git ls-files -s -- c changes.xml sitemap.xml constants.json llms.txt | awk '$1 != "100644" && $1 != "100755" {print $1, $4}')
           if [ -n "$bad" ]; then echo "not regular tracked files (mode path):"; echo "$bad"; exit 1; fi
           n=$(git ls-files -- c changes.xml sitemap.xml | wc -l)
           if [ "$n" -eq 0 ]; then echo "no generated constant pages or feeds are tracked; nothing to check"; exit 1; fi
@@ -78,3 +78,9 @@ jobs:
       - name: Check committed constant pages and feeds match render-constant-pages.mjs (full history, no network)
         if: github.event_name != 'pull_request'
         run: node scripts/render-constant-pages.mjs --check
+      # 2026-12-09: constants.json (for AI agents) reads committed history for its dates, like the
+      # feeds, so it runs here at full depth and skips pull requests for the same merge-commit reason.
+      # The same command checks that every llms.txt link into this site names a tracked file.
+      - name: Check committed constants.json and llms.txt match render-agent-index.mjs (full history, no network)
+        if: github.event_name != 'pull_request'
+        run: node scripts/render-agent-index.mjs --check
