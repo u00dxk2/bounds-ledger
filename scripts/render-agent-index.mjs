@@ -41,9 +41,9 @@
  *   node scripts/render-agent-index.mjs --check    # exit 1 if either file fails its guards or is stale
  *   node scripts/render-agent-index.mjs --selftest # offline; proves each refusal fires
  */
-import { readFileSync, writeFileSync, existsSync, lstatSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, lstatSync, realpathSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isEntryModule } from "./lib/entry-module.mjs";
 import { pinsFor, lastChangeMeta, realDay } from "./lookup.mjs";
@@ -62,7 +62,7 @@ const LLMS = join(ROOT, "llms.txt");
 // Narrowed on two claims passes (2026-12-09): the job is SCHEDULED daily, it compares mirrored files with
 // line endings folded, and the workflow TRIES to open an issue.
 export const ABOUT =
-  "Bounds Ledger: a mirror of teorth/optimizationproblems, a community table of upper and lower bounds on mathematical constants. A job is scheduled once a day to compare the mirror with upstream; if it finds a difference (line endings aside), the job fails and the workflow tries to open a public issue.";
+  "Bounds Ledger: a mirror of teorth/optimizationproblems, a community table of upper and lower bounds on mathematical constants. A job is scheduled once a day to compare the mirror with upstream; if it finds a difference after converting CRLF line endings to LF, the job fails and the workflow tries to open a public issue.";
 
 // The fixed reading of every lastListedRow, compared EXACTLY (Codex r1: a clause check passed a meaning
 // string with a contradicting sentence appended).
@@ -70,7 +70,7 @@ export const MEANING =
   "lastListedRow is the row that teorth/optimizationproblems lists last in that side's bounds table, as text, with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. The rows come from upstream's tables and the names are upstream's titles, some written here in plain text; neither is this ledger's judgment. When a row names a source, read the row with the constant's page and the upstream source file before citing that source.";
 
 export const DATES =
-  "currentTextSince is the date the constant's page shows beside that row. It comes from this ledger's own commit history, not upstream's: the author date of the newest commit on this ledger's main line where more of its claims held that exact row text than in the commit before. It can be the day this ledger started tracking the row. It is null when no such commit is found or the history could not be read.";
+  "currentTextSince is the date the constant's page shows beside that row. It comes from this ledger's own commit history, not upstream's: the author date of the newest commit on this ledger's main line where more of its claims held that exact row text than in the commit before. It can be the day this ledger started tracking the row. It is null when no such commit is found, the history could not be read, or that date is not a valid YYYY-MM-DD day.";
 
 // llms.txt, generated. Each link is [label, repo-relative file or null for the repository, description].
 export const LLMS_LINKS = [
@@ -143,8 +143,22 @@ export function composeIndex({ claims, manifest, dateOf = (expect) => lastChange
 
 export const serialize = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
 
-// A regular file in the tree, never a symlink (statSync would follow one; CI's mode check covers only named paths).
-const isFileIn = (p) => { try { return lstatSync(join(ROOT, p)).isFile(); } catch { return false; } };
+// A regular file in the tree, never a symlink, and never reached through a symlinked or junctioned folder:
+// the entry itself must be a file and its real path must be the path asked for (Codex r3). CI's mode check
+// covers only named paths.
+const isFileIn = (p) => {
+  try {
+    const abs = resolve(ROOT, p);
+    if (!abs.startsWith(resolve(ROOT) + sep)) return false;
+    return lstatSync(abs).isFile() && realpathSync.native(abs).toLowerCase() === abs.toLowerCase();
+  } catch { return false; }
+};
+// An output path is writable only when nothing is there or a regular file is (a dangling symlink is refused).
+const outputRefusal = (abs) => {
+  let st;
+  try { st = lstatSync(abs); } catch { return null; }
+  return st.isFile() ? null : "is not a regular file (a symlink or a folder?)";
+};
 
 /**
  * The meaning-carrying guards on an index document. `isFile(path)` answers for a repo-relative path.
@@ -197,7 +211,8 @@ export function indexViolations(doc, isFile = isFileIn) {
     for (const s of ["upper", "lower"]) {
       if (e[s] === null) continue;
       if (!keys(e[s], SIDE_KEYS, `${at}.${s}`)) continue;
-      if (!isStr(e[s].lastListedRow) || !e[s].lastListedRow.includes("|")) why.push(`${at}.${s}.lastListedRow is not a table row`);
+      // Claims only what it checks: a string holding a cell separator. The row's CONTENT is the equality pin's job.
+      if (!isStr(e[s].lastListedRow) || !e[s].lastListedRow.includes("|")) why.push(`${at}.${s}.lastListedRow is not a string holding a cell separator`);
       if (e[s].currentTextSince !== null && !isDay(e[s].currentTextSince)) why.push(`${at}.${s}.currentTextSince is neither a real YYYY-MM-DD day nor null`);
     }
   });
@@ -208,9 +223,14 @@ export function indexViolations(doc, isFile = isFileIn) {
     else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "lastListedRow" && k !== "name") ours(x, `${path}.${k}`);
   };
   ours(doc, "$");
-  // 6. Every page and feed link names a regular file in the tree.
-  for (const e of list) for (const k of ["page", "feed"]) {
-    if (!e || !isStr(e[k]) || !e[k].startsWith(SITE) || !isFile(e[k].slice(SITE.length))) why.push(`${e && e.id}: ${k} ${e && e[k]} does not name a regular file in this tree`);
+  // 6. Every page and feed names a regular file in the tree. Only the EXPECTED path for a valid id is ever
+  // looked up, so a rejected value never reaches the filesystem or a diagnostic (Codex r3: an object with a
+  // broken toString threw here, and a ../ path was probed).
+  for (const e of list) {
+    if (!e || !isStr(e.id) || !ID.test(e.id)) continue;
+    for (const [k, file] of [["page", `c/${e.id}.html`], ["feed", `c/${e.id}.xml`]]) {
+      if (e[k] === `${SITE}${file}` && !isFile(file)) why.push(`${e.id}: ${k} ${file} is not a regular file in this tree`);
+    }
   }
   return why;
 }
@@ -243,7 +263,8 @@ function main(args) {
   const llmsBad = llmsViolations(llms, (p) => (!check && p === "constants.json") || isFileIn(p));
   if (llmsBad.length) { console.log(`RESULT: FAIL — llms.txt:\n  ${llmsBad.join("\n  ")}`); return 1; }
   for (const [name, path] of [["constants.json", OUT], ["llms.txt", LLMS]]) {
-    if (existsSync(path) && !lstatSync(path).isFile()) { console.log(`RESULT: FAIL — ${name} is not a regular file (a symlink?); nothing was written`); return 1; }
+    const why = outputRefusal(path);
+    if (why) { console.log(`RESULT: FAIL — ${name} ${why}; nothing was written`); return 1; }
   }
   let onDiskText = null;
   if (check) {
@@ -346,7 +367,14 @@ function selftest() {
   // Shape and links.
   m = clone(); m.constants[1].page = `${SITE}c/5a.html`;
   expect("a page URL for another constant is refused", fires(m, /\(81a\)\.page is not this constant's page URL/));
-  expect("a page that is not a regular file is refused", indexViolations(doc, (p) => p !== "c/81a.html").some((x) => /81a: page .* does not name a regular file/.test(x)));
+  expect("a page that is not a regular file is refused", indexViolations(doc, (p) => p !== "c/81a.html").some((x) => /81a: page c\/81a\.html is not a regular file/.test(x)));
+  m = clone(); m.constants[1].page = { toString: 5 }; m.constants[1].feed = `${SITE}c/../x.xml`;
+  const probed = [];
+  let threw2 = false; let v2 = [];
+  try { v2 = indexViolations(m, (p) => { probed.push(p); return true; }); } catch { threw2 = true; }
+  expect("a malformed page or feed is refused without throwing and without probing its path", !threw2 && v2.some((x) => /\(81a\)\.page is not/.test(x)) && v2.some((x) => /\(81a\)\.feed is not/.test(x)) && !probed.some((p) => p.includes("..")));
+  expect("an output path that is a folder is refused; an absent one is allowed", outputRefusal(ROOT) !== null && outputRefusal(join(ROOT, "no-such-output.json")) === null);
+  expect("a path outside the tree, or a folder, is not a regular file", !isFileIn("../package.json") && !isFileIn("c") && isFileIn("package.json"));
   m = clone(); m.constants[1].upper = null; m.constants[1].lower = null;
   expect("an entry with neither side is refused", fires(m, /has neither side/));
   // (c) stale: passes every guard, differs from the fresh text.

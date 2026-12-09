@@ -1,6 +1,6 @@
 # Bounds Ledger
 
-> A mirror of teorth/optimizationproblems, a community table of upper and lower bounds on mathematical constants. A job is scheduled once a day to compare the mirror with upstream; if it finds a difference (line endings aside), the job fails and the workflow tries to open a public issue.
+> A mirror of teorth/optimizationproblems, a community table of upper and lower bounds on mathematical constants. A job is scheduled once a day to compare the mirror with upstream; if it finds a difference after converting CRLF line endings to LF, the job fails and the workflow tries to open a public issue.
 
 ## What a row means
 
