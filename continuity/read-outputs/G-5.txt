@@ -1,6 +1,6 @@
 # read-output sidecar for G-5 — written by check-due-gates-dispositioned --run
 # readCommand: node scripts/openai-math.mjs --selftest
-# ran: 2026-12-02T18:45:02.448Z · exit: 0
+# ran: 2026-12-09T16:27:44.726Z · exit: 0
 # lines: 1 · sha256: 6ef5c4259594ff25 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

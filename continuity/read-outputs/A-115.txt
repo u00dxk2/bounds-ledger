@@ -1,0 +1,283 @@
+# read-output sidecar for A-115 — written by check-due-gates-dispositioned --run
+# readCommand: node C:/dev/skylark/bounds-ledger/scripts/render-constant-pages.mjs --titles
+# ran: 2026-12-09T16:26:26.492Z · exit: 0
+# lines: 277 · sha256: 04be390c8bc084fb (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+1a	An autocorrelation constant related to Sidon sets
+	→ An autocorrelation constant related to Sidon sets: upper and lower bounds (1a) — Bounds Ledger
+1b	Erdős minimum overlap constant
+	→ Erdős minimum overlap constant: upper and lower bounds (1b) — Bounds Ledger
+1c	Barnard–Steinerberger autocorrelation constant
+	→ Barnard–Steinerberger autocorrelation constant: upper and lower bounds (1c) — Bounds Ledger
+1d	The signed third autocorrelation constant
+	→ The signed third autocorrelation constant: upper and lower bounds (1d) — Bounds Ledger
+2a	The Crouzeix constant
+	→ The Crouzeix constant: upper and lower bounds (2a) — Bounds Ledger
+3a	The Gyarmati-Hennecart-Ruzsa sum-difference constant
+	→ The Gyarmati-Hennecart-Ruzsa sum-difference constant: upper and lower bounds (3a) — Bounds Ledger
+3b	Kakeya-type sum-difference constant
+	→ Kakeya-type sum-difference constant: upper and lower bounds (3b) — Bounds Ledger
+3c	4-slope Kakeya-type sum-difference constant
+	→ 4-slope Kakeya-type sum-difference constant: upper and lower bounds (3c) — Bounds Ledger
+3d	Single-set sum-difference exponent
+	→ Single-set sum-difference exponent: upper and lower bounds (3d) — Bounds Ledger
+3e	Unnormalized single-set sum-difference exponent
+	→ Unnormalized single-set sum-difference exponent: upper and lower bounds (3e) — Bounds Ledger
+4a	The cap set constant
+	→ The cap set constant: upper and lower bounds (4a) — Bounds Ledger
+4b	Furstenberg–Sárközy exponent for square-difference-free sets
+	→ Furstenberg–Sárközy exponent for square-difference-free sets: upper and lower bounds (4b) — Bounds Ledger
+4c	Behrend constant for three-term progression-free sets
+	→ Behrend constant for three-term progression-free sets: upper and lower bounds (4c) — Bounds Ledger
+5a	A Sidon set constant
+	→ A Sidon set constant: upper and lower bounds (5a) — Bounds Ledger
+5b	Sidon set density inside (4,5) sets
+	→ Sidon set density inside (4,5) sets: upper and lower bounds (5b) — Bounds Ledger
+6a	Union closed sets conjecture
+	→ Union closed sets conjecture: upper and lower bounds (6a) — Bounds Ledger
+7a	The irrationality measure of $\pi$
+	→ The irrationality measure of π: upper and lower bounds (7a) — Bounds Ledger
+7b	The irrationality measure of $\Gamma(1/4)$
+	→ The irrationality measure of Γ(1/4): upper and lower bounds (7b) — Bounds Ledger
+8a	Classical zero-free region constant
+	→ Classical zero-free region constant: upper and lower bounds (8a) — Bounds Ledger
+9a	Shannon capacity of the 7-cycle
+	→ Shannon capacity of the 7-cycle: upper and lower bounds (9a) — Bounds Ledger
+10a	The real Grothendieck constant
+	→ The real Grothendieck constant: upper and lower bounds (10a) — Bounds Ledger
+10b	The complex Grothendieck constant
+	→ The complex Grothendieck constant: upper and lower bounds (10b) — Bounds Ledger
+10c	Spencer discrepancy constant (“six standard deviations suffice”)
+	→ Spencer discrepancy constant (“six standard deviations suffice”): upper and lower bounds (10c) — Bounds Ledger
+11a	The $L^1$ Poincaré constant on the Hamming cube
+	→ The L¹ Poincaré constant on the Hamming cube: upper and lower bounds (11a) — Bounds Ledger
+11b	The critical exponent for isoperimetric inequality on the hamming cube
+	→ The critical exponent for isoperimetric inequality on the hamming cube: upper and lower bounds (11b) — Bounds Ledger
+12a	The Beardwood–Halton–Hammersley constant
+	→ The Beardwood–Halton–Hammersley constant: upper and lower bounds (12a) — Bounds Ledger
+13a	Moser's convex worm cover constant
+	→ Moser's convex worm cover constant: upper and lower bounds (13a) — Bounds Ledger
+13b	Lebesgue universal covering constant
+	→ Lebesgue universal covering constant: upper and lower bounds (13b) — Bounds Ledger
+14a	Smallest $n$ for which the value of $BB(n)$ is undecidable
+	→ Smallest n for which the value of BB(n) is undecidable: upper and lower bounds (14a) — Bounds Ledger
+15a	Matrix multiplication exponent
+	→ Matrix multiplication exponent: upper and lower bounds (15a) — Bounds Ledger
+15b	Dual matrix multiplication exponent
+	→ Dual matrix multiplication exponent: upper and lower bounds (15b) — Bounds Ledger
+16a	Brezis–Gallouet–Wainger remainder constant on the 2D torus
+	→ Brezis–Gallouet–Wainger remainder constant on the 2D torus: upper and lower bounds (16a) — Bounds Ledger
+17a	Exponential growth constant for diagonal Ramsey numbers
+	→ Exponential growth constant for diagonal Ramsey numbers: upper and lower bounds (17a) — Bounds Ledger
+17b	Asymptotic constant for the off-diagonal Ramsey numbers $R(3,k)$
+	→ Asymptotic constant for the off-diagonal Ramsey numbers R(3,k): upper and lower bounds (17b) — Bounds Ledger
+18a	Marton's conjecture (Polynomial Freiman-Ruzsa) constant
+	→ Marton's conjecture (Polynomial Freiman-Ruzsa) constant: upper and lower bounds (18a) — Bounds Ledger
+19a	The Berry–Esseen constant
+	→ The Berry–Esseen constant: upper and lower bounds (19a) — Bounds Ledger
+20a	The thin shell conjecture (variance of $|X|^2$)
+	→ The thin shell conjecture (variance of |X|²): upper and lower bounds (20a) — Bounds Ledger
+20b	The isotropic constant of a log-concave probability measure
+	→ The isotropic constant of a log-concave probability measure: upper and lower bounds (20b) — Bounds Ledger
+20c	The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures
+	→ The KLS (Kannan–Lovász–Simonovits) constant for log-concave measures: upper and lower bounds (20c) — Bounds Ledger
+21a	de Bruijn–Newman constant
+	→ de Bruijn–Newman constant: upper and lower bounds (21a) — Bounds Ledger
+21b	de Bruijn–Newman constant of the principal Epstein zeta function of discriminant −15
+	→ de Bruijn–Newman constant of the principal Epstein zeta function of discriminant −15: upper and lower bounds (21b) — Bounds Ledger
+21c	de Bruijn–Newman constant of the Davenport–Heilbronn function
+	→ de Bruijn–Newman constant of the Davenport–Heilbronn function: upper and lower bounds (21c) — Bounds Ledger
+22a	Tight knot constant
+	→ Tight knot constant: upper and lower bounds (22a) — Bounds Ledger
+22b	Tight alternating knot constant
+	→ Tight alternating knot constant: upper and lower bounds (22b) — Bounds Ledger
+22c	Minimum Length of Nontrivial Knots
+	→ Minimum Length of Nontrivial Knots: upper and lower bounds (22c) — Bounds Ledger
+23a	Smallest unsolved instance of the Hadamard conjecture
+	→ Smallest unsolved instance of the Hadamard conjecture: upper and lower bounds (23a) — Bounds Ledger
+23b	Rate at which $\kappa(n)$ approaches $1$
+	→ Rate at which κ(n) approaches 1: upper and lower bounds (23b) — Bounds Ledger
+23c	Asymptotic counting exponent for partial Hadamard matrices
+	→ Asymptotic counting exponent for partial Hadamard matrices: upper and lower bounds (23c) — Bounds Ledger
+24a	Komlós discrepancy constant
+	→ Komlós discrepancy constant: upper and lower bounds (24a) — Bounds Ledger
+25a	Mahler volume product constant
+	→ Mahler volume product constant: upper and lower bounds (25a) — Bounds Ledger
+26a	Bohnenblust--Hille constant on the Boolean cube
+	→ Bohnenblust--Hille constant on the Boolean cube: upper and lower bounds (26a) — Bounds Ledger
+26b	Multilinear Bohnenblust--Hille constant (real)
+	→ Multilinear Bohnenblust--Hille constant (real): upper and lower bounds (26b) — Bounds Ledger
+27a	Chromatic number of the plane
+	→ Chromatic number of the plane: upper and lower bounds (27a) — Bounds Ledger
+27b	Maximum Chromatic Number of Biplanar Graphs
+	→ Maximum Chromatic Number of Biplanar Graphs: upper and lower bounds (27b) — Bounds Ledger
+28a	Smallest dimension in which Borsuk’s conjecture fails
+	→ Smallest dimension in which Borsuk’s conjecture fails: upper and lower bounds (28a) — Bounds Ledger
+29a	Kissing number in dimension 5
+	→ Kissing number in dimension 5: upper and lower bounds (29a) — Bounds Ledger
+30a	Stanley–Wilf limit for the permutation pattern 1324
+	→ Stanley–Wilf limit for the permutation pattern 1324: upper and lower bounds (30a) — Bounds Ledger
+31a	Chvátal–Sankoff constant for a binary alphabet
+	→ Chvátal–Sankoff constant for a binary alphabet: upper and lower bounds (31a) — Bounds Ledger
+31b	Chvátal–Sankoff constant for a four-letter alphabet
+	→ Chvátal–Sankoff constant for a four-letter alphabet: upper and lower bounds (31b) — Bounds Ledger
+32a	Constant term of one-shot channel simulation
+	→ Constant term of one-shot channel simulation: upper and lower bounds (32a) — Bounds Ledger
+33a	Ihara constant over $\mathbf{F}_2$
+	→ Ihara constant over F₂: upper and lower bounds (33a) — Bounds Ledger
+34a	Falconer distance problem in $\mathbf{R}^2$
+	→ Falconer distance problem in R²: upper and lower bounds (34a) — Bounds Ledger
+35a	Gradient Descent Exponent
+	→ Gradient Descent Exponent: upper and lower bounds (35a) — Bounds Ledger
+36a	Sphere packing density in $\mathbf{R}^4$
+	→ Sphere packing density in R⁴: upper and lower bounds (36a) — Bounds Ledger
+37a	The degree--sensitivity exponent
+	→ The degree--sensitivity exponent: upper and lower bounds (37a) — Bounds Ledger
+38a	Square-lattice self-avoiding walk connective constant $\mu_{\mathbb{Z}^2}$
+	→ Square-lattice self-avoiding walk connective constant μ_Z²: upper and lower bounds (38a) — Bounds Ledger
+39a	Hadwiger covering / illumination number in $\mathbb{R}^3$
+	→ Hadwiger covering / illumination number in R³: upper and lower bounds (39a) — Bounds Ledger
+40a	Lehmer’s Mahler measure constant
+	→ Lehmer’s Mahler measure constant: upper and lower bounds (40a) — Bounds Ledger
+40b	Asymptotic Dobrowolski constant for Lehmer’s problem
+	→ Asymptotic Dobrowolski constant for Lehmer’s problem: upper and lower bounds (40b) — Bounds Ledger
+41a	Moving Sofa Constant
+	→ Moving Sofa Constant: upper and lower bounds (41a) — Bounds Ledger
+41b	Ambidextrous Moving Sofa Constant
+	→ Ambidextrous Moving Sofa Constant: upper and lower bounds (41b) — Bounds Ledger
+42a	Turan's pure power sum constant
+	→ Turan's pure power sum constant: upper and lower bounds (42a) — Bounds Ledger
+43a	Gilbert-Pollak conjecture (Steiner ratio)
+	→ Gilbert-Pollak conjecture (Steiner ratio): upper and lower bounds (43a) — Bounds Ledger
+44a	Maximal number of relevant variables in degree-$d$ Boolean functions
+	→ Maximal number of relevant variables in degree-d Boolean functions: upper and lower bounds (44a) — Bounds Ledger
+45a	Romanoff's constant
+	→ Romanoff's constant: upper and lower bounds (45a) — Bounds Ledger
+46a	Restriction exponent for the 2-sphere (Stein's $L^\infty$ extension problem)
+	→ Restriction exponent for the 2-sphere (Stein's L^∞ extension problem): upper and lower bounds (46a) — Bounds Ledger
+47a	Centered Hardy–Littlewood maximal constant in dimension $2$
+	→ Centered Hardy–Littlewood maximal constant in dimension 2: upper and lower bounds (47a) — Bounds Ledger
+48a	One-dimensional convex sub-Gaussian comparison constant
+	→ One-dimensional convex sub-Gaussian comparison constant: upper and lower bounds (48a) — Bounds Ledger
+49a	Erdős–Szemerédi $3$-sunflower-free capacity
+	→ Erdős–Szemerédi 3-sunflower-free capacity: upper and lower bounds (49a) — Bounds Ledger
+50a	Approximation ratio for quantum Max Cut.
+	→ Approximation ratio for quantum Max Cut.: upper and lower bounds (50a) — Bounds Ledger
+51a	Erdős maximum-term constant
+	→ Erdős maximum-term constant: upper and lower bounds (51a) — Bounds Ledger
+52a	The complexity threshold of random 3-SAT
+	→ The complexity threshold of random 3-SAT: upper and lower bounds (52a) — Bounds Ledger
+53a	Davenport constant for $C_n^3$
+	→ Davenport constant for Cₙ³: upper and lower bounds (53a) — Bounds Ledger
+54a	Beurling–Ahlfors transform constant
+	→ Beurling–Ahlfors transform constant: upper and lower bounds (54a) — Bounds Ledger
+55a	The coefficient of the acyclic chromatic index
+	→ The coefficient of the acyclic chromatic index: upper and lower bounds (55a) — Bounds Ledger
+56a	$\mathrm{GL}_2$ Ramanujan conjecture exponent
+	→ GL₂ Ramanujan conjecture exponent: upper and lower bounds (56a) — Bounds Ledger
+57a	Bloch’s constant
+	→ Bloch’s constant: upper and lower bounds (57a) — Bounds Ledger
+57b	Landau's constant
+	→ Landau's constant: upper and lower bounds (57b) — Bounds Ledger
+57c	Univalent Bloch constant
+	→ Univalent Bloch constant: upper and lower bounds (57c) — Bounds Ledger
+58a	Zaremba’s conjecture constant
+	→ Zaremba’s conjecture constant: upper and lower bounds (58a) — Bounds Ledger
+59a	Bohr radius for the bidisc
+	→ Bohr radius for the bidisc: upper and lower bounds (59a) — Bounds Ledger
+60a	Favard-length decay exponent
+	→ Favard-length decay exponent: upper and lower bounds (60a) — Bounds Ledger
+61a	Selberg congruence spectral-gap constant
+	→ Selberg congruence spectral-gap constant: upper and lower bounds (61a) — Bounds Ledger
+62a	Lindelof (pointwise growth) exponent for the Riemann zeta function
+	→ Lindelof (pointwise growth) exponent for the Riemann zeta function: upper and lower bounds (62a) — Bounds Ledger
+62b	Burgess-quality subconvexity exponent for Dirichlet $L$-functions
+	→ Burgess-quality subconvexity exponent for Dirichlet L-functions: upper and lower bounds (62b) — Bounds Ledger
+63a	Dirichlet divisor problem exponent
+	→ Dirichlet divisor problem exponent: upper and lower bounds (63a) — Bounds Ledger
+64a	Gauss circle problem exponent
+	→ Gauss circle problem exponent: upper and lower bounds (64a) — Bounds Ledger
+65a	Linnik's constant
+	→ Linnik's constant: upper and lower bounds (65a) — Bounds Ledger
+66a	Elliott-Halberstam level-of-distribution exponent
+	→ Elliott-Halberstam level-of-distribution exponent: upper and lower bounds (66a) — Bounds Ledger
+67a	Brennan's conjecture exponent
+	→ Brennan's conjecture exponent: upper and lower bounds (67a) — Bounds Ledger
+68a	Korenblum's constant
+	→ Korenblum's constant: upper and lower bounds (68a) — Bounds Ledger
+69a	Sendov radius constant
+	→ Sendov radius constant: upper and lower bounds (69a) — Bounds Ledger
+70a	Reverse Brunn-Minkowski constant
+	→ Reverse Brunn-Minkowski constant: upper and lower bounds (70a) — Bounds Ledger
+71a	Fourier Entropy-Influence constant
+	→ Fourier Entropy-Influence constant: upper and lower bounds (71a) — Bounds Ledger
+72a	Polya-Vinogradov best constant (squarefree asymptotic)
+	→ Polya-Vinogradov best constant (squarefree asymptotic): upper and lower bounds (72a) — Bounds Ledger
+73a	Flatness constant in dimension 3
+	→ Flatness constant in dimension 3: upper and lower bounds (73a) — Bounds Ledger
+74a	10-point multi-point Seshadri constant on $\mathbb{P}^2$
+	→ 10-point multi-point Seshadri constant on P²: upper and lower bounds (74a) — Bounds Ledger
+75a	Metric TSP subtour-LP integrality-gap constant
+	→ Metric TSP subtour-LP integrality-gap constant: upper and lower bounds (75a) — Bounds Ledger
+76a	Asymptotic line-count constant for smooth degree-$d$ surfaces in $\mathbb P^3$ in characteristic $0$
+	→ Asymptotic line-count constant for smooth degree-d surfaces in P³ in characteristic 0: upper and lower bounds (76a) — Bounds Ledger
+77a	3D critical Bochner–Riesz exponent
+	→ 3D critical Bochner–Riesz exponent: upper and lower bounds (77a) — Bounds Ledger
+78a	Conway thrackle constant
+	→ Conway thrackle constant: upper and lower bounds (78a) — Bounds Ledger
+79a	Asymptotic essential-dimension ratio of the symmetric groups
+	→ Asymptotic essential-dimension ratio of the symmetric groups: upper and lower bounds (79a) — Bounds Ledger
+80a	Ising perceptron capacity threshold
+	→ Ising perceptron capacity threshold: upper and lower bounds (80a) — Bounds Ledger
+81a	Brun's Constant
+	→ Brun's Constant: upper and lower bounds (81a) — Bounds Ledger
+82a	Essential minimum of the Zhang-Zagier height
+	→ Essential minimum of the Zhang-Zagier height: upper and lower bounds (82a) — Bounds Ledger
+83a	The Wirsing Constant
+	→ The Wirsing Constant: upper and lower bounds (83a) — Bounds Ledger
+84a	Erdős unit distance exponent
+	→ Erdős unit distance exponent: upper and lower bounds (84a) — Bounds Ledger
+84b	Sum-product exponent for the reals
+	→ Sum-product exponent for the reals: upper and lower bounds (84b) — Bounds Ledger
+85a	Exponent for commutators close to the identity
+	→ Exponent for commutators close to the identity: upper and lower bounds (85a) — Bounds Ledger
+86a	Schur–Siegel–Smyth trace constant
+	→ Schur–Siegel–Smyth trace constant: upper and lower bounds (86a) — Bounds Ledger
+87a	Martinet's constant for totally real number fields
+	→ Martinet's constant for totally real number fields: upper and lower bounds (87a) — Bounds Ledger
+88a	Bounded prime gap constant
+	→ Bounded prime gap constant: upper and lower bounds (88a) — Bounds Ledger
+88b	Exponent for bounded gaps between many primes
+	→ Exponent for bounded gaps between many primes: upper and lower bounds (88b) — Bounds Ledger
+89a	Ramsey multiplicity constant of $K\_4$
+	→ Ramsey multiplicity constant of K₄: upper and lower bounds (89a) — Bounds Ledger
+89b	Ramsey multiplicity constant of $K\_5$
+	→ Ramsey multiplicity constant of K₅: upper and lower bounds (89b) — Bounds Ledger
+89c	Ramsey multiplicity constant of $K\_6$
+	→ Ramsey multiplicity constant of K₆: upper and lower bounds (89c) — Bounds Ledger
+89d	Ramsey multiplicity constant of $K\_7$
+	→ Ramsey multiplicity constant of K₇: upper and lower bounds (89d) — Bounds Ledger
+90a	Maximum minimum modulus of a distinct covering system
+	→ Maximum minimum modulus of a distinct covering system: upper and lower bounds (90a) — Bounds Ledger
+91a	Average edit distance between two random binary strings
+	→ Average edit distance between two random binary strings: upper and lower bounds (91a) — Bounds Ledger
+92a	Largest probability that X1+X2+X3 < 2X4 for iid X
+	→ Largest probability that X1+X2+X3 < 2X4 for iid X: upper and lower bounds (92a) — Bounds Ledger
+93a	Positive sign uncertainty constant in dimension one
+	→ Positive sign uncertainty constant in dimension one: upper and lower bounds (93a) — Bounds Ledger
+94a	Online bin packing asymptotic competitive ratio
+	→ Online bin packing asymptotic competitive ratio: upper and lower bounds (94a) — Bounds Ledger
+95a	Schrijver–Seymour–Winkler ring loading constant
+	→ Schrijver–Seymour–Winkler ring loading constant: upper and lower bounds (95a) — Bounds Ledger
+96a	Caccetta–Häggkvist directed triangle constant
+	→ Caccetta–Häggkvist directed triangle constant: upper and lower bounds (96a) — Bounds Ledger
+97a	Reciprocal Fourier extremal constant at $A=4$
+	→ Reciprocal Fourier extremal constant at A=4: upper and lower bounds (97a) — Bounds Ledger
+98a	Asymptotic lower density in the no-three-in-line problem
+	→ Asymptotic lower density in the no-three-in-line problem: upper and lower bounds (98a) — Bounds Ledger
+99a	Levine's hat game for two players
+	→ Levine's hat game for two players: upper and lower bounds (99a) — Bounds Ledger
+100a	Density of planar sets avoiding a unit equilateral triangle
+	→ Density of planar sets avoiding a unit equilateral triangle: upper and lower bounds (100a) — Bounds Ledger
+RESULT: PASS — 138 title(s) converted, 26 of them from LaTeX

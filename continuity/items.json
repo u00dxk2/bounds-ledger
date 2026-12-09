@@ -1053,7 +1053,7 @@
       "type": "watch",
       "status": "open",
       "title": "Does a materially amended outward artifact go back to David before it sends?",
-      "expectedSignalBy": "2026-12-09",
+      "expectedSignalBy": "2026-12-16",
       "note": "FOUND IN P2, 2026-08-21, as a continuity gap rather than a new question: this was flagged honestly when it arose on 2026-08-20 and then recorded ONLY inside A-16 (closed) and the primer's closing paragraph. An unresolved question about the OUTWARD GATE, parked in a closed row, is invisible -- nothing would ever surface it again, and it binds the next outward send whenever that happens. THE QUESTION: David's instruction on A-16 was to report it and show him the draft. He saw the draft; the adversarial review then refuted five of seven angles and required seven amendments, and WHAT ACTUALLY WENT TO teorth/optimizationproblems#150 WAS MATERIALLY DIFFERENT FROM WHAT HE READ. Under the precedence rule in force, the flag was correct and the send was legitimate. But if he meant \"show me the draft\" to mean \"before it goes\", then a materially amended artifact should return for a second look.",
       "note2": "STANDING INTERPRETATION UNTIL HE RULES -- adopt the CONSERVATIVE default, do not leave it open-ended: if an outward artifact is materially amended AFTER David has seen it, it goes back to him before sending. Cost of being wrong in this direction is one extra message; cost in the other direction is that he learns what we sent in his name by reading it upstream. The outward gate already requires his explicit approval per send, so this is a narrowing of an existing gate, not a new one. \"Materially amended\" means the CLAIM, the METHOD SENTENCE, or the CHANNEL changed -- not wording or compression. On A-16 all three moved, so that send would have returned under this rule.",
       "onTrigger": "Do NOT card this to David as a hypothetical -- he answers better on a live artifact than on a policy question, and this lane sends outward artifacts roughly twice a month. Instead: AT THE NEXT OUTWARD SEND, after his approval and after the adversarial review, ask him once, briefly, in the same message that shows the amended artifact -- \"the review changed X; do you want a second look before this goes, as a standing rule?\" That converts the question into a one-line confirmation at the exact moment it is concrete. If 2026-09-22 arrives with no outward send having occurred, do not let the row expire silently: re-date it once with that reason. The conservative default in note2 governs every send in the meantime, so nothing is blocked while this is unanswered.",
@@ -1065,15 +1065,15 @@
         "reviewBy": "2026-09-22"
       },
       "readCommand": "gh search issues --repo teorth/optimizationproblems --author u00dxk2 --include-prs --limit 5 # REPLACED 2026-09-22: the old gh issue list query was BLIND to pull requests, and this lane's newest outward send is a PR. Run that morning, the old query printed only #150 while PR #194 had been opened upstream the day before, so its positive control held while it missed the very send this row exists to catch. This query lists issues AND pull requests. W-8's real question (does a materially amended artifact go back to David before it sends) is still answerable only by David; this read says only whether a send has happened since the last check. Literal output 2026-09-22: pr 194 open (2026-09-21), issue 150 closed (2026-08-23), pr 141 merged (2026-08-11). POSITIVE CONTROL: the listing must contain both #150 (an issue) and #194 (a PR); if either is missing, the query is wrong, not the history.",
-      "updated": "2026-12-02",
-      "notes": "2026-09-13 WEEKLY FORCED-DECISION PASS — TIER B, date 2026-09-22 RE-CONFIRMED. Read run today: gh issue list --repo teorth/optimizationproblems --author u00dxk2 --state all --limit 5 returned #150 (CLOSED 2026-08-23) and nothing newer, so the positive control holds (#150 present) and no outward send has occurred since. Branch 0 — an empty send window — is now the likely branch on 2026-09-22; if so, re-date to the next send window and SAY the window was empty. The conservative default in note2 governs any send in the meantime.\n\n | 2026-10-20 P5 (hygiene draft AMENDED): today answered this row's question in practice. A-87's outward text was approved by David on card 1f5a8591 (17:02Z) and then had to change (its first-person AI-use sentence was untrue as written; the issue-number source was added), so the changed text went BACK to him (card 65fc7648, then the full final text) before any send. That is the W-8 behaviour, observed once; re-dated to 2026-11-03, after A-87's send.\n\n | 2026-11-17 P5: re-dated to 2026-11-24. The read exited 0 and its positive control held (issue 150 and pull request 194 listed). The newest send is still issue 289 (2026-10-29), so the 11-10 to 11-17 window was EMPTY, the second empty window in a row after 11-03 to 11-10. By this row's closeWhen, that quiet outward channel is the finding; it is surfaced in docs/daily/2026-11-17-prelaunch.md.\n\n2026-11-25 P5: listing holds both positive controls (#150 issue, #194 PR); no outward send since issue 289; nothing sent today. Re-dated to 2026-12-02.",
-      "lastEvaluated": "2026-12-02",
+      "updated": "2026-12-09",
+      "notes": "2026-09-13 WEEKLY FORCED-DECISION PASS — TIER B, date 2026-09-22 RE-CONFIRMED. Read run today: gh issue list --repo teorth/optimizationproblems --author u00dxk2 --state all --limit 5 returned #150 (CLOSED 2026-08-23) and nothing newer, so the positive control holds (#150 present) and no outward send has occurred since. Branch 0 — an empty send window — is now the likely branch on 2026-09-22; if so, re-date to the next send window and SAY the window was empty. The conservative default in note2 governs any send in the meantime.\n\n | 2026-10-20 P5 (hygiene draft AMENDED): today answered this row's question in practice. A-87's outward text was approved by David on card 1f5a8591 (17:02Z) and then had to change (its first-person AI-use sentence was untrue as written; the issue-number source was added), so the changed text went BACK to him (card 65fc7648, then the full final text) before any send. That is the W-8 behaviour, observed once; re-dated to 2026-11-03, after A-87's send.\n\n | 2026-11-17 P5: re-dated to 2026-11-24. The read exited 0 and its positive control held (issue 150 and pull request 194 listed). The newest send is still issue 289 (2026-10-29), so the 11-10 to 11-17 window was EMPTY, the second empty window in a row after 11-03 to 11-10. By this row's closeWhen, that quiet outward channel is the finding; it is surfaced in docs/daily/2026-11-17-prelaunch.md.\n\n2026-11-25 P5: listing holds both positive controls (#150 issue, #194 PR); no outward send since issue 289; nothing sent today. Re-dated to 2026-12-02.\n\n | 2026-12-09 P5: listing exit 0, controls #150 and #194 held; newest send still issue 289 (2026-10-29); no outward send this window, nothing to ask at.",
+      "lastEvaluated": "2026-12-09",
       "linkedCommits": [
         "2bd8292"
       ],
-      "readCommandLastRun": "2026-12-02T17:07:32.165Z",
+      "readCommandLastRun": "2026-12-09T16:28:31.528Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 112841,
+      "readCommandLastDurationMs": 2933,
       "readCommandLastOutputRef": {
         "lines": 5,
         "sha256": "d3e351144c7c070f"
@@ -2377,15 +2377,15 @@
       "note2": "WHY A ROW RATHER THAN REOPENING A-55. A-55 asked whether the check EXISTS; it does, with both KP-78 answers taken on the live path. This asks who CALLS it, which is a different question with a different close condition, and merging them would let a built-but-uncalled check read as done. The read now has two callers, deliberately: the steward cadence in CLAUDE.md, which a session runs at start, and this row's own date, which is the backstop that surfaces in the due-gate sweep if the cadence lapses. A cadence line alone is discipline; a dated row alone is weekly. Together, a publish that goes stale is visible within a session or within a week, whichever comes first.",
       "note3": "WHAT THIS ROW CANNOT SEE, said because the gap is the point: it reads the tip's own files from this machine. It cannot see a page stale for a reader behind a cache we do not share, it cannot see a publish that fails AFTER the read, and its anchor is the last page-changing commit, so a day whose commits touch no published page gives it nothing to compare and it refuses (exit 2) rather than printing a pass.",
       "readCommand": "npm run served # A-55's check, carried here because a closed row's command is never swept. Exit 0 = every published file the last page-changing commit touched is SERVED (or IN-FLIGHT inside the measured 300s window); exit 1 = STALE, the publish did not reach readers, and each stale line names the served Last-Modified so the build being served is identifiable; exit 2 = REFUSED (empty path set, unreadable anchor, a commit touching no page, or a failed fetch), which is never a pass. Literal output 2026-09-22 after that day's ship: \"117 checked — 117 served, 0 in flight, 0 stale, 0 unreachable\", exit 0. POSITIVE CONTROL that it can say otherwise, taken on the live path the same day: the same command with CC_SERVED_WINDOW_MS=0 seconds after the push printed 117 STALE rows and exited 1.",
-      "nextCheckDate": "2026-12-09",
+      "nextCheckDate": "2026-12-10",
       "closeWhen": "Either (A) the read has a caller that does not depend on anyone remembering, and this row closes naming that job; or (B) the lane stops publishing by GitHub Pages, which ends the question, and this row closes recording that. Until one of those, it stays open and carries the read on its own date.\n\n(A) IS NOT MET BY A WORKFLOW FILE EXISTING (amended 2026-09-24 at P2, on the orchestrator's approval of the P1 retro's proposal 1, bus e10ed349): the approved shape is a new workflow file named served.yml (not yet written), a scheduled job kept OUT of the reverify suite, that runs `node scripts/check-served.mjs` and on exit 1 (STALE) files or updates ONE issue titled `Publish: stale page`, while exit 2 (a refusal) files nothing. It closes this row only when BOTH KP-78 legs have been run ON THAT WORKFLOW and their literal output is quoted on this row: (1) FIRES — a run with CC_SERVED_WINDOW_MS=0 dispatched seconds after a page-changing push exits 1 and the issue exists afterwards; (2) SILENT — a run on the settled tip exits 0 and files or updates nothing. A workflow never seen to fire is not an alarm yet.",
       "links": [
         "A-55",
         "G-4"
       ],
-      "updated": "2026-12-02",
+      "updated": "2026-12-09",
       "onTrigger": "On 2026-09-29, run `npm run served` and read which of three answers it gives. Exit 0: say so with the figure it printed, and re-date a week on — the read is cheap and its value is the cadence, not any single run. Exit 1 (STALE): that is a live finding, not a clock event — the published site is not serving the tip, so resolve it first (a Pages rebuild, then re-run) and record the served Last-Modified the check printed, because that names the build readers were getting. Exit 2 (REFUSED): read WHICH refusal. \"A commit touching no page\" is the ordinary state on a day whose commits were docs or ledger only, and it is not a miss; an unreadable anchor or a failed fetch is an instrument problem and is recorded as one.\n\nDo NOT let this row become the caller of record indefinitely. Its closeWhen asks for a caller that does not depend on anyone remembering, and a row read on a date is still a person remembering to read the row. The candidate worth pricing when there is a spare half-hour: a scheduled workflow that runs the check and files or updates ONE issue on a STALE verdict, kept out of the reverify suite so a transient GitHub failure cannot turn that suite red. That is the shape that would close this row.",
-      "lastEvaluated": "2026-12-02",
+      "lastEvaluated": "2026-12-09",
       "linkedCommits": [
         "ea25512"
       ],
@@ -2396,10 +2396,10 @@
         "lines": 11,
         "sha256": "7a5250efa8dd4aeb"
       },
-      "expectedSignalBy": "2026-12-09",
+      "expectedSignalBy": "2026-12-10",
       "disposition2026_09_29": "DISPOSITION 2026-09-29. RE-DATED to 2026-10-06 by the hygiene helper's draft, as this row's onTrigger asks on exit 0. Two reads today, both literal. (1) The helper's --run, inside the helper's pass (its draft is stamped as finished at 13:44Z), anchored on 9ee0a9a: \"1 checked — 1 served, 0 in flight, 0 stale, 0 unreachable\", exit 0. That read was thin, since that commit touched one published file. (2) After slice 9's push, anchored on b2dbe8f (the last page-changing commit, 30 of 118 published files): \"30 checked — 30 served, 0 in flight, 0 stale, 0 unreachable\", \"RESULT: PASS — every file the last page-changing commit touched is being served as committed (exit 0)\". closeWhen (A) is still unmet: no served.yml workflow exists, so the row stays open.",
       "servedReadOct13": "npm run served after the A-69 push, anchor 7fb2e5c: 1 checked, 1 served, 0 in flight, 0 stale, 0 unreachable (exit 0). The helper's earlier --run that day was anchored on 89e12c3 and read 8 of 8 served. Re-dated a week on, per onTrigger; closeWhen (A), served.yml, is still unwritten.",
-      "notes": " | 2026-10-20 P5: --run exit 0, '2 checked — 2 served, 0 in flight, 0 stale, 0 unreachable'; re-dated a week per onTrigger; served.yml still unwritten (hygiene draft ACCEPTED).\n\n | 2026-11-17 P5: re-dated to 2026-11-24. The hygiene helper's 17:26Z read exited 0 but counted '59 checked — 0 served, 59 in flight', 24 s after 3a79d96, so it passed only on the 300 s in-flight allowance. The served proof for today is the delivery read of 8981246, run 330 s after its Pages build (17:48:09Z): '120 checked — 120 served, 0 in flight, 0 stale, 0 unreachable', exit 0. closeWhen (a caller that does not depend on anyone remembering) is still unmet.\n\n2026-11-25 P5: npm run served after the a53c180 push: PASS, exit 0 (it checks the files the last page-changing commit touched; the constant pages were proved by live GETs). Re-dated to 2026-12-02.",
+      "notes": " | 2026-10-20 P5: --run exit 0, '2 checked — 2 served, 0 in flight, 0 stale, 0 unreachable'; re-dated a week per onTrigger; served.yml still unwritten (hygiene draft ACCEPTED).\n\n | 2026-11-17 P5: re-dated to 2026-11-24. The hygiene helper's 17:26Z read exited 0 but counted '59 checked — 0 served, 59 in flight', 24 s after 3a79d96, so it passed only on the 300 s in-flight allowance. The served proof for today is the delivery read of 8981246, run 330 s after its Pages build (17:48:09Z): '120 checked — 120 served, 0 in flight, 0 stale, 0 unreachable', exit 0. closeWhen (a caller that does not depend on anyone remembering) is still unmet.\n\n2026-11-25 P5: npm run served after the a53c180 push: PASS, exit 0 (it checks the files the last page-changing commit touched; the constant pages were proved by live GETs). Re-dated to 2026-12-02.\n\n | 2026-12-09 P5: not called today; nothing was published (5b1ac7b is local; the second render and push were held twice by the processor-queue cap). Owed after that push.",
       "redate2026_11_10": "2026-11-10 P5: re-run after the A-101 page change, exit 0, anchor f01a0c6a4e, \"1 checked — 1 served, 0 in flight, 0 stale, 0 unreachable.\" closeWhen (a caller nobody has to remember) still unmet."
     },
     {
@@ -2504,7 +2504,7 @@
       "type": "active",
       "status": "open",
       "title": "Encounter is BLIND on the public pages: nothing can tell whether a real reader met a changed page",
-      "nextCheckDate": "2026-12-09",
+      "nextCheckDate": "2026-12-16",
       "links": [
         "A-47",
         "G-4"
@@ -2515,18 +2515,18 @@
       "readCommand": "npm run reports",
       "owner": "bounds-ledger",
       "created": "2026-09-28",
-      "updated": "2026-12-02",
-      "readCommandLastRun": "2026-12-05T16:17:21.088Z",
+      "updated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 8135,
+      "readCommandLastDurationMs": 2514,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "95fd73b62307ce19"
+        "sha256": "3acbe8837081b96f"
       },
-      "lastEvaluated": "2026-12-02",
+      "lastEvaluated": "2026-12-09",
       "redate2026_10_28": "Read 2026-10-28: npm run reports, 37 raw issues, 37 ours, 0 outside arrivals, parts reconcile 37+0+0=37. Encounter on the pages stays blind; light day, no build.",
-      "expectedSignalBy": "2026-12-09",
-      "notes": " | 2026-11-18 P5: read 2026-11-18 16:28Z via check-due-gates-dispositioned --run A-59, npm run reports exit 0, \"OUTSIDE ARRIVALS: 0\" of 37 raw issues, parts reconcile 37 + 0 + 0 = 37. No arrival, so re-dated one week per onTrigger; not closed for lack of events. Today the handbook look reached the 120 constant pages and the two Ramsey pages (1ce1f14, 8f97b41), so the next read is the first after that change.\n\n2026-11-25 P5: npm run reports: 0 outside arrivals of 41 raw issues, parts reconcile. Today's ship (the 83e93c3 refresh) is blind to encounter for the same reason. Re-dated to 2026-12-02.\n\n | 2026-12-02 P5: the 4e01375 receipt (every feed title and page feed link now say \"recorded changes to its pinned bound cells\"; every page's watch line points at the feed's own description) is blind and names this row. Its outcome read is the first outside arrival counted by npm run reports (0 outside of 48 raw at P1, parts reconcile), readable at N = 1; checked again on this row's nextCheckDate, 2026-12-09."
+      "expectedSignalBy": "2026-12-16",
+      "notes": " | 2026-11-18 P5: read 2026-11-18 16:28Z via check-due-gates-dispositioned --run A-59, npm run reports exit 0, \"OUTSIDE ARRIVALS: 0\" of 37 raw issues, parts reconcile 37 + 0 + 0 = 37. No arrival, so re-dated one week per onTrigger; not closed for lack of events. Today the handbook look reached the 120 constant pages and the two Ramsey pages (1ce1f14, 8f97b41), so the next read is the first after that change.\n\n2026-11-25 P5: npm run reports: 0 outside arrivals of 41 raw issues, parts reconcile. Today's ship (the 83e93c3 refresh) is blind to encounter for the same reason. Re-dated to 2026-12-02.\n\n | 2026-12-02 P5: the 4e01375 receipt (every feed title and page feed link now say \"recorded changes to its pinned bound cells\"; every page's watch line points at the feed's own description) is blind and names this row. Its outcome read is the first outside arrival counted by npm run reports (0 outside of 48 raw at P1, parts reconcile), readable at N = 1; checked again on this row's nextCheckDate, 2026-12-09.\n\n | 2026-12-09 P5: npm run reports exit 0: 0 outside arrivals of 62 raw issues, parts reconcile (62 + 0 + 0). Today's drift cycle (5b1ac7b) is not yet pushed, so no new page reached readers."
     },
     {
       "id": "A-60",
@@ -2783,7 +2783,7 @@
       "shipped2026_10_04": "SHIPPED 2026-10-04 at P3, meeting its closeWhen and the manager's replacement acceptance condition (bus e26a74ff), confirmed COMPLETED by the manager's re-read at about 17:44Z (bus 321b12f8), read on the LIVE index after the push of 3b445dc..b1e6b08. Shipped in 5f42ce7, with review fixes a371655, 5b6bd04, bd0d1fb and b1e6b08. iPHONE 15 (playwright-cli --device \"iPhone 15\"; touch proof pointer:coarse true, ontouchstart true; 393x659), row c-22a after 10.02 typed: BEFORE (live, about 16:11Z) source 42x20, page 32x20, looks wrong? 85x20, cite 38x22, no copy button; AFTER (live, about 17:19Z) source 51x45, page 41x45, looks wrong? 94x45, cite 47x45, scrollWidth 393, 115 copy buttons in 115 cite blocks. One tap on cite, one on Copy citation: the status line read 'Copied', the button measured 104x44, and the text pasted into a scratch textarea was 516 characters and equal to the block's textContent. At root font sizes of 14px and 12px (local render, iPhone 15) all four controls measured 44px: the floor is a px min-height. 1440x900, live, row c-22a with the cite block closed: row, all four cells, all four controls, the table box and the page height read identical before (about 16:21Z) and after (about 17:20Z). render-site --check PASS; npm run verify exit 0 at b1e6b08; reverify.yml GREEN at b1e6b08; npm run served PASS at anchor bd0d1fb. REVIEW: four Codex read-only rounds, the third a cold round against six stated invariants; every finding fixed or narrowed, each fix red-armed; closed on that enumeration rather than a fifth round. NOT MEASURED: WebKit/Safari (the emulation is Chromium with an iPhone user agent), and a real person pressing the button (encounter is blind, A-59).",
       "title": "On a phone the index rows' page and cite links are 20 to 22px tall, and the citation block has no copy button",
       "owner": "bounds-ledger",
-      "nextCheckDate": "2026-12-09",
+      "nextCheckDate": "2026-12-16",
       "links": [
         "A-68",
         "A-59"
@@ -2793,8 +2793,8 @@
       "closeWhen": "On the live index at 393x659 each of the four row controls measures at least 44px tall; the cite block has a working copy button whose copied text equals the block text; 1440x900 unchanged; render-site --check passes.\n\n AND, since 2026-10-10, the constant-page leg in constantPages2026_10_10 holds on the live c/8a.html.",
       "readCommand": "npm --prefix C:/dev/skylark/bounds-ledger run reports — A-59's encounter read, the one pending read for this row: it prints the raw issue count, excludes our own authors, and requires the parts to reconcile; an OUTSIDE ARRIVAL through a row's 'looks wrong?' link is the only encounter this page can show. The ship's own regression read stays: node C:/dev/skylark/bounds-ledger/scripts/render-site.mjs --check (PASS means index.html matches its renderer, whose self-test pins the 44px floor and the copy script).",
       "created": "2026-10-02",
-      "updated": "2026-12-02",
-      "lastEvaluated": "2026-12-02",
+      "updated": "2026-12-09",
+      "lastEvaluated": "2026-12-09",
       "linkedCommits": [
         "3b445dc",
         "5f42ce7",
@@ -2805,16 +2805,16 @@
         "7f3eb6b"
       ],
       "constantPages2026_10_10": "CONSTANT-PAGE LEG, added 2026-10-10 MT (cycle 5; selected at P1, bus bbe89920-5654-43a2-82ff-b0ade58a8eb6; approved by the manager, inbox 3a950b5c-df80-4df1-afa1-aa60239f7043). The 2026-10-04 ship covered only the index; closeWhen names only the live index, as the manager's review hypothesised and this row's own text confirms. ACCEPTANCE FOR THIS LEG, judged at the 2026-10-28 read with the rest of this row: on the live c/8a.html at 393x659, each of the three action links (\"the mirrored file\", \"upstream source\", \"looks wrong?\") measures at least 44px tall and the cite block carries a \"Copy citation\" button at least 44px tall; one tap puts on the clipboard exactly the text of the cite block's <code>, without the \"Cite this row\" heading or the button's label; at 1440x900 the action links and the cite block are unchanged apart from the button itself; all 115 constant pages carry the one inline copy script and load nothing from another host; render-constant-pages --check passes. DESIGN: the copy script is one function in scripts/lib/html.mjs (copyCiteScript), used by the index with 'details.cite' (index.html byte-identical, render-site --check PASS) and by the constant pages with 'div.cite'. DECLINED, the manager's suggestion to add an \"Accessed <date>\" line at copy time: it would make the copied citation differ from the shown one, which is the property this button exists to keep, and it is new public text. If it is wanted, the honest place is the shown cite block itself, so the reader sees what they copy.",
-      "readCommandLastRun": "2026-12-02T16:48:24.786Z",
+      "readCommandLastRun": "2026-12-09T16:26:57.761Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 94515,
+      "readCommandLastDurationMs": 12164,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "45742d2ab940e099"
+        "sha256": "3acbe8837081b96f"
       },
       "redate2026_10_28": "Read 2026-10-28: npm run reports, 0 outside arrivals of 37 raw (parts reconcile); render-site.mjs --check exit 0 after the 5a resnap (8be7f8a, CI green). No encounter to read yet.",
-      "expectedSignalBy": "2026-12-09",
-      "notes": " | 2026-11-18 P5: the helper's run of this row's read at 16:47Z exited 2 on an api.github.com timeout, so it says nothing; the day's real read is A-59's (0 outside arrivals of 37). Re-dated one week (hygiene draft accepted).\n\n2026-11-25 P5: reports read as A-59 (0 outside of 41); the phone touch-target work itself not done. Re-dated to 2026-12-02."
+      "expectedSignalBy": "2026-12-16",
+      "notes": " | 2026-11-18 P5: the helper's run of this row's read at 16:47Z exited 2 on an api.github.com timeout, so it says nothing; the day's real read is A-59's (0 outside arrivals of 37). Re-dated one week (hygiene draft accepted).\n\n2026-11-25 P5: reports read as A-59 (0 outside of 41); the phone touch-target work itself not done. Re-dated to 2026-12-02.\n\n | 2026-12-09 P5: npm run reports exit 0, 0 outside arrivals of 62; the phone touch-target work is not done."
     },
     {
       "id": "A-71",
@@ -3425,25 +3425,25 @@
         "A-47"
       ],
       "created": "2026-10-25",
-      "updated": "2026-12-02",
-      "nextCheckDate": "2026-12-09",
+      "updated": "2026-12-09",
+      "nextCheckDate": "2026-12-16",
       "readCommand": "gh search prs --repo teorth/optimizationproblems 1509.00270 --json number,state — prints numbers and states only, no titles or logins. A change to ledger/teorth-optimizationproblems/constants/67a.md itself reaches us through the drift alarm, not this read.",
       "onTrigger": "On the check date, or when the drift alarm shows 67a.md changed: run the readCommand and read the mirrored 67a.md for the word withdrawn. If upstream now notes the withdrawal or no longer cites the preprint, close this row naming the upstream sha (an upstream sha; it does not exist in this repo). If nothing changed, re-date one week. Raising it upstream is outward contact: it needs the adversarial refute-it review, a claims pass, and David's yes on the final text on a card; this row does not authorise it, and nothing has been sent.",
       "closeWhen": "Upstream's 67a file notes the withdrawal or stops citing the preprint, or David rules on whether to raise it (either way), recorded here with its evidence.",
       "note": "Found 2026-10-25 MT by the A-47 slice 22 reading of 67a (entry A-47-0099, SOUND as a statement of the conjecture). The arXiv record of 1509.00270 reads \"This paper has been withdrawn by Junyi Hu\", Comments \"Incorrect theorem statement\", \"[v2] Thu, 13 Aug 2026 10:03:17 UTC (1 KB) (withdrawn)\" (saved by the reader on 2026-10-25). Upstream's 67a file cites [HC2015] for its upper row (4, a conjectured endpoint) and its lower row (3.422, attributed through the preprint's historical summary to Bertilsson's 1990 dissertation); the 3.422 row was NOT read. Searched before calling it new: this lane's record (no earlier mention) and upstream pull requests (`gh search prs --repo teorth/optimizationproblems 1509.00270`, 0 results; positive control: the same search for 87a returned pull request 151). Our page c/67a.html already discloses the withdrawal beside the verdict. Recorded as a held note at the orchestrator's P5 suggestion (bus 0949c24d), so that tomorrow's lane sees it in the ledger, not only in the 2026-10-25 report.\n\n | 2026-11-01: first run of the readCommand (`--run A-91`, exit 0): `[]`. Positive control, same search for 87a: `[{\"number\":151,\"state\":\"merged\"}]`. Mirrored 67a.md: 0 matches for \"withdraw\"; its line 71 still cites [HC2015] arXiv:1509.00270. Nothing changed upstream, nothing sent; re-dated one week per onTrigger (hygiene draft 2026-11-01, accepted).",
-      "readCommandLastRun": "2026-12-02T16:54:12.529Z",
+      "readCommandLastRun": "2026-12-09T16:27:16.448Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 17627,
+      "readCommandLastDurationMs": 8012,
       "readCommandLastOutputRef": {
         "lines": 1,
         "sha256": "4f53cda18c2baa0c"
       },
-      "lastEvaluated": "2026-12-02",
+      "lastEvaluated": "2026-12-09",
       "readCommandSourceEmptyOk": {
         "reason": "an empty result IS the answer: no upstream PR names the withdrawn preprint; positive control (same search, term 67a) reaches upstream PRs"
       },
-      "expectedSignalBy": "2026-12-09",
-      "notes": "2026-11-25 P5: gh search prs for 1509.00270 printed [] (exit 0); mirrored 67a.md unchanged by the 83e93c3 resnap, still cites arXiv:1509.00270; nothing sent. Re-dated to 2026-12-02."
+      "expectedSignalBy": "2026-12-16",
+      "notes": "2026-11-25 P5: gh search prs for 1509.00270 printed [] (exit 0); mirrored 67a.md unchanged by the 83e93c3 resnap, still cites arXiv:1509.00270; nothing sent. Re-dated to 2026-12-02.\n\n | 2026-12-09 P5: gh search prs 1509.00270 printed [] (exit 0); the mirrored 67a.md still cites arXiv:1509.00270 with no withdrawal note; nothing sent."
     },
     {
       "id": "W-16",
@@ -3835,7 +3835,7 @@
       "status": "open",
       "owner": "bounds-ledger",
       "title": "Second Search Console read: do the constant pages (c/) appear in Google results yet? First read (W-18, data 11-04..11-09) showed 51 impressions and 2 clicks, all on the index, none on a c/ page",
-      "expectedSignalBy": "2026-12-09",
+      "expectedSignalBy": "2026-12-16",
       "links": [
         "W-18",
         "A-59"
@@ -3843,17 +3843,17 @@
       "readCommand": "node C:/dev/skylark/skylark-site/scripts/answered-cards.mjs --project bounds-ledger — reads whether David has answered a card carrying a fresh Search Console export. The agent-side reader, GET https://skylarkcreations.com/api/cc/gsc-performance?project=bounds-ledger&startDate=2026-11-04&endDate=2026-11-17&dimensions=page with the PIN header, returned HTTP 400 on 2026-11-11 because bounds-ledger is not in skylark-site's GSC_PROPERTIES registry; once it is registered, that request replaces this command.",
       "onTrigger": "On 2026-11-18: first try the agent-side reader above. If it answers, record impressions and clicks by page for 2026-11-04 to the latest day it has, and say so on this row. If it still returns 'no GSC property registered', ask David on a card for a fresh export (Performance, last 28 days, the Pages tab) and record it when he answers. Report the c/ pages separately from the index. A zero on c/ pages is reported as nothing yet, with the date of the last day the data covers, never as no readers.",
       "closeWhen": "A Search Console read covering at least 2026-11-04..2026-11-15 is recorded here with its window, the c/ pages counted separately from the index; or David decides the Search Console measure is dropped.",
-      "notes": "Minted 2026-11-11 MT at P5 from W-18's close (the manager's P3 review asked that the next read sit on an open row). The agent-side reader was tested that day: configured, but bounds-ledger is not registered (HTTP 400). Registering it is skylark-site's change, asked for in that day's Hygiene pass post. David granted the property to hello@skylarkcreations.com on 11-11 (his card reply, paraphrased); whether that account is the one the reader signs in as is UNTESTED.\n\n | 2026-11-18 P5: the agent-side reader still returned HTTP 400 \"no GSC property registered for project bounds-ledger\" (not David's words), so impressions and clicks are UNREAD, never 0; answered-cards printed 0 bounds-ledger cards, 0 new. Hygiene draft amended: instead of a card asking David for an export, the registration was relayed to skylark-site the same day (David granted the property on 11-11; registering it is skylark-site's change). Re-dated one week.\n\n | 2026-11-18 P5 correction to the line above: agent-status refused --relay-to skylark-site (\"not a roster lane\" (not David's words)), so the registration ask is carried in this day's Hygiene pass post, addressed to the orchestrator, whose repo skylark-site is. Nothing was relayed.\n\n\n\n | 2026-11-21 P5, baseline row for the 60-day search reading (about 2027-01-20). Non-brand clicks per week: UNREAD. This lane has no Search Console reader; the agent reader GET /api/cc/gsc-performance?project=bounds-ledger returned HTTP 400 \"no GSC property registered\" (not David's words), read 2026-11-21. Sitemap URLs: 121 live (live GET 2026-11-21), 123 held on local branch a111-search-floor. New pages built today: 0; 122 pages regenerated, held. Pages proven live: 0. Stage of each entry page: index earning impressions in the only window read (W-18, 11-04..11-09); c/ pages discovered via the submitted sitemap, later stages UNREAD; ramsey.html discovered by link only until the held sitemap ships. Waiting on David: the Search Console reader registration and a Bing property (the orchestrator's batch), and his ruling on whether held work may ship before Codex returns.\n\n| 2026-11-25 P1, the second read, answered: the agent reader is now registered (GSC_PROPERTIES maps bounds-ledger to https://u00dxk2.github.io/bounds-ledger/). GET https://skylarkcreations.com/api/cc/gsc-performance?project=bounds-ledger&startDate=2026-11-04&endDate=2026-11-24&dimensions=page with the PIN header returned configured: true, 168 impressions, 2 clicks, one page row only, the index; the c/ pages had NOTHING YET through 2026-11-23, the last day the data covers (dimensions=date rows for 11-04..11-23 sum to 168; the page dimension returned 1 row, under the reader's 10-row cap, so no c/ row was cut). Positive control: the index row in the same read. Both clicks fell on 2026-11-09. Not \"no readers\": a zero on c/ pages means none has yet appeared in Google results. The readCommandLastOutputRef sidecar stays absent; this note and docs/daily/2026-11-25-prelaunch.md hold the read. Next read 2026-12-09, through the same request.",
+      "notes": "Minted 2026-11-11 MT at P5 from W-18's close (the manager's P3 review asked that the next read sit on an open row). The agent-side reader was tested that day: configured, but bounds-ledger is not registered (HTTP 400). Registering it is skylark-site's change, asked for in that day's Hygiene pass post. David granted the property to hello@skylarkcreations.com on 11-11 (his card reply, paraphrased); whether that account is the one the reader signs in as is UNTESTED.\n\n | 2026-11-18 P5: the agent-side reader still returned HTTP 400 \"no GSC property registered for project bounds-ledger\" (not David's words), so impressions and clicks are UNREAD, never 0; answered-cards printed 0 bounds-ledger cards, 0 new. Hygiene draft amended: instead of a card asking David for an export, the registration was relayed to skylark-site the same day (David granted the property on 11-11; registering it is skylark-site's change). Re-dated one week.\n\n | 2026-11-18 P5 correction to the line above: agent-status refused --relay-to skylark-site (\"not a roster lane\" (not David's words)), so the registration ask is carried in this day's Hygiene pass post, addressed to the orchestrator, whose repo skylark-site is. Nothing was relayed.\n\n\n\n | 2026-11-21 P5, baseline row for the 60-day search reading (about 2027-01-20). Non-brand clicks per week: UNREAD. This lane has no Search Console reader; the agent reader GET /api/cc/gsc-performance?project=bounds-ledger returned HTTP 400 \"no GSC property registered\" (not David's words), read 2026-11-21. Sitemap URLs: 121 live (live GET 2026-11-21), 123 held on local branch a111-search-floor. New pages built today: 0; 122 pages regenerated, held. Pages proven live: 0. Stage of each entry page: index earning impressions in the only window read (W-18, 11-04..11-09); c/ pages discovered via the submitted sitemap, later stages UNREAD; ramsey.html discovered by link only until the held sitemap ships. Waiting on David: the Search Console reader registration and a Bing property (the orchestrator's batch), and his ruling on whether held work may ship before Codex returns.\n\n| 2026-11-25 P1, the second read, answered: the agent reader is now registered (GSC_PROPERTIES maps bounds-ledger to https://u00dxk2.github.io/bounds-ledger/). GET https://skylarkcreations.com/api/cc/gsc-performance?project=bounds-ledger&startDate=2026-11-04&endDate=2026-11-24&dimensions=page with the PIN header returned configured: true, 168 impressions, 2 clicks, one page row only, the index; the c/ pages had NOTHING YET through 2026-11-23, the last day the data covers (dimensions=date rows for 11-04..11-23 sum to 168; the page dimension returned 1 row, under the reader's 10-row cap, so no c/ row was cut). Positive control: the index row in the same read. Both clicks fell on 2026-11-09. Not \"no readers\": a zero on c/ pages means none has yet appeared in Google results. The readCommandLastOutputRef sidecar stays absent; this note and docs/daily/2026-11-25-prelaunch.md hold the read. Next read 2026-12-09, through the same request.\n\n | 2026-12-09 P5: the stored read (answered-cards) cannot answer this row; the next read is the gsc-performance request named in the 11-25 note, not taken today. readCommand re-point still owed.",
       "created": "2026-11-11",
-      "updated": "2026-11-25",
-      "readCommandLastRun": "2026-11-18T16:50:53.002Z",
+      "updated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:28:02.809Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 3145,
+      "readCommandLastDurationMs": 4280,
       "readCommandLastOutputRef": {
-        "lines": 12,
-        "sha256": "947d298529a041c9"
+        "lines": 7,
+        "sha256": "1435ff0fdcf7e873"
       },
-      "lastEvaluated": "2026-11-25"
+      "lastEvaluated": "2026-12-09"
     },
     {
       "id": "W-20",
@@ -3861,7 +3861,7 @@
       "status": "open",
       "owner": "bounds-ledger",
       "title": "The open-pull-requests fetch refuses at 200 open pull requests (scripts/open-pulls.mjs:76): 89 on 2026-11-11, about 30 a week",
-      "nextCheckDate": "2026-12-09",
+      "nextCheckDate": "2026-12-23",
       "links": [
         "A-96",
         "A-83"
@@ -3869,17 +3869,17 @@
       "readCommand": "gh pr list -R teorth/optimizationproblems --state open --limit 200 --json number --jq length",
       "onTrigger": "On 2026-11-25: read the open count. Under 150: re-date two weeks. 150 or more: make --fetch paginate (do not just raise LIMIT), with its selftest and a Codex review, before the count reaches 200. If a morning --fetch has already refused with the 200-row message, that is this row firing early: the pages keep their last good list, so fix the fetch that day.",
       "closeWhen": "open-pulls.mjs --fetch can read a listing of 200 or more open pull requests without refusing, with a selftest that proves it; or upstream's open count has stayed under 120 for a month.",
-      "notes": "Minted 2026-11-11 MT at P5. The ceiling was first recorded on A-96 (field ceiling2026_11_11) when A-96 closed; the manager's P3 review pointed out that a date on a closed row never comes back, so the watch lives here. At 89 open on 2026-11-11 15:57:50Z and about 30 opened in the week before (1 closed), 200 arrives around 2026-12-07 unless upstream merges faster.\n\n2026-11-25 P5: 61 open pull requests (gh pr list, exit 0), under 150; re-dated two weeks per onTrigger.",
+      "notes": "Minted 2026-11-11 MT at P5. The ceiling was first recorded on A-96 (field ceiling2026_11_11) when A-96 closed; the manager's P3 review pointed out that a date on a closed row never comes back, so the watch lives here. At 89 open on 2026-11-11 15:57:50Z and about 30 opened in the week before (1 closed), 200 arrives around 2026-12-07 unless upstream merges faster.\n\n2026-11-25 P5: 61 open pull requests (gh pr list, exit 0), under 150; re-dated two weeks per onTrigger.\n\n | 2026-12-09 P5: 5 open upstream pull requests (the hygiene read, and open-pulls --fetch in today's resnap printed 5); under 120 at every read since 11-11 (89, 61, 5).",
       "created": "2026-11-11",
-      "updated": "2026-11-25",
-      "readCommandLastRun": "2026-11-25T20:01:47.269Z",
+      "updated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:28:19.686Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 8345,
+      "readCommandLastDurationMs": 5836,
       "readCommandLastOutputRef": {
         "lines": 1,
-        "sha256": "d029fa3a95e174a1"
+        "sha256": "ef2d127de37b942b"
       },
-      "lastEvaluated": "2026-11-25"
+      "lastEvaluated": "2026-12-09"
     },
     {
       "id": "A-102",
@@ -3899,12 +3899,12 @@
         "continuity/depth-audit.json"
       ],
       "lastEvaluated": "2026-12-04",
-      "readCommandLastRun": "2026-12-05T16:17:21.088Z",
+      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 8135,
+      "readCommandLastDurationMs": 2514,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "95fd73b62307ce19"
+        "sha256": "3acbe8837081b96f"
       },
       "expectedSignalBy": "2026-12-11"
     },
@@ -3921,12 +3921,12 @@
       "created": "2026-11-13",
       "updated": "2026-12-05",
       "lastEvaluated": "2026-12-05",
-      "readCommandLastRun": "2026-12-05T16:17:21.088Z",
+      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 8135,
+      "readCommandLastDurationMs": 2514,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "95fd73b62307ce19"
+        "sha256": "3acbe8837081b96f"
       },
       "expectedSignalBy": "2026-12-12"
     },
@@ -3950,12 +3950,12 @@
         "57ca289"
       ],
       "lastEvaluated": "2026-12-05",
-      "readCommandLastRun": "2026-12-05T16:17:21.088Z",
+      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 8135,
+      "readCommandLastDurationMs": 2514,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "95fd73b62307ce19"
+        "sha256": "3acbe8837081b96f"
       },
       "expectedSignalBy": "2026-12-12"
     },
@@ -4084,8 +4084,8 @@
       "type": "action",
       "status": "monitoring",
       "owner": "bounds-ledger",
-      "nextCheckDate": "2026-12-09",
-      "notes": "Minted 2026-11-17 at the round-2 close. The portfolio design and copy pass (orchestrator kickoff bus 16560d24; the lead says David approved it in chat, with no source row to re-read). Delivered: docs/PRODUCT.md, docs/DESIGN.md, docs/design-pass-2026-11-17/ (copy.md, live-site before frames, selection.md, the blind judge prompt, a like-for-like before set and the after frames of variant c, and the generator tools/design-variants.mjs). The blind pick (Codex, six runs, sides swapped) chose variant c; all six verdicts agreed. PUSH STATE at the close: 7b0743e and 87618fd are on origin/main; 9ebb7a4, 1b966ee and the close commit are LOCAL ONLY. They are held because this repository is public and served whole: a Codex review of 9ebb7a4 rated HIGH that pushing puts the after frames at public addresses before David has picked. The orchestrator's push ruling had not arrived at the close (its review, bus a6df145d, says the ruling is its own to make). The variant stays off until David picks: there is no switch in the published page; index.html and scripts/ are byte-identical. Before the page change ships: every sentence a visitor reads needs a claims pass after its last edit (the empty-state wording was edited after its pass); the search field should carry the brand blue at rest (the after first screen shows none, which DESIGN.md does not intend); phone cell labels are still uppercase; Android font fallback is unmeasured. The issue-title fault is A-109. Do not commit a variant page: Pages would serve it.\n\n | 2026-11-17, after the close post: the orchestrator ruled NO PUSH (bus d36b6487): keep 9ebb7a4 and 1b966ee local on branch main until David picks; no push of main past 87618fd until told; never delete or rebase those two. If he picks the candidate, the frames go up with the page change in one push; if not, they stay local as the record or go somewhere private, his call. The owed claims check ran the same evening: a narrow read-only Codex round held the four edited empty-state sentences and the Browse all behaviour and returned SHIP, so every visitor sentence in variant c has a claims pass after its last edit (a later edit reopens it). Round-2 Codex count is therefore 12.\n\n | 2026-11-17 round 3 (overnight design rollout, on the owner's pick of variant c; orchestrator kickoff bus bcea28cd, review approval bus 46f16331): SHIPPED. Ported into scripts/render-site.mjs behind FIRST_SCREEN (\"classic\" or \"handbook\"), chosen in renderHtml()'s template. Turn-on fixes: search field accent at rest, phone labels sentence case, an emulated Android serif render (Noto Serif, asked for by local() on this machine; Android itself not measured), and claims passes after edits. Four read-only Codex rounds (6e82d48, 57f233e, da45cba, 8a8c4a6); the fourth found no code defect. Push 1, flag OFF: main 87618fd..a587fa9; CI green on a587fa9 (PR #48); Pages built 06:33:43Z; signed-out GET showed the classic page. Push 2, flag ON: main a587fa9..3e1f947; CI green on 3e1f947 (PR #49); Pages built 06:53:02Z; signed-out GET showed the masthead, \"Browse all 120 constants\" and 120 rows. Live frames at 1440 and 390 in docs/design-pass-2026-11-17/live/, where the live page read the accent field border rgb(11, 95, 255) and label text-transform none. Rollback tested without republishing: the classic render equals index.html at a587fa9 byte for byte; the handbook render equals 3e1f947's. Rollback = set FIRST_SCREEN to \"classic\", re-render, push. Inventory: docs/SCREENS.md (DONE 5, NEXT 5 dated 2026-11-24, HOLD 4). Encounter is blind (A-59). The close condition (page change shipped with its review, claims pass, served-bytes read and receipt) is met; the close applies it.\n\n | 2026-11-17 round 3 close (manager review bus c8d11485: COMPLETED; it read the live page signed out, with and without query strings, and found the same handbook bytes). Status set to monitoring, not closed: two reads are still owed. (1) The Android serif face is UNMEASURED-ON-ANDROID. The only frame is a Windows emulation that asked for Noto Serif by local(), so it does not show what generic serif gives on a phone. NEXT 2026-11-24: a frame from a real Android phone (one is attached to this machine, shared one lane at a time) naming the face that rendered, through heavy-gate. (2) Encounter and outcome, blind (A-59): npm run reports, readable at N = 1, baseline A-104's early read of 0 outside arrivals of 37. Recorded plainly: the retired generator and the frames of the unpicked candidates' build are in public git history (9ebb7a4, 1b966ee, pushed under the one-push permission); they are not served.\n\n | 2026-11-18 P3: three NEXT rows of docs/SCREENS.md moved to DONE, each styling only (visible text diffed before and after: 0 of 120 constant pages and 0 of 2 Ramsey pages differ). Constant pages: ed04369 + 1ce1f14 (Codex r1: 3 LOW, 1 fixed, 1 deliberate, 1 carried below), Pages build 17:36:22Z, npm run served 120 of 120 served, signed-out GET of c/1a, c/8a, c/1d carried --paper:#fbfcfe and the Palatino stack. ramsey.html + copying.html: d520182 + 8f97b41 (Codex r2: 1 MEDIUM + 2 LOW, 2 fixed, 1 deliberate), Pages build 18:11:29Z, served 2 of 2, signed-out GET carried the new stylesheet. CI reverify.yml and page-check.yml green on 1ce1f14 and 8f97b41. CARRIED (Codex r1 finding 2): \"date unknown\" renders like \"no movement seen yet\" on the constant pages and the index, which DESIGN.md forbids; 0 of 120 pages show it today; telling them apart needs a markup class, so it belongs to a markup batch, not a styling one. Still owed 2026-11-24: the real-Android serif frame, the 404 page and README.md (voice only).\n\n | 2026-11-18 P5 (manager review: COMPLETED, no defects): everything this row still owes, each dated 2026-11-24, which is this row's nextCheckDate. (1) A frame from a real Android phone naming the serif face that renders (UNMEASURED-ON-ANDROID). (2) A 404.html in this system pointing to the index; it is a new page, so a claims pass comes first. (3) README.md, voice only. (4) The \"date unknown\" label must look different from \"no movement seen yet\" on the constant pages and the index: add a markup class in render-constant-pages.mjs side() (:1085) and render-site.mjs (:485), with its own review. (5) The two fix commits 1ce1f14 and 8f97b41 had no second cross-family read; give them one with the next batch's round.\n\n | 2026-11-19 P3: item (2) DONE. 404.html in the handbook look, commits 644b87c and 99a9154 (claims pass and two read-only Codex rounds; round 1 narrowed 'each constant' to 'each constant on the index', round 2 PUSH). CI green on both workflows at 99a9154; Pages build built. Signed-out GETs of three bad addresses twice each returned HTTP 404 with the new page, 6 of 6 (manager's own read 8 of 8); no overflow at 390 or 360 px. docs/SCREENS.md: DONE 9, NEXT 1. Item (4) ('date unknown' vs 'no movement seen yet') stays dated 2026-11-24: 'date unknown' shows on 0 live pages (control: 'no movement seen yet' 809 hits across 110 files). Items (1), (3), (5) unchanged, dated 2026-11-24. Encounter blind (A-59).\n\n2026-11-20 P3: item (3) DONE. README.md in the product's voice, commits a387b16, 8756443, a7b5119, 4205be4 (three read-only Codex rounds; round 3's HIGH, the README's existing link to the July reconciliation write-up, carried to the orchestrator). CI reverify.yml and page-check.yml green on 4205be4; a signed-out GET of the repository page carried the new opening and the corrected counts (111 audit entries; three externally acknowledged corrections). docs/SCREENS.md: DONE 10, NEXT 0. Items (1), (4), (5) unchanged, dated 2026-11-24. Encounter blind (A-59).\n\n2026-11-20 P5: OPEN publication question, owned by the orchestrator (manager review bus 60eac942; no card yet). Codex round 3's HIGH on a7b5119: README.md links docs/reconciliations/2026-07-22-minimum-overlap.md, which names the problem index page at erdosproblems.com/36 as stale, and the README's \"One thing deliberately removed\" note is byte-identical to 534a210. Today's rewrite says less about that page (it is no longer named in README.md), which shows today did not make it worse; it does NOT settle the HIGH. Not changed at the close, on the review's instruction. Related dated follow-up, same question: that write-up says \"three records stale\" at its line 21 while listing two later values at lines 11-13. Correction to the P3 post (39290ef9): the disclosure question was asked in round 1 only; rounds 2 and 3 asked only about the /36 rule.\n\n2026-11-20 P5, after the close post: the orchestrator ruled (bus 73279170) that the round 3 HIGH is David's call. Board card e656ca2c filed (needs-decision msg 168b088c): A (recommended) take the July write-up and the 2 August decision record out of the public files going forward and unlink; B unlink from the README only; C leave as is; no answer changes nothing. The README is unchanged on this point. OPEN until he answers. The write-up's counting error fixed in 05ee2b6 (\"two records behind\"), on the orchestrator's instruction.\n\n2026-11-20 after the close: David answered card e656ca2c \"A.\" (board reply 17:48:29Z). Carried out: f42855d removed docs/reconciliations/2026-07-22-minimum-overlap.md and docs/decisions/2026-08-02-public-comment-erdosproblems-36.md from the tree and the README link; b5d0144 fixed the readers (docs/repo-layout.md pointer; the seven claims.json asserts now say \"git history only\"). No history rewrite. Read-only Codex round on f42855d (banner workdir checked): the diff is exactly option A. CI reverify.yml and page-check.yml green on b5d0144; Pages built b5d0144 at 18:01:13Z; signed-out reads: all 8 public addresses of the two files 404 (raw, blob, Pages .html and .md), controls 200, README links to the write-up 0. Card dismissed with that evidence. The round 3 HIGH is CLOSED. OPEN, new: the same review found the specific comparison still stated in docs/lane-brief.md, ledger/claims.json C-7 (printed into CI output), scripts/render-site.mjs comments and CLAUDE.md, so the card's \"other public files would still describe the finding in general terms\" was not true as written; raised to the orchestrator for a new card. Nothing changed there.\n\n2026-11-25 P5: 1 day late; npm run reports: 0 outside arrivals of 41 raw issues, parts reconcile; still waiting on David's pick. Re-dated to 2026-12-02.",
+      "nextCheckDate": "2026-12-16",
+      "notes": "Minted 2026-11-17 at the round-2 close. The portfolio design and copy pass (orchestrator kickoff bus 16560d24; the lead says David approved it in chat, with no source row to re-read). Delivered: docs/PRODUCT.md, docs/DESIGN.md, docs/design-pass-2026-11-17/ (copy.md, live-site before frames, selection.md, the blind judge prompt, a like-for-like before set and the after frames of variant c, and the generator tools/design-variants.mjs). The blind pick (Codex, six runs, sides swapped) chose variant c; all six verdicts agreed. PUSH STATE at the close: 7b0743e and 87618fd are on origin/main; 9ebb7a4, 1b966ee and the close commit are LOCAL ONLY. They are held because this repository is public and served whole: a Codex review of 9ebb7a4 rated HIGH that pushing puts the after frames at public addresses before David has picked. The orchestrator's push ruling had not arrived at the close (its review, bus a6df145d, says the ruling is its own to make). The variant stays off until David picks: there is no switch in the published page; index.html and scripts/ are byte-identical. Before the page change ships: every sentence a visitor reads needs a claims pass after its last edit (the empty-state wording was edited after its pass); the search field should carry the brand blue at rest (the after first screen shows none, which DESIGN.md does not intend); phone cell labels are still uppercase; Android font fallback is unmeasured. The issue-title fault is A-109. Do not commit a variant page: Pages would serve it.\n\n | 2026-11-17, after the close post: the orchestrator ruled NO PUSH (bus d36b6487): keep 9ebb7a4 and 1b966ee local on branch main until David picks; no push of main past 87618fd until told; never delete or rebase those two. If he picks the candidate, the frames go up with the page change in one push; if not, they stay local as the record or go somewhere private, his call. The owed claims check ran the same evening: a narrow read-only Codex round held the four edited empty-state sentences and the Browse all behaviour and returned SHIP, so every visitor sentence in variant c has a claims pass after its last edit (a later edit reopens it). Round-2 Codex count is therefore 12.\n\n | 2026-11-17 round 3 (overnight design rollout, on the owner's pick of variant c; orchestrator kickoff bus bcea28cd, review approval bus 46f16331): SHIPPED. Ported into scripts/render-site.mjs behind FIRST_SCREEN (\"classic\" or \"handbook\"), chosen in renderHtml()'s template. Turn-on fixes: search field accent at rest, phone labels sentence case, an emulated Android serif render (Noto Serif, asked for by local() on this machine; Android itself not measured), and claims passes after edits. Four read-only Codex rounds (6e82d48, 57f233e, da45cba, 8a8c4a6); the fourth found no code defect. Push 1, flag OFF: main 87618fd..a587fa9; CI green on a587fa9 (PR #48); Pages built 06:33:43Z; signed-out GET showed the classic page. Push 2, flag ON: main a587fa9..3e1f947; CI green on 3e1f947 (PR #49); Pages built 06:53:02Z; signed-out GET showed the masthead, \"Browse all 120 constants\" and 120 rows. Live frames at 1440 and 390 in docs/design-pass-2026-11-17/live/, where the live page read the accent field border rgb(11, 95, 255) and label text-transform none. Rollback tested without republishing: the classic render equals index.html at a587fa9 byte for byte; the handbook render equals 3e1f947's. Rollback = set FIRST_SCREEN to \"classic\", re-render, push. Inventory: docs/SCREENS.md (DONE 5, NEXT 5 dated 2026-11-24, HOLD 4). Encounter is blind (A-59). The close condition (page change shipped with its review, claims pass, served-bytes read and receipt) is met; the close applies it.\n\n | 2026-11-17 round 3 close (manager review bus c8d11485: COMPLETED; it read the live page signed out, with and without query strings, and found the same handbook bytes). Status set to monitoring, not closed: two reads are still owed. (1) The Android serif face is UNMEASURED-ON-ANDROID. The only frame is a Windows emulation that asked for Noto Serif by local(), so it does not show what generic serif gives on a phone. NEXT 2026-11-24: a frame from a real Android phone (one is attached to this machine, shared one lane at a time) naming the face that rendered, through heavy-gate. (2) Encounter and outcome, blind (A-59): npm run reports, readable at N = 1, baseline A-104's early read of 0 outside arrivals of 37. Recorded plainly: the retired generator and the frames of the unpicked candidates' build are in public git history (9ebb7a4, 1b966ee, pushed under the one-push permission); they are not served.\n\n | 2026-11-18 P3: three NEXT rows of docs/SCREENS.md moved to DONE, each styling only (visible text diffed before and after: 0 of 120 constant pages and 0 of 2 Ramsey pages differ). Constant pages: ed04369 + 1ce1f14 (Codex r1: 3 LOW, 1 fixed, 1 deliberate, 1 carried below), Pages build 17:36:22Z, npm run served 120 of 120 served, signed-out GET of c/1a, c/8a, c/1d carried --paper:#fbfcfe and the Palatino stack. ramsey.html + copying.html: d520182 + 8f97b41 (Codex r2: 1 MEDIUM + 2 LOW, 2 fixed, 1 deliberate), Pages build 18:11:29Z, served 2 of 2, signed-out GET carried the new stylesheet. CI reverify.yml and page-check.yml green on 1ce1f14 and 8f97b41. CARRIED (Codex r1 finding 2): \"date unknown\" renders like \"no movement seen yet\" on the constant pages and the index, which DESIGN.md forbids; 0 of 120 pages show it today; telling them apart needs a markup class, so it belongs to a markup batch, not a styling one. Still owed 2026-11-24: the real-Android serif frame, the 404 page and README.md (voice only).\n\n | 2026-11-18 P5 (manager review: COMPLETED, no defects): everything this row still owes, each dated 2026-11-24, which is this row's nextCheckDate. (1) A frame from a real Android phone naming the serif face that renders (UNMEASURED-ON-ANDROID). (2) A 404.html in this system pointing to the index; it is a new page, so a claims pass comes first. (3) README.md, voice only. (4) The \"date unknown\" label must look different from \"no movement seen yet\" on the constant pages and the index: add a markup class in render-constant-pages.mjs side() (:1085) and render-site.mjs (:485), with its own review. (5) The two fix commits 1ce1f14 and 8f97b41 had no second cross-family read; give them one with the next batch's round.\n\n | 2026-11-19 P3: item (2) DONE. 404.html in the handbook look, commits 644b87c and 99a9154 (claims pass and two read-only Codex rounds; round 1 narrowed 'each constant' to 'each constant on the index', round 2 PUSH). CI green on both workflows at 99a9154; Pages build built. Signed-out GETs of three bad addresses twice each returned HTTP 404 with the new page, 6 of 6 (manager's own read 8 of 8); no overflow at 390 or 360 px. docs/SCREENS.md: DONE 9, NEXT 1. Item (4) ('date unknown' vs 'no movement seen yet') stays dated 2026-11-24: 'date unknown' shows on 0 live pages (control: 'no movement seen yet' 809 hits across 110 files). Items (1), (3), (5) unchanged, dated 2026-11-24. Encounter blind (A-59).\n\n2026-11-20 P3: item (3) DONE. README.md in the product's voice, commits a387b16, 8756443, a7b5119, 4205be4 (three read-only Codex rounds; round 3's HIGH, the README's existing link to the July reconciliation write-up, carried to the orchestrator). CI reverify.yml and page-check.yml green on 4205be4; a signed-out GET of the repository page carried the new opening and the corrected counts (111 audit entries; three externally acknowledged corrections). docs/SCREENS.md: DONE 10, NEXT 0. Items (1), (4), (5) unchanged, dated 2026-11-24. Encounter blind (A-59).\n\n2026-11-20 P5: OPEN publication question, owned by the orchestrator (manager review bus 60eac942; no card yet). Codex round 3's HIGH on a7b5119: README.md links docs/reconciliations/2026-07-22-minimum-overlap.md, which names the problem index page at erdosproblems.com/36 as stale, and the README's \"One thing deliberately removed\" note is byte-identical to 534a210. Today's rewrite says less about that page (it is no longer named in README.md), which shows today did not make it worse; it does NOT settle the HIGH. Not changed at the close, on the review's instruction. Related dated follow-up, same question: that write-up says \"three records stale\" at its line 21 while listing two later values at lines 11-13. Correction to the P3 post (39290ef9): the disclosure question was asked in round 1 only; rounds 2 and 3 asked only about the /36 rule.\n\n2026-11-20 P5, after the close post: the orchestrator ruled (bus 73279170) that the round 3 HIGH is David's call. Board card e656ca2c filed (needs-decision msg 168b088c): A (recommended) take the July write-up and the 2 August decision record out of the public files going forward and unlink; B unlink from the README only; C leave as is; no answer changes nothing. The README is unchanged on this point. OPEN until he answers. The write-up's counting error fixed in 05ee2b6 (\"two records behind\"), on the orchestrator's instruction.\n\n2026-11-20 after the close: David answered card e656ca2c \"A.\" (board reply 17:48:29Z). Carried out: f42855d removed docs/reconciliations/2026-07-22-minimum-overlap.md and docs/decisions/2026-08-02-public-comment-erdosproblems-36.md from the tree and the README link; b5d0144 fixed the readers (docs/repo-layout.md pointer; the seven claims.json asserts now say \"git history only\"). No history rewrite. Read-only Codex round on f42855d (banner workdir checked): the diff is exactly option A. CI reverify.yml and page-check.yml green on b5d0144; Pages built b5d0144 at 18:01:13Z; signed-out reads: all 8 public addresses of the two files 404 (raw, blob, Pages .html and .md), controls 200, README links to the write-up 0. Card dismissed with that evidence. The round 3 HIGH is CLOSED. OPEN, new: the same review found the specific comparison still stated in docs/lane-brief.md, ledger/claims.json C-7 (printed into CI output), scripts/render-site.mjs comments and CLAUDE.md, so the card's \"other public files would still describe the finding in general terms\" was not true as written; raised to the orchestrator for a new card. Nothing changed there.\n\n2026-11-25 P5: 1 day late; npm run reports: 0 outside arrivals of 41 raw issues, parts reconcile; still waiting on David's pick. Re-dated to 2026-12-02.\n\n | 2026-12-09 P5: npm run reports exit 0, 0 outside arrivals of 62 raw issues (parts reconcile 62 + 0 + 0); still waiting on David's pick of variant c. Re-dated (hygiene draft, amended to set every clock).",
       "closeWhen": "Either David picks and the page change ships (its own review, claims pass, served-bytes read and a receipt), or he declines and the local commits are pushed or dropped by the orchestrator's ruling, said plainly.",
       "readCommand": "npm run reports",
       "links": [
@@ -4094,14 +4094,14 @@
         "docs/PRODUCT.md"
       ],
       "created": "2026-11-17",
-      "updated": "2026-12-02",
-      "lastEvaluated": "2026-12-02",
-      "readCommandLastRun": "2026-12-05T16:17:21.088Z",
+      "updated": "2026-12-09",
+      "lastEvaluated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 8135,
+      "readCommandLastDurationMs": 2514,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "95fd73b62307ce19"
+        "sha256": "3acbe8837081b96f"
       }
     },
     {
@@ -4117,20 +4117,20 @@
         "G-2",
         "G-4"
       ],
-      "notes": "Minted 2026-11-19 after close from David's answer on board card dd5392d3 (decision msg 3c541ffb): direction A, with B (a per-constant feed, A-108) as the first step, and the lane's own search (G-2) shelved (paraphrased; public repo). Builds on what exists: A-78 and A-93 already map two AI labs' math releases onto watched constants and say on each page what was checked. Open questions for the first P1 that takes this up: which claims count (lab releases, arXiv papers from the arXiv watch, upstream pull requests), how fast a check must land, and what the page says while a claim is unchecked. Every published check passes the outward gate (claims pass and cross-family review).\n\n2026-11-25 P5: its readCommand (openai-math --selftest) exited 1 before the reconcile, the resnap's signal; after 4210b26 it passes (exit 0): 8a and 15b notes withdrawn because upstream now lists those claims itself, 46a re-hashed. Re-dated to 2026-12-02 (draft accepted; the monthly 2026-12-25 alternative declined so the selftest is read again after the next resnap).\n\n | 2026-12-02 P5: read on a quiet tree after the helper's timeout: --run G-5 exit 0 in 50494 ms, \"openai-math selftest: PASS (... the committed map validates: 373 families at 4eaee87 ...)\". Re-dated to 2026-12-09.",
+      "notes": "Minted 2026-11-19 after close from David's answer on board card dd5392d3 (decision msg 3c541ffb): direction A, with B (a per-constant feed, A-108) as the first step, and the lane's own search (G-2) shelved (paraphrased; public repo). Builds on what exists: A-78 and A-93 already map two AI labs' math releases onto watched constants and say on each page what was checked. Open questions for the first P1 that takes this up: which claims count (lab releases, arXiv papers from the arXiv watch, upstream pull requests), how fast a check must land, and what the page says while a claim is unchecked. Every published check passes the outward gate (claims pass and cross-family review).\n\n2026-11-25 P5: its readCommand (openai-math --selftest) exited 1 before the reconcile, the resnap's signal; after 4210b26 it passes (exit 0): 8a and 15b notes withdrawn because upstream now lists those claims itself, 46a re-hashed. Re-dated to 2026-12-02 (draft accepted; the monthly 2026-12-25 alternative declined so the selftest is read again after the next resnap).\n\n | 2026-12-02 P5: read on a quiet tree after the helper's timeout: --run G-5 exit 0 in 50494 ms, \"openai-math selftest: PASS (... the committed map validates: 373 families at 4eaee87 ...)\". Re-dated to 2026-12-09.\n\n | 2026-12-09 P5: openai-math --selftest PASS after the 5b1ac7b resnap (373 families at 4eaee87).",
       "closeWhen": "Not a closing goal in the usual sense. Re-read at each monthly hygiene pass: does a new AI-found claim on a watched constant get a check shown on its page, and how long after the claim appeared?",
-      "nextCheckDate": "2026-12-09",
+      "nextCheckDate": "2026-12-16",
       "readCommand": "node scripts/openai-math.mjs --selftest",
       "created": "2026-11-19",
-      "updated": "2026-12-02",
-      "readCommandLastRun": "2026-12-02T18:45:02.448Z",
+      "updated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:27:44.726Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 50494,
+      "readCommandLastDurationMs": 19404,
       "readCommandLastOutputRef": {
         "lines": 1,
         "sha256": "6ef5c4259594ff25"
       },
-      "lastEvaluated": "2026-12-02"
+      "lastEvaluated": "2026-12-09"
     },
     {
       "id": "A-111",
@@ -4162,22 +4162,22 @@
       "status": "open",
       "owner": "bounds-ledger",
       "title": "Read the 22 pins the 83e93c3 resnap moved to a newly last-listed row without breaking them, and the two record-facing findings it surfaced (86a asterisk, 57c v2)",
-      "expectedSignalBy": "2026-12-09",
-      "nextCheckDate": "2026-12-09",
+      "expectedSignalBy": "2026-12-16",
+      "nextCheckDate": "2026-12-16",
       "readCommand": "git -C C:/dev/skylark/bounds-ledger diff c2501c8 4210b26 -- ledger/claims.json — the 39 removed expect lines are the moved pins; the 17 whose old row left the page are listed in 4210b26's body as read, the other 22 are this row's population",
       "onTrigger": "On 2026-12-02, or at the next drift cycle if it comes first: read the source each of the 22 newly last-listed rows cites, with a positive control from the same fetch, as the 17 were read on 2026-11-25; record HOLDS / DIFFERS / UNREAD per row on this row. Fold any of the 22 that the next resnap moves again into that cycle's read. Re-check the two findings against the live upstream files: whether 86a's [Kos2026] row comment still says 'not yet independently replayed' after its asterisk was removed, and whether 57c still quotes arXiv 2610.34580 v1's 0.612242 while v2 (5 Nov 2026) states 0.619. Contact nobody upstream: any report is outward contact, behind adversarial review and David's approval.",
       "closeWhen": "Every one of the 22 rows carries a recorded verdict (HOLDS, DIFFERS or UNREAD with what was tried), and each of the two findings is either gone from the live upstream file or recorded as still standing with its date.",
-      "notes": "Minted 2026-11-25 MT at the P5 close, on the orchestrator's P3 review (msg e9e709d3), which named this as the one thing the close must record. Found by the Codex claims pass on the README row (a58e060): 39 existing generated pins changed expect between c2501c8 and 4210b26; 17 broke and their cited sources were read before the snapshot; 22 moved to a newly last-listed row while the old row stayed on the page, so check-claims never flagged them and they were not read. The two findings were read on 2026-11-25: 86a in the CI log of run 45584648819 (+ lines for constants/86a.md); 57c by a live GET of arxiv.org/abs/2610.34580 (title 'Bounds for the univalent Bloch-Landau constant' as the positive control; [v2] Thu, 5 Nov 2026; abstract 'We prove $0.619\\le\\mathcal{U}<0.6562681$'). Recorded and sent nowhere.\n\n | 2026-12-02 P5 (hygiene draft line AMENDED): the 22 source reads are still not done; the population listing ran (git diff c2501c8 4210b26 -- ledger/claims.json, exit 0). Two drift cycles came first (97944af on 2026-11-29, 63a6aa3 on 2026-12-01) without the reads, so the fold-check (which of the 22 those resnaps moved again) is owed with them. Re-dated to 2026-12-09.",
+      "notes": "Minted 2026-11-25 MT at the P5 close, on the orchestrator's P3 review (msg e9e709d3), which named this as the one thing the close must record. Found by the Codex claims pass on the README row (a58e060): 39 existing generated pins changed expect between c2501c8 and 4210b26; 17 broke and their cited sources were read before the snapshot; 22 moved to a newly last-listed row while the old row stayed on the page, so check-claims never flagged them and they were not read. The two findings were read on 2026-11-25: 86a in the CI log of run 45584648819 (+ lines for constants/86a.md); 57c by a live GET of arxiv.org/abs/2610.34580 (title 'Bounds for the univalent Bloch-Landau constant' as the positive control; [v2] Thu, 5 Nov 2026; abstract 'We prove $0.619\\le\\mathcal{U}<0.6562681$'). Recorded and sent nowhere.\n\n | 2026-12-02 P5 (hygiene draft line AMENDED): the 22 source reads are still not done; the population listing ran (git diff c2501c8 4210b26 -- ledger/claims.json, exit 0). Two drift cycles came first (97944af on 2026-11-29, 63a6aa3 on 2026-12-01) without the reads, so the fold-check (which of the 22 those resnaps moved again) is owed with them. Re-dated to 2026-12-09.\n\n | 2026-12-09 P5: population listing re-run (exit 0, 39 removed expects); the 22 source reads and the fold-check are still not done, now owed across the resnaps since 11-25 including today's 5b1ac7b. Second slip in a row.",
       "created": "2026-11-25",
-      "updated": "2026-12-02",
-      "readCommandLastRun": "2026-12-02T16:32:08.093Z",
+      "updated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:21:37.402Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 21488,
+      "readCommandLastDurationMs": 773,
       "readCommandLastOutputRef": {
         "lines": 410,
         "sha256": "2920c3dffa6e827d"
       },
-      "lastEvaluated": "2026-12-02"
+      "lastEvaluated": "2026-12-09"
     },
     {
       "id": "A-113",
@@ -4186,16 +4186,24 @@
       "owner": "bounds-ledger",
       "title": "Per-page bound values in the constant-page snippet: withdrawn on review 2026-11-26, deferred until a design carries each value's limiting context",
       "deferral": true,
-      "expiresOn": "2026-12-09",
+      "expiresOn": "2026-12-16",
       "releaseTest": "Two parts. (1) On 2026-12-09 read W-19 (the Search Console watch): any impression on a c/ page means searchers now meet the date-only snippet, and values get a live reason. (2) Building values is released only by a written design that carries each lifted value's limiting context (a hypothesis such as GRH, a conjectured limit, whether the quantity exists, a 'trivial' note), passing one Codex claims round with VERDICT: SHIP BEFORE any code. A qualifier word list is not such a design: rounds 1 and 2 on 2026-11-26 ruled that shape out.",
-      "expectedSignalBy": "2026-12-09",
-      "nextCheckDate": "2026-12-09",
+      "expectedSignalBy": "2026-12-16",
+      "nextCheckDate": "2026-12-16",
       "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/render-constant-pages.mjs --check",
       "onTrigger": "On 2026-12-09, with W-19's read in hand: if a design meeting releaseTest (2) exists, run its Codex claims round; if not, re-date with the reason, or retire this row if Search Console still shows no c/ impressions and nothing asks for values.",
       "closeWhen": "Values ship behind a design that passed its Codex claims round; or the lane retires per-page values with a dated reason.",
-      "notes": "Minted 2026-11-26 MT at the P5 close, on the manager's review (msg 54ee5623), which read P3 as DEFERRED. Shipped instead in a3eee2d: every c/ description and og:description open 'Last-listed rows, mirrored <MT day>.', the footer states the same day, and render-constant-pages pageMismatch() refuses any other number outside the title. Why the values were withdrawn: Codex r1 on ec9ff93 refuted lifting a row's first cell (81a's upper needs GRH; 67a is a conjectured endpoint; 86a awaits replay; trivial 0/1 rows); r2 on 918fb8a refuted even note-free rows, because the context can sit in the table's prose (45a bounds an upper and a lower density that may not exist; 52a bounds a limsup and a liminf of a threshold whose existence is conjectured). r3 FIX FIRST on two checker gaps (fixed a3eee2d); r4 on a3eee2d VERDICT: SHIP. Full record: docs/daily/2026-11-26-prelaunch.md findings block.",
+      "notes": "Minted 2026-11-26 MT at the P5 close, on the manager's review (msg 54ee5623), which read P3 as DEFERRED. Shipped instead in a3eee2d: every c/ description and og:description open 'Last-listed rows, mirrored <MT day>.', the footer states the same day, and render-constant-pages pageMismatch() refuses any other number outside the title. Why the values were withdrawn: Codex r1 on ec9ff93 refuted lifting a row's first cell (81a's upper needs GRH; 67a is a conjectured endpoint; 86a awaits replay; trivial 0/1 rows); r2 on 918fb8a refuted even note-free rows, because the context can sit in the table's prose (45a bounds an upper and a lower density that may not exist; 52a bounds a limsup and a liminf of a threshold whose existence is conjectured). r3 FIX FIRST on two checker gaps (fixed a3eee2d); r4 on a3eee2d VERDICT: SHIP. Full record: docs/daily/2026-11-26-prelaunch.md findings block.\n\n | 2026-12-09 P5: render-constant-pages --check exited 1 with 56 stale pages or feeds, from today's unpushed drift commit 5b1ac7b (the second render is owed), not this row's question. The Search Console read the onTrigger needs (W-19) was not taken today. Re-dated, expiresOn moved with it; releaseTest unchanged.",
       "created": "2026-11-26",
-      "updated": "2026-11-26"
+      "updated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:24:35.282Z",
+      "readCommandLastExit": 1,
+      "readCommandLastDurationMs": 170408,
+      "readCommandLastOutputRef": {
+        "lines": 11,
+        "sha256": "a9715b310a3990bd"
+      },
+      "lastEvaluated": "2026-12-09"
     },
     {
       "id": "A-114",
@@ -4203,8 +4211,8 @@
       "type": "action",
       "status": "open",
       "owner": "bounds-ledger",
-      "nextCheckDate": "2026-12-09",
-      "expectedSignalBy": "2026-12-09",
+      "nextCheckDate": "2026-12-16",
+      "expectedSignalBy": "2026-12-16",
       "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/extract-pins.mjs --selftest",
       "onTrigger": "On 2026-12-09: write the grammar as a stated rule (every line from the top of the file to the end of the bounds region is one of: an exact '## Known upper bounds' or '## Known lower bounds' heading, a blank line, a table line starting at column 0 with '|', or plain prose that does not start with a space, a tab, '>' or '#'), MEASURE it over all mirrored files before adopting it and record how many it would refuse, then build it as a refusal shared by extract-pins.mjs and both renderers (scripts/lib/mirror-shape.mjs), red-armed. It is a PAGE-level change: the constant pages and index have shown the extractor's row since 2026-07-24, so the pages carry the same exposure the feed does. Cross-family review before push. If the measurement refuses a real file, stop and consult before adopting.",
       "closeWhen": "The whitelist grammar is adopted as a shared refusal in scripts/lib/mirror-shape.mjs, its measurement over every mirrored file is recorded here (files refused, by name), each rule red-armed through the real scripts, and a cross-family review of the change returns no defect in the grammar's own class; or the orchestrator retires this row with a reason recorded here.",
@@ -4214,9 +4222,17 @@
         "scripts/render-constant-pages.mjs",
         "scripts/render-site.mjs"
       ],
-      "notes": "Minted 2026-11-27 P5, condition 3 of the orchestrator's answer to consult 53be0c6e (bus e519f0cc): mint the dated row for the strict WHITELIST grammar of the bounds region, measured over all 123 files BEFORE adoption, scoped as a page-level change; not built today. Why: three Codex rounds on A-108 (r1 on 2efd81e, r2 on 2eb9075, r3 on 492519c) found the same class, the extractor misreading Markdown with line patterns: a pipe line after the table, a fenced fake heading, a comment regex that could erase a table, a heading with closing hashes, a blockquoted fence and a four-space-indented table. The refusals built today (comments, repeated exact headings, fences in the region, split pipe blocks, bad names) stay, and condition 1 forbids adding more line-pattern clauses, so the next step is a grammar that ADMITS named shapes instead of refusing named ones. Measured 2026-11-27 for today's rules: 0 of 123 files refused. Related, pre-existing and not in scope: reverify.mjs can print a malformed upstream file name into the public drift issue before extraction runs (Codex r1, named); its stdout is public, so a change there needs its own review.",
+      "notes": "Minted 2026-11-27 P5, condition 3 of the orchestrator's answer to consult 53be0c6e (bus e519f0cc): mint the dated row for the strict WHITELIST grammar of the bounds region, measured over all 123 files BEFORE adoption, scoped as a page-level change; not built today. Why: three Codex rounds on A-108 (r1 on 2efd81e, r2 on 2eb9075, r3 on 492519c) found the same class, the extractor misreading Markdown with line patterns: a pipe line after the table, a fenced fake heading, a comment regex that could erase a table, a heading with closing hashes, a blockquoted fence and a four-space-indented table. The refusals built today (comments, repeated exact headings, fences in the region, split pipe blocks, bad names) stay, and condition 1 forbids adding more line-pattern clauses, so the next step is a grammar that ADMITS named shapes instead of refusing named ones. Measured 2026-11-27 for today's rules: 0 of 123 files refused. Related, pre-existing and not in scope: reverify.mjs can print a malformed upstream file name into the public drift issue before extraction runs (Codex r1, named); its stdout is public, so a change there needs its own review.\n\n | 2026-12-09 P5: extract-pins --selftest PASS; the whitelist grammar is not yet stated, measured or built.",
       "created": "2026-11-27",
-      "updated": "2026-11-27"
+      "updated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:24:37.701Z",
+      "readCommandLastExit": 0,
+      "readCommandLastDurationMs": 222,
+      "readCommandLastOutputRef": {
+        "lines": 1,
+        "sha256": "cea793d8e192c0f0"
+      },
+      "lastEvaluated": "2026-12-09"
     },
     {
       "id": "A-115",
@@ -4224,8 +4240,8 @@
       "type": "action",
       "status": "open",
       "owner": "bounds-ledger",
-      "nextCheckDate": "2026-12-09",
-      "expectedSignalBy": "2026-12-09",
+      "nextCheckDate": "2026-12-23",
+      "expectedSignalBy": "2026-12-23",
       "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/render-constant-pages.mjs --titles",
       "onTrigger": "On 2026-12-09, beside A-113 and W-19 (the Search Console watch): decide whether a feed entry should name its constant. If yes, design a committed, human-reviewed name table covering EVERY title (not only those with markup, which scripts/lib/plain-titles.mjs covers today), through which both the feed and the page heading read, with a refusal for an unreviewed title; measure how many titles it needs; cross-family claims pass before push. If no, re-date with the reason or retire this row.",
       "closeWhen": "Either a reviewed name table covers every title, the feeds and the page headings read names only through it, and an unreviewed title refuses (red-armed through the real render), with a claims pass on the published names; or a dated decision recorded here keeps the feeds id-only and states how the page heading's plain-title route is handled.",
@@ -4234,9 +4250,17 @@
         "scripts/render-constant-pages.mjs",
         "scripts/render-site.mjs"
       ],
-      "notes": "Minted 2026-11-27 P5, on the manager's P1 review (SUGGESTION: mint a row, dated, for adding reviewed names; the great version names the constant). Today's feed carries no title at all, by the manager's decision under default authority, so it publishes no upstream text. Codex r1 on 2efd81e (finding 3, MEDIUM, CONFIRMED as a route) found that a plain upstream title with no markup character passes plainTitle() unchanged and reaches the page heading, title and link preview; that route predates A-108 (since 2026-11-05) and no feed reads a title, so it was deferred here rather than fixed in the feed's change.",
+      "notes": "Minted 2026-11-27 P5, on the manager's P1 review (SUGGESTION: mint a row, dated, for adding reviewed names; the great version names the constant). Today's feed carries no title at all, by the manager's decision under default authority, so it publishes no upstream text. Codex r1 on 2efd81e (finding 3, MEDIUM, CONFIRMED as a route) found that a plain upstream title with no markup character passes plainTitle() unchanged and reaches the page heading, title and link preview; that route predates A-108 (since 2026-11-05) and no feed reads a title, so it was deferred here rather than fixed in the feed's change.\n\n | 2026-12-09 P5: render-constant-pages --titles PASS, 138 titles, 26 from LaTeX (the onTrigger's measure step). Whether feed entries name the constant is not decided today: the session went to the drift cycle for issue #74.",
       "created": "2026-11-27",
-      "updated": "2026-11-27"
+      "updated": "2026-12-09",
+      "readCommandLastRun": "2026-12-09T16:26:26.492Z",
+      "readCommandLastExit": 0,
+      "readCommandLastDurationMs": 105994,
+      "readCommandLastOutputRef": {
+        "lines": 277,
+        "sha256": "04be390c8bc084fb"
+      },
+      "lastEvaluated": "2026-12-09"
     },
     {
       "id": "A-116",
@@ -4363,7 +4387,14 @@
       "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/extract-pins.mjs --selftest",
       "notes": "Minted 2026-12-06 P3. The 22c row and page shipped on the rule in d872536 (rule, pins, renders), bd25234 (second render), b5b6dda (Codex r1 fixes: three shapes refuse) and 6cb7369 (Codex r2: the row-style rule replaces a list of block starts, per portable rule 2). Pins 272 from 136 files; the only change to claims.json was ADDED pin:22c:U and pin:22c:L. Red-armed with tmp/redarm-a121.cjs (seven mutations).\n\n2026-12-07 P3: part 1 DONE in cfca170 (pushed 5df4754). plainEntryKey reads a list marker - or *, one space, then the key as the bullet's first token, not followed by ( or [; the section rule is unchanged. Red-armed: reverting to the dash-only test exits 1 on the star-entry assertion; dropping the link-label lookahead exits 1 on the link-label assertion; restored byte-identical. \"could not match\" across c/*.html: 7 lines on 5 pages at 57c8f18 -> 2 at cfca170 (21a [A2026], 89c [Pin2026r3]; both entries sit under ## Contribution notes, outside the References section). Live read after the Pages build of 5df4754: 22c, 19a, 25a show 0; 21a and 89c show 1 each. Codex r1: all five new links are each key's own entry. Inventory for part 3's shape decision: 22a.md:59 writes \"-  [Giroudin2026]\" (two spaces), refused by the rule; no displayed row cites it. Parts 2-3 still due 2026-12-13.\n\n | 2026-12-08 P5: parts 2-3 NOT STARTED today; the session went to the drift resnap for issue #73 and A-47's sentence. Still due 2026-12-13 (expectedSignalBy and nextCheckDate unchanged). Today's resnap added no file with no-leading-pipe tables (12 files changed, none of them new), so the \"do it at once\" trigger in this row's onTrigger did not fire.",
       "created": "2026-12-06",
-      "updated": "2026-12-08"
+      "updated": "2026-12-08",
+      "readCommandLastRun": "2026-12-09T16:24:37.701Z",
+      "readCommandLastExit": 0,
+      "readCommandLastDurationMs": 222,
+      "readCommandLastOutputRef": {
+        "lines": 1,
+        "sha256": "cea793d8e192c0f0"
+      }
     },
     {
       "id": "A-122",
@@ -4371,15 +4402,20 @@
       "type": "action",
       "status": "open",
       "owner": "bounds-ledger",
-      "expectedSignalBy": "2026-12-09",
-      "nextCheckDate": "2026-12-09",
+      "expectedSignalBy": "2026-12-16",
+      "nextCheckDate": "2026-12-16",
       "links": "scripts/lib/analytics-job.mjs continuity/traffic.json docs/daily-config.md tmp/a120/readback-real.mjs",
       "onTrigger": "On 2026-12-09: (1) count each of the three events in PostHog project 454749, app bounds-ledger, production, real_users, from 2026-12-07T01:44Z, through skylark-site's cc-posthog-read (buildScopedQuery + runQuery, row-set, one row per uuid), recording the command and its literal output; (2) count the SUBMITTED lines the readers printed over the same window (the cadence runs npm run upstream/traffic/reports -- --send, docs/daily-config.md) — a run whose output was not kept is UNREAD, never a match; (3) for every repo_traffic_sampled row, compare views_14d, viewer_uniques_14d, clones_14d and cloner_uniques_14d with the continuity/traffic.json snapshot taken in the same run. Every difference needs a named reason; an unexplained one is a defect in the sender. Post the result with agent-status.",
       "closeWhen": "The three counts and the traffic field comparison are recorded here with their commands and outputs, and every difference has a named reason (or a fix is committed).",
       "readCommand": "node tmp/a120/readback-real.mjs <uuid...>",
-      "notes": "Minted 2026-12-06 at A-120's close. First real events (sent 2026-12-07T01:44Z, read back by uuid, real_users, all three found): repo_traffic_sampled ae5629d6-4f14-5e59-b428-94e7a5d00498, report_arrivals_counted b1c255b8-c739-55b8-841a-1b376b8e2863, upstream_report_states_read 3bb3ae18-f6bd-549a-a242-d15ecb009956. bounds-ledger had no Amplitude, so parity is against our own records, the shape sound-shapes uses (its reads.jsonl). tmp/a120/readback-real.mjs is local and uncommitted; if tmp/ was cleaned, rebuild it from this row's onTrigger.",
+      "notes": "Minted 2026-12-06 at A-120's close. First real events (sent 2026-12-07T01:44Z, read back by uuid, real_users, all three found): repo_traffic_sampled ae5629d6-4f14-5e59-b428-94e7a5d00498, report_arrivals_counted b1c255b8-c739-55b8-841a-1b376b8e2863, upstream_report_states_read 3bb3ae18-f6bd-549a-a242-d15ecb009956. bounds-ledger had no Amplitude, so parity is against our own records, the shape sound-shapes uses (its reads.jsonl). tmp/a120/readback-real.mjs is local and uncommitted; if tmp/ was cleaned, rebuild it from this row's onTrigger.\n\n | 2026-12-09 P5: NOT READ. The stored readCommand is a template (<uuid...>) and was refused by --run; tmp/a120/readback-real.mjs looks back 1 day, so it cannot reach events sent 2026-12-07T01:44Z. The parity read needs a script with a window from that timestamp; owed before this date.",
       "created": "2026-12-06",
-      "updated": "2026-12-06"
+      "updated": "2026-12-09",
+      "readCommandUnstampable": {
+        "at": "2026-12-09T16:26:32.770Z",
+        "reason": "command-not-runnable-here (template <uuid...>) — the extracted runnable is a TEMPLATE — on cmd.exe every unquoted `<` is a redirect (the R-049 file-write class). Substitute a real value, or park the row with readCommandWaived until it has one."
+      },
+      "lastEvaluated": "2026-12-09"
     },
     {
       "id": "A-123",

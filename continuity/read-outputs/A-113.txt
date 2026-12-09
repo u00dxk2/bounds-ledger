@@ -1,0 +1,17 @@
+# read-output sidecar for A-113 — written by check-due-gates-dispositioned --run
+# readCommand: node C:/dev/skylark/bounds-ledger/scripts/render-constant-pages.mjs --check
+# ran: 2026-12-09T16:24:35.282Z · exit: 1
+# lines: 11 · sha256: a9715b310a3990bd (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+RESULT: FAIL — 0 missing, 0 orphaned, 56 stale constant page(s) or feed(s)
+  1a.html
+  1b.html
+  9a.html
+  10c.html
+  18a.html
+  22a.html
+  31b.html
+  33a.html
+  34a.html
+  38a.html
