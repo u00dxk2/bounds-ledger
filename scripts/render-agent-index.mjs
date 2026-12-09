@@ -1,53 +1,52 @@
 #!/usr/bin/env node
 /**
- * render-agent-index — constants.json and the llms.txt check, for AI agents reading the site.
+ * render-agent-index — constants.json and llms.txt, for AI agents reading the site.
  *
  * WHAT IT WRITES. `constants.json` at the repository root, which GitHub Pages serves beside index.html.
- * One entry per constant page: its id, its name (the same plain title the c/ page shows as its heading),
- * the page and feed URLs, the mirrored file's path, upstream's source file at the mirrored commit, the
- * day the mirror was taken, and for each side (upper, lower) that has a pin, the LAST-LISTED table row as
- * the generated pin holds it (ledger/claims.json, `pin:<id>:U` and `pin:<id>:L`; extract-pins trims the
- * whitespace around the row), with `currentTextSince`, the date the c/ page shows for that row.
+ * One entry per constant page: its id, its name (the plain title the c/ page shows as its heading), the
+ * page and feed URLs, the mirrored file's path, upstream's source file at the mirrored commit, the day the
+ * mirror was taken, and for each side (upper, lower) that has a pin, the LAST-LISTED table row as the
+ * generated pin holds it (ledger/claims.json, `pin:<id>:U` and `pin:<id>:L`; extract-pins trims the
+ * whitespace around a row), with `currentTextSince`, the date the c/ page shows for that row.
+ * And `llms.txt`, from the fixed LLMS template below.
  *
  * WHAT IT NEVER WRITES, and why (A-113, 2026-11-26). No bound value is lifted out of a row: two Codex
  * claims rounds refuted that shape (a row's own note can make it conditional, as 81a's GRH row is, and
  * the context can sit outside the row, in the table's prose, as 45a's and 52a's does). So the row goes
- * out WHOLE, as text, under a fixed MEANING string, and no field holds a number. Nor does any of our
- * own wording say "record": a generated pin asserts LISTING POSITION (AGENTS.md § Conventions). The rows
- * and names are upstream's text and keep upstream's words, "record" included (five rows carried it on
- * 2026-12-09); MEANING says they are upstream's text, not this ledger's judgment.
+ * out WHOLE, as text, under a fixed MEANING string, and no field holds a number. Nor does any of OUR
+ * wording say "record": a generated pin asserts LISTING POSITION (AGENTS.md § Conventions). Upstream's
+ * rows keep upstream's words, "record" included (five rows on 2026-12-09); David ruled that the same day
+ * (paraphrased: keep them as upstream wrote them).
  *
- * NO CHANGE KIND (Codex r1 and the claims pass, 2026-12-09). A first draft published `lastChanged` with a
- * kind (value / expression / text / first) and a legend. Both reviews refuted the legend against what
- * lookup.mjs computes (a reverted row takes its reappearance date; "first" also covers a pin that returns
- * after a gap; null mixes "no match" with "no comparison"). The shape changed to claim less: one date,
- * `currentTextSince`, described as exactly what lookup.mjs lastChangeMeta computes, and never as a change upstream.
+ * CLAIMS LESS, by review (2026-12-09). Round 1 refuted a published change kind and its legend; round 2
+ * refuted the narrowed date, feed and link wording a second time. Rule 2 (stop patching on the second
+ * appearance), so the shape changed: no change kind at all; DATES describes the date by what
+ * lookup.mjs lastChangeMeta returns and points at the page that shows it; llms.txt is no longer
+ * hand-written and parsed but GENERATED from a template whose links come from a fixed list of files, so
+ * there is no link matcher left to fool, and --check compares the file with the template.
  *
  * DATES READ COMMITTED HISTORY (lookup.mjs lastChangeMeta), as the c/ pages do: a pin-moving resnap needs
  * this script again AFTER its commit, like render-site and render-constant-pages (AGENTS.md, resnap).
- * A shallow clone is refused, since every date would read null.
+ * A shallow clone is refused: its history reads are not reliable.
  *
- * llms.txt is hand-written; this script only CHECKS it. Every link must be absolute (http or https); a
- * link into this site must name a regular file in the tree, with no `..` segment; the text holds no digit
- * outside its URLs (a digit check, not a count check: a number spelled in words passes) and not "record".
+ * GUARD ORDER. In --check the guards that carry the MEANING run first, on the files in the working tree
+ * and before anything is composed (no number anywhere, no field outside the fixed shape, each field a
+ * string of its stated form, the fixed strings exactly, no "record" in our own wording, every link a
+ * regular file and not a symlink), and the equality pins against a fresh render run LAST, so a mutation
+ * names the property it broke rather than only "stale". BLIND TO, stated: whether a title or a row from
+ * upstream says something misleading (it is copied, not judged); whether a fresh render is right when the
+ * renderer and the file agree.
  *
- * GUARD ORDER. In --check the guards that carry the MEANING run first, on the committed file and before
- * anything is composed (no number anywhere, no field outside the fixed shape, each field's format, the
- * fixed strings exactly, no "record" in our own wording, every page and feed link resolves), and the
- * equality pin against a fresh render runs LAST, so a mutation names the property it broke rather than
- * only "stale". BLIND TO, stated: whether a title or row from upstream says something misleading (it is
- * upstream's text, copied); whether a fresh render is right when the renderer and the file agree.
- *
- *   node scripts/render-agent-index.mjs            # check llms.txt, then write constants.json
- *   node scripts/render-agent-index.mjs --check    # exit 1 if either file fails its guards or constants.json is stale
+ *   node scripts/render-agent-index.mjs            # write llms.txt and constants.json
+ *   node scripts/render-agent-index.mjs --check    # exit 1 if either file fails its guards or is stale
  *   node scripts/render-agent-index.mjs --selftest # offline; proves each refusal fires
  */
-import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, lstatSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isEntryModule } from "./lib/entry-module.mjs";
-import { pinsFor, lastChangeMeta } from "./lookup.mjs";
+import { pinsFor, lastChangeMeta, realDay } from "./lookup.mjs";
 import { constantIds, titleFrom } from "./render-site.mjs";
 import { mirrorDate } from "./render-constant-pages.mjs";
 import { plainTitle } from "./lib/plain-titles.mjs";
@@ -55,43 +54,73 @@ import { plainTitle } from "./lib/plain-titles.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://u00dxk2.github.io/bounds-ledger/";
 const UPSTREAM = "https://github.com/teorth/optimizationproblems";
+const REPO_URL = "https://github.com/u00dxk2/bounds-ledger";
 const MIRROR_DIR = "ledger/teorth-optimizationproblems/constants/";
 const OUT = join(ROOT, "constants.json");
 const LLMS = join(ROOT, "llms.txt");
 
-// Narrowed on the 2026-12-09 claims pass: the job is SCHEDULED daily (a run can fail or be skipped), it
-// compares mirrored FILES (after folding line endings), and the workflow TRIES to open an issue.
+// Narrowed on two claims passes (2026-12-09): the job is SCHEDULED daily, it compares mirrored files with
+// line endings folded, and the workflow TRIES to open an issue.
 export const ABOUT =
-  "Bounds Ledger: a mirror of teorth/optimizationproblems, a community table of upper and lower bounds on mathematical constants. A job scheduled once a day compares the mirror with upstream; when a mirrored file differs, the job fails and the workflow tries to open a public issue.";
+  "Bounds Ledger: a mirror of teorth/optimizationproblems, a community table of upper and lower bounds on mathematical constants. A job is scheduled once a day to compare the mirror with upstream; if it finds a difference (line endings aside), the job fails and the workflow tries to open a public issue.";
 
 // The fixed reading of every lastListedRow, compared EXACTLY (Codex r1: a clause check passed a meaning
 // string with a contradicting sentence appended).
 export const MEANING =
-  "lastListedRow is the row that teorth/optimizationproblems lists last in that side's bounds table, as text, with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. The rows and the names are upstream's text, not this ledger's judgment. Read a row with the constant's page and the upstream source file before citing it.";
+  "lastListedRow is the row that teorth/optimizationproblems lists last in that side's bounds table, as text, with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. The rows come from upstream's tables and the names are upstream's titles, some written here in plain text; neither is this ledger's judgment. When a row names a source, read the row with the constant's page and the upstream source file before citing that source.";
 
 export const DATES =
-  "currentTextSince is the date the constant's page shows for that row: the date of the latest commit on this ledger's main line at which this exact row text was added to its claims file. It is not a date on which upstream changed anything. It can be the day this ledger started tracking the row, and upstream's own edit can be earlier. It is null when no such commit is found.";
+  "currentTextSince is the date the constant's page shows beside that row. It comes from this ledger's own commit history, not upstream's: the author date of the newest commit on this ledger's main line where more of its claims held that exact row text than in the commit before. It can be the day this ledger started tracking the row. It is null when no such commit is found or the history could not be read.";
+
+// llms.txt, generated. Each link is [label, repo-relative file or null for the repository, description].
+export const LLMS_LINKS = [
+  ["Index of all constants", "index.html", "one row per constant, with links to each constant's page."],
+  ["constants.json", "constants.json", "the same constants as JSON, with each page's address, its feed, upstream's source file at the mirrored commit, and each last-listed row as text. It holds no bound values as numbers; read its \"meaning\" and \"dates\" fields first."],
+  ["changes.xml", "changes.xml", "an Atom feed of changes to the first cell of the pinned rows of the constants on the index, read from this ledger's own history. The feed's description says what produces an entry. Each constant page links its own feed too."],
+  ["sitemap.xml", "sitemap.xml", "the index, every constant page and the site's other main pages."],
+  ["Source repository", null, "the code, the mirror and the daily check."],
+];
+export function llmsText() {
+  const links = LLMS_LINKS.map(([label, file, desc]) => `- [${label}](${file === null ? REPO_URL : SITE + file}): ${desc}`).join("\n");
+  return `# Bounds Ledger
+
+> ${ABOUT.replace(/^Bounds Ledger: a/, "A")}
+
+## What a row means
+
+Each constant has a page showing, for each side that has one, the row upstream lists last in its upper-bound table and the row it lists last in its lower-bound table, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Read the row with its notes, and the upstream source file, before citing it.
+
+## How to cite a constant
+
+When a row names a source, cite that source rather than this ledger. Each constant page links upstream's source file and has a "Cite this row" block naming the constant, the upstream commit the rows were mirrored at, and the page's address. Upstream may have changed since that commit; the page says when the mirror was taken.
+
+## Files
+
+${links}
+`;
+}
 
 const TOP_KEYS = ["about", "meaning", "dates", "mirror", "constants"];
 const MIRROR_KEYS = ["repository", "sha", "mirroredOn"];
 const ENTRY_KEYS = ["id", "name", "page", "feed", "mirroredPath", "source", "mirroredOn", "upper", "lower"];
 const SIDE_KEYS = ["lastListedRow", "currentTextSince"];
 const ID = /^[0-9]{1,3}[a-z]$/;
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const SHA = /^[0-9a-f]{40}$/;
+const isStr = (v) => typeof v === "string";
+const isDay = (v) => isStr(v) && realDay(v);
 
 /** The index document. `dateOf(expect)` returns a YYYY-MM-DD or null; injected so the selftest needs no git. */
 export function composeIndex({ claims, manifest, dateOf = (expect) => lastChangeMeta(expect, ROOT).date }) {
-  const sha = String(manifest.sha || "");
-  if (!SHA.test(sha)) throw new Error("the manifest's sha is not a 40-hex commit id");
+  const sha = manifest.sha;
+  if (!isStr(sha) || !SHA.test(sha)) throw new Error("the manifest's sha is not a 40-hex commit id");
   const mirroredOn = mirrorDate(manifest.fetchedAt);
   if (!mirroredOn) throw new Error("the manifest's fetchedAt does not parse as a date");
   const side = (pin) => {
     if (!pin) return null;
     // A table row, with or without leading pipes (22c's tables have none; extract-pins accepts both).
-    if (typeof pin.expect !== "string" || !pin.expect.trim() || !pin.expect.includes("|")) throw new Error(`${pin.id}: expect is not a table row`);
+    if (!isStr(pin.expect) || !pin.expect.trim() || !pin.expect.includes("|")) throw new Error(`${pin.id}: expect is not a table row`);
     const d = dateOf(pin.expect);
-    return { lastListedRow: pin.expect, currentTextSince: typeof d === "string" && DAY.test(d) ? d : null };
+    return { lastListedRow: pin.expect, currentTextSince: isDay(d) ? d : null };
   };
   const constants = constantIds(claims).map((id) => {
     const pins = pinsFor(id, claims);
@@ -114,16 +143,8 @@ export function composeIndex({ claims, manifest, dateOf = (expect) => lastChange
 
 export const serialize = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
 
-// A site URL to the repo path it serves, or null for a URL outside this site. A `..` or `.` segment, a
-// backslash or an encoded character is refused as "" (never resolved), so it cannot name a file elsewhere.
-export function sitePath(url) {
-  if (typeof url !== "string" || !url.startsWith(SITE)) return null;
-  const p = url.slice(SITE.length).split(/[?#]/)[0];
-  if (/(^|\/)\.\.?(\/|$)|\\|%/.test(p)) return "";
-  return p === "" || p.endsWith("/") ? `${p}index.html` : p;
-}
-
-const isFileIn = (p) => { try { return statSync(join(ROOT, p)).isFile(); } catch { return false; } };
+// A regular file in the tree, never a symlink (statSync would follow one; CI's mode check covers only named paths).
+const isFileIn = (p) => { try { return lstatSync(join(ROOT, p)).isFile(); } catch { return false; } };
 
 /**
  * The meaning-carrying guards on an index document. `isFile(path)` answers for a repo-relative path.
@@ -139,76 +160,70 @@ export function indexViolations(doc, isFile = isFileIn) {
     else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
   };
   walk(doc, "$");
-  // 2. No key outside the fixed shape, so a "value" or "bound" field cannot be added as a string either.
+  // 2. Exactly the fixed shape: no key outside it, none missing.
   const keys = (obj, allowed, path) => {
     if (!obj || typeof obj !== "object" || Array.isArray(obj)) { why.push(`${path} is not an object`); return false; }
     for (const k of Object.keys(obj)) if (!allowed.includes(k)) why.push(`${path}.${k} is not an allowed field (allowed: ${allowed.join(", ")})`);
+    for (const k of allowed) if (!(k in obj)) why.push(`${path}.${k} is missing`);
     return true;
   };
   keys(doc, TOP_KEYS, "$");
   // 3. The fixed strings, exactly (a contradicting sentence appended to MEANING must not pass).
-  if (doc.meaning !== MEANING) why.push(`$.meaning differs from the fixed meaning string${typeof doc.meaning === "string" && /record/i.test(doc.meaning) ? ' (it says "record")' : ""}`);
+  if (doc.meaning !== MEANING) why.push(`$.meaning differs from the fixed meaning string${isStr(doc.meaning) && /record/i.test(doc.meaning) ? ' (it says "record")' : ""}`);
   if (doc.about !== ABOUT) why.push("$.about differs from the fixed about string");
   if (doc.dates !== DATES) why.push("$.dates differs from the fixed dates string");
-  // 4. Each field's format: a numeric string cannot hide in a metadata field.
-  if (keys(doc.mirror, MIRROR_KEYS, "$.mirror")) {
+  // 4. Each field a STRING of its stated form (strict types: a one-element array must not coerce).
+  const mirrorOk = keys(doc.mirror, MIRROR_KEYS, "$.mirror");
+  if (mirrorOk) {
     if (doc.mirror.repository !== UPSTREAM) why.push("$.mirror.repository is not upstream's repository");
-    if (!SHA.test(String(doc.mirror.sha))) why.push("$.mirror.sha is not a 40-hex commit id");
-    if (!DAY.test(String(doc.mirror.mirroredOn))) why.push("$.mirror.mirroredOn is not a YYYY-MM-DD day");
+    if (!isStr(doc.mirror.sha) || !SHA.test(doc.mirror.sha)) why.push("$.mirror.sha is not a 40-hex commit id");
+    if (!isDay(doc.mirror.mirroredOn)) why.push("$.mirror.mirroredOn is not a real YYYY-MM-DD day");
   }
+  const sha = mirrorOk && isStr(doc.mirror.sha) ? doc.mirror.sha : null;
   const list = Array.isArray(doc.constants) ? doc.constants : (why.push("$.constants is not an array"), []);
+  if (Array.isArray(doc.constants) && list.length === 0) why.push("$.constants is empty");
   list.forEach((e, i) => {
-    const at = `$.constants[${i}]${e && typeof e.id === "string" ? ` (${e.id})` : ""}`;
+    const at = `$.constants[${i}]${e && isStr(e.id) ? ` (${e.id})` : ""}`;
     if (!keys(e, ENTRY_KEYS, at)) return;
-    const id = String(e.id);
-    if (!ID.test(id)) { why.push(`${at}.id is not a constant id`); return; }
-    if (typeof e.name !== "string" || !e.name.trim()) why.push(`${at}.name is not a non-empty string`);
+    if (!isStr(e.id) || !ID.test(e.id)) { why.push(`${at}.id is not a constant id`); return; }
+    const id = e.id;
+    if (!isStr(e.name) || !e.name.trim()) why.push(`${at}.name is not a non-empty string`);
     if (e.page !== `${SITE}c/${id}.html`) why.push(`${at}.page is not this constant's page URL`);
     if (e.feed !== `${SITE}c/${id}.xml`) why.push(`${at}.feed is not this constant's feed URL`);
     if (e.mirroredPath !== `${MIRROR_DIR}${id}.md`) why.push(`${at}.mirroredPath is not this constant's mirrored path`);
-    if (!doc.mirror || e.source !== `${UPSTREAM}/blob/${doc.mirror.sha}/constants/${id}.md`) why.push(`${at}.source is not upstream's file at the mirrored sha`);
-    if (!doc.mirror || e.mirroredOn !== doc.mirror.mirroredOn) why.push(`${at}.mirroredOn differs from the mirror's day`);
-    if (e.upper == null && e.lower == null) why.push(`${at} has neither side`);
+    if (!sha || e.source !== `${UPSTREAM}/blob/${sha}/constants/${id}.md`) why.push(`${at}.source is not upstream's file at the mirrored sha`);
+    if (!mirrorOk || e.mirroredOn !== doc.mirror.mirroredOn) why.push(`${at}.mirroredOn differs from the mirror's day`);
+    if (e.upper === null && e.lower === null) why.push(`${at} has neither side`);
     for (const s of ["upper", "lower"]) {
-      if (e[s] == null) continue;
+      if (e[s] === null) continue;
       if (!keys(e[s], SIDE_KEYS, `${at}.${s}`)) continue;
-      if (typeof e[s].lastListedRow !== "string" || !e[s].lastListedRow.includes("|")) why.push(`${at}.${s}.lastListedRow is not a table row`);
-      if (e[s].currentTextSince !== null && !DAY.test(String(e[s].currentTextSince))) why.push(`${at}.${s}.currentTextSince is neither a YYYY-MM-DD day nor null`);
+      if (!isStr(e[s].lastListedRow) || !e[s].lastListedRow.includes("|")) why.push(`${at}.${s}.lastListedRow is not a table row`);
+      if (e[s].currentTextSince !== null && !isDay(e[s].currentTextSince)) why.push(`${at}.${s}.currentTextSince is neither a real YYYY-MM-DD day nor null`);
     }
   });
-  // 5. Our own wording never says "record". Exempt: the rows and upstream's names, which are not ours.
+  // 5. Our own wording never says "record". Exempt: the rows and the names, which are upstream's.
   const ours = (v, path) => {
-    if (typeof v === "string") { if (/record/i.test(v)) why.push(`${path} says "record"; a pin asserts listing position, never a record`); }
+    if (isStr(v)) { if (/record/i.test(v)) why.push(`${path} says "record"; a pin asserts listing position, never a record`); }
     else if (Array.isArray(v)) v.forEach((x, i) => ours(x, `${path}[${i}]`));
     else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "lastListedRow" && k !== "name") ours(x, `${path}.${k}`);
   };
   ours(doc, "$");
   // 6. Every page and feed link names a regular file in the tree.
   for (const e of list) for (const k of ["page", "feed"]) {
-    const p = e && typeof e[k] === "string" ? sitePath(e[k]) : null;
-    if (!p || !isFile(p)) why.push(`${e && e.id}: ${k} ${e && e[k]} does not name a file in this tree`);
+    if (!e || !isStr(e[k]) || !e[k].startsWith(SITE) || !isFile(e[k].slice(SITE.length))) why.push(`${e && e.id}: ${k} ${e && e[k]} does not name a regular file in this tree`);
   }
   return why;
 }
 
-const URL_RE = /https?:\/\/[^\s)<>\]]+/g;
-
 /**
- * llms.txt's guards. Every Markdown link target must be an absolute http(s) URL; a link into this site
- * must name a regular file in the tree; no digit outside a URL; no "record".
+ * llms.txt's meaning guards, on the TEMPLATE (the file is then compared with it): every linked file is a
+ * regular file in the tree; no digit outside a URL (a digit check: a number in words passes); no "record".
  */
 export function llmsViolations(text, isFile = isFileIn) {
   const why = [];
+  for (const [, file] of LLMS_LINKS) if (file !== null && !isFile(file)) why.push(`llms.txt links ${file}, which is not a regular file in this tree`);
   const t = String(text);
-  for (const m of t.matchAll(/\]\(([^)\s]*)\)/g)) if (!/^https?:\/\//.test(m[1])) why.push(`llms.txt links "${m[1]}", which is not an absolute http(s) URL`);
-  const urls = t.match(URL_RE) || [];
-  if (!urls.some((u) => u.startsWith(SITE))) why.push("llms.txt links nothing on this site");
-  for (const u of urls) {
-    const p = sitePath(u);
-    if (p === "") why.push(`llms.txt links ${u}, a path with a dot segment, backslash or encoded character`);
-    else if (p !== null && !isFile(p)) why.push(`llms.txt links ${u}, but ${p} is not a file in this tree`);
-  }
-  const digits = t.replace(URL_RE, "").match(/[^\n]*\d[^\n]*/g);
+  const digits = t.replace(/https?:\/\/\S+?(?=\)|\s|$)/g, "").match(/[^\n]*\d[^\n]*/g);
   if (digits) why.push(`llms.txt carries a digit outside a URL (a count or date that can go stale): ${digits[0].trim().slice(0, 80)}`);
   if (/record/i.test(t)) why.push('llms.txt says "record"; a row is a listing position');
   return why;
@@ -218,18 +233,23 @@ function shallow() {
   try { return execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: ROOT, encoding: "utf8" }).trim() !== "false"; } catch { return true; }
 }
 
+const lf = (s) => s.replace(/\r\n/g, "\n");
+
 function main(args) {
   if (args.includes("--selftest")) return selftest();
   const check = args.includes("--check");
-  // llms.txt is judged FIRST in both modes. In write mode constants.json counts as present, since this
-  // run is about to write it (Codex r1: the old order wrote, then refused).
-  const llmsBad = existsSync(LLMS)
-    ? llmsViolations(readFileSync(LLMS, "utf8"), (p) => (!check && p === "constants.json") || isFileIn(p))
-    : ["llms.txt is missing"];
+  // llms.txt first, in both modes. In write mode constants.json counts as present (this run writes it).
+  const llms = llmsText();
+  const llmsBad = llmsViolations(llms, (p) => (!check && p === "constants.json") || isFileIn(p));
   if (llmsBad.length) { console.log(`RESULT: FAIL — llms.txt:\n  ${llmsBad.join("\n  ")}`); return 1; }
+  for (const [name, path] of [["constants.json", OUT], ["llms.txt", LLMS]]) {
+    if (existsSync(path) && !lstatSync(path).isFile()) { console.log(`RESULT: FAIL — ${name} is not a regular file (a symlink?); nothing was written`); return 1; }
+  }
   let onDiskText = null;
   if (check) {
-    // The committed file's meaning guards run BEFORE anything is composed, so their diagnostic wins.
+    if (!existsSync(LLMS)) { console.log("RESULT: FAIL — llms.txt is missing; run node scripts/render-agent-index.mjs"); return 1; }
+    if (lf(readFileSync(LLMS, "utf8")) !== llms) { console.log("RESULT: FAIL — llms.txt differs from the template in render-agent-index.mjs; run node scripts/render-agent-index.mjs and commit it"); return 1; }
+    // The file's meaning guards run BEFORE anything is composed, so their diagnostic wins.
     if (!existsSync(OUT)) { console.log("RESULT: FAIL — constants.json is missing; run node scripts/render-agent-index.mjs"); return 1; }
     onDiskText = readFileSync(OUT, "utf8");
     let onDisk;
@@ -237,7 +257,7 @@ function main(args) {
     const bad = indexViolations(onDisk);
     if (bad.length) { console.log(`RESULT: FAIL — constants.json fails its guards:\n  ${bad.slice(0, 10).join("\n  ")}`); return 1; }
   }
-  if (shallow()) { console.log("RESULT: FAIL — render-agent-index: this is a shallow clone (or git failed), so every date would read null; nothing was composed"); return 1; }
+  if (shallow()) { console.log("RESULT: FAIL — render-agent-index: this is a shallow clone (or git failed), so the history-derived dates are not reliable; nothing was composed"); return 1; }
   let doc;
   try {
     const claims = JSON.parse(readFileSync(join(ROOT, "ledger", "claims.json"), "utf8"));
@@ -247,17 +267,18 @@ function main(args) {
     console.log(`RESULT: FAIL — render-agent-index: refusing — ${e instanceof Error ? e.message : "compose failed"}; nothing was written`);
     return 1;
   }
-  const fresh = indexViolations(doc);
+  const fresh = indexViolations(doc, (p) => (!check && p === "constants.json") || isFileIn(p));
   if (fresh.length) { console.log(`RESULT: FAIL — the rendered index fails its own guards, so nothing was written:\n  ${fresh.slice(0, 10).join("\n  ")}`); return 1; }
   const text = serialize(doc);
   if (!check) {
+    writeFileSync(LLMS, llms);
     writeFileSync(OUT, text);
-    console.log(`WROTE constants.json — ${doc.constants.length} constants, mirrored ${doc.mirror.mirroredOn}; llms.txt links resolve`);
+    console.log(`WROTE llms.txt and constants.json — ${doc.constants.length} constants, mirrored ${doc.mirror.mirroredOn}`);
     return 0;
   }
   // The equality pin, LAST. Line endings folded: a Windows checkout holds CRLF.
-  if (onDiskText.replace(/\r\n/g, "\n") !== text) { console.log("RESULT: FAIL — constants.json is stale; run node scripts/render-agent-index.mjs and commit it"); return 1; }
-  console.log(`RESULT: PASS — constants.json matches a fresh render (${doc.constants.length} constants) and passes its guards; llms.txt links resolve`);
+  if (lf(onDiskText) !== text) { console.log("RESULT: FAIL — constants.json is stale; run node scripts/render-agent-index.mjs and commit it"); return 1; }
+  console.log(`RESULT: PASS — constants.json matches a fresh render (${doc.constants.length} constants) and passes its guards; llms.txt matches its template and its links are regular files`);
   return 0;
 }
 
@@ -272,7 +293,7 @@ function selftest() {
     { id: "pin:5a:U", statement: "Last-listed upper-bound table row for Something (5a.md)", expect: "0.9 | [Z] | no leading pipe" },
     { id: "C-1", statement: "a hand claim", expect: "x" },
   ];
-  const dateOf = (e) => (e.startsWith("| 2.28") ? "2026-12-07" : e.startsWith("| 1.84") ? "not-a-day" : null);
+  const dateOf = (e) => (e.startsWith("| 2.28") ? "2026-12-07" : e.startsWith("| 1.84") ? "2026-02-31" : null);
   const doc = composeIndex({ claims, manifest, dateOf });
   const all = () => true;
   const clone = () => JSON.parse(JSON.stringify(doc));
@@ -284,12 +305,12 @@ function selftest() {
   expect("a side with no pin is null", doc.constants[0].lower === null);
   expect("a row without leading pipes is accepted", doc.constants[0].upper.lastListedRow === "0.9 | [Z] | no leading pipe");
   expect("the row goes out as the pin holds it, notes included", doc.constants[1].upper.lastListedRow === "| 2.28 | [X] | Assumes GRH. |");
-  expect("a date is kept, a malformed date becomes null", doc.constants[1].upper.currentTextSince === "2026-12-07" && doc.constants[1].lower.currentTextSince === null);
+  expect("a real date is kept; an impossible one becomes null", doc.constants[1].upper.currentTextSince === "2026-12-07" && doc.constants[1].lower.currentTextSince === null);
   expect("source is pinned to the mirror sha", doc.constants[1].source === `https://github.com/teorth/optimizationproblems/blob/${sha}/constants/81a.md`);
   expect("mirroredOn is the MT day", doc.mirror.mirroredOn === "2026-12-09" && doc.constants[1].mirroredOn === "2026-12-09");
-  expect('no "record" in our own fixed strings', !/record/i.test(ABOUT + MEANING + DATES));
+  expect('no "record" in our own fixed strings or the llms template', !/record/i.test(ABOUT + MEANING + DATES + llmsText()));
 
-  // (a) a numeric value field, typed, as a string under a new key, or as a numeric string in a metadata field.
+  // (a) a numeric value field: typed, as a string under a new key, or hidden in a metadata field.
   let m = clone(); m.constants[1].upper.value = 2.28;
   expect("(a) numeric field refused as a number", fires(m, /upper\.value is a number/));
   expect("(a) numeric field refused as a field outside the shape", fires(m, /upper\.value is not an allowed field/));
@@ -299,6 +320,22 @@ function selftest() {
   expect("(a'') a numeric string in a metadata field is refused", fires(m, /mirroredOn differs from the mirror's day/));
   m = clone(); m.constants[1].upper.currentTextSince = "2.28";
   expect("(a''') a numeric string as the date is refused", fires(m, /currentTextSince is neither/));
+  // Strict types and real days (Codex r2: one-element arrays coerced; 2026-02-31 passed).
+  m = clone(); m.constants[1].id = ["81a"];
+  expect("a one-element array as an id is refused", fires(m, /\.id is not a constant id/));
+  m = clone(); m.mirror.sha = [sha];
+  expect("a one-element array as the sha is refused", fires(m, /mirror\.sha is not a 40-hex/));
+  m = clone(); m.constants[1].upper.currentTextSince = ["2026-12-07"];
+  expect("a one-element array as a date is refused", fires(m, /currentTextSince is neither/));
+  m = clone(); m.constants[1].upper.currentTextSince = "2026-02-31";
+  expect("an impossible calendar day is refused", fires(m, /currentTextSince is neither/));
+  m = clone(); delete m.constants[0].lower;
+  expect("a missing side key is refused", fires(m, /\(5a\)\.lower is missing/));
+  m = clone(); m.constants = [];
+  expect("an empty constants list is refused", fires(m, /constants is empty/));
+  m = clone(); m.mirror.sha = { toString: 5 };
+  let threw = false; try { indexViolations(m, all); } catch { threw = true; }
+  expect("an object with a broken toString is refused, not thrown", !threw && fires(m, /mirror\.sha is not a 40-hex/));
   // (b) "record" in the meaning string; a contradicting sentence appended.
   m = clone(); m.meaning = m.meaning.replace("listing position", "record");
   expect('(b) "record" in the meaning string refused and named', fires(m, /\$\.meaning differs .*says "record"/) && fires(m, /\$\.meaning says "record"/));
@@ -309,26 +346,20 @@ function selftest() {
   // Shape and links.
   m = clone(); m.constants[1].page = `${SITE}c/5a.html`;
   expect("a page URL for another constant is refused", fires(m, /\(81a\)\.page is not this constant's page URL/));
-  expect("a page that is not a file is refused", indexViolations(doc, (p) => p !== "c/81a.html").some((x) => /81a: page .* does not name a file/.test(x)));
+  expect("a page that is not a regular file is refused", indexViolations(doc, (p) => p !== "c/81a.html").some((x) => /81a: page .* does not name a regular file/.test(x)));
   m = clone(); m.constants[1].upper = null; m.constants[1].lower = null;
   expect("an entry with neither side is refused", fires(m, /has neither side/));
   // (c) stale: passes every guard, differs from the fresh text.
-  m = clone(); m.mirror.mirroredOn = "2026-12-08"; m.constants.forEach((e) => { e.mirroredOn = "2026-12-08"; });
+  m = clone(); m.constants[1].upper.currentTextSince = "2026-12-06";
   expect("(c) a stale document passes the guards and differs from the fresh text", indexViolations(m, all).length === 0 && serialize(m) !== serialize(doc));
 
-  // llms.txt
-  const good = `# Bounds Ledger\n\n- [Index](${SITE}index.html)\n- [Constants](${SITE}constants.json)\n- [Site](${SITE})\n- [Repo](https://github.com/u00dxk2/bounds-ledger)\n`;
-  const have = new Set(["index.html", "constants.json"]);
-  const ex = (p) => have.has(p);
-  const lfires = (t, re) => llmsViolations(t, ex).some((x) => re.test(x));
-  expect("llms: clean text passes", llmsViolations(good, ex).length === 0);
-  expect("(d) llms: a link to a missing file is refused", lfires(`${good}- [Gone](${SITE}gone.xml)\n`, /gone\.xml is not a file/));
-  expect("llms: a link to a directory is refused", lfires(`${good}- [Dir](${SITE}ledger)\n`, /ledger is not a file/));
-  expect("llms: a relative link is refused", lfires(`${good}- [Rel](changes.xml)\n`, /"changes\.xml", which is not an absolute/));
-  expect("llms: a parent-directory segment is refused", lfires(`${good}- [Up](${SITE}c/../index.html)\n`, /dot segment/));
-  expect("llms: a digit outside a URL is refused", lfires(`${good}It holds many constants as of 2026.\n`, /digit outside a URL/));
-  expect('llms: "record" is refused', lfires(`${good}Each row is the record.\n`, /says "record"/));
-  expect("llms: no link to this site is refused", llmsViolations("# x\n", ex).some((x) => /links nothing on this site/.test(x)));
+  // llms.txt: the template, its links, and its words.
+  const t = llmsText();
+  expect("llms: the template passes when every linked file exists", llmsViolations(t, all).length === 0);
+  expect("llms: every link is absolute and on this site or the repository", [...t.matchAll(/\]\(([^)]*)\)/g)].every((x) => x[1].startsWith(SITE) || x[1] === REPO_URL));
+  expect("(d) llms: a linked file that is missing is refused", llmsViolations(t, (p) => p !== "changes.xml").some((x) => /changes\.xml, which is not a regular file/.test(x)));
+  expect("llms: a digit outside a URL is refused", llmsViolations(`${t}It holds many constants as of 2026.\n`, all).some((x) => /digit outside a URL/.test(x)));
+  expect('llms: "record" is refused', llmsViolations(`${t}Each row is the record.\n`, all).some((x) => /says "record"/.test(x)));
 
   console.log(fails.length ? `render-agent-index selftest: FAIL (${fails.length})` : "render-agent-index selftest: PASS");
   return fails.length ? 1 : 0;
