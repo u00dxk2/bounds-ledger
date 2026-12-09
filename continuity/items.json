@@ -4434,6 +4434,21 @@
       "updated": "2026-12-07",
       "closedAt": "2026-12-07",
       "lastEvaluated": "2026-12-07"
+    },
+    {
+      "id": "A-124",
+      "title": "One read-only Codex round on the agent index's last guard fixes (0ab8f9d..1f508d1), which went public unread",
+      "status": "open",
+      "type": "action",
+      "owner": "bounds-ledger",
+      "expectedSignalBy": "2026-12-10",
+      "nextCheckDate": "2026-12-10",
+      "readCommand": "git -C C:/dev/skylark/bounds-ledger diff --stat 0ab8f9d1 1f508d1d -- scripts/render-agent-index.mjs",
+      "onTrigger": "2026-12-10: run one read-only Codex round (tmp/codex-review-launch.mjs, banner workdir checked) on git diff 0ab8f9d..1f508d1, asking only whether the three fixes hold: the dangling-output-symlink refusal (outputRefusal), the realpath/inside-tree check (isFileIn), and the link diagnostics that look up only the expected path and never coerce a rejected value. File the verdict beside tmp/agent-index/review/r3. A FIX FIRST on the same guard class is its second appearance: change the shape (portable rule 2), do not patch a third time.",
+      "closeWhen": "A Codex verdict on those three fixes is filed and each finding is dispositioned; or a shape change replaces them.",
+      "notes": "Minted 2026-12-09 at the round-2 P5 close, on the manager's review of 7d91747e (carry). Round 3 (tmp/agent-index/review/r3) returned FIX FIRST; its three code findings were fixed in 1f508d1 and pushed with no cross-family reader after them. The two sentence narrowings in the same commit used Codex's own wording, so only the code is unread.",
+      "created": "2026-12-09",
+      "updated": "2026-12-09"
     }
   ],
   "meta": {

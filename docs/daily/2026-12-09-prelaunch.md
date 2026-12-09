@@ -113,3 +113,16 @@ Upstream's maintainer merged a large batch overnight: 26 constant pages need new
 - Receipt: P3's line stands (USER-VISIBLE: none).
 - Pending reads: `A-119` and `A-47` 2026-12-10; `W-13` 2026-12-10 (after the push); `A-121` 2026-12-13; `A-78` 2026-12-14; `A-122`, `A-59` and the other re-dated rows 2026-12-16; `A-115`, `W-20` 2026-12-23.
 - Dependabot open alerts, `gh api repos/u00dxk2/bounds-ledger/dependabot/alerts?state=open --jq length`: 0. No Sentry project is registered for this lane.
+
+### Close (round 2, clock read 13:52 MT)
+
+- ACTION: COMPLETED · item issue #74 · P3 bus msgId c93e1823 (the catch-up post, superseding 7d91747e). #74's drift is live at `1f508d1` (resnap `5cb7184`, follow-up `1e7178b`), closed by hand naming `5cb7184`. An off-rail build David asked for went out in the same push: `constants.json` and `llms.txt` for AI agents (`cfad8ee`, `16225a2`, `0ab8f9d`, `1f508d1`).
+- Since round 1's close: the drift commit's message was corrected after a Codex claims pass (FIX FIRST on the method paragraph and the 100a sentence), so its sha changed from `5b1ac7b` to `5cb7184`; `drift-74-hold` is deleted. <!-- pragma: allowlist sha --> The second render turned three legs red, each a drift leftover: four A-47 audit rows MOVED, a render-constant-pages selftest control reading one of them, and the README counts. All three were fixed in `1e7178b`.
+- Evidence at the push tip `1f508d1`: npm test and all 13 `check:*` legs exited 0 before the push, each run on its own; `gh run list --commit 1f508d1…` showed reverify, page-check and pages-build-deployment as success; the builds API read `built`; live fetches returned 200 for `constants.json` (138 entries, mirror `5e298c1`, an upstream sha), `llms.txt` and the `c/` pages for 99a, 100a, 1a and 22a. <!-- pragma: allowlist sha -->
+- Reviews: six Codex runs dispatched, five returned (r2 hit the account's usage limit); every returned round said FIX FIRST and every finding was dispositioned before any change. Full list in bus msgId c93e1823.
+- David's two rulings this session are on the bus, verbatim, at 74612b3e and fa9ad728. This repo paraphrases his words rather than quoting them (public-tree rule, `check-quoted-replies.mjs`), which is why the primer cites the bus ids instead of quoting.
+- Hygiene draft: round 1 applied it (all 15 lines; see the Close above); round 2 repeats none of it. Due gates: `check-due-gates-dispositioned.mjs` "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT (taken 2026-12-09).
+- Ledger delta: minted `A-124`, one read-only Codex round on the guard fixes in `0ab8f9d..1f508d1`, which went public with no cross-family reader after round 3. Due 2026-12-10.
+- Receipt: USER-VISIBLE — `constants.json`, `llms.txt`, the 99a and 100a pages and the 26 constant pages #74 changed are public.
+- Pending reads: `A-124`, `W-13`, `A-119` and `A-47` 2026-12-10; `A-121` 2026-12-13; `A-78` 2026-12-14; the rest 2026-12-16 or later.
+- Dependabot open alerts (same command, re-read at 13:52 MT): 0.
