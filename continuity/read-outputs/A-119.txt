@@ -1,8 +1,6 @@
 # read-output sidecar for A-119 — written by check-due-gates-dispositioned --run
-# readCommand: node C:/dev/skylark/bounds-ledger/scripts/history-sweep.mjs --selftest
-# ran: 2026-12-08T16:23:12.936Z · exit: 0
-# lines: 2 · sha256: 31365280d996dbd8 (first 16 hex of the output below)
+# readCommand: git -C C:/dev/skylark/bounds-ledger log --oneline --grep=A-119 a1ae6db..HEAD -- scripts/history-sweep.mjs
+# ran: 2026-12-10T15:54:52.065Z · exit: 0
+# lines: 0 · sha256: e3b0c44298fc1c14 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-history-sweep selftest: real-history legs PASS (a secret introduced ONLY in a merge commit's conflict resolution is found; a clean history reads CLEAN; --drill exits 1; the scheduled output never prints the matched text; the staged scan passes a removal and refuses an addition without printing it; the no-flag sweep finds it without printing it; a shallow clone is refused)
-history-sweep selftest: PASS (19 patterns covered by 20 positive fixtures, each fired; 8 realistic lines stayed silent; a dispositioned hit passes, a different secret in the same file still fires, and a disposition matching nothing reads as stale)

@@ -1,17 +1,83 @@
 # read-output sidecar for W-13 — written by check-due-gates-dispositioned --run
 # readCommand: npm run served
-# ran: 2026-12-02T17:04:10.803Z · exit: 0
-# lines: 11 · sha256: 7a5250efa8dd4aeb (first 16 hex of the output below)
+# ran: 2026-12-10T17:16:34.088Z · exit: 0
+# lines: 77 · sha256: 70c8ccac49c7ea81 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 > bounds-ledger@0.0.0 served
 > node scripts/check-served.mjs
 
-# Served vs HEAD — 2026-12-02T17:03:55.927Z
-anchor 866ff6060b (2026-12-01T10:22:18-07:00), the last commit to touch a published page; 2 file(s) it changed, of 135 published
-SERVED      c/20c.html  14589 bytes
-SERVED      index.html  728833 bytes
+# Served vs HEAD — 2026-12-10T17:15:16.703Z
+anchor b93d4e86f2 (2026-12-10T09:53:45-07:00), the last commit to touch a published page; 63 file(s) it changed, of 144 published
+SERVED      c/100a.html  11389 bytes
+SERVED      c/101a.html  9386 bytes
+SERVED      c/10a.html  18588 bytes
+SERVED      c/10c.html  15966 bytes
+SERVED      c/11b.html  11739 bytes
+SERVED      c/13a.html  14877 bytes
+SERVED      c/13b.html  16083 bytes
+SERVED      c/14a.html  12621 bytes
+SERVED      c/15a.html  14641 bytes
+SERVED      c/15b.html  13430 bytes
+SERVED      c/19a.html  13897 bytes
+SERVED      c/1a.html  16906 bytes
+SERVED      c/1b.html  24442 bytes
+SERVED      c/1d.html  13809 bytes
+SERVED      c/20a.html  13493 bytes
+SERVED      c/20b.html  11502 bytes
+SERVED      c/20c.html  14467 bytes
+SERVED      c/21a.html  14924 bytes
+SERVED      c/22a.html  15342 bytes
+SERVED      c/23c.html  13452 bytes
+SERVED      c/24a.html  13285 bytes
+SERVED      c/26a.html  11661 bytes
+SERVED      c/28a.html  14518 bytes
+SERVED      c/29a.html  13971 bytes
+SERVED      c/31a.html  14503 bytes
+SERVED      c/32a.html  12634 bytes
+SERVED      c/33a.html  15373 bytes
+SERVED      c/35a.html  14178 bytes
+SERVED      c/37a.html  11419 bytes
+SERVED      c/3a.html  16000 bytes
+SERVED      c/3b.html  16701 bytes
+SERVED      c/3c.html  13028 bytes
+SERVED      c/3e.html  15586 bytes
+SERVED      c/41a.html  11465 bytes
+SERVED      c/42a.html  12017 bytes
+SERVED      c/43a.html  14760 bytes
+SERVED      c/44a.html  12622 bytes
+SERVED      c/45a.html  12082 bytes
+SERVED      c/46a.html  17274 bytes
+SERVED      c/4a.html  13446 bytes
+SERVED      c/4b.html  14988 bytes
+SERVED      c/50a.html  13773 bytes
+SERVED      c/52a.html  13290 bytes
+SERVED      c/53a.html  13247 bytes
+SERVED      c/54a.html  13286 bytes
+SERVED      c/55a.html  12786 bytes
+SERVED      c/57a.html  12679 bytes
+SERVED      c/5b.html  13609 bytes
+SERVED      c/65a.html  14347 bytes
+SERVED      c/67a.html  13080 bytes
+SERVED      c/71a.html  17450 bytes
+SERVED      c/75a.html  13173 bytes
+SERVED      c/77a.html  16698 bytes
+SERVED      c/78a.html  15606 bytes
+SERVED      c/79a.html  14372 bytes
+SERVED      c/83a.html  11789 bytes
+SERVED      c/84a.html  15271 bytes
+SERVED      c/84b.html  14118 bytes
+SERVED      c/85a.html  12781 bytes
+SERVED      c/88a.html  14658 bytes
+SERVED      c/8a.html  13040 bytes
+SERVED      c/99a.html  11862 bytes
+SERVED      index.html  923456 bytes
 
-2 checked — 2 served, 0 in flight, 0 stale, 0 unreachable.
+63 checked — 63 served, 0 in flight, 0 stale, 0 unreachable.
 This is an INDICATOR: it never gates a build and never runs in CI. A page can also be stale for a reader behind a cache this read does not share.
 RESULT: PASS — every file the last page-changing commit touched is being served as committed (exit 0)
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
