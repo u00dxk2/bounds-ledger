@@ -32,6 +32,7 @@ import { execFileSync } from "node:child_process";
 import { REPO, esc, issueUrl, copyCiteScript, ogMeta, ogMismatch } from "./lib/html.mjs";
 import { mirrorFolderRefusal, RESNAP_STOPPED } from "./lib/mirror-shape.mjs";
 import { plainTitle } from "./lib/plain-titles.mjs";
+import { loadStarDefinition, starSentenceHtml } from "./lib/star-definition.mjs";
 import { loadMap, notesFor, badgeText, recordCheck } from "./openai-math.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -861,7 +862,15 @@ export const INDEX_FEED_LINK_TITLE = "Bounds Ledger: recorded changes to the pin
 // carries. It points at the feed, whose own subtitle (FEED_SUBTITLE, claims-reviewed 2026-11-27)
 // states that rule, and keeps only two facts the template guarantees: one feed per constant page, and
 // no entry quotes a bound cell.
-export const indexWatchLine = () => `<p class="watch"><a href="${ALL_FEED}">Watch the whole list in one Atom feed</a>, or follow one constant from its own page. Each feed&rsquo;s description says what produces an entry; no entry quotes a bound cell.</p>`;
+// A-126: what upstream's asterisk means, in upstream's defining clause (pinned in
+// scripts/lib/star-definition.mjs), with a link to upstream's README at the mirrored commit. The render
+// refuses when the mirrored README does not contain upstream's whole defining sentence byte for byte;
+// that is all the check promises (shape and why: the lib's header).
+export function indexStarNote(sha, def = loadStarDefinition()) {
+  return `<p class="star"><strong>What upstream&rsquo;s asterisk means.</strong> ${starSentenceHtml(def, sha, esc)}</p>`;
+}
+
+export const indexWatchLine = () =>`<p class="watch"><a href="${ALL_FEED}">Watch the whole list in one Atom feed</a>, or follow one constant from its own page. Each feed&rsquo;s description says what produces an entry; no entry quotes a bound cell.</p>`;
 export const FIRST_SCREENS = ["classic", "handbook"];
 
 const HANDBOOK_CSS = `
@@ -1184,6 +1193,7 @@ ${body}
 <p>Some rows carry one or more <strong>we reported this row</strong> links. Each means we ourselves filed a report upstream about that row; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and <strong>they are not a claim that anything upstream changed because of us</strong>. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer.</p>
 <p><strong>Every row has its own link.</strong> Click a row&rsquo;s short id — the grey code under the constant&rsquo;s name — and your address bar holds a link to that row alone. Send that to a colleague and they land on the constant, not on a page of two hundred.</p>
 <p><strong>These are last-listed table rows, not a claim about which bound is “the record.”</strong> Deciding that automatically is defeated by symbolic entries, negatives and asymptotic notation, so this ledger does not try; it reports position and leaves the judgement to you.</p>
+${indexStarNote(sha)}
 </div>
 
 <p class="hint">Each date is when that row&rsquo;s pinned text last changed <em>in this ledger</em> &mdash; or, for a row that has never changed here, the day this ledger started tracking it. Most rows share that bootstrap date. Ordering by movement puts the rows we have actually seen change first, most recent first; rows we have only ever watched sit still follow, still dated, each saying so in its own cell. That distinction is the one the date alone cannot make, because a later date can mean a bound changed here <em>or</em> that we only started watching it later. Neither date says anything about what a constant did before we began watching it, and a row we have never seen move may well have moved before we arrived.</p>
@@ -1422,7 +1432,7 @@ ${copyCiteScript("details.cite")}
 
 // The note block's exact rendered text for the fixture below. Updated DELIBERATELY when the note
 // changes; that is the point of pinning it — an added sentence cannot slip in unreviewed.
-const NOTE_PIN = "Read this before you trust a number here. This page is a snapshot, not a live read. It shows our mirror of teorth/optimizationproblems at upstream commit e70b4a4. 2026-08-20 is the date this mirror last CHANGED -- not the last time it was checked. Those are different dates and the difference matters here: a scheduled job re-verifies every pinned row on this page daily, and a day that finds nothing moved leaves this date untouched. So an old date does not mean nobody has looked. Nor does it prove nothing moved: the dates and values here change only after an upstream change has been verified and published. To see the actual last check and its verdict, read the run history -- that is the live read, and this page is deliberately not. Each row's source link goes to upstream's own file for that constant, where the bounds table cites its references, so you can check our row against theirs in one click. It does not go to the paper itself: to check a number against its paper, follow the reference that table cites. If a row disagrees with its source, that is a bug worth reporting. Use the looks wrong? link on that row: the report arrives already naming the constant and the mirror commit (by its seven-character short id), so you never have to work out how to describe which of 2 rows you meant. Some rows carry one or more we reported this row links. Each means we ourselves filed a report upstream about that row; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and they are not a claim that anything upstream changed because of us. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer. Every row has its own link. Click a row's short id — the grey code under the constant's name — and your address bar holds a link to that row alone. Send that to a colleague and they land on the constant, not on a page of two hundred. These are last-listed table rows, not a claim about which bound is “the record.” Deciding that automatically is defeated by symbolic entries, negatives and asymptotic notation, so this ledger does not try; it reports position and leaves the judgement to you.";
+const NOTE_PIN = "Read this before you trust a number here. This page is a snapshot, not a live read. It shows our mirror of teorth/optimizationproblems at upstream commit e70b4a4. 2026-08-20 is the date this mirror last CHANGED -- not the last time it was checked. Those are different dates and the difference matters here: a scheduled job re-verifies every pinned row on this page daily, and a day that finds nothing moved leaves this date untouched. So an old date does not mean nobody has looked. Nor does it prove nothing moved: the dates and values here change only after an upstream change has been verified and published. To see the actual last check and its verdict, read the run history -- that is the live read, and this page is deliberately not. Each row's source link goes to upstream's own file for that constant, where the bounds table cites its references, so you can check our row against theirs in one click. It does not go to the paper itself: to check a number against its paper, follow the reference that table cites. If a row disagrees with its source, that is a bug worth reporting. Use the looks wrong? link on that row: the report arrives already naming the constant and the mirror commit (by its seven-character short id), so you never have to work out how to describe which of 2 rows you meant. Some rows carry one or more we reported this row links. Each means we ourselves filed a report upstream about that row; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and they are not a claim that anything upstream changed because of us. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer. Every row has its own link. Click a row's short id — the grey code under the constant's name — and your address bar holds a link to that row alone. Send that to a colleague and they land on the constant, not on a page of two hundred. These are last-listed table rows, not a claim about which bound is “the record.” Deciding that automatically is defeated by symbolic entries, negatives and asymptotic notation, so this ledger does not try; it reports position and leaves the judgement to you. What upstream's asterisk means. Upstream marks bounds \"for which the level of available verification is currently at minimal levels\" with an asterisk (upstream's README).";
 
 async function selftest() {
   const assert = (await import("node:assert/strict")).default;
@@ -1501,6 +1511,19 @@ async function selftest() {
   // removed or reworded sentence in it fails until someone updates this pin deliberately.
   const noteStart = html.indexOf('<div class="note">');
   assert.ok(noteStart > -1, "positive control: the note block must exist before its text is pinned");
+  // A-126, MEANING FIRST (before the exact pin below): the note quotes upstream's own definition of its
+  // asterisk, read from the mirrored README, links upstream's line, and never calls the mark unverified.
+  {
+    const def = loadStarDefinition();
+    const star = (html.slice(noteStart).match(/<p class="star">[\s\S]*?<\/p>/) || [""])[0];
+    assert.equal((html.match(/<p class="star">/g) || []).length, 1, "the index carries exactly one star note (Codex r3: a second one outside the note passed)");
+    assert.equal(def.clause, "for which the level of available verification is currently at minimal levels", `positive control: the defining clause must be the one pinned: ${def.clause}`);
+    assert.ok(star.includes(`&ldquo;${esc(def.clause)}&rdquo;`), `the index note must quote upstream's defining clause of the asterisk: ${star.slice(0, 200)}`);
+    // The fixture manifest's FULL sha, written literally (Codex r2: a prefix match let a wrong sha pass).
+    assert.ok(star.includes('<a href="https://github.com/teorth/optimizationproblems/blob/e70b4a45ae3a6218785088591e26521c20cfd49f/README.md">'),
+      `the star note must link upstream's README at the mirrored commit: ${star}`);
+    assert.ok(!/unverified|not yet (independently )?checked|table below|on this page|this bound/i.test(star), `the star note must not call the mark unverified, point at "the table below", or claim a particular star: ${star}`);
+  }
   const noteText = html.slice(noteStart, html.indexOf("</div>", noteStart))
     .replace(/<[^>]+>/g, "").replace(/&mdash;/g, "--").replace(/&rsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"')
     .replace(/\s+/g, " ").trim();

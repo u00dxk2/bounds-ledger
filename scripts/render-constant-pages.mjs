@@ -38,6 +38,7 @@ const RUNS = `${REPO}/actions/workflows/reverify.yml`;
 import { MARKUP, PLAIN_TITLES, plainTitle } from "./lib/plain-titles.mjs";
 import { CONSTANT_ID, isConstantId, firstBadConstantId, constantIdRefusal } from "./lib/constant-id.mjs";
 import { mirrorFolderRefusal, RESNAP_STOPPED } from "./lib/mirror-shape.mjs";
+import { loadStarDefinition, checkStarDefinition, starSentenceHtml } from "./lib/star-definition.mjs";
 export { MARKUP, PLAIN_TITLES, plainTitle };
 
 // DATA-SUFFICIENCY RULE for c/<id>.html (written 2026-11-21, search day; narrowed on Codex's review the
@@ -1410,8 +1411,17 @@ export function renderedDescription(html) {
   return m ? unesc(m[1]) : "";
 }
 
+// A-126: one line, on EVERY constant page, saying what upstream's asterisk means in upstream's own
+// words. It never says that a particular star on the page is the mark (shape and why: the header of
+// scripts/lib/star-definition.mjs). A mirrored README that no longer contains upstream's defining
+// sentence makes loadStarDefinition() throw, and the render refuses. Read on every call, never cached:
+// a cached definition let a second render in one process skip the check (Codex r3).
+export function starLine(r, sha, def = loadStarDefinition()) {
+  return `<p class="star">${starSentenceHtml(def, sha, esc)}</p>\n`;
+}
+
 // `mirroredOn` is the mirror's MT date (mirrorDate of the manifest's fetchedAt); main() always passes it.
-export function renderPage(r, sha, audits = loadAudits(), newer = loadNewerStore(), pulls = loadPullsStore(), mirroredOn = null) {
+export function renderPage(r, sha, audits = loadAudits(), newer = loadNewerStore(), pulls = loadPullsStore(), mirroredOn = null, starDef = loadStarDefinition()) {
   const upstream = `${REPO}/blob/main/ledger/teorth-optimizationproblems/constants/${encodeURIComponent(r.id)}.md`;
   const description = pageDescription(r, mirroredOn);
   return `<!doctype html>
@@ -1433,7 +1443,7 @@ ${side("Upper", r.upper, r.upperChanged, r.upperKind, historyUrl(r.url, sha), `$
 ${side("Lower", r.lower, r.lowerChanged, r.lowerKind, historyUrl(r.url, sha), `${MIRROR_PREFIX}${r.id}.md`)}
 ${auditBlock(r.id, audits, [r.upper, r.lower])}${noteBlock(r.oai)}${newerBlock(newerFor(r.id, newer))}${searchLine(newer, r.id)}${pullsBlock(r.id, pulls)}
 </dl>
-<div class="actions">
+${starLine(r, sha, starDef)}<div class="actions">
 <a href="${esc(upstream)}">the mirrored file</a> &middot;
 <a href="${esc(readable(r.url) || upstream)}">upstream source</a> &middot;
 <a href="${esc(flagUrl(r, sha))}">looks wrong?</a>
@@ -1466,6 +1476,37 @@ async function selftest() {
   assert.ok(html.length > 800, "positive control: the page must render before anything is asserted absent");
   assert.match(html, /Test Constant/);
   assert.match(html, /\| 2\.5 \|/);
+
+  // A-126: the asterisk line. MEANING FIRST: every page quotes upstream's own defining clause and links
+  // upstream's README at the mirrored commit; the line never calls the mark "unverified" (upstream keeps
+  // the mark on rows an outsider replayed, so that word would claim more than the mark means), never
+  // points at "the table below", and never says that a particular star on the page is the mark (64a's
+  // theta^* is a symbol, not the mark: Codex r2, 2026-12-11).
+  {
+    const def = loadStarDefinition();
+    assert.equal(def.clause, "for which the level of available verification is currently at minimal levels", `positive control: the defining clause must be the one pinned: ${def.clause}`);
+    // Written out literally, never via starHref(): an expectation computed by the code under test moves
+    // with it, and this assertion then cannot fail (red-arm M7a of 2026-12-11 passed for exactly that reason).
+    const href = "https://github.com/teorth/optimizationproblems/blob/abc1234def/README.md";
+    for (const [what, page] of [["an unstarred page (its stylesheet still has a bare *)", html],
+      ["a page whose only star is a symbol (64a's shape)", renderPage({ ...row, upper: "| $2\\theta^\\* = 0.6289663519\\ldots$ | [R] | x |" }, "abc1234def")],
+      ["a page with a starred row with no leading pipe (22c's shape)", renderPage({ ...row, upper: "$32.7429351547$* | [R] | x |" }, "abc1234def")]]) {
+      const lines = page.match(/<p class="star">[\s\S]*?<\/p>/g) || [];
+      assert.equal(lines.length, 1, `${what} carries the asterisk line exactly once`);
+      const line = lines[0];
+      assert.ok(line.includes(`&ldquo;${esc(def.clause)}&rdquo;`), `${what}: the line must quote upstream's defining clause: ${line.slice(0, 160)}`);
+      assert.ok(!/unverified|not yet (independently )?checked|table below|on this page|this bound/i.test(line), `${what}: the line must not call the mark unverified, point at "the table below", or claim a particular star: ${line}`);
+      assert.ok(line.includes(`<a href="${href}">`), `${what}: the line must link upstream's README at the mirrored commit: ${line}`);
+    }
+    // The clause is pinned in code; the README is only CHECKED for upstream's exact sentence. Anything
+    // that drops or rewords it refuses; anything that leaves it intact does not.
+    const sentence = "Bounds for which the level of available verification is currently at minimal levels will be marked with an asterisk in the table below.";
+    assert.throws(() => checkStarDefinition("no such sentence here"), /refusing — the mirrored README no longer contains/);
+    assert.throws(() => checkStarDefinition(sentence.replace("minimal", "maximal")), /no longer contains/);
+    assert.throws(() => checkStarDefinition("No bounds will be marked with an asterisk."), /no longer contains/);
+    assert.throws(() => checkStarDefinition(sentence.replace("in the table below.", "in archived tables only. The current table uses a dagger.")), /no longer contains/, "a changed ending refuses (Codex r3)");
+    assert.doesNotThrow(() => checkStarDefinition(`intro\n\n${sentence}\n\nChangelog: a bound was marked with an asterisk in May.`), "a moved line or a second mention of the word does not refuse");
+  }
   assert.match(html, /\| 1\.5 \|/);
   assert.match(html, /abc1234/, "the page must name the upstream sha it is a snapshot of");
   assert.match(html, /canonical/, "each page needs a canonical URL or duplicates compete in search");
