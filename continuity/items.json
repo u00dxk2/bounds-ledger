@@ -2508,12 +2508,12 @@
       "owner": "bounds-ledger",
       "created": "2026-09-28",
       "updated": "2026-12-09",
-      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
+      "readCommandLastRun": "2026-12-11T16:10:42.124Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 2514,
+      "readCommandLastDurationMs": 84237,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "3acbe8837081b96f"
+        "sha256": "a10b858bf024f735"
       },
       "lastEvaluated": "2026-12-09",
       "redate2026_10_28": "Read 2026-10-28: npm run reports, 37 raw issues, 37 ours, 0 outside arrivals, parts reconcile 37+0+0=37. Encounter on the pages stays blind; light day, no build.",
@@ -3098,28 +3098,28 @@
       "links": [
         "A-54"
       ],
-      "nextCheckDate": "2026-12-11",
+      "nextCheckDate": "2026-12-19",
       "readCommand": "node scripts/arxiv-watch.mjs --check — after node scripts/arxiv-watch.mjs --fetch and a reading of every listed paper saved as tmp/arxiv-watch/<MT date>/verdicts.json (brief: docs/arxiv-watch-reader-brief.md). --check refuses (exit 3) a papers.json whose recorded query, revision or window does not match this watcher's, any fetched paper without exactly one verdict, and any reading marked incomplete; it prints no paper id, pair, quote or claimed value (only fixed text, computed counts, the ledger's revision and date, and the validated window end); exit 1 means at least one candidate to verify by reading the paper.",
       "onTrigger": "Every two weeks, or on a new survey revision: run the readCommand. A candidate (exit 1) is UNVERIFIED until a human reads the paper's claim against its own proof or construction. By rule (AGENTS.md; the script cannot enforce it) candidates stay in tmp/ and out of ledger/, commits, CI output and bus bodies, where only their count goes. Rendering 'a newer paper claims to beat this bound, not yet checked' beside a row on ramsey.html is a later step behind the adversarial review and David's approval (outward gate). Upstream contact about any candidate is David-gated.",
       "closeWhen": "Never closes on its own: it is a standing watch. Re-scope or retire it if the area stops being watched, or replace the hand reading if a scheduled run with a reviewed public output is approved.",
       "firstRun2026_10_15": "First fetch 2026-10-16T05:22Z, window 2026-04-24 to 2026-10-15, query cat:math.CO AND abs:Ramsey: 149 papers, 149 verdicts by three reading agents (full text read where an abstract suggested explicit values), --check COMPLETE exit 0: claims-a-better-bound 0, mentions-only 10, unrelated 139 (0 + 10 + 139 = 149); stated bounds equal to a value shown 66, weaker 0, on rows the table does not carry 8. Codex r1 found that window short: its end was 23:59 UTC on the Mountain Time date, so papers submitted after 00:00 UTC on 10-16 were outside it. Re-fetched after the fix with the window 2026-04-24 to 2026-10-16 (UTC dates): again 149 papers, the same 149 id-version pairs as the first fetch (0 only in either), so the same verdicts were re-checked under the coverage-tied --check: COMPLETE exit 0 with the same counts. Positive control: Angeltveit and McKay's arXiv 2409.15709v2 fed unmarked into a reader batch; its R(5,5) <= 46 matched the row credited to [AnM4] at the value the survey gives (equals); checked as a --control set. Negative control: 2606.09761 (Z-Ramsey ultrafilters) classed unrelated. Reading the first returns exposed a defect in the watcher before any --check ran: it compared against Table Ia only, while the page also prints Table Ib's newer upper bounds. Fixed (the comparison takes the smaller of the two); measured afterwards by disabling that merge and re-running --check on the same verdicts: claims-a-better-bound 1, candidates 19, exit 1, all 19 being Table Ib values restated by one paper.",
-      "notes": "Opened 2026-10-15 MT night round (P1 d052ffe0, manager review APPROVE). The model reading step runs outside the script. What --check enforces: papers.json records this watcher's query, revision and window start, and a window end equal to the UTC date of its own fetchedAt (recorded fields, not proof of provenance); fetched ids are distinct; every fetched id has exactly one verdict; no reading is marked incomplete; every claim has positive safe-integer indices and value and a non-empty quote string containing its value; the comparison is computed by the script from ledger/ejc-ds1/section-2-1.json on disk, never supplied by a reader. It prints no paper id, pair, quote or claimed value: its lines are fixed text, computed counts, the ledger's revision and revision date, and the validated window end. What it cannot establish: that a quote really comes from the paper, or that a reader read correctly. Its blindTo line prints at the start of every fetch. Keeping candidates in tmp/ is an operator rule (AGENTS.md), not enforced by the script. Review: Codex r1 on 4429dd0 (code DO NOT SHIP, 7 findings; claims 22 holds / 19 refuted / 8 unverifiable) answered in 3815d1c; Codex r2 on 3815d1c (DO NOT SHIP: output still interpolated input fields, the leak test was a pattern search, window end unvalidated, a mid-read network failure exited 3) answered in d732e8d by changing the output shape rather than patching the pattern search again; Codex r3 on d732e8d (SHIP WITH FIXES: a fetch crossing UTC midnight would refuse its own file; the shape test checked syntax not values; three over-broad sentences) answered in the commit after it.\n\n | 2026-11-17: run COMPLETE. arxiv-watch.mjs --check printed 'papers fetched: 185 · verdicts: 185', 'candidate bound(s) beating or contradicting a value we show: 0', 'RESULT: COMPLETE — no candidate (exit 0)' over 2026-04-24 to 2026-11-17 (162 verdicts carried over from 2026-11-02 for the same id and version; 2 readers read the 23 new papers or versions). Run files stay in tmp/. ledger/ejc-ds1/arxiv-search.json was not updated (it is dark, render false); next run 2026-12-01, two weeks.\n\n | 2026-12-03 P5 (hygiene draft UNDECIDED, resolved as AMEND): --run A-81 exit 2, \"RESULT: UNREADABLE — ...tmp\\arxiv-watch\\2026-12-03\\papers.json does not exist\". The two-weekly watcher run (fetch, reader agents, --check) was due 2026-12-01 and was not done today, because today's time went to A-45 and the 44a drift cycle. UNREADABLE is absent input, not \"no candidate\". Re-dated to 2026-12-05, when the run is owed. | 2026-12-05 P5 (hygiene draft AMENDED: the run happened, with a candidate): watcher run COMPLETE. --run A-81 exit 1, 'papers fetched: 211 · verdicts: 211', 'candidate bound(s) beating or contradicting a value we show: 1', 'RESULT: COMPLETE — candidates to verify by reading the paper (exit 1)'. 177 verdicts carried from 2026-11-17 by id and version, 34 read by two Opus readers. The candidate's details stay in tmp/arxiv-watch/2026-12-05/ (candidate-notes.md), never in this ledger; its source was read by hand at P3 and it is UNVERIFIED by us. Re-dated to 2026-12-11 for the next step, ours: check the candidate's construction with our own checker. The next two-weekly run is due 2026-12-19. ledger/ejc-ds1/arxiv-search.json is not updated: its store refuses a run with a candidate, so ramsey.html still states its last stored screen. Rendering or upstream contact stays behind the adversarial review and David's approval.",
+      "notes": "Opened 2026-10-15 MT night round (P1 d052ffe0, manager review APPROVE). The model reading step runs outside the script. What --check enforces: papers.json records this watcher's query, revision and window start, and a window end equal to the UTC date of its own fetchedAt (recorded fields, not proof of provenance); fetched ids are distinct; every fetched id has exactly one verdict; no reading is marked incomplete; every claim has positive safe-integer indices and value and a non-empty quote string containing its value; the comparison is computed by the script from ledger/ejc-ds1/section-2-1.json on disk, never supplied by a reader. It prints no paper id, pair, quote or claimed value: its lines are fixed text, computed counts, the ledger's revision and revision date, and the validated window end. What it cannot establish: that a quote really comes from the paper, or that a reader read correctly. Its blindTo line prints at the start of every fetch. Keeping candidates in tmp/ is an operator rule (AGENTS.md), not enforced by the script. Review: Codex r1 on 4429dd0 (code DO NOT SHIP, 7 findings; claims 22 holds / 19 refuted / 8 unverifiable) answered in 3815d1c; Codex r2 on 3815d1c (DO NOT SHIP: output still interpolated input fields, the leak test was a pattern search, window end unvalidated, a mid-read network failure exited 3) answered in d732e8d by changing the output shape rather than patching the pattern search again; Codex r3 on d732e8d (SHIP WITH FIXES: a fetch crossing UTC midnight would refuse its own file; the shape test checked syntax not values; three over-broad sentences) answered in the commit after it.\n\n | 2026-11-17: run COMPLETE. arxiv-watch.mjs --check printed 'papers fetched: 185 · verdicts: 185', 'candidate bound(s) beating or contradicting a value we show: 0', 'RESULT: COMPLETE — no candidate (exit 0)' over 2026-04-24 to 2026-11-17 (162 verdicts carried over from 2026-11-02 for the same id and version; 2 readers read the 23 new papers or versions). Run files stay in tmp/. ledger/ejc-ds1/arxiv-search.json was not updated (it is dark, render false); next run 2026-12-01, two weeks.\n\n | 2026-12-03 P5 (hygiene draft UNDECIDED, resolved as AMEND): --run A-81 exit 2, \"RESULT: UNREADABLE — ...tmp\\arxiv-watch\\2026-12-03\\papers.json does not exist\". The two-weekly watcher run (fetch, reader agents, --check) was due 2026-12-01 and was not done today, because today's time went to A-45 and the 44a drift cycle. UNREADABLE is absent input, not \"no candidate\". Re-dated to 2026-12-05, when the run is owed. | 2026-12-05 P5 (hygiene draft AMENDED: the run happened, with a candidate): watcher run COMPLETE. --run A-81 exit 1, 'papers fetched: 211 · verdicts: 211', 'candidate bound(s) beating or contradicting a value we show: 1', 'RESULT: COMPLETE — candidates to verify by reading the paper (exit 1)'. 177 verdicts carried from 2026-11-17 by id and version, 34 read by two Opus readers. The candidate's details stay in tmp/arxiv-watch/2026-12-05/ (candidate-notes.md), never in this ledger; its source was read by hand at P3 and it is UNVERIFIED by us. Re-dated to 2026-12-11 for the next step, ours: check the candidate's construction with our own checker. The next two-weekly run is due 2026-12-19. ledger/ejc-ds1/arxiv-search.json is not updated: its store refuses a run with a candidate, so ramsey.html still states its last stored screen. Rendering or upstream contact stays behind the adversarial review and David's approval. | 2026-12-11 P5 (AMEND of an UNDECIDED draft line): --run A-81 exit 2, UNREADABLE (no tmp/arxiv-watch/2026-12-11/papers.json); absent input, not no-candidate. The candidate check was not done today; the two-weekly run is next due 2026-12-19, and the 12-05 candidate's own-checker construction check is still owed.",
       "created": "2026-10-15",
-      "updated": "2026-12-05",
+      "updated": "2026-12-11",
       "constantsArea2026_10_16": "2026-10-16 MT day round (P1 b9150834, manager review APPROVE 42b2a9c1): the watch now covers the second area, the 115 constants mirrored from teorth/optimizationproblems, via `node scripts/arxiv-watch.mjs --fetch --area constants`, a reading of every listed paper to docs/arxiv-watch-constants-reader-brief.md saved as tmp/arxiv-watch/<MT date>/constants/verdicts.json, then `--check --area constants`. Window: the mirror manifest's fetchedAt date to the current UTC day. Query: the four automated-discovery system names only (the review's suggested first cut); a per-constant query map is the next step and is not built. Comparison: the BEST row on each side, in exact decimal arithmetic, each shown decimal treated as a rounding of one unit in its last place; an unverified or unrankable side, a claim within that unit, equal digits of an approx print, and a strict claim at the shown value are all counted to read by hand (exit 1). Claims carry a required relation. FIRST RUN, 2026-09-26 to 2026-10-16: 8 papers, 8 verdicts; claims-a-better-bound 2, mentions-only 0, unrelated 6; 3 candidate bounds, 1 within precision, 1 equal, 5 weaker, 0 on unrankable sides; exit 1. Every candidate's number was found verbatim in the paper's own arXiv HTML; the candidates are UNVERIFIED and their details stay in tmp/. Positive control 2604.19341v2 (credited with 1b's best upper bound) fed unmarked to a reader: 2 EQUAL, 0 candidates, exit 0. The relation field was added by the lead to that run's claims from each quote's wording (marked relationSetBy). Review: Codex r1 48b17e2 DO NOT SHIP (3 findings) -> b9950c2; r2 DO NOT SHIP (2 blockers, 2 shoulds) -> 67e2b40; r3, a cold invariant round, DO NOT SHIP -> 99075a5; r4 SHIP WITH FIXES -> 4724ede; a CI-only selftest fragility -> 90fb209 (CI green). Next step on the candidates: a human reads each paper's construction; nothing renders and nothing goes upstream (outward gate).",
-      "lastEvaluated": "2026-12-05",
+      "lastEvaluated": "2026-12-11",
       "redate2026_10_29": "Re-dated 2026-10-29 MT at the P5 close: nextCheckDate 2026-10-29 -> 2026-11-02. NOT RUN today. A real run is a fetch, then reading agents over every returned paper (149 papers and 3 agents on the first run), then --check, and the same again for --area constants (8 papers on the first run). Today's reading capacity went to the 87a question (A-88, sent as upstream issue 289) and three Codex rounds. The last real run was 2026-10-15/16, so the two-week cadence lands about now. 2026-11-02 already carries A-2, A-77, A-78, A-86 and G-4, all short reads, so it has room for a reader batch. This is the row's first re-date, not a deferral.",
-      "readCommandLastRun": "2026-12-05T18:56:38.814Z",
-      "readCommandLastExit": 1,
-      "readCommandLastDurationMs": 104,
+      "readCommandLastRun": "2026-12-11T16:13:37.846Z",
+      "readCommandLastExit": 2,
+      "readCommandLastDurationMs": 1646,
       "readCommandLastOutputRef": {
-        "lines": 10,
-        "sha256": "f0cc7aa3b31e9d38"
+        "lines": 1,
+        "sha256": "bcd05d5d73a8f066"
       },
       "run2026_11_02": "2026-11-02 MT run (P3, msg fb477d5f chose it): arxiv-watch.mjs --fetch at 2026-11-02T15:04:30Z, window 2026-04-24 to 2026-11-02 (UTC dates), 169 papers, the newest submitted 2026-10-30T16:44:24Z. 149 matched the 2026-10-16 run at the same id and version and kept their verdicts; 20 were new and were read by two model readers to docs/arxiv-watch-reader-brief.md. --check printed 'papers fetched: 169 · verdicts: 169 · every fetched id has exactly one verdict', 'claims-a-better-bound: 0', 'mentions-only: 12', 'unrelated: 157', 'candidate bound(s) beating or contradicting a value we show: 0', 'stated bounds EQUAL to a value we show: 72 · WEAKER than it: 0', 'stated bounds on rows this table does not carry: 8', 'RESULT: COMPLETE — no candidate (exit 0)'. The run's files stay in tmp/arxiv-watch/2026-11-02/. Its counts are stored in ledger/ejc-ds1/arxiv-search.json with render false, and render-ramsey.mjs renders them as a dated paragraph on ramsey.html when switched on (586770d through fb8fc5d, Codex r1 to r4: r1 claims every clause HOLDS, r4 code SHIP WITH FIXES, the one NIT fixed in fb8fc5d). Switch-on waits on David's card 42e3d6c8 (needs-decision msg c6060c9b).",
       "switchOnDeferred2026_11_02": "DEFERRED, trigger: David's answer on board card 42e3d6c8 (needs-decision msg c6060c9b; the card's draft reply is ours, 'Yes, turn it on as written.' (not David's words)), unanswered at the 2026-11-02 close. On yes: set render true in ledger/ejc-ds1/arxiv-search.json, run node scripts/render-ramsey.mjs, commit, push, then npm run served and quote it as the delivery proof, and a live fetch of ramsey.html showing the paragraph once. Before switching on, if the store's listedOn is more than two weeks old, re-run the watch first (fetch, read, --check) and update the store, so the page never states a stale screen. Encounter stays blind (A-59).",
       "switchedOn2026_11_02": "LIVE 2026-11-02: David answered card 42e3d6c8 at 17:26:02Z (paraphrased: yes, switch it on as written), resolving needs-decision c6060c9b. fa00067 set render true and re-rendered ramsey.html (+2 -1 lines; copying.html byte-identical); render-ramsey.mjs --check PASS; CI page-check.yml green on fa00067. npm run served at 17:35:30Z: '1 checked — 1 served, 0 in flight, 0 stale, 0 unreachable' for ramsey.html, 141230 bytes. Live fetch: HTTP 200, Last-Modified 'Mon, 02 Nov 2026 17:35:08 GMT', the paragraph, its heading, the not-covered pointer and '169 papers, the newest submitted on 30 October 2026' each found once. Card dismissed as done. Encounter stays blind (A-59). Each later run of the watch updates the store's counts and dates, and its wording stays as reviewed; a wording change goes back through review and David's yes.",
-      "expectedSignalBy": "2026-12-11"
+      "expectedSignalBy": "2026-12-19"
     },
     {
       "id": "A-82",
@@ -3357,7 +3357,7 @@
       "status": "open",
       "title": "The decimal-vs-exact census is blind to six input shapes Codex round 4 found; watch the mirror for any of them",
       "owner": "bounds-ledger",
-      "nextCheckDate": "2026-12-11",
+      "nextCheckDate": "2026-12-18",
       "links": [
         "A-76",
         "A-88"
@@ -3367,18 +3367,18 @@
       "closeWhen": "Each of the six shapes is handled by the census (a selftest fixture per shape, red-first, and a Codex round), or the census prints a blind-to line naming the unhandled ones so its own output carries the gap.",
       "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/decimal-vs-exact.mjs — the census (exit 1 = a CUT); the six-shape check is not yet a committed script, so this row reads the census and the shapes by hand until one exists",
       "created": "2026-10-21",
-      "updated": "2026-12-05",
-      "readCommandLastRun": "2026-12-04T18:39:58.019Z",
-      "readCommandLastExit": 1,
-      "readCommandLastDurationMs": 441,
+      "updated": "2026-12-11",
+      "readCommandLastRun": "2026-12-11T16:11:06.826Z",
+      "readCommandLastExit": 2,
+      "readCommandLastDurationMs": 1900,
       "readCommandLastOutputRef": {
-        "lines": 430,
-        "sha256": "cf487e005fe9563a"
+        "lines": 1,
+        "sha256": "1ba81e2cd3f60a23"
       },
-      "lastEvaluated": "2026-12-04",
+      "lastEvaluated": "2026-12-11",
       "redate2026_10_28": "Read 2026-10-28: decimal-vs-exact.mjs exit 1, CUT 3 (1d.md:19, A-47-0075 87a.md:17, A-47-0019 1b.md:22), unchanged from 10-27. Positive control: it read the three new 5a comment rows (5a.md:17-19) as AGREES. The six-shape check is still unwritten; light day, so no build.",
-      "expectedSignalBy": "2026-12-11",
-      "notes": " | 2026-11-18 P5: census decimal-vs-exact.mjs exit 1, \"RESULT: CUT — 3 member(s)\" (the same three the row already records). The six-shape check was NOT re-run, so the two-week zero-hit interval is not earned; re-dated one week instead (hygiene draft amended from 2026-12-02).\n\n2026-11-25 P5: decimal-vs-exact census CUT 1 member (was 3 on 10-28 and 11-18), read before the push on a tree mid-resnap; the six-shape check is still unwritten. Re-dated to 2026-12-02.\n\n | 2026-12-02 P5 (hygiene draft line AMENDED): census exit 1, \"RESULT: CUT — 3 member(s)\", now 16a.md:47, 42a.md:34 (prints 0.501; comment says 0.5001) and 68a.md:69 (prints 0.447; comment says 0.44685), all lower bounds from the 2026-11-29 resnap 97944af. The onTrigger fired at 97944af and 63a6aa3 and was not run. Per the onTrigger these three verdicts are UNKNOWN until the six-shape check runs: shapes 1, 3, 4, 6 hand-probed with 0 hits (helper); shapes 2 and 5 and ledger/source-exact-values.json NOT probed. Possibly record-facing (a printed lower bound above the exact value in its own comment); not judged today. Re-dated to 2026-12-04.\n\n | 2026-12-04 P5 (hygiene draft AMENDED: note added): --run A-89 exit 1, \"RESULT: CUT — 3 member(s)\", the same three (16a.md:47, 42a.md:34, 68a.md:69). Shapes 2 and 5 and ledger/source-exact-values.json still unprobed, so all three stay UNKNOWN. HYPOTHESIS from the P1 hand-reading (one reader, not confirmed): in each row the comment's longer decimal is a different result's value, not the row's own exact value (16a: Julsgaard's 2.1562255281542061…, beside the row's own L >= 2.1562255281542128…; 42a: the weaker hand proof 0.5001, where the row says Exact 501/1000; 68a: Pinho's earlier 0.44685). If confirmed, this is a seventh blind shape (a comment that quotes another result's decimal), and the census's \"a question for upstream\" is wrong three times. Nothing goes upstream. Re-dated to 2026-12-11.\n\n | 2026-12-05 P3 (resnap trigger, after the push): node scripts/decimal-vs-exact.mjs exit 1, 'RESULT: CUT — 3 member(s)', the same three (16a.md:47, 42a.md:34, 68a.md:69); no new member from the 2026-12-05 batch. Still UNKNOWN pending a second reader. Date unchanged (2026-12-11)."
+      "expectedSignalBy": "2026-12-18",
+      "notes": " | 2026-11-18 P5: census decimal-vs-exact.mjs exit 1, \"RESULT: CUT — 3 member(s)\" (the same three the row already records). The six-shape check was NOT re-run, so the two-week zero-hit interval is not earned; re-dated one week instead (hygiene draft amended from 2026-12-02).\n\n2026-11-25 P5: decimal-vs-exact census CUT 1 member (was 3 on 10-28 and 11-18), read before the push on a tree mid-resnap; the six-shape check is still unwritten. Re-dated to 2026-12-02.\n\n | 2026-12-02 P5 (hygiene draft line AMENDED): census exit 1, \"RESULT: CUT — 3 member(s)\", now 16a.md:47, 42a.md:34 (prints 0.501; comment says 0.5001) and 68a.md:69 (prints 0.447; comment says 0.44685), all lower bounds from the 2026-11-29 resnap 97944af. The onTrigger fired at 97944af and 63a6aa3 and was not run. Per the onTrigger these three verdicts are UNKNOWN until the six-shape check runs: shapes 1, 3, 4, 6 hand-probed with 0 hits (helper); shapes 2 and 5 and ledger/source-exact-values.json NOT probed. Possibly record-facing (a printed lower bound above the exact value in its own comment); not judged today. Re-dated to 2026-12-04.\n\n | 2026-12-04 P5 (hygiene draft AMENDED: note added): --run A-89 exit 1, \"RESULT: CUT — 3 member(s)\", the same three (16a.md:47, 42a.md:34, 68a.md:69). Shapes 2 and 5 and ledger/source-exact-values.json still unprobed, so all three stay UNKNOWN. HYPOTHESIS from the P1 hand-reading (one reader, not confirmed): in each row the comment's longer decimal is a different result's value, not the row's own exact value (16a: Julsgaard's 2.1562255281542061…, beside the row's own L >= 2.1562255281542128…; 42a: the weaker hand proof 0.5001, where the row says Exact 501/1000; 68a: Pinho's earlier 0.44685). If confirmed, this is a seventh blind shape (a comment that quotes another result's decimal), and the census's \"a question for upstream\" is wrong three times. Nothing goes upstream. Re-dated to 2026-12-11.\n\n | 2026-12-05 P3 (resnap trigger, after the push): node scripts/decimal-vs-exact.mjs exit 1, 'RESULT: CUT — 3 member(s)', the same three (16a.md:47, 42a.md:34, 68a.md:69); no new member from the 2026-12-05 batch. Still UNKNOWN pending a second reader. Date unchanged (2026-12-11). | 2026-12-11 P5: --run A-89 exit 2, census REFUSED (18 pipe lines in a bounds section unread, 22c.md:13-15, a table without leading pipes); the three CUT members are unread today; six-shape check still unwritten. Re-dated one week."
     },
     {
       "id": "A-90",
@@ -3553,7 +3553,7 @@
       "status": "open",
       "title": "Anthropic's formal-math repository mapped onto every watched constant (a second release map, beside A-78)",
       "owner": "bounds-ledger",
-      "nextCheckDate": "2026-12-11",
+      "nextCheckDate": "2026-12-18",
       "links": [
         "A-78",
         "A-92"
@@ -3562,21 +3562,21 @@
       "closeWhen": "Closes when a re-check finds a pair that bears on a watched constant (that pair then becomes a note decision on its own row, A-78's shape) or when David retires this second release map. Until then, re-check on each nextCheckDate with the readCommand: a new project folder, an unmapped comparator configuration or a changed theorem list exits 1 and is mapped before the pin moves.",
       "note": "Opened 2026-10-30 MT, cycle 3 (David-started; job 1 of the cycle brief). ledger/anthropic-formal-math-map.json pins anthropics/formal-math at 16a5ce4 (an upstream sha; it does not exist in this repo) and covers all 30 theorems the three projects' comparator configurations name (eth 2, 3sum-apsp 5 from EndStatement.lean, zeta23 17 + 6). Seven pairs, each read against the constant's mirrored definition: eth vs 52a, 3sum-apsp vs 15a and 15b, zeta23 vs 8a, 21a, 62a, 62b. All seven are does-not-bear, so nothing renders and no card is owed. 3sum-apsp's PaperStatements.lean is not mapped theorem by theorem; it was searched for the matrix multiplication exponents, and its Corollary_40_fail holds for every omega >= 2. A sibling store rather than an extension of A-78's validator: A-78's is keyed to OpenAI's family numbers and feeds the renderer of live notes, while this store renders nothing. scripts/anthropic-formal-math.mjs validates offline (selftest in npm test and CI, red-armed 2026-10-30: deleting the render refusal turned it red) and --upstream compares the README's project list and every comparator theorem list at the pinned sha (red-armed: one theorem removed from the map exited 1).\n\n | 2026-10-30 MT, after a Codex claims pass (tmp/codex-c3-claims-out.txt, local; reviewer model gpt-daybreak-blue-latest): every non-bearing verdict held and no pair was missed among the 30 theorems. Five sentences were narrowed (52a is a conjectured threshold; the ETH subject's k >= 1 and no-repeated-clause conditions; how 62b was found; the real-valued versions; \"withdrawn\"). One finding changed the code: --upstream compared only the configurations the map named, so it could not see one the map left out. It now reads the repository tree and refuses a comparator configuration that is neither mapped nor named in excludedConfigs (red-armed: removing the paperstatements exclusion exited 1).\n\n pragma: allowlist sha",
       "created": "2026-10-30",
-      "updated": "2026-12-04",
+      "updated": "2026-12-11",
       "linkedCommits": [
         "3703ce3"
       ],
-      "lastEvaluated": "2026-12-04",
-      "readCommandLastRun": "2026-12-04T18:40:00.276Z",
+      "lastEvaluated": "2026-12-11",
+      "readCommandLastRun": "2026-12-11T16:11:48.025Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 927,
+      "readCommandLastDurationMs": 26198,
       "readCommandLastOutputRef": {
         "lines": 1,
         "sha256": "137fcf2377761249"
       },
-      "expectedSignalBy": "2026-12-11",
+      "expectedSignalBy": "2026-12-18",
       "redate2026_11_06": "2026-11-06 P5: anthropic-formal-math --upstream exit 0, the map holds at the pinned upstream sha (3 projects, 30 theorems, 7 pairs). Weekly look.",
-      "notes": " | 2026-11-13 P5: re-dated to 2026-11-20 (hygiene draft ACCEPTED). --run A-93 exit 0; its output, in continuity/read-outputs/A-93.txt, says the map holds at the pinned upstream commit: 3 project(s), 30 comparator theorem(s), 7 pair(s), all does-not-bear. closeWhen needs a bearing pair or David's retirement; neither present. Weekly look.\n\n2026-11-20 P5: re-dated to 2026-11-27 (hygiene draft ACCEPTED). `node scripts/anthropic-formal-math.mjs --upstream` exit 0; it printed that the map holds at the pinned upstream commit, 7 pairs, does-not-bear 7, bearing 0; closeWhen not met; weekly look.\n\n | 2026-11-27 P5: hygiene draft ACCEPTED (both commands). The map's read (node scripts/anthropic-formal-math.mjs --upstream) fetches upstream only at its pin 16a5ce4 (an upstream sha; it does not exist in this repo), at scripts/anthropic-formal-math.mjs:133 and :139, so its 'a new project folder exits 1' leg can never fire; its 11-27 output was byte-identical to 11-20 (sha256 44d7ce8e3b896784). Upstream anthropics/formal-math is 5 commits ahead at db8472e (an upstream sha) and added a fourth project, vp-vnp, on 2026-11-23, unmapped here. readCommand re-pointed to print upstream HEAD for a hand compare against the pin until the script gains a HEAD leg; the map owes a vp-vnp mapping. Re-dated to 2026-12-04.\n\n (16a5ce4 and db8472e above are anthropics/formal-math shas, which resolve only upstream; pragma: allowlist sha)\n\n | 2026-12-04 P5 (hygiene draft AMENDED: note added): --run A-93 exit 0, upstream HEAD 6bb031d (an anthropics/formal-math sha; it does not exist in this repo), so upstream moved again past the db8472e recorded on 11-27; the pin is still 16a5ce4 and the vp-vnp mapping is still owed. Outranked today by A-109. Re-dated to 2026-12-11. (pragma: allowlist sha)"
+      "notes": " | 2026-11-13 P5: re-dated to 2026-11-20 (hygiene draft ACCEPTED). --run A-93 exit 0; its output, in continuity/read-outputs/A-93.txt, says the map holds at the pinned upstream commit: 3 project(s), 30 comparator theorem(s), 7 pair(s), all does-not-bear. closeWhen needs a bearing pair or David's retirement; neither present. Weekly look.\n\n2026-11-20 P5: re-dated to 2026-11-27 (hygiene draft ACCEPTED). `node scripts/anthropic-formal-math.mjs --upstream` exit 0; it printed that the map holds at the pinned upstream commit, 7 pairs, does-not-bear 7, bearing 0; closeWhen not met; weekly look.\n\n | 2026-11-27 P5: hygiene draft ACCEPTED (both commands). The map's read (node scripts/anthropic-formal-math.mjs --upstream) fetches upstream only at its pin 16a5ce4 (an upstream sha; it does not exist in this repo), at scripts/anthropic-formal-math.mjs:133 and :139, so its 'a new project folder exits 1' leg can never fire; its 11-27 output was byte-identical to 11-20 (sha256 44d7ce8e3b896784). Upstream anthropics/formal-math is 5 commits ahead at db8472e (an upstream sha) and added a fourth project, vp-vnp, on 2026-11-23, unmapped here. readCommand re-pointed to print upstream HEAD for a hand compare against the pin until the script gains a HEAD leg; the map owes a vp-vnp mapping. Re-dated to 2026-12-04.\n\n (16a5ce4 and db8472e above are anthropics/formal-math shas, which resolve only upstream; pragma: allowlist sha)\n\n | 2026-12-04 P5 (hygiene draft AMENDED: note added): --run A-93 exit 0, upstream HEAD 6bb031d (an anthropics/formal-math sha; it does not exist in this repo), so upstream moved again past the db8472e recorded on 11-27; the pin is still 16a5ce4 and the vp-vnp mapping is still owed. Outranked today by A-109. Re-dated to 2026-12-11. (pragma: allowlist sha) | 2026-12-11 P5: --run A-93 exit 0, upstream HEAD 6bb031d (an upstream sha; it does not exist in this repo), unchanged since 12-04; pin 16a5ce4 unchanged; vp-vnp mapping still owed. Weekly look."
     },
     {
       "id": "A-94",
@@ -3728,25 +3728,25 @@
       "type": "action",
       "status": "open",
       "owner": "bounds-ledger",
-      "nextCheckDate": "2026-12-11",
+      "nextCheckDate": "2026-12-18",
       "created": "2026-11-06",
-      "updated": "2026-12-04",
-      "notes": "Minted 2026-11-06 at P3, from A-50's first full run (scripts/check-import-inert.mjs). 16 of 48 modules under scripts/ and scripts/lib/ act on import: anthropic-formal-math, catch-rate (hung past 60 s), check-brief (called fetch), check-next-primer (exit 1), check-orphan-shas, check-resolvability, check-self-attribution (exit 2), citation-footprint, eth-openalex-frame (exit 2), extract-pins (rewrites ledger/claims.json), gap-table (rewrites docs/gap-table.json), gates (refused only because the tree was dirty; on a clean tree it would start the verify gate), history-sweep (hung past 60 s), render-state-block (rewrites README.md), sky (exit 2), traffic-snapshot (rewrites continuity/traffic.json). They are listed in KNOWN_NOT_INERT and are not imported by the check. Most dangerous first: gates, extract-pins, render-state-block, gap-table, traffic-snapshot. The fix per module is the scripts/lib/entry-module.mjs guard (isEntryModule) around the command-line top level, then deleting that module's line from KNOWN_NOT_INERT so the check holds it.\n\n | 2026-11-13 P5: re-dated to 2026-11-20 (hygiene draft ACCEPTED), per this row's onTrigger (\"record what outranked it and re-date\"). Outranked by A-102, the day's product change (shipped fec3787 and 92fd997). First --run A-98 exit 0: \"33 of 33 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported (KNOWN_NOT_INERT, A-98).\" Still 16, as at minting; none of gates, extract-pins, render-state-block, gap-table, traffic-snapshot is guarded yet. Exit 0 is not closeable: closeWhen needs KNOWN_NOT_INERT empty.\n\n2026-11-20 P5: re-dated to 2026-11-27 (hygiene draft AMENDED). The helper's read during P3 exited 1, \"NOT INERT scripts/check-audit-lines.mjs / modified README.md during import\", which was the lane's own concurrent README.md edit (A-110). Re-run on a quiet tree at P5 via `check-due-gates-dispositioned.mjs --run A-98`: exit 0, \"37 of 37 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported (KNOWN_NOT_INERT, A-98).\" KNOWN_NOT_INERT is still 16, so closeWhen is not met; the guard work was outranked by the product budget (A-110 today, A-108 next).\n\n | 2026-11-27 P5: hygiene draft ACCEPTED. --run A-98 exit 0, '37 of 37 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported'; KNOWN_NOT_INERT still 16; outranked today by A-108 (the change feed, shipped 0fe74d5). Re-dated to 2026-12-04.\n\n | 2026-12-04 P5: hygiene draft ACCEPTED. --run A-98 exit 0, \"39 of 39 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported\"; KNOWN_NOT_INERT still 16, so closeWhen is not met; outranked today by A-109. Re-dated to 2026-12-11.",
+      "updated": "2026-12-11",
+      "notes": "Minted 2026-11-06 at P3, from A-50's first full run (scripts/check-import-inert.mjs). 16 of 48 modules under scripts/ and scripts/lib/ act on import: anthropic-formal-math, catch-rate (hung past 60 s), check-brief (called fetch), check-next-primer (exit 1), check-orphan-shas, check-resolvability, check-self-attribution (exit 2), citation-footprint, eth-openalex-frame (exit 2), extract-pins (rewrites ledger/claims.json), gap-table (rewrites docs/gap-table.json), gates (refused only because the tree was dirty; on a clean tree it would start the verify gate), history-sweep (hung past 60 s), render-state-block (rewrites README.md), sky (exit 2), traffic-snapshot (rewrites continuity/traffic.json). They are listed in KNOWN_NOT_INERT and are not imported by the check. Most dangerous first: gates, extract-pins, render-state-block, gap-table, traffic-snapshot. The fix per module is the scripts/lib/entry-module.mjs guard (isEntryModule) around the command-line top level, then deleting that module's line from KNOWN_NOT_INERT so the check holds it.\n\n | 2026-11-13 P5: re-dated to 2026-11-20 (hygiene draft ACCEPTED), per this row's onTrigger (\"record what outranked it and re-date\"). Outranked by A-102, the day's product change (shipped fec3787 and 92fd997). First --run A-98 exit 0: \"33 of 33 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported (KNOWN_NOT_INERT, A-98).\" Still 16, as at minting; none of gates, extract-pins, render-state-block, gap-table, traffic-snapshot is guarded yet. Exit 0 is not closeable: closeWhen needs KNOWN_NOT_INERT empty.\n\n2026-11-20 P5: re-dated to 2026-11-27 (hygiene draft AMENDED). The helper's read during P3 exited 1, \"NOT INERT scripts/check-audit-lines.mjs / modified README.md during import\", which was the lane's own concurrent README.md edit (A-110). Re-run on a quiet tree at P5 via `check-due-gates-dispositioned.mjs --run A-98`: exit 0, \"37 of 37 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported (KNOWN_NOT_INERT, A-98).\" KNOWN_NOT_INERT is still 16, so closeWhen is not met; the guard work was outranked by the product budget (A-110 today, A-108 next).\n\n | 2026-11-27 P5: hygiene draft ACCEPTED. --run A-98 exit 0, '37 of 37 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported'; KNOWN_NOT_INERT still 16; outranked today by A-108 (the change feed, shipped 0fe74d5). Re-dated to 2026-12-04.\n\n | 2026-12-04 P5: hygiene draft ACCEPTED. --run A-98 exit 0, \"39 of 39 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported\"; KNOWN_NOT_INERT still 16, so closeWhen is not met; outranked today by A-109. Re-dated to 2026-12-11. | 2026-12-11 P5 (AMEND): the helper's --run exit 1 was confounded by the lane's concurrent edit of scripts/render-constant-pages.mjs; re-read on the quiet tree after the A-126 renders, node scripts/check-import-inert.mjs printed '45 of 45 checked module(s) under scripts/ and scripts/lib/ are inert on import; 16 known-not-inert module(s) were not imported' (exit 0). KNOWN_NOT_INERT still 16; closeWhen unmet. Re-dated one week.",
       "onTrigger": "On 2026-11-13: run the readCommand. Guard at least the five file-writing or gate-starting modules (gates, extract-pins, render-state-block, gap-table, traffic-snapshot) and delete their lines, or record what outranked it and re-date with that reason.",
       "closeWhen": "KNOWN_NOT_INERT in scripts/check-import-inert.mjs is empty and the check exits 0 over all modules, its literal output pasted here.",
       "readCommand": "node scripts/check-import-inert.mjs",
       "links": [
         "scripts/check-import-inert.mjs"
       ],
-      "readCommandLastRun": "2026-12-04T18:40:15.516Z",
-      "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 9483,
+      "readCommandLastRun": "2026-12-11T16:13:15.357Z",
+      "readCommandLastExit": 1,
+      "readCommandLastDurationMs": 65756,
       "readCommandLastOutputRef": {
-        "lines": 1,
-        "sha256": "3f02c882c6c070a9"
+        "lines": 5,
+        "sha256": "6a549a0a70de4a7c"
       },
-      "expectedSignalBy": "2026-12-11",
-      "lastEvaluated": "2026-12-04"
+      "expectedSignalBy": "2026-12-18",
+      "lastEvaluated": "2026-12-11"
     },
     {
       "id": "A-99",
@@ -3879,10 +3879,10 @@
       "type": "action",
       "status": "monitoring",
       "owner": "bounds-ledger",
-      "nextCheckDate": "2026-12-11",
+      "nextCheckDate": "2026-12-18",
       "created": "2026-11-12",
-      "updated": "2026-12-04",
-      "notes": "Minted 2026-11-12 at P5, from A-47 slice 24 (manager review of P3 fb99534e named it a defect; the lane named it first). For an UNREACHABLE entry, scripts/render-constant-pages.mjs renders only the generic line and the date it was tried (the verdictText branch for UNREACHABLE never reads claimReader, claimResult or claimNotCovered), so a reader of c/27b.html is not told what reading would settle the claim. For 27b [G1980] (A-47-0108) the answer exists and sits only in the store's notes: pages 14 to 21 of Scientific American vol. 242 no. 2 (February 1980). UNRESOLVED entries already say it through claimResult (33a, 3b, done today). Fix shape: an optional reader-facing field on an UNREACHABLE entry (e.g. settleReader), refused by name in UNUSABLE_CHECKS when malformed, rendered after the tried date, with a selftest in both polarities; then fill it for A-47-0108 and any other UNREACHABLE entry whose notes carry one. A public-surface change: adversarial review before push.\n\n | 2026-11-13 SHIPPED, acceptance met: fec3787 (renderer branch, optional settleReader field, four store values) and 92fd997 (Codex round 1 fixes: one URL per source, wider punctuation refusal), pushed 17:41Z; CI reverify.yml and page-check.yml green on 92fd997; Pages build row for 92fd997 built 17:41:53Z. readCommand at the pushed sha, literal output: `git grep -c \"would settle\" 92fd9972a4ac1f55c7584e03ac29e013d3e1224b -- c/27b.html` printed \"92fd9972a4ac1f55c7584e03ac29e013d3e1224b:c/27b.html:1\". Live fetch of c/17b, c/27b, c/29a, c/33a, c/3e, c/57b, c/80a after the build (each HTTP 200, its cited ref token present): 7 \"The claim we meant to check\", 4 \"What would settle it\", 0 unread-source lines saying \"the claim we checked\"; 33a href now the clean Gallica URL. Selftest block (b2u) red-armed by six mutations, each restored hash-identical. Codex: round 1 on fec3787 two defects, both fixed in 92fd997; round 2 on 92fd997 no defects. NAMED LIMIT (round 2, not matched): sourceSingleUrl cannot see two URLs joined with no whitespace; census 0 of 111 stored sources on 2026-11-13. Manager review of P3 (260e2e57): COMPLETED. MOVED TO monitoring, not closed: the build is done, the outcome read is not. Encounter is blind (A-59); the outcome's only readable event is the first outside report filed through one of these seven rows' links (N = 1), counted by `npm run reports` (2026-11-13: 37 raw, 37 ours, 0 outside arrivals). readCommand re-pointed from the acceptance grep to that read; re-read 2026-11-20.\n\n2026-11-20 P5: re-dated to 2026-11-27 (hygiene draft ACCEPTED). `npm run reports` exit 0, \"OUTSIDE ARRIVALS: 0\" of 37 raw issues, \"parts reconcile: 37 + 0 + 0 = 37.\" A-59 still has no instrument for page readers, so the outcome stays unread; weekly look.\n\n | 2026-11-27 P5: hygiene draft ACCEPTED. --run A-102 exit 0, 'OUTSIDE ARRIVALS: 0', 'parts reconcile: 42 + 0 + 0 = 42' (all 42 issues ours, up from 37 on 11-20); third consecutive weekly zero; the outcome stays unread while A-59 (the public pages' blind encounter) has no reader instrument. Re-dated to 2026-12-04.\n\n | 2026-12-04 P5: hygiene draft ACCEPTED. --run A-102 exit 0, \"OUTSIDE ARRIVALS: 0\", \"parts reconcile: 48 + 0 + 0 = 48\" (all 48 issues ours); fourth weekly zero. A-109, shipped today, retitled the empty-search drafts and widened what the counter accepts; it adds no reader instrument, so A-59 still has none and the outcome stays unread. Re-dated to 2026-12-11.",
+      "updated": "2026-12-11",
+      "notes": "Minted 2026-11-12 at P5, from A-47 slice 24 (manager review of P3 fb99534e named it a defect; the lane named it first). For an UNREACHABLE entry, scripts/render-constant-pages.mjs renders only the generic line and the date it was tried (the verdictText branch for UNREACHABLE never reads claimReader, claimResult or claimNotCovered), so a reader of c/27b.html is not told what reading would settle the claim. For 27b [G1980] (A-47-0108) the answer exists and sits only in the store's notes: pages 14 to 21 of Scientific American vol. 242 no. 2 (February 1980). UNRESOLVED entries already say it through claimResult (33a, 3b, done today). Fix shape: an optional reader-facing field on an UNREACHABLE entry (e.g. settleReader), refused by name in UNUSABLE_CHECKS when malformed, rendered after the tried date, with a selftest in both polarities; then fill it for A-47-0108 and any other UNREACHABLE entry whose notes carry one. A public-surface change: adversarial review before push.\n\n | 2026-11-13 SHIPPED, acceptance met: fec3787 (renderer branch, optional settleReader field, four store values) and 92fd997 (Codex round 1 fixes: one URL per source, wider punctuation refusal), pushed 17:41Z; CI reverify.yml and page-check.yml green on 92fd997; Pages build row for 92fd997 built 17:41:53Z. readCommand at the pushed sha, literal output: `git grep -c \"would settle\" 92fd9972a4ac1f55c7584e03ac29e013d3e1224b -- c/27b.html` printed \"92fd9972a4ac1f55c7584e03ac29e013d3e1224b:c/27b.html:1\". Live fetch of c/17b, c/27b, c/29a, c/33a, c/3e, c/57b, c/80a after the build (each HTTP 200, its cited ref token present): 7 \"The claim we meant to check\", 4 \"What would settle it\", 0 unread-source lines saying \"the claim we checked\"; 33a href now the clean Gallica URL. Selftest block (b2u) red-armed by six mutations, each restored hash-identical. Codex: round 1 on fec3787 two defects, both fixed in 92fd997; round 2 on 92fd997 no defects. NAMED LIMIT (round 2, not matched): sourceSingleUrl cannot see two URLs joined with no whitespace; census 0 of 111 stored sources on 2026-11-13. Manager review of P3 (260e2e57): COMPLETED. MOVED TO monitoring, not closed: the build is done, the outcome read is not. Encounter is blind (A-59); the outcome's only readable event is the first outside report filed through one of these seven rows' links (N = 1), counted by `npm run reports` (2026-11-13: 37 raw, 37 ours, 0 outside arrivals). readCommand re-pointed from the acceptance grep to that read; re-read 2026-11-20.\n\n2026-11-20 P5: re-dated to 2026-11-27 (hygiene draft ACCEPTED). `npm run reports` exit 0, \"OUTSIDE ARRIVALS: 0\" of 37 raw issues, \"parts reconcile: 37 + 0 + 0 = 37.\" A-59 still has no instrument for page readers, so the outcome stays unread; weekly look.\n\n | 2026-11-27 P5: hygiene draft ACCEPTED. --run A-102 exit 0, 'OUTSIDE ARRIVALS: 0', 'parts reconcile: 42 + 0 + 0 = 42' (all 42 issues ours, up from 37 on 11-20); third consecutive weekly zero; the outcome stays unread while A-59 (the public pages' blind encounter) has no reader instrument. Re-dated to 2026-12-04.\n\n | 2026-12-04 P5: hygiene draft ACCEPTED. --run A-102 exit 0, \"OUTSIDE ARRIVALS: 0\", \"parts reconcile: 48 + 0 + 0 = 48\" (all 48 issues ours); fourth weekly zero. A-109, shipped today, retitled the empty-search drafts and widened what the counter accepts; it adds no reader instrument, so A-59 still has none and the outcome stays unread. Re-dated to 2026-12-11. | 2026-12-11 P5: --run A-102 exit 0, OUTSIDE ARRIVALS 0, parts reconcile 65 + 0 + 0 = 65; fifth weekly zero; outcome stays unread while A-59 has no reader instrument. Re-dated one week.",
       "onTrigger": "On 2026-11-20: run the readCommand. An OUTSIDE ARRIVAL filed through one of the seven rows (17b, 27b, 29a, 33a, 3e, 57b, 80a) is the outcome read: read it and close with it. Zero outside arrivals: re-date a week, or close with the outcome recorded as unread if A-59 still has no instrument.",
       "closeWhen": "The build closed 2026-11-13 (acceptance met, see notes). The row closes when the outcome is read: the first outside report filed through one of the seven rows, or a dated decision that the outcome stays unread while encounter is blind (A-59).",
       "readCommand": "npm run reports",
@@ -3890,15 +3890,15 @@
         "scripts/render-constant-pages.mjs",
         "continuity/depth-audit.json"
       ],
-      "lastEvaluated": "2026-12-04",
-      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
+      "lastEvaluated": "2026-12-11",
+      "readCommandLastRun": "2026-12-11T16:10:42.124Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 2514,
+      "readCommandLastDurationMs": 84237,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "3acbe8837081b96f"
+        "sha256": "a10b858bf024f735"
       },
-      "expectedSignalBy": "2026-12-11"
+      "expectedSignalBy": "2026-12-18"
     },
     {
       "id": "A-103",
@@ -3913,12 +3913,12 @@
       "created": "2026-11-13",
       "updated": "2026-12-05",
       "lastEvaluated": "2026-12-05",
-      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
+      "readCommandLastRun": "2026-12-11T16:10:42.124Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 2514,
+      "readCommandLastDurationMs": 84237,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "3acbe8837081b96f"
+        "sha256": "a10b858bf024f735"
       },
       "expectedSignalBy": "2026-12-12"
     },
@@ -3942,12 +3942,12 @@
         "57ca289"
       ],
       "lastEvaluated": "2026-12-05",
-      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
+      "readCommandLastRun": "2026-12-11T16:10:42.124Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 2514,
+      "readCommandLastDurationMs": 84237,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "3acbe8837081b96f"
+        "sha256": "a10b858bf024f735"
       },
       "expectedSignalBy": "2026-12-12"
     },
@@ -4088,12 +4088,12 @@
       "created": "2026-11-17",
       "updated": "2026-12-09",
       "lastEvaluated": "2026-12-09",
-      "readCommandLastRun": "2026-12-09T16:20:34.406Z",
+      "readCommandLastRun": "2026-12-11T16:10:42.124Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 2514,
+      "readCommandLastDurationMs": 84237,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "3acbe8837081b96f"
+        "sha256": "a10b858bf024f735"
       }
     },
     {
@@ -4441,15 +4441,15 @@
       "status": "open",
       "type": "action",
       "owner": "bounds-ledger",
-      "expectedSignalBy": "2026-12-11",
-      "nextCheckDate": "2026-12-11",
+      "expectedSignalBy": "2026-12-12",
+      "nextCheckDate": "2026-12-12",
       "readCommand": "git -C C:/dev/skylark/bounds-ledger diff --stat 0ab8f9d1 1f508d1d -- scripts/render-agent-index.mjs",
-      "onTrigger": "2026-12-11: BUILD the shape the orchestrator accepted on 2026-12-10 (bus 07d7e876, answering consult 4918e558): claim less, do not patch the r4 findings. In scripts/render-agent-index.mjs: (1) WRITES: replace the two writeFileSync calls with a same-folder temp file (flag wx) renamed over the target, so a link at the target is replaced, never followed; outputRefusal refuses ANY lstat error except ENOENT (today it returns null on every error). (2) --check: answer every page/feed/llms link question from the git index only (git ls-files -s; mode 100644 = allowed, anything else or absent = refused by name); drop the realpath/toLowerCase containment check (isFileIn) entirely. Write mode then promises only that the entry is lexically inside the tree and lstat says regular file; containment through links becomes --check's job. Before reading constants.json and llms.txt in --check, require both to be 100644 in the index and lstat isFile. (3) Red-arms, each shown failing on the OLD code (git show 1f508d1:scripts/render-agent-index.mjs) and passing on the new, meaning-carrying assertions first: (a) a link swapped in at the target after the guard: writeFileSync writes through it, rename replaces it (a real symlink fixture under tmp/; symlinkSync works on this machine, tmp/codex-review-launch.mjs self-test creates links); (b) an injected lstat that throws EACCES must refuse; (c) --check with an untracked c/ file and with an index entry of mode 120000 must refuse each by name. Then ONE Codex round (gpt-6.2-sol, read-only, effort high, tmp/codex-review-launch.mjs, banner workdir checked). If that round faults the NEW shape's own promise, stop and post it; do not patch a fourth time.",
+      "onTrigger": "2026-12-12: BUILD the shape the orchestrator accepted on 2026-12-10 (bus 07d7e876, answering consult 4918e558): claim less, do not patch the r4 findings. In scripts/render-agent-index.mjs: (1) WRITES: replace the two writeFileSync calls with a same-folder temp file (flag wx) renamed over the target, so a link at the target is replaced, never followed; outputRefusal refuses ANY lstat error except ENOENT (today it returns null on every error). (2) --check: answer every page/feed/llms link question from the git index only (git ls-files -s; mode 100644 = allowed, anything else or absent = refused by name); drop the realpath/toLowerCase containment check (isFileIn) entirely. Write mode then promises only that the entry is lexically inside the tree and lstat says regular file; containment through links becomes --check's job. Before reading constants.json and llms.txt in --check, require both to be 100644 in the index and lstat isFile. (3) Red-arms, each shown failing on the OLD code (git show 1f508d1:scripts/render-agent-index.mjs) and passing on the new, meaning-carrying assertions first: (a) a link swapped in at the target after the guard: writeFileSync writes through it, rename replaces it (a real symlink fixture under tmp/; symlinkSync works on this machine, tmp/codex-review-launch.mjs self-test creates links); (b) an injected lstat that throws EACCES must refuse; (c) --check with an untracked c/ file and with an index entry of mode 120000 must refuse each by name. Then ONE Codex round (gpt-6.2-sol, read-only, effort high, tmp/codex-review-launch.mjs, banner workdir checked). If that round faults the NEW shape's own promise, stop and post it; do not patch a fourth time.",
       "closeWhen": "A Codex verdict on those three fixes is filed and each finding is dispositioned; or a shape change replaces them.",
-      "notes": "Minted 2026-12-09 at the round-2 P5 close, on the manager's review of 7d91747e (carry). Round 3 (tmp/agent-index/review/r3) returned FIX FIRST; its three code findings were fixed in 1f508d1 and pushed with no cross-family reader after them. The two sentence narrowings in the same commit used Codex's own wording, so only the code is unread.",
+      "notes": "Minted 2026-12-09 at the round-2 P5 close, on the manager's review of 7d91747e (carry). Round 3 (tmp/agent-index/review/r3) returned FIX FIRST; its three code findings were fixed in 1f508d1 and pushed with no cross-family reader after them. The two sentence narrowings in the same commit used Codex's own wording, so only the code is unread. | 2026-12-11 P5: not started. The session went to the drift cycle for issue #77 (e355a02, 3e5306b) and three Codex rounds on A-126 (7ac1d99), under a processor queue of 53 to 100 against the 32 line. Moves to the next session; the build shape in onTrigger is unchanged.",
       "created": "2026-12-09",
-      "updated": "2026-12-10",
-      "lastEvaluated": "2026-12-10",
+      "updated": "2026-12-11",
+      "lastEvaluated": "2026-12-11",
       "round4": "2026-12-10 the 12-10 onTrigger was carried out: Codex round 4 (gpt-6.2-sol, read-only, effort high, banner workdir MATCH, verdict tmp/agent-index/review/r4/verdict.md) on git diff 0ab8f9d..1f508d1. FIX FIRST: dangling-output-symlink refusal DOES NOT HOLD [REPRODUCED] (a non-ENOENT lstat error reaches the write; a link swapped in after the guard redirects it); realpath containment DOES NOT HOLD [REPRODUCED] (case-folded comparison passes ../BOUNDS-LEDGER/c on a case-sensitive filesystem); diagnostic coercion HOLDS [REPRODUCED]. Third round on the same guard class, so not patched: consult 4918e558 proposed a shape change, accepted by the orchestrator in 07d7e876. Build re-dated to 2026-12-11 because the drift cycle for issue #76 took the session (the orchestrator's allowance in that answer). The prior onTrigger is replaced by the build instruction."
     },
     {
@@ -4471,17 +4471,32 @@
     {
       "id": "A-126",
       "title": "Explain upstream's asterisk on the index and every constant page, in upstream's own definition",
-      "status": "open",
+      "status": "monitoring",
       "type": "action",
       "owner": "bounds-ledger",
       "created": "2026-12-10",
-      "updated": "2026-12-10",
-      "expectedSignalBy": "2026-12-11",
-      "nextCheckDate": "2026-12-11",
+      "updated": "2026-12-11",
+      "expectedSignalBy": "2026-12-18",
+      "nextCheckDate": "2026-12-18",
       "readCommand": "git -C C:/dev/skylark/bounds-ledger grep -c -i \"asterisk\" -- scripts/render-site.mjs scripts/render-constant-pages.mjs # 0 = neither renderer explains the mark yet (true at 2026-12-10); nonzero = a gloss exists, read it against upstream's README line 13",
-      "onTrigger": "2026-12-11: add one line, rendered by scripts/render-site.mjs and scripts/render-constant-pages.mjs, that says what upstream's asterisk means in upstream's own definition: its README (ledger/teorth-optimizationproblems/README.md:13 in the 2026-12-10 snapshot) marks bounds 'for which the level of available verification is currently at minimal levels'. Do NOT write 'unverified' or 'not yet independently checked' as the definition: upstream keeps the mark on some rows after an outside replay (42a, 1b and 1d on 2026-12-10), so those words would claim more than the mark means. Selftest assertion for the line, red-armed; one adversarial review and a claims pass before the push (AGENTS.md outward gate).",
+      "onTrigger": "2026-12-18: add one line, rendered by scripts/render-site.mjs and scripts/render-constant-pages.mjs, that says what upstream's asterisk means in upstream's own definition: its README (ledger/teorth-optimizationproblems/README.md:13 in the 2026-12-10 snapshot) marks bounds 'for which the level of available verification is currently at minimal levels'. Do NOT write 'unverified' or 'not yet independently checked' as the definition: upstream keeps the mark on some rows after an outside replay (42a, 1b and 1d on 2026-12-10), so those words would claim more than the mark means. Selftest assertion for the line, red-armed; one adversarial review and a claims pass before the push (AGENTS.md outward gate).",
       "closeWhen": "CLOSES WHEN the index and every c/ page carry the line, live after a Pages build, with its review recorded; or when it is declined with a reason.",
-      "notes": "Minted 2026-12-10 at P5 from the orchestrator's P3 review (bus 23fa8a18), which found c/101a.html shows the asterisk and never says what it means. Measured at P5: c/101a.html has 0 matches for asterisk, unverified or minimal verification; the index's matches are upstream's own row text, not a gloss; neither renderer source contains the word asterisk. The review's suggested wording ('not yet independently checked') was narrowed to upstream's definition, for the reason in onTrigger."
+      "notes": "Minted 2026-12-10 at P5 from the orchestrator's P3 review (bus 23fa8a18), which found c/101a.html shows the asterisk and never says what it means. Measured at P5: c/101a.html has 0 matches for asterisk, unverified or minimal verification; the index's matches are upstream's own row text, not a gloss; neither renderer source contains the word asterisk. The review's suggested wording ('not yet independently checked') was narrowed to upstream's definition, for the reason in onTrigger. | 2026-12-11 P5: shipped in 7ac1d99 (CI reverify.yml and page-check.yml green; Pages built; live fetch of the index, 101a, 22c, 64a and 2a shows one line each with the clause and the link). Monitoring, not closed: the encounter read is blind (bug row A-127). Re-checked with A-127 on 2026-12-18.",
+      "lastEvaluated": "2026-12-11"
+    },
+    {
+      "id": "A-127",
+      "title": "No instrument can see a reader meet a changed page: the published site is static with no analytics, so every page ship's exposure reads blind",
+      "type": "bug",
+      "status": "open",
+      "expectedSignalBy": "2026-12-18",
+      "nextCheckDate": "2026-12-18",
+      "readCommand": "npm run reports",
+      "onTrigger": "2026-12-18: re-read whether any instrument now sees a person reach a constant page (npm run reports counts only filed per-row reports, not readers). If none, re-date once and say so. docs/evangelism-bar.md says standing up a reach instrument is not something this lane approves for itself, so adding one is David's call; this row is evidence for that card, not a licence to build one.",
+      "closeWhen": "An instrument exists that can record a person meeting a changed page, or David rules the blind state accepted for this lane.",
+      "notes": "Minted 2026-12-11 at P3 so the A-126 receipt's [exposure: blind] names a bug row, as the receipt grammar requires. A-126 (7ac1d99) put upstream's asterisk definition on all 139 constant pages and the index; whether any reader met it cannot be read.",
+      "created": "2026-12-11",
+      "updated": "2026-12-11"
     }
   ],
   "meta": {
