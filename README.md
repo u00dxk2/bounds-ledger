@@ -165,7 +165,7 @@ It has also caught itself. [`docs/findings/`](docs/findings/) holds both kinds o
 Generated from committed state by `scripts/render-state-block.mjs`. For the **live** verdict —
 whether every claim still holds right now — run `npm run check` and read its exit code.
 
-- **140** mirrored files — 139 constant files plus upstream's repo-root `README.md` — identical as text (CRLF folded to LF) to upstream [`teorth/optimizationproblems`](https://github.com/teorth/optimizationproblems) at `25a0cfb` (an upstream sha; it does not exist in this repo). The README is in scope because it is where upstream declares which bounds it stands behind: a bound demoted to "verification at minimal levels" leaves every constants file unchanged.
+- **140** mirrored files — 139 constant files plus upstream's repo-root `README.md` — identical as text (CRLF folded to LF) to upstream [`teorth/optimizationproblems`](https://github.com/teorth/optimizationproblems) at `fe73372` (an upstream sha; it does not exist in this repo). The README is in scope because it is where upstream declares which bounds it stands behind: a bound demoted to "verification at minimal levels" leaves every constants file unchanged.
 - **292 pinned claims** — 278 generated (one per bounds table, asserting the last-listed row's **position**, never "the record") and 14 hand-written. 2 are `manual: true` and therefore report UNVERIFIED by design: their source blocks automated fetch from CI runners.
 - Checks run daily in CI (09:17 UTC), on push, and on demand
 
