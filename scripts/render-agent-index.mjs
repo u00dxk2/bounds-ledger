@@ -32,7 +32,7 @@
  * GUARD ORDER. In --check the guards that carry the MEANING run first, on the files in the working tree
  * and before anything is composed (no number anywhere, no field outside the fixed shape, each field a
  * string of its stated form, the fixed strings exactly, no "record" in our own wording, every link a
- * regular file and not a symlink), and the equality pins against a fresh render run LAST, so a mutation
+ * file tracked at mode 100644 in the git index), and the equality pins against a fresh render run LAST, so a mutation
  * names the property it broke rather than only "stale". BLIND TO, stated: whether a title or a row from
  * upstream says something misleading (it is copied, not judged); whether a fresh render is right when the
  * renderer and the file agree.
@@ -41,9 +41,10 @@
  *   node scripts/render-agent-index.mjs --check    # exit 1 if either file fails its guards or is stale
  *   node scripts/render-agent-index.mjs --selftest # offline; proves each refusal fires
  */
-import { readFileSync, writeFileSync, existsSync, lstatSync, realpathSync } from "node:fs";
+import { readFileSync, writeFileSync, lstatSync, renameSync, unlinkSync, mkdtempSync, symlinkSync, linkSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { join, dirname, resolve, sep } from "node:path";
+import { tmpdir } from "node:os";
+import { join, dirname, resolve, sep, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isEntryModule } from "./lib/entry-module.mjs";
 import { pinsFor, lastChangeMeta, realDay } from "./lookup.mjs";
@@ -143,28 +144,58 @@ export function composeIndex({ claims, manifest, dateOf = (expect) => lastChange
 
 export const serialize = (doc) => `${JSON.stringify(doc, null, 2)}\n`;
 
-// A regular file in the tree, never a symlink, and never reached through a symlinked or junctioned folder:
-// the entry itself must be a file and its real path must be the path asked for (Codex r3). CI's mode check
-// covers only named paths.
-const isFileIn = (p) => {
-  try {
-    const abs = resolve(ROOT, p);
-    if (!abs.startsWith(resolve(ROOT) + sep)) return false;
-    return lstatSync(abs).isFile() && realpathSync.native(abs).toLowerCase() === abs.toLowerCase();
-  } catch { return false; }
+// CLAIMS LESS, by review (A-124, 2026-12-12). Round 4 reproduced two faults in the realpath containment
+// check (a case-folded comparison; a link swapped in after the guard), the third round on that guard class,
+// so the shape changed instead of a fourth patch:
+//   WRITE MODE promises only that a path is LEXICALLY inside the tree and lstat calls it a regular file
+//   (not a symlink, not a folder). It does not ask where links lead.
+//   --CHECK answers every link question from the GIT INDEX: a path counts only when the index holds it at
+//   stage 0 with mode 100644. Untracked, a symlink (120000), executable (100755), a gitlink: refused.
+const isLexicalFile = (p) => {
+  const abs = resolve(ROOT, p);
+  if (!abs.startsWith(resolve(ROOT) + sep)) return false;
+  try { return lstatSync(abs).isFile(); } catch { return false; }
 };
-// An output path is writable only when nothing is there or a regular file is (a dangling symlink is refused).
-const outputRefusal = (abs) => {
+
+/** path -> mode for every stage-0 index entry, or null when the index cannot be read (never an empty map). */
+export function readIndexModes(run = () => execFileSync("git", ["ls-files", "-s", "-z"], { cwd: ROOT, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 })) {
+  let out;
+  try { out = run(); } catch { return null; }
+  if (typeof out !== "string") return null;
+  const modes = new Map();
+  for (const rec of out.split("\0")) {
+    const m = /^([0-7]{6}) [0-9a-f]{40,64} ([0-3])\t([\s\S]+)$/.exec(rec);
+    if (m && m[2] === "0") modes.set(m[3], m[1]);
+  }
+  return modes;
+}
+export const indexFile = (modes) => (p) => modes.get(p) === "100644";
+
+// An output path is writable only when nothing is there or a regular file is. ANY lstat error other than
+// ENOENT refuses (A-124: every error used to read as "nothing there", so an EACCES reached the write).
+const outputRefusal = (abs, lstat = lstatSync) => {
   let st;
-  try { st = lstatSync(abs); } catch { return null; }
+  try { st = lstat(abs); } catch (e) {
+    const code = e && typeof e.code === "string" ? e.code : "an error";
+    return code === "ENOENT" ? null : `could not be inspected (${code}), so it is refused`;
+  }
   return st.isFile() ? null : "is not a regular file (a symlink or a folder?)";
 };
+
+// Every write goes to a fresh temp file in the SAME folder (flag wx: it never opens an existing path), then
+// is renamed over the target. rename replaces whatever entry is at the target, a symlink included, and never
+// follows it, so a link swapped in after outputRefusal ran redirects nothing (A-124; Codex r4 reproduced it).
+function writeOutput(abs, text) {
+  const tmp = join(dirname(abs), `.${basename(abs)}.${process.pid}.${Date.now()}.tmp`);
+  writeFileSync(tmp, text, { flag: "wx" });
+  try { renameSync(tmp, abs); } catch (e) { try { unlinkSync(tmp); } catch { /* the rename's error is the one to report */ } throw e; }
+}
 
 /**
  * The meaning-carrying guards on an index document. `isFile(path)` answers for a repo-relative path.
  * These run before any equality comparison, and each names the property it broke.
  */
-export function indexViolations(doc, isFile = isFileIn) {
+export function indexViolations(doc, isFile = isLexicalFile) {
   const why = [];
   if (!doc || typeof doc !== "object" || Array.isArray(doc)) return ["the document is not a JSON object"];
   // 1. No number anywhere: a typed number is a lifted value, whatever its key is called.
@@ -239,7 +270,7 @@ export function indexViolations(doc, isFile = isFileIn) {
  * llms.txt's meaning guards, on the TEMPLATE (the file is then compared with it): every linked file is a
  * regular file in the tree; no digit outside a URL (a digit check: a number in words passes); no "record".
  */
-export function llmsViolations(text, isFile = isFileIn) {
+export function llmsViolations(text, isFile = isLexicalFile) {
   const why = [];
   for (const [, file] of LLMS_LINKS) if (file !== null && !isFile(file)) why.push(`llms.txt links ${file}, which is not a regular file in this tree`);
   const t = String(text);
@@ -258,9 +289,16 @@ const lf = (s) => s.replace(/\r\n/g, "\n");
 function main(args) {
   if (args.includes("--selftest")) return selftest();
   const check = args.includes("--check");
+  // --check reads every link answer from the git index; an unreadable index refuses, never reads as empty.
+  let inTree = isLexicalFile;
+  if (check) {
+    const modes = readIndexModes();
+    if (!modes) { console.log("RESULT: FAIL — render-agent-index --check could not read the git index (git ls-files -s), so no link can be answered"); return 1; }
+    inTree = indexFile(modes);
+  }
   // llms.txt first, in both modes. In write mode constants.json counts as present (this run writes it).
   const llms = llmsText();
-  const llmsBad = llmsViolations(llms, (p) => (!check && p === "constants.json") || isFileIn(p));
+  const llmsBad = llmsViolations(llms, (p) => (!check && p === "constants.json") || inTree(p));
   if (llmsBad.length) { console.log(`RESULT: FAIL — llms.txt:\n  ${llmsBad.join("\n  ")}`); return 1; }
   for (const [name, path] of [["constants.json", OUT], ["llms.txt", LLMS]]) {
     const why = outputRefusal(path);
@@ -268,14 +306,16 @@ function main(args) {
   }
   let onDiskText = null;
   if (check) {
-    if (!existsSync(LLMS)) { console.log("RESULT: FAIL — llms.txt is missing; run node scripts/render-agent-index.mjs"); return 1; }
+    // Both files must be tracked at mode 100644 AND be a regular file on disk before either is read.
+    for (const name of ["llms.txt", "constants.json"]) {
+      if (!inTree(name) || !isLexicalFile(name)) { console.log(`RESULT: FAIL — ${name} is missing, or is not a regular file tracked at mode 100644 in the git index; run node scripts/render-agent-index.mjs and commit it`); return 1; }
+    }
     if (lf(readFileSync(LLMS, "utf8")) !== llms) { console.log("RESULT: FAIL — llms.txt differs from the template in render-agent-index.mjs; run node scripts/render-agent-index.mjs and commit it"); return 1; }
     // The file's meaning guards run BEFORE anything is composed, so their diagnostic wins.
-    if (!existsSync(OUT)) { console.log("RESULT: FAIL — constants.json is missing; run node scripts/render-agent-index.mjs"); return 1; }
     onDiskText = readFileSync(OUT, "utf8");
     let onDisk;
     try { onDisk = JSON.parse(onDiskText); } catch { console.log("RESULT: FAIL — constants.json is not valid JSON"); return 1; }
-    const bad = indexViolations(onDisk);
+    const bad = indexViolations(onDisk, inTree);
     if (bad.length) { console.log(`RESULT: FAIL — constants.json fails its guards:\n  ${bad.slice(0, 10).join("\n  ")}`); return 1; }
   }
   if (shallow()) { console.log("RESULT: FAIL — render-agent-index: this is a shallow clone (or git failed), so the history-derived dates are not reliable; nothing was composed"); return 1; }
@@ -288,12 +328,12 @@ function main(args) {
     console.log(`RESULT: FAIL — render-agent-index: refusing — ${e instanceof Error ? e.message : "compose failed"}; nothing was written`);
     return 1;
   }
-  const fresh = indexViolations(doc, (p) => (!check && p === "constants.json") || isFileIn(p));
+  const fresh = indexViolations(doc, (p) => (!check && p === "constants.json") || inTree(p));
   if (fresh.length) { console.log(`RESULT: FAIL — the rendered index fails its own guards, so nothing was written:\n  ${fresh.slice(0, 10).join("\n  ")}`); return 1; }
   const text = serialize(doc);
   if (!check) {
-    writeFileSync(LLMS, llms);
-    writeFileSync(OUT, text);
+    writeOutput(LLMS, llms);
+    writeOutput(OUT, text);
     console.log(`WROTE llms.txt and constants.json — ${doc.constants.length} constants, mirrored ${doc.mirror.mirroredOn}`);
     return 0;
   }
@@ -374,7 +414,45 @@ function selftest() {
   try { v2 = indexViolations(m, (p) => { probed.push(p); return true; }); } catch { threw2 = true; }
   expect("a malformed page or feed is refused without throwing and without probing its path", !threw2 && v2.some((x) => /\(81a\)\.page is not/.test(x)) && v2.some((x) => /\(81a\)\.feed is not/.test(x)) && !probed.some((p) => p.includes("..")));
   expect("an output path that is a folder is refused; an absent one is allowed", outputRefusal(ROOT) !== null && outputRefusal(join(ROOT, "no-such-output.json")) === null);
-  expect("a path outside the tree, or a folder, is not a regular file", !isFileIn("../package.json") && !isFileIn("c") && isFileIn("package.json"));
+  expect("write mode: a path outside the tree, or a folder, is not a regular file", !isLexicalFile("../package.json") && !isLexicalFile("c") && isLexicalFile("package.json"));
+
+  // A-124 (a): a link at the target is REPLACED, never written through. A real symlink where the platform
+  // makes one (CI's Linux runner); where it refuses (Windows without the symlink privilege: EPERM, measured
+  // 2026-12-12), a HARD link, which writeFileSync also writes through. Never skipped: a guard that skips is
+  // a blind spot, so a platform that makes neither fails the selftest.
+  const dir = mkdtempSync(join(tmpdir(), "render-agent-index-"));
+  try {
+    const victim = join(dir, "victim.txt");
+    const target = join(dir, "constants.json");
+    writeFileSync(victim, "victim bytes");
+    let linked = null;
+    try { symlinkSync(victim, target, "file"); if (lstatSync(target).isSymbolicLink()) linked = "symlink"; } catch { /* fall back below */ }
+    if (!linked) { try { linkSync(victim, target); if (lstatSync(target).nlink === 2) linked = "hard link"; } catch { /* neither: fails below */ } }
+    console.log(`     A-124 (a) fixture at the target: ${linked || "none could be made"}`);
+    expect("A-124 (a) the fixture is a real link at the target (a symlink, or a hard link where symlinks are refused)", linked !== null);
+    if (linked) {
+      writeOutput(target, "fresh bytes");
+      expect("A-124 (a) writing over a linked target leaves the link's other end untouched", readFileSync(victim, "utf8") === "victim bytes");
+      expect("A-124 (a) the target is now a regular file holding the new bytes", !lstatSync(target).isSymbolicLink() && lstatSync(target).isFile() && readFileSync(target, "utf8") === "fresh bytes");
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+  // The wiring: main writes ONLY through writeOutput (a revert at the call site is what a saboteur changes).
+  const mainText = main.toString();
+  expect("A-124 (a) main writes only through writeOutput, never writeFileSync", !/writeFileSync/.test(mainText) && mainText.includes("writeOutput(LLMS, llms)") && mainText.includes("writeOutput(OUT, text)"));
+
+  // A-124 (b): any lstat error but ENOENT refuses.
+  const throwing = (code) => () => { const e = new Error(code); e.code = code; throw e; };
+  expect("A-124 (b) an lstat that throws EACCES refuses the output, naming EACCES", outputRefusal("x", throwing("EACCES")) === "could not be inspected (EACCES), so it is refused");
+  expect("A-124 (b) an lstat that throws ENOENT allows the output (nothing is there)", outputRefusal("x", throwing("ENOENT")) === null);
+
+  // A-124 (c): --check answers links from the git index; untracked and mode 120000 are refused (exit 1 in
+  // main). The diagnostic lists the first ten violations, so in this two-path fixture each path is named.
+  const modes = readIndexModes(() => `100644 ${"b".repeat(40)} 0\tc/81a.html\u0000120000 ${"c".repeat(40)} 0\tc/5a.html\u0000100644 ${"d".repeat(40)} 0\tc/5a.xml\u0000`);
+  const v3 = indexViolations(doc, indexFile(modes));
+  expect("A-124 (c) an index entry of mode 120000 is refused by name", v3.includes("5a: page c/5a.html is not a regular file in this tree"));
+  expect("A-124 (c) a file absent from the index (untracked) is refused by name", v3.includes("81a: feed c/81a.xml is not a regular file in this tree"));
+  expect("A-124 (c) a mode 100644 entry is accepted", !v3.some((x) => x.includes("c/81a.html")) && !v3.some((x) => x.includes("c/5a.xml")));
+  expect("A-124 (c) an unreadable index is null, never an empty map", readIndexModes(() => { throw new Error("git failed"); }) === null);
   m = clone(); m.constants[1].upper = null; m.constants[1].lower = null;
   expect("an entry with neither side is refused", fires(m, /has neither side/));
   // (c) stale: passes every guard, differs from the fresh text.
