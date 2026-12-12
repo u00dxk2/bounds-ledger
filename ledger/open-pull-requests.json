@@ -1,70 +1,162 @@
 {
   "purpose": "Open pull requests on teorth/optimizationproblems and the constant files each changes (A-83), read by scripts/open-pulls.mjs --fetch and shown on each constant's c/ page. Numbers, dates and file names only: no titles and no author names.",
   "repository": "teorth/optimizationproblems",
-  "readAt": "2026-12-11T16:49:38Z",
-  "count": 13,
+  "readAt": "2026-12-12T17:08:23Z",
+  "count": 23,
   "pulls": [
     {
-      "number": 698,
-      "createdOn": "2026-12-11",
+      "number": 737,
+      "createdOn": "2026-12-12",
       "constants": [
-        "12a"
+        "4a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 697,
-      "createdOn": "2026-12-11",
+      "number": 735,
+      "createdOn": "2026-12-12",
       "constants": [
-        "89a"
+        "9a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 696,
-      "createdOn": "2026-12-11",
+      "number": 734,
+      "createdOn": "2026-12-12",
       "constants": [
-        "38a"
+        "101a",
+        "10c",
+        "18a",
+        "33a",
+        "3b",
+        "5b",
+        "73a",
+        "84b",
+        "87a",
+        "89a",
+        "90a",
+        "91a",
+        "99a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 695,
-      "createdOn": "2026-12-11",
+      "number": 733,
+      "createdOn": "2026-12-12",
       "constants": [
-        "31a"
+        "4a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 694,
-      "createdOn": "2026-12-11",
-      "constants": [
-        "1d"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 693,
-      "createdOn": "2026-12-11",
-      "constants": [
-        "13b"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 692,
-      "createdOn": "2026-12-11",
+      "number": 732,
+      "createdOn": "2026-12-12",
       "constants": [
         "1a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 691,
+      "number": 731,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "21a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 730,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "90a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 729,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "104a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 720,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "100a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 716,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "20b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 712,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "100a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 710,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 709,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "1b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 708,
+      "createdOn": "2026-12-12",
+      "constants": [
+        "98a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 704,
       "createdOn": "2026-12-11",
       "constants": [
-        "18a"
+        "98a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 703,
+      "createdOn": "2026-12-11",
+      "constants": [
+        "103a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 701,
+      "createdOn": "2026-12-11",
+      "constants": [
+        "102a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 700,
+      "createdOn": "2026-12-11",
+      "constants": [
+        "35b"
       ],
       "byThisLedger": false
     },
@@ -82,7 +174,11 @@
     {
       "number": 678,
       "createdOn": "2026-12-11",
-      "constants": [],
+      "constants": [
+        "1a",
+        "21a",
+        "89c"
+      ],
       "byThisLedger": false
     },
     {
