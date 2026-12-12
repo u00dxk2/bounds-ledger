@@ -18,11 +18,11 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $1.502664613334430$\\* | [Du2026-1a] | Step function with $N = 8{,}388{,}608 = 2^{23}$ equal cells on $[-1/4, 1/4]$ and non-negative 64-bit integer heights $0 \\le w\\_i \\le 18{,}014{,}398{,}509{,}481{,}982$ ($400{,}647$ zeros, $S = 367{,}588{,}625{,}116{,}044{,}119{,}002$, peak $c\\_{9384959} = 12{,}102{,}254{,}763{,}192{,}348{,}836{,}874{,}467{,}757{,}729{,}634$). Exact reduced value $2985913856604513029170466330242143223808 / 1987079372275053254412196206690446139353 = 1.502664613334429117601844\\ldots$ (rounded upward at 15 decimal places; $< 1.5026646133344292$), improving [Bal2026b] by $1.913 \\times 10^{-11}$ and [Geb2026xir] by $2.272 \\times 10^{-11}$. Witness `upper-bound-exact/certificate/witness_c1a_N8388608.i64le.gz` (SHA-256 `e49b06c92d66e8a4ee4345e004a09d910f6f7ee7f6f87cd09346c6dbd600e006`), verified across all $16{,}777{,}215$ lags with zero floats by C99 4-prime 60-bit NTT + 240-bit Garner CRT (`verify_engine1_ntt.c`) and C++20 GMP 128-bit Kronecker squaring (`verify_engine2_gmp_kronecker.cpp`), plus Python stdlib direct $O(N)$ check and 12/12 negative controls, [commit `6e48666980fb`](https://github.com/math-optimization-problems/c1a-sidon-autocorrelation/tree/6e48666980fb0fd65c8fb5dd04ba21a119f833e5). **Independently replayed** by A. Can Li ([@arhancanli](https://github.com/arhancanli), [#692](https://github.com/teorth/optimizationproblems/pull/692#issuecomment-7642660635), 12 December 2026), marker kept: only `upper-bound-exact/SPEC.md` and the witness file were downloaded and none of the submission's verifiers were read or run; two separately written exact programs (a four-prime NTT below $2^{32}$ with Garner reconstruction and exact re-evaluation of every shortlisted knot, and a base-10 Kronecker squaring in Python's `decimal` which also checks $\\sum\\_k (w\\*w)\\_k = S^2$) agree on $S$, on the peak $\\max\\_k (w\\*w)\\_k$ at $k = 9384959$, and on the reduced fraction recorded above, and both refuse two negative controls. Prepared with AI assistance (disclosed). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $1.40*$ (exact $140/100$) | [Akh2026d] | Exact rational lower bound $C\\_{1a} \\geq 140/100 = 1.40$, formally proved axiom-free in Lean 4 (axioms limited to `propext`, `Classical.choice`, `Quot.sound`) against `Constant1a.C1a`, reproducing verbatim `FormalConjectures.OptimizationConstants.«1a»` (commit `9097e2f90e66`) using Mathlib only. Reduces any nonnegative $L^2$ function to a normalized density $h$ on $[-1/4, 1/4]$ with $\\Omega = \\sup\\_{t \\in [-1/2, 1/2]} (h * h)(t) \\in [1, 2]$, relaxes cosine/sine Fourier moments ($1 \\leq k \\leq 44$, $b\\_1 \\geq 0$) via the `Master3Body V2` (`M345`) SDP (unweighted and weighted Parseval, base and polynomial-weighted 1D/matrix/2D Hermitian Toeplitz Fejér–Riesz PSD certificates $T\\_f, T\\_\\nu, 5(7/5 - T\\_g) \\succeq 0$, coupled moment matrices $M\\_{ab}, C\\_{ab} - M\\_{ab}, M\\_{\\mathrm{master}}$, Schur/Parseval blocks, 3D SOCP cones, and RLT box cuts), formally certifies $23$ global OBBT bounds on $(a\\_1,\\dots,a\\_6,b\\_1,\\dots,b\\_6)$ at $\\Omega \\leq 7/5$, and closes the 6D OBBT box in $118$ leaves ($189{,}567$ packed 40×36-bit `Nat` chunks across $550$ zero-Mathlib shards in 3 balanced build lanes + `Main.lean`, verified in Lean's kernel via `B96` Kronecker-SWAR + 9-level 4-way `Trie` + `QTrie` with `decide +kernel` and zero `sorry` outside `Challenge.lean`). Standalone Lean 4 / Mathlib formalization ([c1a-lower-bound-lean4](https://github.com/akhtyamovpavel/c1a-lower-bound-lean4/tree/6e5f9b8995acdfb20fb68a1e000b37949d2c435d), commit `6e5f9b89`, Lean v4.35.0-rc2, `Constant1a.c1a_ge_140_div_100`). `Palomar Preflight` CI passes cleanly on `6e5f9b89`; submitted as v4 of `PALOMAR-2026-11-27-000088` (submission `vsr735e8kum1`) and marked `*` pending Palomar Registry verification. |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -39,7 +39,7 @@
       },
       "lower": {
         "lastListedRow": "| $0.38063625$* ($304509/800000$) | [Du2026-1b] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`; locally checked by `comparator`, `conleche`, and `nanoda_bin`) proving both the continuous integral lower bound and discrete $M(N) \\ge (304509/800000) N$ for the Erdős minimum overlap constant $C\\_{1b}$ (marked `*` pending Palomar registration). [Lean 4 formalization (`lower-bound-lean/`) @ `e9c87134ed26`](https://github.com/math-optimization-problems/c1b-erdos-minimum-overlap-constant/tree/e9c87134ed396c7d0731979e90988e7e5eb2e4f6/lower-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -69,7 +69,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $1.451299567137482$\\* | [Du2026-1d] | Signed step function with $N = 13{,}107{,}200 = 25 \\times 2^{19}$ equal cells on $[-1/4, 1/4]$ and signed 64-bit integer heights in $[-9{,}636{,}176{,}400{,}698{,}314,\\; +18{,}014{,}398{,}509{,}481{,}984]$ ($S = 224{,}818{,}210{,}567{,}584{,}263{,}225$, peak $c\\_{3817004} = +2{,}798{,}208{,}794{,}858{,}941{,}200{,}555{,}684{,}614{,}166{,}915$). Exact reduced value $586826917055601825662775509996937412608 / 404345822422485251895828402885328699205 = 1.451299567137481545350034\\ldots$ (rounded upward at 15 decimal places; $< 1.4512995671374816$), improving [VH2026d] by $1.050 \\times 10^{-7}$ at the same grid size $N = 13{,}107{,}200$. Witness `upper-bound-exact/certificate/witness_c1d_N13107200.i64le.gz` (SHA-256 `57880d6d51710daede051a01c25dc6922d91bb0594ae494ad08622f3223621f5`), verified across all $26{,}214{,}399$ lags with zero floats by C99 4-prime 60-bit signed NTT + 240-bit Garner CRT (`verify_engine1_ntt.c`) and C++20 GMP 128-bit Kronecker multiplication (`verify_engine2_gmp_kronecker.cpp`), plus Python stdlib direct $O(N)$ check and 12/12 negative controls, [commit `c86fb579e9d1`](https://github.com/math-optimization-problems/c1d-signed-autocorrelation/tree/c86fb579e9d1d8cbc23da5520a7fedff5c702fb4). **Independently replayed** by A. Can Li ([@arhancanli](https://github.com/arhancanli), [#694](https://github.com/teorth/optimizationproblems/pull/694#issuecomment-7642660985), 12 December 2026), marker kept: only `upper-bound-exact/SPEC.md` and the witness file were downloaded and none of the submission's verifiers were read or run; two separately written exact programs (a four-prime NTT with Garner reconstruction and exact re-evaluation of all $11{,}999{,}644$ shortlisted knots, the autoconvolution being nearly flat, and a base-10 Kronecker squaring in Python's `decimal` by positive and negative parts) agree on $S$, on the peak $\\max\\_k \\lvert (w\\*w)\\_k\\rvert$ at $k = 3817004$, and on the reduced fraction recorded above, and both refuse two negative controls. Prepared with AI assistance (disclosed). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $1.333333333441$* | [Kir2026b] | Exact rational bound $1000000000081 / 750000000000 = 4/3 + 1.08 \\times 10^{-10}$, extending `[Tom2026]`'s published 2,048-part Proposition 6.12 certificate by exploiting the two-sided density cap $1 - g/M \\le 2$ via a two-frequency exact-moment positive-quadrature mass-removal lemma. Both independent interval checkers (`python-flint` Arb and `mpmath.iv`) verify all 107,200 frequency-box pairs, 122 excluded primary arcs, and part 000's SHA-256 (`fcab49af…79e30b`) and shared header, taking `[Tom2026]`'s published verification of all 2,048 parts as input. [Proof, certificate, and verifiers](https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1d-lower); `transfer.json.gz` SHA-256 `e8f93e4f0a639f1a6f271c434c92337529b91befbcf8b3d1cee9e89390a1f210`. |",
@@ -260,7 +260,7 @@
       },
       "lower": {
         "lastListedRow": "| $\\frac{7}{13} \\approx 0.53846$* | [Iqb2026n] | Transversal inequality $13\\tau \\le 3n + 3m + c$ for every hypergraph in the class $\\mathcal{K}$ of finite, linear, $F\\_7$-free 3-uniform hypergraphs with no nonempty 3-regular subhypergraph ($n$, $m$, $c$: numbers of non-isolated vertices, edges and components). The three-term progression hypergraph $H\\_A$ of a $(4,5)$-set $A$ satisfies $m(Q) \\le n(Q) - 2c(Q)$ on every nonempty subhypergraph $Q \\subseteq H\\_A$ [MT26], which rules out 3-regularity ($3m = 3n$) in five lines and gives $13\\tau \\le 6n - 5c$, hence $h(A) \\ge (7\\lvert A \\rvert + 5c)/13 \\ge 7\\lvert A \\rvert/13$. The leafy minimum-counterexample branch (Claims 4.1–4.6) is proved purely mathematically via two new class-$\\mathcal{K}$ lemmas (Cut-Vertex Lemma for light components and Adjacent-Pair Compatibility Lemma), leaving only the 816-graph Type-III $(10,7,1,4)$ check (`720` with $\\tau \\le 3$, `96` in `4` symmetry orbits covering all `420` disjoint-pair triples). Machine-checked in Lean 4 (`v4.37.0-rc2` + Mathlib) against the verbatim Formal Conjectures statement of Erdős #757 (theorem `Erdos757SevenThirteenths.seven_thirteenths_le_sSup`, file `lean/Solution.lean`; zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only), plus independent Python verifier `verify_typeIII.py`. Marked `*` pending independent replay or Palomar registration |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -358,7 +358,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $1.77966891$* ($177966891/100000000$) | [Du2026-10a] | Candidate, unrefereed. Dimension-4 Fourier rounding profile (`B14 + U10 + P181`, $N = 1603, F = 1408$) with dual-hardware IEEE-754 outward head intervals (`E_head <= 2e-15`) and 320-bit FLINT Exact-Mehler + periodic-trigonometric Loewner tail envelopes (`890` envelopes, `2048` circle panels, $C\\_4 = 847012311/1024$, tail $\\le 1341 \\times 10^{-9}$). Verified by exact-`Fraction` stdlib closure, independent Decimal/FFT verifier, 320-bit FLINT/Arb zero-trust verifier, and 14 adversarial negative controls. Master certificate `upper-bound-exact/certificate/cert_exact.json` (SHA-256 `0f4902f966635ba2f44025260ba30716bfa0a820d77e74953c495057882a1ee6`), [commit `87af9f6cb9a4`](https://github.com/math-optimization-problems/c10a-real-grothendieck-constant/tree/87af9f6cb9a400ddaacdbcd82c22441b4f626331). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $1.773^\\*$ | [HJM2026] | Heilman, Jones and Malavolta, Theorem 4.1. Degree-21 Hermite projection game and a dimension-uniform one-variable reduction. All 35 fibre certificates replayed from the authors' source on 30 Oct 2026, with the final rational assembly checked by separate code. |",
@@ -375,7 +375,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $1.404898$* ($702449/500000$) | [Du2026-10b] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`; locally checked by `comparator`, `con-ron`, and `nanoda_bin`) establishing $C\\_{10b} = K\\_G^{\\mathbb{C}} \\le 702449/500000 = 1.404898$ via a hybrid real-preprocessor and zero-quadrature complex Gaussian dual certificate (marked `*` pending Palomar registration). [Lean 4 formalization (`upper-bound-lean/`) @ `1c776e9e5e67`](https://github.com/math-optimization-problems/c10b-complex-grothendieck-constant/tree/1c776e9e5eb56bd1de9397c9f61d77e85250613d/upper-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $1.4$* | [HJN26] | Asterisked on the same footing as the same paper's upper row: its certificate ships with the paper's code and [Can2026] did not replay it. Note how tight the pair is -- $1.4$ against the same paper's $1.404898554746$ -- so the claim is that $C\\_{10b}$ is pinned to within $0.0049$. |",
@@ -443,7 +443,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $0.8342236$\\* ($2085559/2500000$) | <a href=\"#Du2026-12a\">[Du2026-12a]</a> | Candidate, unrefereed. Window-6 strip-TSP Markov decision process ($W = 2.45$, $N\\_g = 6$ gap cuts $[0, 0.16, 0.44, 0.82, 1.30, 1.90]$, $N\\_y = 11$ symmetric height bins with outer width $0.075$, $y$-reflection symmetry, $T = 159$ cycle-free linear-forest topologies, $833$ actions, side-strip double-edge spurs on outer bins) over $18{,}101{,}898{,}144$ canonical states ($36.20$ GB `uint16` potential witness, scaled by $4096$). Dual-verified under IEEE-754 `FE_UPWARD` by a CUDA block Gauss–Seidel solver/certifier and an independent clean-room C11 CPU verifier ($g \\in [0.833947783601, 0.834223590829] < 0.8342236$, `viol = 0`), together with an independent C11 outward-rounded convex-order Edmundson–Madansky table auditor ($1{,}128{,}930$ entries, `failures = 0`, min margin $+1.211 \\times 10^{-7}$) and 5/5 adversarial negative controls rejected. Certificate `upper-bound-exact/cert_c12a_w6_ng6_ny11.json` (SHA-256 `1ec08f6360665c00219a7574e93bc0403000fa1307243b95ec9b73fcd8ce1719`), [commit `77f8c8e2bc53`](https://github.com/math-optimization-problems/c12a-bhh-tsp-constant/tree/77f8c8e2bc535cbc336b9fe6259b696bc65e4e97). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $0.6656$* | [KC2026] | Potentials $\\kappa\\, d_3(x) + c/2$ ($\\kappa = 0.54$, $c = -0.08$) in the weak-duality inequality of a linear relaxation of the tour problem, with terms for closed triples, two families of open triples, gaps of tour edges, a degree term and closed groups of four points; $B_5 \\geq 0.66562728386664149$ in exact rational arithmetic from the logged values. Double-precision computations with directed rounding (explicit error bounds in one strip routine); second programs written from the statements of the paper recompute the verified numbers. Lean 4.36.0 / Mathlib proof `TSPMain.bhh_lower_bound` of $6656/10^4 \\le \\beta$ for every $\\beta$ satisfying `BHHBounds.IsBHHConstant` ([source at commit `0790699`](https://github.com/ozgunbaris/bhh-tsp-bounds/tree/0790699f5b387a820a79751cbfa017469c1f2110/lean), same definitions). `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` and the `native_decide` axioms of 2,474 shard theorems, which evaluate the certificate inequalities of the seven terms by compiled code (about 4,100 CPU-hours). The same note on the Lean check applies. Asterisked: computer-assisted, unrefereed preprint. |",
@@ -477,11 +477,11 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $< 0.844092812$* ($211023203/250000000$) | [Du2026-13b] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`; locally checked by `comparator` and `con-ron`) proving an explicit 1,209-plane convex universal cover with area strictly below $211023203/250000000 = 0.8440928120$ directly from Euclidean congruent-copy definitions (marked `*` pending Palomar registration). [Lean 4 formalization (`upper-bound-lean/`) @ `58e67444903c`](https://github.com/math-optimization-problems/c13b-lebesgue-universal-cover-constant/tree/58e674449030db75d349a7bd31db9097b14f163a/upper-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $0.8372$* | [BlancoGomez2026] | Computer assisted, unrefereed ($\\operatorname{area}(\\Omega) > 2093/2500$; numerical minimum $\\approx 0.83730$ for these five bodies, so this family cannot give $0.8373$). The five bodies of [Tom2026] with [Kir2026]'s reduction, certificate format and verifiers, over the $11$-dimensional translation/rotation box of [Pinho2026] (translation cut-off $T = 27/128$, arc grid $32$, disc grid $65536$). 16,136,184 leaves (16,131,256 Taylor, 4,928 closed by the translation cut-off; smallest certified leaf bound $0.8372002000315703$). Passes [Kir2026]'s unmodified `verify_arb.py` (128-bit Arb) and `verify_mpfr` (160-bit MPFR) at commit `c6c6d4ebd679498c44b696d068f20d947310f642`, and the float-free referee checker of the [Pinho2026] packet (exact fractions and 128-bit Arb), all on every leaf with $0$ failures; $15$ negative controls on a calibration certificate of the same family are rejected by all four programs. The search tries witnesses by levels (the disc and $B\\_3$, then adding $B\\_5$, $B\\_7$, $B\\_9$), so a box settled by a subfamily is not subdivided in the coordinates of the remaining bodies; this extends to every level the sub-body witnesses of [Pinho2026]. Certificate `cert_c3579_08372.bin.gz` SHA-256 `163c976de01f9b883779c3a67986acafbbf2845602dca9564833bd5cd34f22df` ([doi:10.5281/zenodo.25091216](https://doi.org/10.5281/zenodo.25091216)); search source, logs and controls at commit `6c68353522069837857c188c2abb4e6ed93e47ab` of [RobertoBlanco-lab/lebesgue-c13b-lower](https://github.com/RobertoBlanco-lab/lebesgue-c13b-lower/tree/6c68353522069837857c188c2abb4e6ed93e47ab). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -532,7 +532,7 @@
       },
       "lower": {
         "lastListedRow": "| $> 0.46652562338232$* ($5831570292279/12500000000000$) | [Du2026-15b] | Candidate, unrefereed (builds on [OAI2026] Lemma 12.1 and Eqs. (12.6)–(12.9) over characteristic zero). 34-step completion script ($b = 15{,}655{,}155{,}793{,}920$) giving certified enclosure $\\alpha \\in [0.466525623382326634951817,\\; 0.466525623382326634951818]$, dual-verified by a zero-dependency 512-bit exact integer dyadic verifier and an independent 532-bit `mpmath.iv` verifier (`12/12` adversarial negative controls rejected). Certificate `lower-bound-exact/certificate/cert_exact.json` (SHA-256 `3cbe966f57efe26e9a82a154313f8c664fb41b4067830cb2693a3ef20236c98f`), [commit `e422b65797fe`](https://github.com/math-optimization-problems/c15b-dual-matrix-multiplication-exponent/tree/e422b65797fe1b9fc3f633691fe9c114e03fd55b). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -600,7 +600,7 @@
       },
       "lower": {
         "lastListedRow": "| $2$\\* | [Iqb2026b] | Core-plus-halo downset: for every integer $m \\geq 5$, set $N = 8m^6$, $n\\_1 = 2N = 16m^6$, $n = n\\_1 + m$, let $R\\_1 \\leq N$ be maximal with $\\lvert H\\_{R\\_1}(n\\_1)\\rvert \\leq 2^{n\\_1 - m}$, and define $A\\_m := (H\\_{R\\_1}(n\\_1) \\times \\\\{0\\\\}^m) \\cup H\\_m(n) \\subseteq \\mathbb F\\_2^n$. By binomial concentration and boundary stability, $2^{n\\_1 - m - 2} \\leq \\lvert A\\_m\\rvert \\leq 2^{n\\_1 - m + 1}$ and $2^{m-2}\\lvert A\\_m\\rvert \\leq \\lvert A\\_m + A\\_m\\rvert \\leq (8 \\cdot 2^m)\\lvert A\\_m\\rvert$, while every subspace $H \\subseteq \\mathbb F\\_2^n$ with $\\lvert H\\rvert \\leq \\lvert A\\_m\\rvert$ has a complementary coordinate subspace $U = \\mathbb F\\_2^{[n] \\setminus J}$ ($H \\cap U = \\\\{0\\\\}$) of dimension at least $2m - 1$, forcing at least $\\lvert H\\_m(2m - 1)\\rvert \\geq 2^{2m - 2} = (8 \\cdot 2^m)^2 / 256$ cosets. Standalone zero-Mathlib Lean 4.36.0 formalization (`PFRC18.c18_quadratic_lower_bound`, standard axioms `propext`, `Classical.choice`, `Quot.sound`, zero `sorry`; SHA-256 `1adf77f73f511947ccb8cbdfa4c6196dad04c3e2e5de65702a356b3f8f703fa9`). Asterisked on review (8 Dec 2026): the proof is a standalone Lean development in the author's own repository, not registered with a service that checks it against the stated theorem, and had not been independently replayed at submission. **Independently rebuilt and audited** by [Kir2026r] ([#616](https://github.com/teorth/optimizationproblems/pull/616#issuecomment-7607987739)): SHA-256 matches, zero-import Lean 4.36.0 compiles cleanly (`-DwarningAsError=true`, zero warnings, standard axioms `[propext, Classical.choice, Quot.sound]`, zero `sorry`/`native_decide`), an independent Lean 4.36.0 audit module (`AuditBridge.lean`) verifies the `Vec n` bijection with $\\mathbb F\\_2^n$, `Nodup` exact cardinality, sumset/coset/subspace semantics, and the asymptotic $p/q < 2$ implication ($C\\_{18} \\ge 2$), and a zero-float Python verifier (`verify_math.py`) checks exact binomial parameters for $m = 5, 6$ and $\\mathbb F\\_2^{12}$; marker kept pending maintainer review. |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -664,7 +664,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $6.8046$* ($34023/5000$) | [Du2026-20c] | Candidate, unrefereed. Explicit universal upper bound on $C\\_{20c}$ (with universal isotropic log-concave Poincaré bound $C\\_P^{\\mathrm{iso}} \\le 29619/2000 = 14.8095$*), making the finiteness theorems of [BKL2026] and [SZ2026] explicit via exact rational barriers (`d = 3..8`, 2048 subintervals) and diagonal tail budgets. Dual-verified by 256-bit Arb and 80-digit `mpmath.iv` verifiers with adversarial negative controls rejected. Certificate `upper-bound-exact/certificate_c20c.json` (SHA-256 `fd7323a936d8b453d038035f8b7e459b34717923795a1ff82c31fdc64363afa3`), [commit `fbba6615084c`](https://github.com/math-optimization-problems/c20c-kls-constant/tree/fbba6615084cbec5c76853305d2cb5f6cc7c94d7). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $\\sqrt{2\\pi} \\approx 2.50663$* | [Jac2026] | Tensorization / CLT lifting for product measures $\\mu\\_n = \\nu^{\\otimes n}$ of a 1D isotropic log-concave law $\\nu$: for any bounded $C^2$ test function $h$ with $\\sigma\\_h = \\sqrt{\\mathrm{Var}\\_\\nu(h)} > 0$ and $D\\_h = \\sqrt{\\mathbb{E}\\_\\nu[(h')^2]} > 0$, level sets of $G\\_n(x) = \\sum\\_{i=1}^n h(x\\_i)$ yield $\\sup\\_{n \\ge 1} \\psi\\_{\\mu\\_n} \\ge \\sqrt{\\pi/2}\\,(\\sigma\\_h / D\\_h)$. Taking $\\nu = \\mathrm{Exp}(1) - 1$ with $h\\_\\alpha(x) = e^{\\alpha(x+1)}$ ($\\alpha \\to (1/2)^-$) gives $\\sigma\\_h / D\\_h \\to 2$ and $C\\_{20c} \\ge \\sqrt{2\\pi} \\approx 2.50662827$; taking the centrally symmetric isotropic Laplace law $\\frac{1}{\\sqrt{2}} e^{-\\sqrt{2}\\lvert x\\rvert}$ with $h\\_\\alpha(x) = \\sinh(\\alpha x)$ ($\\alpha \\to (1/\\sqrt{2})^-$) gives $C\\_{20c}^{\\mathrm{sym}} \\ge \\sqrt{\\pi} \\approx 1.77245385 > \\sqrt{3}$. Proved end-to-end in Lean 4 (`v4.35.0` + Mathlib; theorems `Optim.KLS.klsConstant_ge_sqrt_two_pi`, `klsConstantSym_ge_sqrt_pi`, and calibration `unifIso1_admissible_and_nondegenerate`, standard axioms `[propext, Classical.choice, Quot.sound]` only, zero `sorry`/`native_decide`/`set_option`, verified across all 6 kernels of `lake comparator --paranoid`). Pinned commit `40aa54e` of [Jac2026]; `Challenge.lean` SHA-256 `7824f856017e646ddd728a3f6693c84ce3603392ded2cedcf457871a4429b42f`, `Solution.lean` SHA-256 `77c1cc18e69ad096a481e57c6972b06f90d2604293f7e39a86b99c38b1e24996`. Asterisked pending independent community review or Palomar registration. |",
@@ -749,7 +749,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $7.06780$* ($706780/100000$) | [Du2026-22b] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`; locally checked by `comparator`, `con-ron`, and `nanoda_bin`) constructing an explicit modulated four-strand superhelix family of unit-thickness simple closed curves in $\\mathbb{R}^3$ ambient isotopic to the alternating torus knots $T(2, 4880n+3)$ for every $n \\ge 1$, with certified length $L\\_n \\le (706780/100000)(4880n+3) + 1352/10$ (finite ratio $< 7.081648$ at $n=2$, $T(2,9763)$, and limiting bound $C\\_{22b} \\le 7.06780$; marked `*` pending Palomar registration). [Lean 4 formalization (`upper-bound-lean/`) @ `750c313d7067`](https://github.com/math-optimization-problems/c22b-tight-alternating-knot-constant/tree/750c313d702b267229839ba79933d79611253f2b/upper-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "|$\\sqrt{2}\\approx 1.41421$* | [V2026c] | Candidate, unrefereed, pure-geometry lower bound (unit tube-radius convention, no computer assistance). Proves $R(K) \\ge \\sqrt{2}\\,\\alpha(K)$ for every nontrivial knot $K$, where $\\alpha(K)$ is the arc index, via two independent arguments: (1) a bipartite $2$-comb open-book collapse onto a half-plane grid on a lattice of spacing $\\sqrt{2}$, using Fary-Milnor ($L > 4\\pi$) for column non-return, and (2) an independent collar-strip polar special-cord reduction via Diao-Morton. Combining with $\\alpha(K) \\ge c(K) + 2$ for every nontrivial alternating knot $K$ (prime or composite, Morton-Beltrami 1998 and Cromwell 1998) gives $R(K) \\ge \\sqrt{2}(c(K)+2) > 1.41421356\\,c(K) + 2.828427$, hence $C\\_{22b} \\ge \\sqrt{2} \\approx 1.41421$ (also yields $R(L) \\ge c(L) + 2$ for all alternating links). 18-page preprint (`preprint/main.pdf`, SHA-256 `58241c3f2e21ac37a98a5c4710cb1063c3fedab1597ec1d1c38e658c5a5bf24e`) and numerical sanity checks at pinned commit [`3c9b1a8`](https://github.com/ArseniyVarlamov/ropelength-crossing-number/tree/3c9b1a831d64ce7f62dd3c64e9362d223785b99c/v2026-22b-sqrt2). Prepared with AI assistance under contributor review. |",
@@ -987,7 +987,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $0.82370286$\\* | [Du2026-31a] | Computer assisted. Asymmetric Lueker automaton $M\\_{(11,10)}$ quotiented by bit-flip symmetry: $1{,}115{,}528{,}923$ canonical states, $18{,}905{,}995{,}711$ directed edges, $z = 3405/10000$, certified $\\lambda(z) \\le 110741642153690 / 2^{48}$, yielding $\\gamma\\_2 \\le 41185143/50000000 = 0.82370286$\\* (raw $0.823702855236$). Verified by exact `__int128` CUDA certifier and independent C11 CPU 2D-DP + `FE_UPWARD` verifier (0 violations, 100,000-pair covering audit, 4/4 negative controls); 4.46 GB witness deterministically reproducible (SHA-256 `f9c90a28c6869bb525c3a3469d4fef8ee2947350092fcfae9e56c2ef864d7dc2`), certificate `upper-bound-exact/cert_c31a_m11_10.json` (SHA-256 `4c1154ea250921efd2277a2bf010868d80b304fa1462b4c9b5c2d16222883af5`), [commit `325b04c748ab`](https://github.com/math-optimization-problems/c31a-chvatal-sankoff-constant/tree/325b04c748ab0c4b98538a5c0ab04e8925e474d7). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $0.800198854$* | [Fra2026] | Computer assisted. Same automaton at width $W=24$ with eager contraction, which stores only the balanced states (those whose two arms have equal height). Certificate `w24.ecert`: 6,051,259,926 states, $S=2^{30}$, $R$ = 429,603,489; the bound is $2R/S = 859206978/2^{30}$, truncated. Found by an untrusted solver (4.18 h on 32 cores, 29.04 GiB peak memory) and checked in exact integer arithmetic by a standalone 586-line C++17 verifier that shares no code with the solver (266 s on 32 threads); the verifier is cross-checked against the Lean kernel at $W=16$. The certificate file (27.35 GiB, SHA-256 `16e42a929577f3078f8e44824e9aaaad0176c185af7641e28af975b0d784d4b2`) is archived with [Fra2026]. Not replayed by a second party. |",
@@ -1042,7 +1042,7 @@
       },
       "lower": {
         "lastListedRow": "| $49152/154187 \\approx 0.31878173905712$* | [Iqb2026m](#Iqb2026m) | Replaces the genus-334 base field of [MXX2026] with the lower-genus elementary abelian degree-32 ray class field $k = H_{4P_3+2P_4}^T$ ($g(k)=330$, $|T_k|=192$) over the maximal genus-2 curve $H: y^2 + (x^3+x+1)y + x^2+x = 0$, and establishes $d_2(\\Delta_{S,\\nu}^T(k)) \\ge 1$ inside [MXX2026, Theorems 3.2 and 4.2] via an explicit logarithmic witness $f = 1/w = (u/w)^2 + x$ ($u^2 + x w^2 = w$) pulled back from a degree-4 intermediate subfield $M = H(\\zeta_1, \\zeta_2) \\subset k$ ($e(Q_{3,k}\\mid Q_{3,M})=8$, $e(Q_{8,k}\\mid Q_{4,M})=4$, and $w$ vanishes at $6$ distinct unramified places of $M$ lifting to $28$ distinct degree-10 places of $k$). Taking $S = \\{Q_3, Q_8\\} \\cup S_{10}$ with $\\nu(Q_3)=4$, $\\nu(Q_8)=2$, $|S_{10}|=26$ at $\\nu=2$ gives $d = 84$, $A = 1762$, and $P_G(21/881) \\le -1/881 < 0$; [MXX2026, Corollary 5.5] gives $A(2) \\ge 49152/154187$. Verified by two independent zero-float Python verifiers and standalone zero-Mathlib Lean 4.36.0 (`C33aIhara.lean`, `15` theorems, zero `sorry`, zero `native_decide`, standard axioms only). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -1127,7 +1127,7 @@
       },
       "lower": {
         "lastListedRow": "| $2.62937$\\* ($262937/100000$) | <a href=\"#Du2026-38a\">[Du2026-38a]</a> | Candidate, unrefereed. Infinite-height 2-star vertical transfer matrix through horizontal span $s = 1 \\dots 20$ with Kesten irreducible-bridge renewal at exact rational $x = 100000/262937$. Dual-verified by left-to-right IEEE-754 directed rounding + 80-digit `mpmath.iv` ($\\sum\\_{s=1}^{20} I\\_s^{\\mathrm{lo}} = 1.000020308 > 1$) and right-to-left mirrored zero-float `uint64`/`__int128` (scale $2^{52}$) + exact Python `Fraction` ($\\sum\\_{s=1}^{20} I\\_s^{\\mathrm{lo}} = 1.000019572 > 1$), with 4/4 negative controls rejected. Certificate `lower-bound-exact/cert_c38a_span20.json` (SHA-256 `84f3bf778479af3ca34969c0edf4bb0269012ae5964bd3ac1a747eb5a01c5bbd`), [commit `5349484a084d`](https://github.com/math-optimization-problems/c38a-connective-constant/tree/5349484a084dddcad3901f1b576e6d7941f727b7). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -1229,7 +1229,7 @@
       },
       "lower": {
         "lastListedRow": "| $0.50332$* ($12583/25000$) | [Du2026-42a] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`; locally checked by `comparator`, `con-ron`, and `nanoda_bin`) proving the uniform lower bound $R\\_n \\ge 12583/25000 = 0.50332$ for every $n \\ge 1$ and $C\\_{42} \\ge 12583/25000$ via a 78,523-cell kernel-verified decomposition (marked `*` pending Palomar registration). [Lean 4 formalization (`lower-bound-lean/`) @ `21d313d17a84`](https://github.com/math-optimization-problems/c42a-turan-power-sum-constant/tree/21d313d17a97c58797fa1ebd47192a35918de7c0/lower-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -1310,7 +1310,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $3.589013$* ($3589013/1000000$) | [Du2026-47a-UB] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`; locally checked by `comparator`, `con-ron`, and `nanoda_bin`) proving the weak-type $(1,1)$ upper bound $C\\_{47} \\le 3589013/1000000 = 3.589013$ for the 2D centered square Hardy–Littlewood maximal operator via balayage potential barriers and certified rational Bernstein kernel positivity, mass, and obstacle bounds (marked `*` pending Palomar registration). [Lean 4 formalization (`upper-bound-lean/`) @ `13855e178a1b`](https://github.com/math-optimization-problems/c47a-hardy-littlewood-maximal-constant/tree/13855e178aab8c3b2d56f6c377ca00e58d9f72ae/upper-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $>1.70700905654228802$\\* | [Sparks2026c47] | Candidate, unrefereed. Keeps the 3,537 atoms and periods of [Pinho2026d] and all 26,492 boxes of [Feng2026c], expands each radius to a strictly admissible rational radius, and computes the enlarged union in exact arithmetic. The explicit finite truncation with $N=10^{24}$ and a two-cell margin, followed by smoothing, yields a ratio $1.7070090565422880214267208\\ldots$, exceeding Feng's exact periodic ratio $1.7070090565422880138128567\\ldots$. [Source-pinned reconstruction, proof, and replay](https://github.com/zpsparks2026/optimizationproblems/tree/81f76a25985162b2a9c2732401f774a888988f4e/falsifai-research/c47a-centered-maximal). Author-side exact computational proof, independent third-party review and native/formal certification pending. |",
@@ -1518,7 +1518,7 @@
       },
       "lower": {
         "lastListedRow": "| $0.6124$* ($1531/2500$) | [Du2026-57c] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`; locally checked by `comparator`, `con-ron`, and `nanoda_bin`) proving $C\\_{57c} = B\\_u \\ge 1531/2500 = 0.6124 > \\sqrt{3/8}$ via Ahlfors–Landau normalization, exterior/Bieberbach–Eilenberg area inequalities, Grunsky bounds, and sliding-disk certificates (marked `*` pending Palomar registration). [Lean 4 formalization (`lower-bound-lean/`) @ `93d1d1120c7a`](https://github.com/math-optimization-problems/c57c-univalent-bloch-constant/tree/93d1d1120c3667b60e19864cb1bf30156971f379/lower-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -1803,7 +1803,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $\\frac{107}{40} + \\frac{2}{\\sqrt{3}} \\approx 3.829701$* | [[Iqb2026o](#Iqb2026o)] | Unrefereed exact zero-float proof that $\\mathrm{Flt}\\_0(3) \\le 67/20 = 3.35$, combined with the elementary polarity and contraction reduction $\\mathrm{Flt}(3) \\le \\mathrm{Flt}(2) + \\frac{1}{2}\\mathrm{Flt}\\_0(3)$ and Hurkens' $\\mathrm{Flt}(2) = 1 + 2/\\sqrt{3}$ (without invoking the $3$D Mahler volume theorem of Iriyeh and Shibata), giving $\\mathrm{Flt}(3) \\le \\frac{107}{40} + \\frac{2}{\\sqrt{3}} = 3.829700538\\ldots < 3.82971 < 3.830$ ($-0.142$ below `[ACMS2021]`). Certified across all $15$ $GL(3,\\mathbb{Z})$ classes of maximal origin-symmetric $\\mathbb{Z}^3$-admissible polytopes via $82{,}319{,}805$ exact `__int128` branch-and-bound nodes ($22\\text{ MB}$ compressed binary proof trees), independently checked by a zero-float C11 `__int128` verifier (`verify_73a_exact.c`, `10/10` tamper checks rejected), a pure-Python `fractions.Fraction` verifier (`verify_73a_exact.py`, independently proving $D\\_{\\max}\\in\\{1,2,3\\}$, deriving the $15$ classes, checking disjoint-interior symmetry tilings, and verifying the companion rational lower bound $\\mathrm{Flt}\\_0(3) \\ge 2523759254/764273209 > 3.3021689$), and a zero-dependency Lean 4.36.0 kernel formalization (`Flt3DCore.lean`, $8$ theorems, zero `sorry`, zero `native_decide`, standard axioms only). Asterisked: unrefereed self-archived artifact at pinned commit `f0b11c1`. |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $2+\\sqrt{2}$ | [[CS2019](#CS2019)] | Achieved by an explicit hollow non-lattice tetrahedron in dimension $3$. <a href=\"#CS2019-thm-1-1\">[CS2019-thm-1-1]</a> |",
@@ -1939,7 +1939,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $2.270966$* ($2270966/1000000$) | [Du2026-81a] | Candidate, unconditional, unrefereed. Modulo-6 pre-wheeled shifted-interval large sieve with symmetric Pareto-optimal Farey profile ($219$ rational $L^2$-optimal cosine majorants across $161{,}274$ intervals on $[0, e^{3120}]$) coupled with Platt's $q \\le 400{,}000$ zero-verification ($q\\_1 \\ge 19$) and $119$ explicit Bombieri–Vinogradov panels on $[e^{3120}, \\infty)$. Dual-verified by 256-bit Arb (`2.2709656384`) and independent 60-digit `mpmath.iv` (`2.2709655896`) with positive and negative controls. Certificate `upper-bound-exact/certificate/c81a_certificate.json` (SHA-256 `fb830a0d186c662eb668f48e5cd62855c0034b960a8e25cd84eb02e83b54a330`), [commit `d42b5c13e34b`](https://github.com/math-optimization-problems/c81a-brun-constant/tree/d42b5c13e34b1157d10c2cd8bd42fde0ea879912). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| 1.840503               | [PT2018]       | Unconditional, and the value carried in the README table. |",
@@ -1956,7 +1956,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $0.2518728176$* ($157420511/625000000$) | [Du2026-82a] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`; locally checked by `comparator`, `con-ron`, and `nanoda_bin`) proving that for every $\\varepsilon > 0$ infinitely many primitive irreducible integer polynomials satisfy $h(\\alpha) + h(1-\\alpha) \\le 157420511/625000000 + \\varepsilon$, giving $C\\_{82a} \\le 0.2518728176$ (marked `*` pending Palomar registration). [Lean 4 formalization (`upper-bound-lean/`) @ `9bbcaaac9611`](https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/9bbcaaac96117fbb05f54118c2163bc68fa94f2f/upper-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| 0.249832329* | [LaV2026a] | Exact rational $\\frac{249832329}{1000000000} = 0.249832329$ ($+7.9 \\cdot 10^{-8}$ above [Son2026a]), via reoptimized $K = 2000$ signed trigonometric measure with the 5 primitive integer polynomials of [Son2026a] (exact budget $B < 1$) and certified outward-rounded floor $0.249832329891682$ (`lb/certificate.json`, sha256 `2445813cacfeff4d2489b6fd1b1b96c6f060a4a646fcc64c7441db6ad088e4d3`). |",
@@ -2109,7 +2109,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $0.0301388301229196$\\* | [Du2026-89a] | Exact value $1347908690412308066654391025445228768846182874475220525538088850924656102407/44723324857499088630017415751205910180002103085636290898536363352672413155328 = 0.030138830122919503\\ldots$, below [Iqb2026] by $5.413 \\times 10^{-9}$ and below [Sta2026] by $4.552 \\times 10^{-8}$. Unequal-weight $m = 7{,}680$-block ($n = 192$ coarse groups $\\times$ $q = 40$ sub-blocks, denominator $D = 2^{24}$, $W\\_{\\mathrm{sum}} = 503{,}316{,}504$) symmetric step-graphon (`upper-bound-exact/certificate/cert_c89a_k4_ub.json.gz`, SHA-256 `e4d5bdc7354c459ba86031847f290802dabd7769ef77b91ee63004b6ac0e8222`). Verified by pure Python stdlib symmetry + 3/3 $O(m^4)$ exact `Fraction` equivalence + 8/8 negative controls (`verify_stdlib.py`, `test_negative_controls.py`) and bit-exact 22-prime ($20 + 2$ check primes $< 2^{15}$) CRT (`verify_engine1_crt.py`), [commit `7a90379e6ccd`](https://github.com/math-optimization-problems/c89a-ramsey-multiplicity-constant/tree/7a90379e6ccdb4b74fc9b5367e3d151960dbc837). **Independently replayed** by A. Can Li ([@arhancanli](https://github.com/arhancanli), [#697](https://github.com/teorth/optimizationproblems/pull/697#issuecomment-7640995477), 12 December 2026), marker kept: only the pull request text, the schema description and the certificate file were read, and `verify_stdlib.py`, `verify_engine1_crt.py` and `test_negative_controls.py` were neither read nor run; two separately written exact programs (one grouping the 64 edge sets into 11 isomorphism types with a hand-derived contraction each, modulo 13 primes below $2^{21}$ plus 2 check primes; one finding the orbits itself and summing by generic variable elimination modulo 10 primes below $2^{29}$ plus a check prime, each first matched against brute force on three random instances of the schema) agree on the integer numerator recorded above, and both refuse four negative controls. The step from $c\\_4(W)$ to $C\\_{89a}$ is not part of the replay. Prepared with AI assistance (disclosed). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $1/33.77 \\approx 0.0296$ | [GLLV2022] | A flag algebra computation with $9$-vertex subgraph densities, improving the bound $1/33.9739 \\approx 0.0294343$ cited there. |",
@@ -2228,7 +2228,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $0.303479908505028455$* ($60695981701005691/200000000000000000$) | [Du2026-93a] | Candidate, unrefereed. Self-Fourier even-Laguerre perturbation adding `150` exact dyadic-rational modes (`deg = 298`, `T_0 = 960`, `t_1 = 1906820502143/10^{12}`) to the SHA-256 pinned [BCK2026] degree-16,384 witness (`ae71adf6...`). Verified by FLINT/Arb 1200-bit Taylor-model enclosures (`10/10` negative controls rejected) and an independent zero-dependency pure-integer Descartes/VCA verifier (`4/4` negative controls rejected). Certificate `upper-bound-exact/cert_c93a_k150_t0_960.json` (SHA-256 `5506207b3f5866a5e56e341c42937632ea6ddc62cf0f6a998c6ac01f73bdf904`), [commit `1b55fe5a4e53`](https://github.com/math-optimization-problems/c93a-sign-uncertainty-constant/tree/1b55fe5a4e535eb817072348b212cc4c1c1336d4). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $>0.30294082048036$\\* | [Feng2026f] | Square of the strict radius $2752003/5000000$. This refines [Abi-Farah's merged lower bound](https://github.com/teorth/optimizationproblems/pull/576) by keeping the 1,130 Gaussian pairs, moving the point mass and its matching cosine to the new radius, and refitting the degree-40 polynomial. Arb certifies $W\\ge 10^{-5}$ on $[r,1000]$ across 1,000 contiguous blocks (493,311 interval evaluations), and an eightfold integration-by-parts bound certifies the tail. The defect is below $3.126\\times10^{-9}$. Independent closed-form checks cover the defect, critical intervals and the tail from 579. |",
@@ -2300,7 +2300,7 @@
       },
       "lower": {
         "lastListedRow": "| $0.851051117980$* ($10^{10}/11750175505$) | [Du2026-97a] | Candidate, unrefereed. Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization (standard axioms only, zero `sorry`, zero `native_decide`) proving the Carneiro–Milinovich–Soundararajan dual Fourier uncertainty bound $C^+(4) \\le 11750175505/10^{10} = 1.1750175505$, yielding $C\\_{97a} = 1/C^+(4) \\ge 10^{10}/11750175505 > 0.851051117980$ (hat-spline dual certificate; marked `*` pending Palomar registration). [Lean 4 formalization (`lower-bound-lean/`) @ `2ed0b84a271a`](https://github.com/math-optimization-problems/c97a-reciprocal-fourier-extremal-constant/tree/2ed0b84a275b02a02ca8ce01d40880cef02c4de9/lower-bound-lean). |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       }
     },
     {
@@ -2330,7 +2330,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $1785064249/5079674880 = 0.35141309\\ldots$\\* | [Song2026b] | Computer-assisted and not peer reviewed; obtained on 12 Nov 2026, public since 11 Dec 2026 ([paper, code, logs and the list of known defects @ `26299ff`](https://github.com/yangsong97/levine-hat-upper-bound/tree/26299ff8926fd18c27701c717b3d821b49df9fa3)). Text, proofs, programs and all checks were produced by sessions of one AI model inside one project, so the bound is verified inside that project only; no human has read the proofs. Notation of the row of $17/48$; a partition is pair-free if no block holds both labels $(a,0)$, $(a,1)$ of some $a$, and pair-free partitions attain $\\max H\\_d$. Let $K\\_d = 13440\\, H\\_d - \\kappa\\_d\\, \\omega\\_d$ for $d = 5, 6, 7$, with constants $\\kappa\\_d > 0$ and an \"oscillation\" $\\omega\\_d \\ge 0$ that hyperplane restrictions inherit. Then $13440\\, C\\_{99} \\le \\max K\\_7$ over pair-free partitions, and for $d = 6, 7$ the value $K\\_d(P)$ is at most the average of $K\\_{d-1}$ over the $2^d - 1$ hyperplane restrictions of $P$; without the term $\\omega\\_d$ this is the averaging inequality of [Song2026]. Dimension $5$: a search ($30{,}090$ roots, $352{,}761{,}625$ leaves, run twice on different machines) shows that every pair-free partition with $K\\_5 > 585615/124$ is of one explicit type or lies in one of $1{,}028{,}383$ recorded orbits of four explicit kinds. Dimension $6$: theorems on pairs of such restrictions, with certificate trees read by a checker in exact integer arithmetic, show that every pair-free partition with $K\\_6 > f\\_6 = 49194601/10416$ is of one explicit type ($1{,}306$ trees, $11{,}440{,}644$ leaves); an earlier search and earlier trees of the same kind give $K\\_6 \\le M\\_6 = 14058613/2976$ for all pair-free partitions. Dimension $7$: a partition with two restrictions of that type has $13440\\, H\\_7 \\le 599302/127$, and every other pair-free partition has $K\\_7 \\le (M\\_6 + 126 f\\_6)/127 = 1785064249/377952$; division by $13440$ gives the bound. No exhaustive search in dimension $6$ or $7$. Uses $\\max H\\_4 = 57/160$ and $\\max H\\_5 \\le 17/48$ of [Song2026], both established again with other programs. Part A of `REPRODUCING.md` in the repository reruns in minutes the arithmetic, the exact value of every recorded orbit and the self-test of the checker (`MANIFEST.sha256` has sha256 `8cadeb31a4489446e08a853f2237e7f354d2142a7814111d726a15295354eb4a`); the search took about $120$ machine-hours and all computations about $225$; the $212$ GB of certificate streams are not stored and are produced again by the programs. Not replayed by a second party. |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $7/20 = 0.35$ | [KY2014], [BFGKRTVY2021] | Theorem 2 of [BFGKRTVY2021]. Found in 2014 by Larry Carter, Jay-C Reyes, Joel Rosenberg and Mark Tiefenbruck, and by Jonathan Kariv and Dmytro Yeroshkin. Read the other player's stack in blocks of three hats and skip the blocks of a single colour. In the first block that remains, a single black hat means: name the position of that hat in your own stack. Two black hats mean: the first player names the position cyclically above the white hat within the block, the second player the position below it. The value $v$ satisfies $v = \\frac{1}{16} v + \\frac{3}{32} + \\frac{9}{16} \\cdot \\frac{5}{12}$, so $v = 7/20$. Conjectured optimal. |",
@@ -2364,7 +2364,7 @@
       "mirroredOn": "2026-12-12",
       "upper": {
         "lastListedRow": "| $2^{60}$\\* | [Mil2026b] | 11 Dec 2026 ($52$-bit improvement over [Iqb2026g]). For $2048 \\le s < 2^{21}$ use $r \\ge 2^{18}s^2$, keep the squared part deviations and crossing edges of the repaired graph in the signed edge count, and use circular arcs of excess above $0.43/s$ on a circle of length $0.53$. The expected normalized sum of squared part deviations and crossing edges is below $0.00028$. A third moment estimate for loads bounded by $0.115$ recovers cliques in the original graph. Parameters: $\\tau = 0.49$, $K = 2048$, $L = 0.53$, $t = 0.115$. `python3 -IBS verify.py` in the [bundle @ `ab67137`](https://github.com/milo417/optimizationproblems-certificates/tree/ab671374ef4ca9cd3ba1b656812127d706e62794/c101a) checks the 31 numerical inequalities in exact rational arithmetic. Asterisked: the graph argument is a written proof without formalization or independent human review. |",
-        "currentTextSince": null
+        "currentTextSince": "2026-12-12"
       },
       "lower": {
         "lastListedRow": "| $3$ | Definition of $R$ | The minimum is taken over $m \\ge 3$. Unmarked (10 Dec 2026, maintainer): a reader checks it at a glance, so the asterisk clause does not apply. |",
