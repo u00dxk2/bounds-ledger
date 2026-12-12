@@ -21,7 +21,7 @@ sentry_open_p2: null
 
 ## BLUF
 
-Upstream's overnight batch changed 26 constants; 18 of its 32 new or edited entries check out against their sources, none is contradicted, and 13 cite sources nobody outside can read today.
+Both of upstream's batches from 12 December are now on the site, including a page for the new constant 35b; we read the new rows against their sources and found none contradicted, though 13 entries in the first batch and one in the second cite sources we could not open.
 
 ## What changed
 
@@ -63,6 +63,33 @@ Every one of the 13 unreadable rows carries upstream's asterisk, which upstream 
 - Issue #78: `193cfac` (the mirror at `b722cb9`) and `cdf4045` (the second render, the README catch row, six depth-audit rows re-pointed). 28 generated pins changed, 27 to a newly last-listed row; 25 constant feeds gained entries. Two Codex claims passes on the public texts (gpt-6.2-sol, read-only, banner workdir MATCH): round 1 AMEND (18 narrowings across the drift body, the close comment and the A-124 body, all applied); round 2 AMEND (two README clauses and one commit clause; the 89a decimal means "none was found contradicted" overclaimed, now "none was marked not supported"). One round-2 item was declined as out of scope: it faults README wording about the 2026-10-18 and 2026-10-26 cycles, written before today.
 - **Upstream moved again after `b722cb9`**: its compare view lists 22 further commits, the newest at 17:49Z, most of them merges between 17:32Z and 17:37Z, among them "Update broken abdulrahimiqbal/rsi-library links to public verified-world-records pin". So the 404 our helpers met on that repository was fixed upstream the same day, without any contact from us. Under the burst rule this is a separate pass, left for the next drift cycle; `check:drift` and `check:claims` exit 1 against it (six pins: 10c, 73a, 84b, 87a, 90a, 91a). <!-- pragma: allowlist sha -->
 - The orchestrator's suggestion that a constant page say which upstream sha and date it reflects is already met: `c/1a.html` line 63 reads "Mirrored from teorth/optimizationproblems@b722cb9 on 2026-12-12 — a snapshot at that commit, not a live read." No row filed. <!-- pragma: allowlist sha -->
+
+### Round 2 (David's yes to a second round, primer § Addendum)
+
+Section 0, round 2:
+- Listener: started 21:32:56Z (pid 53896), hello 21:33:09Z, the only listener process for this lane (process table read); waker ranks 1 to 3 armed; wake armed by tool call.
+- CI (`check-ci-status.mjs --repo`, HEAD `055505f`): RED, "✖ reverify: failure" (run 49027144466). It is the #79 drift alarm, not a defect. No Render service (GitHub Pages only), so deployed-sha drift does not apply.
+- Codex: GREEN (the kickoff's machine-level probe, 15:58Z).
+- Product-love rotation: "no product-love cycle picks this lane today" (`check-cycle-rotation.mjs`, exit 0).
+- Due gates: the morning snapshot stands; a re-snapshot was refused (exit 2) because it would drop A-103, A-104, A-124 and W-17, which left the due set during the day. The kickoff's read: 0 due.
+- Answered cards: 0 new (`answered-cards.mjs`); the two riders are portfolio-wide and unchanged.
+
+Issue #79 drift, as of the round-2 read (prep, nothing committed): `reverify --check` (`tmp/drift-1212b/check.txt`, local, exit 1) gives "Snapshot: b722cb9… · Live: 201e014…" (both upstream shas; neither exists in this repo), 24 CHANGED (README.md and 23 constant files), 1 ADDED (`constants/35b.md`, a new constant), 0 REMOVED. `check-claims` (`tmp/drift-1212b/claims.txt`, exit 1): "292 claim(s): 283 hold, 7 broken/unreachable, 2 unverified (manual)"; the BROKEN pins are 10c, 4c, 73a, 84b, 87a, 90a and 91a (all upper-bound, last-listed row). Upstream's newest commit is `201e014` at 20:05:23Z, more than an hour before this read, so under the burst rule the cycle resolves once at that tip. Three read-only helpers checked the changed rows against their sources (`tmp/drift-1212b/verify-{A,B,C}.md`, local, brief `tmp/drift-1212b/verify-brief.md`), each naming a positive-control token from the same fetch before a value token. 63 entries: 24 SUPPORTED, 0 NOT SUPPORTED, 1 UNREACHABLE, 5 UNRESOLVED, 33 EDITORIAL (no figure changed). <!-- pragma: allowlist sha -->
+
+- One helper marked 4c's [Kaw2026] v5.0 NOT SUPPORTED on its title: the Zenodo record's metadata title differs from upstream's. I read the PDF's own title page (downloaded from that record, 1,174,318 bytes): it carries upstream's exact title, "Version 5.0" and "December 12, 2026", so the entry is SUPPORTED and there is no upstream defect.
+- UNREACHABLE: 100a's upper-bound source, a `[Du2026-100a]` repository under `math-optimization-problems`, returns HTTP 404 (the organisation exists); the same shape as round 1's eight `Du2026` rows.
+- UNRESOLVED, none contradicted: four on the new constant 35b (one source proves the upper bound for momenta in [0,1) while the constant is defined over [0,1], and the page's own continuity argument extends it; two folklore rows cite textbooks not read; one note's "unbounded momenta" qualifier is not in its source's abstract), and 49a's contribution-note counts, which are not in the Zenodo record's description (the 49a bound itself is SUPPORTED).
+- Upstream's 51e9212 (an upstream sha), "three decimals beside a closed form rounded the wrong way": all three README corrections recomputed and correct (35a 1.272, 90a 0.999856572, 9a 3.258021). Two constant pages still print the older last digit (35a's "≈ 1.271", 90a's "≈ 0.999856571", the latter as its source prints it); no bound changes. The 10 changed README summary rows each match their constant file at the live tip. <!-- pragma: allowlist sha -->
+- Not reached: the 90a [ZB2026] table counts, 98a's timing figures, and 9a's printed M against its certificate zip.
+
+P3, round 2 (manager review: bus 1a470083, APPROVE with four points folded in):
+- Issue #79 resolved in three commits: `ce00d4a` (the mirror at `201e014`, an upstream sha; it does not exist in this repo), `3c8f261` (the second render) and `985c935` (the README catch row, the counts moved to 140 constants and 34 drifts, and three depth-audit rows re-pointed: A-47-0026 and A-47-0092 on 21a, A-47-0091 on 1b). Generated pins 278 → 280: eight moved to a newly last-listed row, seven kept their value with changed row text, two added for 35b. <!-- pragma: allowlist sha -->
+- The review's count fix applied: 22 constant files changed and one added (35b), so 22 changed constant pages plus one new page; all 139 existing pages re-rendered, because each names the mirrored commit. The review's "check that llms.txt lists 35b" does not apply: `llms.txt` lists no constant by id by design, and points agents to the index and `constants.json`; 35b is in `constants.json`.
+- Before the push, every check leg was run on its own after the last edits, each exit 0: npm test, drift, claims, ds1, state, site, pages, agents, lines, ramsey, deferrals, brief (UNVERIFIABLE by design), entry-guard, notation. A first `npm run verify` stopped at `check:drift` on HTTP 403; `gh api rate_limit` showed the machine's authenticated GitHub API bucket at 0 of 5000, reset 15:20 MT, and a standalone `check:drift` after that time exited 0.
+- Two Codex claims passes (gpt-6.2-sol, read-only, effort high, banner workdir MATCH both times). Round 1, on the drift commit body and the #79 close draft: 11 narrowings, all applied, by amending the unpushed drift commit's message before the second render (no file carries the pre-amend sha, searched: 0 hits). Round 2, on the README row and the two later commit bodies: 7 findings, all dispositioned (four text fixes, five legs re-run, the quota sentence grounded in the rate-limit read, and a correction to `3c8f261`'s message carried in `985c935`'s body, because `3c8f261` already had a child).
+- Delivered: CI `reverify.yml` run 49035976746 and `page-check.yml` run 49035976703 succeeded on `985c935`; its Pages build row reads built. Live fetch after the build: `c/35b.html` 200; 1b's new upper row 0.380854896843841683 on `c/1b.html`, the index and `constants.json`; `constants.json` names mirror sha `201e014`; the previous snapshot sha `b722cb9` appears in none of the five fetched files. <!-- pragma: allowlist sha -->
+- #79 closed by hand (issuecomment-7661386189) naming `ce00d4a` and `3c8f261`. Its last line (CI and Pages) was written after the claims passes, from the reads above, and had no claims pass of its own.
+- Hygiene helper, round 2: draft `tmp/hygiene-draft-bounds-ledger-2026-12-12-r2.md` (19 lines); wait-justification PASS, engineering-zero PASS, no production finding, no READ-MUTATED.
 
 ## Inputs (controllable)
 
@@ -127,7 +154,49 @@ Due gates: `check-due-gates-dispositioned.mjs` (no flag) prints "snapshot: tmp\d
 
 Pending reads: issue #79, the next drift cycle, 2026-12-13; W-17's weekly watch, 2026-12-13; A-103 and A-104, 2026-12-14; A-125 (the 23a replay), 2026-12-14; A-126 and A-127, 2026-12-18; A-81 and A-128, 2026-12-19.
 
+### P1 selection packet, round 2
+
+- **Outcome and item:** issue #79 delivered: upstream's rows at `201e014` (an upstream sha; it does not exist in this repo) on the 24 changed or added constants' pages, plus a page for the new constant 35b; this closes round 1's one unmet acceptance clause (`reverify.yml` red on `cdf4045`). Then `W-17`, the weekly constants watch, prepared for 2026-12-13, since a resnap that moves the mirror's fetch date also triggers it. <!-- pragma: allowlist sha -->
+- **User problem, in the user's words** (`docs/evangelism-bar.md`, the citing reader): "I got this constant from a page ... I don't know if that means it's current." Right now 24 pages show rows upstream has since changed, and 35b has no page at all; an agent reading `constants.json` gets the older values.
+- **Evidence:**
+  - OBSERVED — `reverify --check`, local, round 2: 24 CHANGED, 1 ADDED, 0 REMOVED at upstream `201e014`; upstream quiet since 20:05:23Z. <!-- pragma: allowlist sha -->
+  - OBSERVED — `check-claims`, local: 283 of 292 hold, 7 BROKEN (10c, 4c, 73a, 84b, 87a, 90a, 91a), 2 unverified (manual).
+  - OBSERVED — upstream's compare view includes upstream commit 62495d0 (an upstream sha; it does not exist in this repo), "1a, 21a, 89c: move seven references", and an earlier commit replacing the `abdulrahimiqbal/rsi-library` links that returned 404 to us on 12 December (round 1's record-facing finding). <!-- pragma: allowlist sha -->
+  - HYPOTHESIS until the helpers report — that the changed rows are supported by their sources; three read-only helpers are reading them now.
+  - MISSING — any count of readers who reached a stale page; the pages carry no analytics (`A-127`).
+- **Permission:** the drift cycle is steward cadence (AGENTS.md, snapshot-on-drift); no card, no park. The commit bodies and #79's close comment are under the outward gate (one adversarial review and a claims pass before the push). Nothing upstream: telling upstream about anything found waits for David.
+- **Next action (deliver built value), after the helpers report and the orchestrator's review:**
+
+  ```
+  npm run resnap
+  ```
+
+- **Acceptance:** after the push, the changed constants' pages show upstream's rows at `201e014`, read live on three of them (one a pin that moved, plus `c/35b.html`), with CI `reverify.yml` and `page-check.yml` green on the tip, and #79 closed by hand naming the resolving sha. <!-- pragma: allowlist sha -->
+- **Delivery and encounter:** delivery by the Pages builds API row for the push tip, `npm run served`, and a live fetch of three pages. Encounter: no instrument (`A-127`); the only arrival that could show is a per-row report through `npm run reports`, readable at N = 1.
+- **USER-FACING: yes** — `ledger/teorth-optimizationproblems/**`, `ledger/claims.json`, `README.md`, `index.html`, `c/*.html`, `c/*.xml`, `changes.xml`, `constants.json`, `llms.txt`, `ledger/open-pull-requests.json`.
+- **Revenue:** no step this session. Nothing here charges anyone, and a price would need a reader count that does not exist; `A-129` (reader measurement design, 2026-12-15) is the first step toward one.
+- **HYGIENE INPUTS:**
+  - (a) due rows not bearing on the choice: none — read "dated gates due today", 0 (the kickoff's read at 21:39Z).
+  - (b) owed child rows in the orchestrator's ledger: none — read "rows owed to you", 0 of 865.
+  - (c) state reads CROSSED: none — read stale-actionable (0 of 44) and missingLinkedCommits (0 of 0, nothing swept).
+
 After the close-out, David restated the mission in chat (paraphrased; public repo): agents first, AI-era tracking in scope, reader measurement approved, stars a goal, a route to the community around Terence Tao's table wanted. README.md, CLAUDE.md, AGENTS.md and docs/evangelism-bar.md were updated to match, after one Codex claims pass (gpt-6.2-sol, read-only, effort high, banner workdir MATCH, 99,748 tokens; AMEND, six narrowings applied). Rows minted: A-129 (reader measurement, 2026-12-15), A-130 (community route, 2026-12-16), A-131 (per-row check results in constants.json, 2026-12-17).
 
 Instruction lines that cost time (searched: today's run against CLAUDE.md, AGENTS.md and A-124's onTrigger):
 1. A-124's onTrigger said "symlinkSync works on this machine"; a file symlink failed with EPERM, which turned the selftest red once and needed a hard-link fallback. About 5 minutes, estimated. Fixed where it is written: A-124 is closed, its close note and commit 6829cde's body record the EPERM, and the selftest carries the measured fact in its own comment.
+
+### Close, round 2
+
+ACTION: COMPLETED · item issue #79 · P3 bus 0a59eb3b. The acceptance in force (the P1 packet with the review's four fold-ins, bus 1a470083) is met: upstream's rows at `201e014` (an upstream sha; it does not exist in this repo) on 22 changed constant pages plus a new page for `35b`; CI `reverify.yml` run 49035976746 and `page-check.yml` run 49035976703 green on `985c935`; the Pages build row for `985c935` built; live reads of `c/35b.html`, `c/1b.html`, the index and `constants.json` show the new rows; #79 closed by hand (issuecomment-7661386189). The manager review of P3 (bus a5be5100) read the same and found no defect. <!-- pragma: allowlist sha -->
+
+The P1 packet above says "24 changed or added constants' pages"; the review's count fix applied at P3: 22 changed constant files plus one added, so 22 changed pages plus one new page. The packet is left as written because it is the record of what was selected.
+
+The #79 close comment's last line (the CI and Pages results) was written after both claims passes, from my own reads, and had no claims pass of its own.
+
+Changed since the P3 post: nothing in the product. This close commits this report, with the dated 100a observation (its `[Du2026-100a]` repository returned HTTP 404 to our read on 12 December 2026), and the primer.
+
+Ledger delta: none. The round-2 hygiene draft has 0 lines (its inputs, due rows, owed child rows and crossed state reads, were each none); its checks: wait-justification "RESULT: PASS — 3 of 155 row(s) carry `waitJustification`; 0 warn / 0 info (exit 0)", engineering-zero "RESULT: PASS — lane bounds-ledger: 0 findings, 0 unreadable (exit 0)"; READ-MUTATED: none. `W-17` stays dated 2026-12-13; today's resnap, which moved the mirror's fetch date, is one of its triggers, and the primer names the `--from` its onTrigger requires.
+
+Due gates: `check-due-gates-dispositioned.mjs` (no flag) prints "snapshot: tmp\due-gates-snapshot.json — CURRENT (taken 2026-12-12)" and "verdict: CLEAR — every gate due at Phase 0 was dispositioned."
+
+Pending reads: W-17's weekly constants watch, 2026-12-13; A-103 and A-104, 2026-12-14; A-125 (the 23a replay), 2026-12-14; A-129, 2026-12-15; A-130, 2026-12-16; A-131, 2026-12-17; A-126 and A-127, 2026-12-18; A-81 and A-128, 2026-12-19.
