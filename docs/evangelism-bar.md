@@ -6,6 +6,8 @@ toward product-love. This lane had none of them written down, and the gap had be
 as a gap on three consecutive days, which is the stale-blocker pattern this repo is trying to
 kill. So it is written now, including the parts that are uncomfortable.
 
+**Superseded in part on 2026-12-12 (David's mission ruling, paraphrased; the verbatim is in agent memory).** Two things below changed. First, the primary user is now an **AI agent** acting for a mathematician, with the person second. The core problem is the same ("is the number I already have still current, and what checked it?" (not David's words), this doc's own phrasing of the user's problem), but an agent can start from `constants.json` and `llms.txt` and then follow the constant's page and the upstream source for citation context. Per-row check results for agents are planned in `A-131`. Second, **measuring readers is approved** (`A-129`). The line under *Reader reach is unmeasured* that kept a reach instrument out of this lane's own approval no longer holds. Stars are a stated goal. A route to the community around Terence Tao's table is wanted (`A-130`), and it still goes through David's yes on a draft. The sections below are kept as written on their dates.
+
 ## Who the user is
 
 A mathematician, graduate student, or referee who is **about to cite a number** — a bound, a

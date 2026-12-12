@@ -6,6 +6,10 @@ Best-known bounds, constants and certificates move. The papers, repositories and
 
 It is not a record-search engine. On a schedule, it compares its mirror with the live files in scope and checks pinned claims against their sources. A mirror difference or an automated claim failure fails the run. Claims marked manual are reported as UNVERIFIED.
 
+**Built for AI agents first, and for people too.** We expect much of the looking-up and citing of these numbers to be done by people's AI agents, so the machine-readable files are primary outputs, not extras. [`constants.json`](https://u00dxk2.github.io/bounds-ledger/constants.json) lists every tracked constant with its page, its feed, upstream's source file at the mirrored commit, and each last-listed row as text; no bound is lifted out of a row as a number. [`llms.txt`](https://u00dxk2.github.io/bounds-ledger/llms.txt) says how to read and cite a row.
+
+**It also follows AI-era results on the constants it watches.** Some recent rows upstream credit AI assistance in their notes. The ledger maps OpenAI's and Anthropic's published mathematics releases against the watched constants: notes from OpenAI's release appear on a constant's page for entries the map marks as statement-checked and that pass the renderer's guards, and the Anthropic map currently supplies no page notes. When the last successful read of upstream's open pull requests lists one touching a constant's file, that constant's page shows it with the read date. In the recent drift resolutions (2026-12-10 to 2026-12-12), the new or changed rows were checked against the sources they cite before the mirror moved, wherever those sources could be read, and each resolving commit records what was read and what could not be.
+
 ## Is your number in here?
 
 **Look it up on the index: [u00dxk2.github.io/bounds-ledger](https://u00dxk2.github.io/bounds-ledger/).** All 139 tracked constants are on that one page, filtered as you type. For each constant it shows:

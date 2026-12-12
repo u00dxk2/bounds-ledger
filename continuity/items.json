@@ -4520,6 +4520,63 @@
       "created": "2026-12-12",
       "updated": "2026-12-12",
       "lastEvaluated": "2026-12-12"
+    },
+    {
+      "id": "A-129",
+      "title": "Measure readers, people and agents: stand up a reader instrument for the published site and constants.json (David approved it on 2026-12-12)",
+      "type": "action",
+      "status": "open",
+      "expectedSignalBy": "2026-12-15",
+      "nextCheckDate": "2026-12-15",
+      "readCommand": "gh repo view u00dxk2/bounds-ledger --json stargazerCount,forkCount,watchers # baseline 2026-12-12: stargazerCount 1, forkCount 0, watchers 0; this counts the repository, never page readers",
+      "onTrigger": "2026-12-15: bring a design, not a build. David approved measuring readers on 2026-12-12 (paraphrased; public repo), which supersedes the 'not self-approvable' line in docs/evangelism-bar.md. Constraints to design against: (1) agents are the primary audience and do not run page scripts, so a client-side beacon cannot count them; only a request log can see a fetch of constants.json or llms.txt; (2) GitHub Pages gives no request log, which is why reach was unmeasured (docs/evangelism-bar.md); (3) render-site.mjs's selftest enforces no third-party asset and no runtime fetch on the page, a privacy property worth keeping. Candidate shape to evaluate first: a request log in front of the site (a custom domain behind a proxy that keeps counts per path and user agent, no cookies, no personal data), which keeps invariant (3) intact. Write the options with cost, privacy and what each can and cannot count, pick one, then one adversarial review before anything is built. Also check what scripts/lib/analytics-capture already does before proposing anything new.",
+      "closeWhen": "An instrument is live that counts requests to the index, the constant pages, constants.json and llms.txt, separating our own probes, and its first reading is recorded; or David rules a different shape.",
+      "links": [
+        "A-127",
+        "G-4",
+        "G-5"
+      ],
+      "notes": "Minted 2026-12-12 after the close, on David's in-chat mission ruling (paraphrased: measure readers for sure; stars would be good; agents are the primary audience). A-127 is the bug row this instrument would close. Stars are a stated goal; the readCommand records the baseline.",
+      "created": "2026-12-12",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "A-130",
+      "title": "A route to Terence Tao's optimization-problems community: draft it, bring it to David, send nothing without his yes",
+      "type": "action",
+      "status": "open",
+      "expectedSignalBy": "2026-12-16",
+      "nextCheckDate": "2026-12-16",
+      "readCommand": "git -C C:/dev/skylark/bounds-ledger log --oneline --grep=A-130 # EMPTY = no draft committed yet; one or more lines = read the draft against closeWhen",
+      "onTrigger": "2026-12-16: David asked on 2026-12-12 (paraphrased; public repo) for a way to reach the community around teorth/optimizationproblems, if there is one. List the candidate routes with what each would say and what it costs the maintainers' attention (for example: a contribution upstream that is useful on its own terms, such as the independent replay A-125 is preparing; a single introductory issue or discussion on the upstream repository; a post in a venue the community already reads). Respect three standing rules: David is never the distribution channel; a decision that forbids a channel forbids its content (the 2026-08-02 no on a public comment at erdosproblems.com/36 still stands); and no upstream contact without an adversarial review and David's yes on the exact draft (AGENTS.md outward gate). Deliver the options and one recommended draft as a board card; send nothing.",
+      "closeWhen": "David has answered a board card carrying the route options and a recommended draft, and that answer is recorded here.",
+      "links": [
+        "A-125",
+        "G-4",
+        "G-5"
+      ],
+      "notes": "Minted 2026-12-12 after the close, on David's in-chat mission ruling. A-125 (the 23a replay, due 2026-12-14) is the first contribution that could serve as an introduction on its own merits.",
+      "created": "2026-12-12",
+      "updated": "2026-12-12"
+    },
+    {
+      "id": "A-131",
+      "title": "Agent-first: make constants.json say, per row, what this ledger checked against the row's source, so an agent finds checked, dated numbers and not only rows",
+      "type": "action",
+      "status": "open",
+      "expectedSignalBy": "2026-12-17",
+      "nextCheckDate": "2026-12-17",
+      "readCommand": "node scripts/render-agent-index.mjs --check",
+      "onTrigger": "2026-12-17: David ruled on 2026-12-12 (paraphrased; public repo) that agents matter more than people as the audience, and that the ledger should be where agents find verified numbers. Today constants.json carries each last-listed row as text with a date, and no check result. Design a field set that reports what this ledger did to each row (for example: the source read, the date, and the outcome as the drift cycle records it, SUPPORTED / UNREACHABLE / UNRESOLVED, or 'not checked'), claiming no more than was done: a generated pin asserts listing position, never a record, and a verdict must name what was read. This touches A-128's open shape decision; take that first or together. Outward gate applies (adversarial review and a claims pass before publishing).",
+      "closeWhen": "constants.json publishes, per row, what was checked and when (or 'not checked'), with a selftest red-arm and one adversarial review; or a recorded decision that it should not.",
+      "links": [
+        "A-128",
+        "A-129",
+        "G-5"
+      ],
+      "notes": "Minted 2026-12-12 after the close, on David's in-chat mission ruling. The 2026-12-12 drift cycle's checks (tmp/drift-1212/verify-*.md, local) are the kind of record this would publish; today they reach readers only through commit bodies.",
+      "created": "2026-12-12",
+      "updated": "2026-12-12"
     }
   ],
   "meta": {

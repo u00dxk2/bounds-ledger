@@ -127,5 +127,7 @@ Due gates: `check-due-gates-dispositioned.mjs` (no flag) prints "snapshot: tmp\d
 
 Pending reads: issue #79, the next drift cycle, 2026-12-13; W-17's weekly watch, 2026-12-13; A-103 and A-104, 2026-12-14; A-125 (the 23a replay), 2026-12-14; A-126 and A-127, 2026-12-18; A-81 and A-128, 2026-12-19.
 
+After the close-out, David restated the mission in chat (paraphrased; public repo): agents first, AI-era tracking in scope, reader measurement approved, stars a goal, a route to the community around Terence Tao's table wanted. README.md, CLAUDE.md, AGENTS.md and docs/evangelism-bar.md were updated to match, after one Codex claims pass (gpt-6.2-sol, read-only, effort high, banner workdir MATCH, 99,748 tokens; AMEND, six narrowings applied). Rows minted: A-129 (reader measurement, 2026-12-15), A-130 (community route, 2026-12-16), A-131 (per-row check results in constants.json, 2026-12-17).
+
 Instruction lines that cost time (searched: today's run against CLAUDE.md, AGENTS.md and A-124's onTrigger):
 1. A-124's onTrigger said "symlinkSync works on this machine"; a file symlink failed with EPERM, which turned the selftest red once and needed a hard-link fallback. About 5 minutes, estimated. Fixed where it is written: A-124 is closed, its close note and commit 6829cde's body record the EPERM, and the selftest carries the measured fact in its own comment.
