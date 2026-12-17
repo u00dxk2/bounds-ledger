@@ -171,7 +171,7 @@ Render service(s)`, and `bounds-ledger` appears in none of the three blocks. (`-
 the only narrowing flag; there is deliberately **no** `--project`, so a lane with no service has no
 way to ask the script about itself — proposed upstream as a `--lane <slug>` selector on 2026-09-06.)
 
-## North-star frontmatter — RE-POINTED 2026-08-26 at G-3's close (previously 2026-08-22 at G-1's)
+## North-star frontmatter — RE-POINTED 2026-12-17 at G-4's close (previously 2026-08-26 at G-3's, 2026-08-22 at G-1's)
 
 Every `docs/daily/<date>-prelaunch.md` carries these four fields. **Copy them from HERE, never from
 yesterday's report** — that copy-forward is exactly how a closed goal's flattering number survives.
@@ -179,11 +179,13 @@ G-1 closed 2026-08-22 with `north_star_value: 1` / `green`; carrying that forwar
 CLOSED goal's value as the headline while the live Tier-0 goal reads zero.
 
 ```yaml
-north_star_metric: an outside party acts on a watched record WITHOUT us filing the report (G-4; primary indicator = npm run reports, arrivals through the per-row links)
+north_star_metric: a second outside project cites this ledger, seen when it happens (G-6; read with its readCommand, a GitHub code search for the site's address outside our repositories)
 north_star_value: 0
 north_star_status: expected-zero
 north_star_classification: expected-zero
 ```
+
+**Re-pointed 2026-12-17.** David counted the first outside citation (1337isnot1337/solved-conjectures citing c/38a.html, committed 2026-12-15) toward G-4 and closed it, and set G-6: a second outside project citing us, seen when it happens (card dd612c28; paraphrased, public repo). The value stays 0 because the counted citation belongs to G-4. `npm run reports` still counts reports filed through the per-row links, and cannot see a citation elsewhere; the instrument that found this one was a hand-run code search, and A-129 owes a scheduled one. The paragraphs below describe G-4's era and are kept as history.
 
 **The metric line carries NO path COUNT, and that is deliberate — corrected 2026-08-23.** It said
 "all four detection paths" while the goal's readCommand had five legs, and yesterday's report said five;
