@@ -4539,17 +4539,17 @@
       "title": "Measure readers, people and agents: stand up a reader instrument for the published site and constants.json (David approved it on 2026-12-12)",
       "type": "action",
       "status": "open",
-      "expectedSignalBy": "2026-12-18",
-      "nextCheckDate": "2026-12-18",
+      "expectedSignalBy": "2026-12-19",
+      "nextCheckDate": "2026-12-19",
       "readCommand": "gh repo view u00dxk2/bounds-ledger --json stargazerCount,forkCount,watchers # baseline 2026-12-12: stargazerCount 1, forkCount 0, watchers 0; this counts the repository, never page readers",
-      "onTrigger": "2026-12-18: bring a design, not a build. David approved measuring readers on 2026-12-12 (paraphrased; public repo), which supersedes the 'not self-approvable' line in docs/evangelism-bar.md. Constraints to design against: (1) agents are the primary audience and do not run page scripts, so a client-side beacon cannot count them; only a request log can see a fetch of constants.json or llms.txt; (2) GitHub Pages gives no request log, which is why reach was unmeasured (docs/evangelism-bar.md); (3) render-site.mjs's selftest enforces no third-party asset and no runtime fetch on the page, a privacy property worth keeping. Candidate shape to evaluate first: a request log in front of the site (a custom domain behind a proxy that keeps counts per path and user agent, no cookies, no personal data), which keeps invariant (3) intact. Write the options with cost, privacy and what each can and cannot count, pick one, then one adversarial review before anything is built. Also check what scripts/lib/analytics-capture already does before proposing anything new.",
+      "onTrigger": "2026-12-19: bring a design, not a build. David approved measuring readers on 2026-12-12 (paraphrased; public repo), which supersedes the 'not self-approvable' line in docs/evangelism-bar.md. Constraints to design against: (1) agents are the primary audience and do not run page scripts, so a client-side beacon cannot count them; only a request log can see a fetch of constants.json or llms.txt; (2) GitHub Pages gives no request log, which is why reach was unmeasured (docs/evangelism-bar.md); (3) render-site.mjs's selftest enforces no third-party asset and no runtime fetch on the page, a privacy property worth keeping. Candidate shape to evaluate first: a request log in front of the site (a custom domain behind a proxy that keeps counts per path and user agent, no cookies, no personal data), which keeps invariant (3) intact. Write the options with cost, privacy and what each can and cannot count, pick one, then one adversarial review before anything is built. Also check what scripts/lib/analytics-capture already does before proposing anything new.",
       "closeWhen": "An instrument is live that counts requests to the index, the constant pages, constants.json and llms.txt, separating our own probes, and its first reading is recorded; or David rules a different shape.",
       "links": [
         "A-127",
         "G-4",
         "G-5"
       ],
-      "notes": "Minted 2026-12-12 after the close, on David's in-chat mission ruling (paraphrased: measure readers for sure; stars would be good; agents are the primary audience). A-127 is the bug row this instrument would close. Stars are a stated goal; the readCommand records the baseline. | 2026-12-17 P5: not started; first next session (manager review, 2026-12-17). Add to the design: a weekly GitHub code search for the site's address outside our repositories. On 2026-12-17 that search found the first outside citation (1337isnot1337/solved-conjectures, results/square-lattice-saw/SOURCES.md, committed 2026-12-15, linking c/38a.html), which npm run reports cannot see. Search Console 2026-12-17: 382 impressions, 2 clicks, all on the index.",
+      "notes": "Minted 2026-12-12 after the close, on David's in-chat mission ruling (paraphrased: measure readers for sure; stars would be good; agents are the primary audience). A-127 is the bug row this instrument would close. Stars are a stated goal; the readCommand records the baseline. | 2026-12-17 P5: not started; first next session (manager review, 2026-12-17). Add to the design: a weekly GitHub code search for the site's address outside our repositories. On 2026-12-17 that search found the first outside citation (1337isnot1337/solved-conjectures, results/square-lattice-saw/SOURCES.md, committed 2026-12-15, linking c/38a.html), which npm run reports cannot see. Search Console 2026-12-17: 382 impressions, 2 clicks, all on the index. | 2026-12-17 after the close: moved after A-132, the six-case usefulness test, by David's choice in the pane following the Astra adoption consult (paraphrased; public repo). The consult advised keeping measurement light until the test shows the checks help: start with the outside-mention search and a dated record of outside uses, and decide on the request log after A-132.",
       "created": "2026-12-12",
       "updated": "2026-12-17",
       "lastEvaluated": "2026-12-17"
@@ -4612,6 +4612,26 @@
       "readCommand": "gh search code u00dxk2.github.io/bounds-ledger --limit 100 --json repository,path # positive control: the results include u00dxk2/bounds-ledger files; an outside repository other than 1337isnot1337/solved-conjectures is the event; GitHub code search covers indexed public code only, never papers, forums or private repositories",
       "expectedSignalBy": "2026-12-24",
       "nextCheckDate": "2026-12-24",
+      "created": "2026-12-17",
+      "updated": "2026-12-17"
+    },
+    {
+      "id": "A-132",
+      "title": "Usefulness test before building: do short source-check notes make a fresh agent's citation answers more correct than upstream's table alone? Six cases, run first next session",
+      "type": "action",
+      "status": "open",
+      "owner": "bounds-ledger",
+      "links": [
+        "A-129",
+        "A-131",
+        "G-6"
+      ],
+      "notes": "Minted 2026-12-17 after the close. Source: the adoption consult answered by Astra 6.3 (skylark-site branch consult/bounds-ledger-adoption-2026-12-17, docs/consults/2026-12-17-bounds-ledger-adoption/answer-astra.md and read.md), its step 1. David chose this order in the pane on 2026-12-17: this test before A-129's request-log design (paraphrased; public repo). Cases: 38a (candidate status and replay extent), 44a (theorem to table entry), 46a (which paper proves 58/15), 20c (the Lean hypothesis), the bounded prime gap's 240 vs 186 history, Brun's conditional bound. Method: for each case, one short evidence note written from sources already read (historical findings marked as historical, against the recorded revision). Fresh agent sessions answer the same citation question twice, with upstream and the cited material only, then with the note too; same model and instructions; answers checked against the sources by the lead. Record: materially correct answers, qualifications kept, unsupported assertions, documents consulted. Contacts nobody; publishes nothing.",
+      "onTrigger": "First action of the next session. Write the six notes and the question set in tmp/, write the deciding line into this row BEFORE any agent runs, then run the twelve answers (helpers, within that day's helper limit) and score them. If the line is met, A-131's shape becomes per-assertion checks for the cases tested; if not, record why and reconsider A-131 before building it.",
+      "closeWhen": "Twelve answers scored against sources and the result recorded here, against the deciding line written before the runs: the notes are useful if at least 2 more of the 6 answers are materially correct with the notes than without, and no answer is made overconfident by them.",
+      "readCommand": "git -C C:/dev/skylark/bounds-ledger log --oneline --grep=A-132 # EMPTY = not run yet",
+      "expectedSignalBy": "2026-12-18",
+      "nextCheckDate": "2026-12-18",
       "created": "2026-12-17",
       "updated": "2026-12-17"
     }
