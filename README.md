@@ -12,7 +12,7 @@ It is not a record-search engine. On a schedule, it compares its mirror with the
 
 ## Is your number in here?
 
-**Look it up on the index: [u00dxk2.github.io/bounds-ledger](https://u00dxk2.github.io/bounds-ledger/).** All 148 tracked constants are on that one page, filtered as you type. For each constant it shows:
+**Look it up on the index: [u00dxk2.github.io/bounds-ledger](https://u00dxk2.github.io/bounds-ledger/).** All 149 tracked constants are on that one page, filtered as you type. For each constant it shows:
 
 - the last-listed upper and lower rows of its bounds table, from our copy, with citation keys simplified for display;
 - a short label on each row saying what the ledger has seen of it, for example "value changed" or "text edited — bound unchanged", with its date when the ledger has one;
@@ -32,7 +32,7 @@ node scripts/reverify.mjs --check && node scripts/check-claims.mjs
 
 The first command compares our copy with upstream. If that passes, the second re-checks the pinned claims, and its output names any claim it reports as UNVERIFIED. How to read the result is under **Check any of that yourself, in about a minute** below. `npm run check` runs those two and more.
 
-The short answer to "is my number in here?" is "maybe, and you can check in one click". **148 named constants** are tracked. Twelve of them are below, chosen because you may recognise them. Each link goes to this repository's mirrored copy, which GitHub renders as the bounds table itself, so you can read the upper and lower rows in this snapshot without cloning anything.
+The short answer to "is my number in here?" is "maybe, and you can check in one click". **149 named constants** are tracked. Twelve of them are below, chosen because you may recognise them. Each link goes to this repository's mirrored copy, which GitHub renders as the bounds table itself, so you can read the upper and lower rows in this snapshot without cloning anything.
 
 | Constant | The bounds table we watch |
 |---|---|
@@ -86,7 +86,7 @@ The method that comparison used is this repository's template: cross-check the s
 
 ## What it has actually caught
 
-Since the alarm was armed on 2026-07-24, 36 upstream drifts, the most recent resolved on 2026-12-17 — each investigated before the mirror was updated; how far each was checked against primary sources varies by cycle. Each resolution commit records what was checked, in varying detail, and the 2026-10-18 and 2026-10-26 ones also list the changed rows that were not. **Every one of them is on the mirrored surface** — which is the constants files plus upstream's own `README.md`, where several of these drifts landed. This count reads the mirror's own history, so a new revision of the survey behind the second watched area, small Ramsey numbers, trips that area's own check and never appears in this number; nor would a change to the erdosproblems entries this ledger pins. One row per resolution *story*, not per changed file and not per cycle — the thirty-five rows below cover thirty-six cycles, because the 2026-08-12 row is two of them. To count them yourself: `git log --oneline -- ledger/teorth-optimizationproblems/manifest.json`, minus the initial-snapshot commit `b5e3ac9` and the mirror-extension commit `3a698b1`, neither of which resolved a drift:
+Since the alarm was armed on 2026-07-24, 37 upstream drifts, the most recent resolved on 2026-12-18 — each investigated before the mirror was updated; how far each was checked against primary sources varies by cycle. Each resolution commit records what was checked, in varying detail, and the 2026-10-18 and 2026-10-26 ones also list the changed rows that were not. **Every one of them is on the mirrored surface** — which is the constants files plus upstream's own `README.md`, where several of these drifts landed. This count reads the mirror's own history, so a new revision of the survey behind the second watched area, small Ramsey numbers, trips that area's own check and never appears in this number; nor would a change to the erdosproblems entries this ledger pins. One row per resolution *story*, not per changed file and not per cycle — the thirty-five rows below cover thirty-six cycles, because the 2026-08-12 row is two of them. To count them yourself: `git log --oneline -- ledger/teorth-optimizationproblems/manifest.json`, minus the initial-snapshot commit `b5e3ac9` and the mirror-extension commit `3a698b1`, neither of which resolved a drift:
 
 | Drift | What moved |
 |---|---|
