@@ -1,6 +1,6 @@
 # read-output sidecar for A-89 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/bounds-ledger/scripts/decimal-vs-exact.mjs
-# ran: 2026-12-11T16:11:06.826Z · exit: 2
+# ran: 2026-12-18T16:08:06.204Z · exit: 2
 # lines: 1 · sha256: 1ba81e2cd3f60a23 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

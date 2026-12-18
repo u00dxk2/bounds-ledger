@@ -2511,12 +2511,12 @@
       "owner": "bounds-ledger",
       "created": "2026-09-28",
       "updated": "2026-12-17",
-      "readCommandLastRun": "2026-12-12T16:49:09.752Z",
+      "readCommandLastRun": "2026-12-18T16:07:38.857Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 14206,
+      "readCommandLastDurationMs": 20985,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "edaba9bdf4dac323"
+        "sha256": "f855de9bf75d43b0"
       },
       "lastEvaluated": "2026-12-17",
       "redate2026_10_28": "Read 2026-10-28: npm run reports, 37 raw issues, 37 ours, 0 outside arrivals, parts reconcile 37+0+0=37. Encounter on the pages stays blind; light day, no build.",
@@ -3371,9 +3371,9 @@
       "readCommand": "node C:/dev/skylark/bounds-ledger/scripts/decimal-vs-exact.mjs — the census (exit 1 = a CUT); the six-shape check is not yet a committed script, so this row reads the census and the shapes by hand until one exists",
       "created": "2026-10-21",
       "updated": "2026-12-11",
-      "readCommandLastRun": "2026-12-11T16:11:06.826Z",
+      "readCommandLastRun": "2026-12-18T16:08:06.204Z",
       "readCommandLastExit": 2,
-      "readCommandLastDurationMs": 1900,
+      "readCommandLastDurationMs": 1617,
       "readCommandLastOutputRef": {
         "lines": 1,
         "sha256": "1ba81e2cd3f60a23"
@@ -3571,9 +3571,9 @@
         "3703ce3"
       ],
       "lastEvaluated": "2026-12-11",
-      "readCommandLastRun": "2026-12-11T16:11:48.025Z",
+      "readCommandLastRun": "2026-12-18T16:08:18.001Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 26198,
+      "readCommandLastDurationMs": 3475,
       "readCommandLastOutputRef": {
         "lines": 1,
         "sha256": "137fcf2377761249"
@@ -3742,12 +3742,12 @@
       "links": [
         "scripts/check-import-inert.mjs"
       ],
-      "readCommandLastRun": "2026-12-11T16:13:15.357Z",
-      "readCommandLastExit": 1,
-      "readCommandLastDurationMs": 65756,
+      "readCommandLastRun": "2026-12-18T16:08:46.831Z",
+      "readCommandLastExit": 0,
+      "readCommandLastDurationMs": 23765,
       "readCommandLastOutputRef": {
-        "lines": 5,
-        "sha256": "6a549a0a70de4a7c"
+        "lines": 1,
+        "sha256": "b4a6d0d002a5a05d"
       },
       "expectedSignalBy": "2026-12-18",
       "lastEvaluated": "2026-12-11"
@@ -3842,12 +3842,12 @@
       "notes": "Minted 2026-11-11 MT at P5 from W-18's close (the manager's P3 review asked that the next read sit on an open row). The agent-side reader was tested that day: configured, but bounds-ledger is not registered (HTTP 400). Registering it is skylark-site's change, asked for in that day's Hygiene pass post. David granted the property to hello@skylarkcreations.com on 11-11 (his card reply, paraphrased); whether that account is the one the reader signs in as is UNTESTED.\n\n | 2026-11-18 P5: the agent-side reader still returned HTTP 400 \"no GSC property registered for project bounds-ledger\" (not David's words), so impressions and clicks are UNREAD, never 0; answered-cards printed 0 bounds-ledger cards, 0 new. Hygiene draft amended: instead of a card asking David for an export, the registration was relayed to skylark-site the same day (David granted the property on 11-11; registering it is skylark-site's change). Re-dated one week.\n\n | 2026-11-18 P5 correction to the line above: agent-status refused --relay-to skylark-site (\"not a roster lane\" (not David's words)), so the registration ask is carried in this day's Hygiene pass post, addressed to the orchestrator, whose repo skylark-site is. Nothing was relayed.\n\n\n\n | 2026-11-21 P5, baseline row for the 60-day search reading (about 2027-01-20). Non-brand clicks per week: UNREAD. This lane has no Search Console reader; the agent reader GET /api/cc/gsc-performance?project=bounds-ledger returned HTTP 400 \"no GSC property registered\" (not David's words), read 2026-11-21. Sitemap URLs: 121 live (live GET 2026-11-21), 123 held on local branch a111-search-floor. New pages built today: 0; 122 pages regenerated, held. Pages proven live: 0. Stage of each entry page: index earning impressions in the only window read (W-18, 11-04..11-09); c/ pages discovered via the submitted sitemap, later stages UNREAD; ramsey.html discovered by link only until the held sitemap ships. Waiting on David: the Search Console reader registration and a Bing property (the orchestrator's batch), and his ruling on whether held work may ship before Codex returns.\n\n| 2026-11-25 P1, the second read, answered: the agent reader is now registered (GSC_PROPERTIES maps bounds-ledger to https://u00dxk2.github.io/bounds-ledger/). GET https://skylarkcreations.com/api/cc/gsc-performance?project=bounds-ledger&startDate=2026-11-04&endDate=2026-11-24&dimensions=page with the PIN header returned configured: true, 168 impressions, 2 clicks, one page row only, the index; the c/ pages had NOTHING YET through 2026-11-23, the last day the data covers (dimensions=date rows for 11-04..11-23 sum to 168; the page dimension returned 1 row, under the reader's 10-row cap, so no c/ row was cut). Positive control: the index row in the same read. Both clicks fell on 2026-11-09. Not \"no readers\": a zero on c/ pages means none has yet appeared in Google results. The readCommandLastOutputRef sidecar stays absent; this note and docs/daily/2026-11-25-prelaunch.md hold the read. Next read 2026-12-09, through the same request.\n\n | 2026-12-09 P5: the stored read (answered-cards) cannot answer this row; the next read is the gsc-performance request named in the 11-25 note, not taken today. readCommand re-point still owed.\n\n | 2026-12-09 P5 ack: readCommand re-point DUE 2026-12-16 (the same date as this row's expectedSignalBy): point it at the gsc-performance request named in the 11-25 note, writing only publishable fields, because the current read (answered-cards) writes board replies into its read-output sidecar. | 2026-12-17 P5: not read today. The session started late under a machine-load limit (no helpers, one Codex review at a time) and went to resolving issues #84 to #89 (2800039, 8641537, both on main). Re-dated once, with no read behind it.",
       "created": "2026-11-11",
       "updated": "2026-12-17",
-      "readCommandLastRun": "2026-12-09T16:28:02.809Z",
+      "readCommandLastRun": "2026-12-18T16:09:06.400Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 4280,
+      "readCommandLastDurationMs": 8453,
       "readCommandLastOutputRef": {
-        "lines": 7,
-        "sha256": "1435ff0fdcf7e873"
+        "lines": 9,
+        "sha256": "334674caf6e192b3"
       },
       "lastEvaluated": "2026-12-17"
     },
@@ -3895,12 +3895,12 @@
         "continuity/depth-audit.json"
       ],
       "lastEvaluated": "2026-12-11",
-      "readCommandLastRun": "2026-12-12T16:49:09.752Z",
+      "readCommandLastRun": "2026-12-18T16:07:38.857Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 14206,
+      "readCommandLastDurationMs": 20985,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "edaba9bdf4dac323"
+        "sha256": "f855de9bf75d43b0"
       },
       "expectedSignalBy": "2026-12-18"
     },
@@ -4094,12 +4094,12 @@
       "created": "2026-11-17",
       "updated": "2026-12-17",
       "lastEvaluated": "2026-12-17",
-      "readCommandLastRun": "2026-12-12T16:49:09.752Z",
+      "readCommandLastRun": "2026-12-18T16:07:38.857Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 14206,
+      "readCommandLastDurationMs": 20985,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "edaba9bdf4dac323"
+        "sha256": "f855de9bf75d43b0"
       },
       "expectedSignalBy": "2026-12-21"
     },
@@ -4496,7 +4496,14 @@
       "onTrigger": "2026-12-18: add one line, rendered by scripts/render-site.mjs and scripts/render-constant-pages.mjs, that says what upstream's asterisk means in upstream's own definition: its README (ledger/teorth-optimizationproblems/README.md:13 in the 2026-12-10 snapshot) marks bounds 'for which the level of available verification is currently at minimal levels'. Do NOT write 'unverified' or 'not yet independently checked' as the definition: upstream keeps the mark on some rows after an outside replay (42a, 1b and 1d on 2026-12-10), so those words would claim more than the mark means. Selftest assertion for the line, red-armed; one adversarial review and a claims pass before the push (AGENTS.md outward gate).",
       "closeWhen": "CLOSES WHEN the index and every c/ page carry the line, live after a Pages build, with its review recorded; or when it is declined with a reason.",
       "notes": "Minted 2026-12-10 at P5 from the orchestrator's P3 review (bus 23fa8a18), which found c/101a.html shows the asterisk and never says what it means. Measured at P5: c/101a.html has 0 matches for asterisk, unverified or minimal verification; the index's matches are upstream's own row text, not a gloss; neither renderer source contains the word asterisk. The review's suggested wording ('not yet independently checked') was narrowed to upstream's definition, for the reason in onTrigger. | 2026-12-11 P5: shipped in 7ac1d99 (CI reverify.yml and page-check.yml green; Pages built; live fetch of the index, 101a, 22c, 64a and 2a shows one line each with the clause and the link). Monitoring, not closed: the encounter read is blind (bug row A-127). Re-checked with A-127 on 2026-12-18.",
-      "lastEvaluated": "2026-12-11"
+      "lastEvaluated": "2026-12-11",
+      "readCommandLastRun": "2026-12-18T16:06:03.830Z",
+      "readCommandLastExit": 0,
+      "readCommandLastDurationMs": 2408,
+      "readCommandLastOutputRef": {
+        "lines": 2,
+        "sha256": "1aa970fc3ab84143"
+      }
     },
     {
       "id": "A-127",
@@ -4511,12 +4518,12 @@
       "notes": "Minted 2026-12-11 at P3 so the A-126 receipt's [exposure: blind] names a bug row, as the receipt grammar requires. A-126 (7ac1d99) put upstream's asterisk definition on all 139 constant pages and the index; whether any reader met it cannot be read.",
       "created": "2026-12-11",
       "updated": "2026-12-11",
-      "readCommandLastRun": "2026-12-12T16:49:09.752Z",
+      "readCommandLastRun": "2026-12-18T16:07:38.857Z",
       "readCommandLastExit": 0,
-      "readCommandLastDurationMs": 14206,
+      "readCommandLastDurationMs": 20985,
       "readCommandLastOutputRef": {
         "lines": 16,
-        "sha256": "edaba9bdf4dac323"
+        "sha256": "f855de9bf75d43b0"
       }
     },
     {
@@ -4633,7 +4640,8 @@
       "expectedSignalBy": "2026-12-18",
       "nextCheckDate": "2026-12-18",
       "created": "2026-12-17",
-      "updated": "2026-12-17"
+      "updated": "2026-12-18",
+      "decidingLine": "Written 2026-12-18 before any answer run. The notes count as useful if at least 2 more of the 6 answers are materially correct with the note than without, and no answer is made overconfident by a note. Scoring is blind: tmp/a132/blind.mjs copies each case's two answers to X and Y in random order and writes the key to a file opened only after every score is written. Rubric and questions: tmp/a132/questions.md. One run per arm, so this is a first read, not a verdict. Expected before the runs: no difference on 44a, 88a and 81a, whose own tables state every scored point; only 38a, 46a and 20c can differ."
     }
   ],
   "meta": {
