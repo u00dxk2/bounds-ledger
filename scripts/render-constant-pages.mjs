@@ -1452,7 +1452,8 @@ ${watchLine(r)}
 <div class="cite"><strong>Cite this row</strong><code>${esc(citation(r, sha))}</code></div>
 <footer><p>${esc(DISCLAIMER)}</p>
 <p>Mirrored from <code style="display:inline;padding:.1rem .3rem">teorth/optimizationproblems@${esc(String(sha).slice(0, 7))}</code>${mirroredOn ? ` on ${esc(mirroredOn)}` : ""} — a snapshot at that commit, not a live read.</p>
-<p>${esc(FRESHNESS)} The latest check and its verdict: <a href="${esc(RUNS)}">run history</a>.</p></footer>
+<p>${esc(FRESHNESS)} The latest check and its verdict: <a href="${esc(RUNS)}">run history</a>.</p>
+<p>For AI agents and other programs: <a href="${esc(SITE)}llms.txt">llms.txt</a> describes this site, and <a href="${esc(SITE)}constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p></footer>
 <script>
 ${copyCiteScript("div.cite")}
 ${staleListScript()}
@@ -1462,7 +1463,7 @@ ${staleListScript()}
 
 // The footer's exact rendered text for the fixture below (sha abc1234def). Updated DELIBERATELY
 // when the footer changes; an added sentence cannot slip in unreviewed.
-const FOOTER_PIN = "These are the LAST-LISTED rows of this constant&#39;s bounds table upstream — a listing position, not a statement that either bound is the strongest or most recent known. Upstream keeps superseded and inferior rows because the tables are histories. Read the source file before citing. Mirrored from teorth/optimizationproblems@abc1234 — a snapshot at that commit, not a live read. This row is re-checked against upstream every day by a scheduled job, so an old date above does not mean nobody has looked. The dates and values above change only after an upstream change has been verified and published here, so an old date does not prove nothing has moved upstream either. The latest check and its verdict: run history.";
+const FOOTER_PIN = "These are the LAST-LISTED rows of this constant&#39;s bounds table upstream — a listing position, not a statement that either bound is the strongest or most recent known. Upstream keeps superseded and inferior rows because the tables are histories. Read the source file before citing. Mirrored from teorth/optimizationproblems@abc1234 — a snapshot at that commit, not a live read. This row is re-checked against upstream every day by a scheduled job, so an old date above does not mean nobody has looked. The dates and values above change only after an upstream change has been verified and published here, so an old date does not prove nothing has moved upstream either. The latest check and its verdict: run history. For AI agents and other programs: llms.txt describes this site, and constants.json lists each constant in the main index, with its last-listed rows as text.";
 
 async function selftest() {
   const claims = [
@@ -1770,6 +1771,11 @@ async function selftest() {
     const zHtml = renderPage(zRow, "abc1234def");
     assert.ok(zHtml.includes(`<link rel="alternate" type="application/atom+xml" title="9z: recorded changes to its pinned bound cells" href="${SITE}c/9z.xml">`), "the page head must point feed readers at this constant's feed");
     assert.ok(zHtml.includes(`<a href="${SITE}c/9z.xml">Watch this constant</a>`) && zHtml.includes(`href="${SITE}${ALL_FEED}"`), "the page must link its feed in words, and the all-constants feed");
+    // The agent files (journey walk 2026-12-18: no page linked them). Meaning first, the pin last.
+    const zFoot = (zHtml.match(/<footer>[\s\S]*?<\/footer>/) || [""])[0];
+    assert.ok(zFoot.includes(`<a href="${SITE}llms.txt">llms.txt</a>`), "the constant page footer must link llms.txt");
+    assert.ok(zFoot.includes(`<a href="${SITE}constants.json">constants.json</a>`), "the constant page footer must link constants.json");
+    assert.ok(zFoot.includes(`<p>For AI agents and other programs: <a href="${SITE}llms.txt">llms.txt</a> describes this site, and <a href="${SITE}constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p>`), "the agent-files line is pinned exactly");
     const all = allFeedXml([zRow, { ...row, id: "9y", title: "Other" }], events);
     assert.equal((all.match(/<entry>/g) || []).length, 4, "the all-constants feed carries every constant's entries (9y has none: its only change straddles a gap)");
     // EXACT emitted forms last.

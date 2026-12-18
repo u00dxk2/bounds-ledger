@@ -1203,6 +1203,7 @@ ${indexStarNote(sha)}
 <footer>
 <p>Generated from <code style="display:inline;padding:.1rem .3rem">ledger/claims.json</code> by <code style="display:inline;padding:.1rem .3rem">scripts/render-site.mjs</code>. For the live verdict — whether every claim still holds right now — clone the repo and run <code style="display:inline;padding:.1rem .3rem">npm run check</code>.</p>
 <p>${manualPhrase} a page that refuses automated requests from data-centre addresses, so they report UNVERIFIED permanently and never count toward a pass. That is the ledger declining to launder an unverifiable fact into a green.</p>
+<p>For AI agents and other programs: <a href="llms.txt">llms.txt</a> describes this site, and <a href="constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p>
 <p><a href="https://github.com/u00dxk2/bounds-ledger">Source, method and every catch it has made &rarr;</a></p>
 </footer>${hb ? `\n${HANDBOOK_BROWSE_SCRIPT}` : ""}
 </div>
@@ -1776,6 +1777,13 @@ async function selftest() {
       `${name}: the head link is pinned exactly`);
     assert.equal(watches[0], '<p class="watch"><a href="changes.xml">Watch the whole list in one Atom feed</a>, or follow one constant from its own page. Each feed&rsquo;s description says what produces an entry; no entry quotes a bound cell.</p>',
       `${name}: the feed line is pinned exactly`);
+    // THE AGENT FILES (journey walk 2026-12-18: no page linked llms.txt or constants.json, so an agent
+    // landing on the index could find them only by guessing the path). Meaning first, the pin last.
+    const foot = (page.match(/<footer>[\s\S]*?<\/footer>/) || [""])[0];
+    assert.ok(foot.includes('<a href="llms.txt">llms.txt</a>'), `${name}: the index footer must link llms.txt`);
+    assert.ok(foot.includes('<a href="constants.json">constants.json</a>'), `${name}: the index footer must link constants.json`);
+    assert.ok(foot.includes('<p>For AI agents and other programs: <a href="llms.txt">llms.txt</a> describes this site, and <a href="constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p>'),
+      `${name}: the agent-files line is pinned exactly`);
   }
   // Browse, EXECUTED against a stub DOM from a filtered state (r1 finding 4; r2: the field must already
   // be empty WHEN the input event fires, because the real filter reads q.value synchronously).
