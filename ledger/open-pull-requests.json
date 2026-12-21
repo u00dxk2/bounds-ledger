@@ -1,44 +1,62 @@
 {
   "purpose": "Open pull requests on teorth/optimizationproblems and the constant files each changes (A-83), read by scripts/open-pulls.mjs --fetch and shown on each constant's c/ page. Numbers, dates and file names only: no titles and no author names.",
   "repository": "teorth/optimizationproblems",
-  "readAt": "2026-12-18T18:19:57Z",
-  "count": 11,
+  "readAt": "2026-12-21T21:54:16Z",
+  "count": 10,
   "pulls": [
     {
-      "number": 1179,
-      "createdOn": "2026-12-18",
+      "number": 1381,
+      "createdOn": "2026-12-21",
       "constants": [
-        "24a"
+        "1b"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1178,
-      "createdOn": "2026-12-18",
+      "number": 1380,
+      "createdOn": "2026-12-21",
       "constants": [
-        "103a"
+        "9a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1174,
-      "createdOn": "2026-12-18",
-      "constants": [],
-      "byThisLedger": false
-    },
-    {
-      "number": 1129,
-      "createdOn": "2026-12-18",
+      "number": 1379,
+      "createdOn": "2026-12-21",
       "constants": [
-        "70a"
+        "1a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1110,
+      "number": 1378,
+      "createdOn": "2026-12-21",
+      "constants": [
+        "9a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1377,
+      "createdOn": "2026-12-21",
+      "constants": [
+        "52a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1250,
+      "createdOn": "2026-12-19",
+      "constants": [
+        "12a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1235,
       "createdOn": "2026-12-18",
       "constants": [
-        "31a"
+        "12a"
       ],
       "byThisLedger": false
     },
@@ -59,35 +77,10 @@
       "byThisLedger": false
     },
     {
-      "number": 941,
-      "createdOn": "2026-12-16",
-      "constants": [],
-      "byThisLedger": false
-    },
-    {
       "number": 803,
       "createdOn": "2026-12-14",
       "constants": [
         "85a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 771,
-      "createdOn": "2026-12-13",
-      "constants": [
-        "70a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 688,
-      "createdOn": "2026-12-11",
-      "constants": [
-        "20a",
-        "20b",
-        "25a",
-        "70a"
       ],
       "byThisLedger": false
     }
