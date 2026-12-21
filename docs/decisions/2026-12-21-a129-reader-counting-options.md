@@ -31,7 +31,7 @@ Option 1 is free, changes nothing a reader sees, and has already paid. Our earli
 | 3 | Reached the mirror while checking for earlier results |
 | 1 | Looked at it as a possible place to announce work, and set it aside |
 
-Read from the matching passages GitHub returned, not from whole files. The projects are not named here because naming them in public output is a form of contact we have not agreed to; the two searches below return them. Only the first relies on this ledger for a number. Whether any of the others meets `G-6` (a second outside project citing the ledger) is David's call; on the plain reading none does.
+Read from the matching passages GitHub returned, not from whole files. The projects are not named here because naming them in public output is a form of contact we have not agreed to; the two searches below return them. Only the first relies on this ledger for a number. `G-6` asks for a second outside project that cites a page or file here, seen by an instrument that runs without anyone thinking to look. The project that links to mirrored lines arguably meets the first half: it has linked to our files since 2026-12-15 and re-checked them on 2026-12-19, though it says it does not count a mirror as an independent citation. The second half is not met, because this search was run by hand. Whether the first half counts is David's call.
 
     gh api -X GET search/code -f q='"u00dxk2.github.io/bounds-ledger" -user:u00dxk2' -f per_page=100
     gh api -X GET search/code -f q='"u00dxk2/bounds-ledger" -user:u00dxk2' -f per_page=100
