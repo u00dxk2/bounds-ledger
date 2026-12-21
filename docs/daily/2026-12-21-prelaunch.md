@@ -46,13 +46,13 @@ Our pages are three days behind the source they copy, so today brings them up to
 ## Outputs (lagging)
 
 - `npm run reports`, 2026-12-21: "parts reconcile: 81 + 0 + 0 = 81", outside arrivals 0. It cannot see a citation outside this repository.
-- Outside-mention search, 2026-12-21: 100 results, which is the cap: 99 in this repository, 1 in the known citing project. PARTIAL, so it does not show that there is no second citation.
+- Outside-mention search, 2026-12-21: one page of 100 results was read: 99 in this repository, 1 in the known citing project. PARTIAL, so it does not show that there is no second citation.
 - `npm run traffic`, 2026-12-21: 22 unique viewers of the GitHub repository in the latest 14-day window. Our own visits are not deducted, and page readers are not counted.
 
 ## Recommendation
 
 - [A, user-visible] Resolve the drift once at upstream `6bea031e` (an upstream sha; it does not exist in this repo) and close issues #93, #94 and #95 by hand, naming the resolving commit. <!-- pragma: allowlist sha -->
-- [B] `A-129`: remove the 100-result blind spot from the outside-mention search, then write the request-log options.
+- [B] `A-129`: make the outside-mention search leave out our own files, so one page can hold the rest, then write the request-log options.
 - Revenue: no paid step this session. What a stranger might pay for is being told when a number they cite moves, and that is worth nothing while our copy is three days old.
 
 ## On hold pending data
@@ -64,7 +64,7 @@ Our pages are three days behind the source they copy, so today brings them up to
 ### P1 selection packet
 
 - **Outcome and item:** every constant page and `constants.json` match upstream at one named commit, and each moved bound has been compared with its source or is named as not read (`A-2` — the drift-resolution log).
-- **User problem, in the user's words** (`docs/evangelism-bar.md`, the citing reader): "I cited a bound and a referee told me it had been improved. I had no way to know."
+- **User problem** (our own illustration, from `docs/evangelism-bar.md`; no real reader said it): "I cited a bound and a referee told me it had been improved. I had no way to know."
 - **Evidence:**
   - OBSERVED — the published copy is stale. `reverify --check`, 2026-12-21T20:58:19Z: 91 files differ (README, 88 changed constants, and the new `102e` and `107a`). Our copy was taken 2026-12-18T18:16:33Z. Limits: this counts files, not changed bounds.
   - OBSERVED — upstream is 444 commits ahead of our copy (GitHub compare). Its merge titles on 2026-12-21 include new bounds for 1a, 1b, 1c, 49a and 90a. Limits: titles are upstream's claims and have not been checked.
@@ -76,7 +76,7 @@ Our pages are three days behind the source they copy, so today brings them up to
 - **Next action (deliver built value):**
 
   ```
-  node C:/dev/skylark/bounds-ledger/scripts/reverify.mjs --check
+  node scripts/reverify.mjs --check
   ```
 
   Then: list every changed bound row between the two upstream commits; compare each with the material it cites; snapshot; regenerate the pins and pages; re-point the moved audit rows; update the README counts; render again after the commit.

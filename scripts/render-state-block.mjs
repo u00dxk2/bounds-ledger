@@ -174,7 +174,7 @@ export function renderBlock({ sha, fileCount, constants, claims, hand, generated
     "whether every claim still holds right now — run `npm run check` and read its exit code.",
     "",
     `- **${fileCount}** mirrored files — ${constants} constant files plus upstream's repo-root \`README.md\` — identical as text (CRLF folded to LF) to upstream [\`teorth/optimizationproblems\`](https://github.com/teorth/optimizationproblems) at \`${sha.slice(0, 7)}\` (an upstream sha; it does not exist in this repo). The README is in scope because it is where upstream declares which bounds it stands behind: a bound demoted to "verification at minimal levels" leaves every constants file unchanged.`,
-    `- **${claims} pinned claims** — ${generated} generated (one per bounds table, asserting the last-listed row's **position**, never "the record") and ${hand} hand-written. ${manual} are \`manual: true\` and therefore report UNVERIFIED by design: their source blocks automated fetch from CI runners.`,
+    `- **${claims} pinned claims** — ${generated} generated (one per bounds table, storing the text of the row listed last when the mirror was taken, never "the record") and ${hand} hand-written. ${manual} are \`manual: true\` and therefore report UNVERIFIED by design: their source blocks automated fetch from CI runners.`,
     "- Checks run daily in CI (09:17 UTC), on push, and on demand",
     "",
     END,

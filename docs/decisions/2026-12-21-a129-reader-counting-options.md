@@ -13,9 +13,9 @@ Written 2026-12-21. A design, not a build. Nothing here is switched on.
 | | Option | Counts agents? | Cost | Privacy | What it cannot see |
 | --- | --- | --- | --- | --- | --- |
 | 1 | A weekly search for outside projects that link to us | Finds projects, not reads | None | Reads public code only | Papers, forums, private code, and files GitHub has not indexed (its code search covers default branches and files under 384 KB) |
-| 2 | A script on the page that reports a visit | No, agents rarely run scripts | None or small | Adds a tracker to a page that has none, and our own page check refuses it | Every fetch of `constants.json` and `llms.txt` |
+| 2 | A script on the page that reports a visit | No, agents rarely run scripts | None or small | Adds a tracker to a page that has none | Every fetch of `constants.json` and `llms.txt` |
 | 3 | Our own web address with Cloudflare in front of GitHub Pages, using its built-in traffic totals | Yes if the plan splits totals by path and by the name the client gives, which is not confirmed | A domain, about the price of one registration a year (not priced yet) | Cloudflare handles every request, IP address included; we would keep totals only | Copies made by others, clones, and answers served from a model's memory |
-| 4 | Option 3 plus a small Cloudflare program that writes one row per request: path, a coarse client group, our own checks or not | Yes, and we choose exactly what is stored | The same domain; Cloudflare's free allowance is 100,000 rows a day, kept three months | Better than 3: no IP address and no full client name stored | The same as 3. It also puts our code in the path of every request, so a fault there could take the site down |
+| 4 | Option 3 plus a small Cloudflare program that writes one row per request: path, a coarse client group, our own checks or not | Yes, and we choose exactly what is stored | The same domain; Cloudflare's free allowance is 100,000 rows a day, kept three months | Our own rows would hold no IP address and no full client name; Cloudflare still handles every request, as in 3 | The same as 3. It also puts our code in the path of every request, so a fault there could take the site down |
 
 ## The pick
 
@@ -36,12 +36,12 @@ Read from the matching passages GitHub returned, not from whole files. The proje
     gh api -X GET search/code -f q='"u00dxk2.github.io/bounds-ledger" -user:u00dxk2' -f per_page=100
     gh api -X GET search/code -f q='"u00dxk2/bounds-ledger" -user:u00dxk2' -f per_page=100
 
-Option 3 is the lightest one that can see an agent fetch a file. Its real price is not money. It changes the site's address, and at least two outside projects link to the present one.
+Option 3 could count fetches of a file by path and by reported client name, if the plan we choose shows both. That is not confirmed. Its real price is not money. It changes the site's address, and at least two outside projects link to the present one.
 
 ## Before option 3 is built
 
 1. Confirm that every old `github.io` address, including `c/38a.html`, forwards to the new one. GitHub's documentation did not say so plainly when read on 2026-12-21, so test it on a throwaway repository first.
-2. Confirm that Cloudflare's free plan reports totals by path and by client. Its documentation shows such queries without saying which plan they need.
+2. Confirm that Cloudflare's free plan reports totals by path and by client. We have not confirmed which plan that needs.
 3. Say on the site that requests are counted, and what is kept.
 4. Mark our own checks with a fixed client name so they can be left out. Until then no total is quoted as readers.
 
