@@ -149,7 +149,9 @@ There's an old Erdős puzzle: split the numbers 1 to 2N into two equal halves. N
 
 Nobody knows the exact value. What exists is a bracket - a floor and a ceiling that it must sit between. Lowering the ceiling means someone found a cleverer split. That's a search problem, which is why AI systems have been hammering on it: the ceiling has dropped three times since January.
 
-[erdosproblems.com/36](https://www.erdosproblems.com/36) still shows the January ceiling. It was last edited 23 January 2026.
+**Update, 21 December 2026: the page has changed.** It was edited that day, gives 0.38068352 ≤ c ≤ 0.380854836…, links the curated table and thanks Terence Tao. We do not know why it was edited. The rest of this write-up describes the page as it stood in July.
+
+In July, [erdosproblems.com/36](https://www.erdosproblems.com/36) still showed the January ceiling. It was last edited 23 January 2026.
 
 **What the page shows:** `0.379005 < c < 0.380876`
 **What the field's curated table shows:** `0.379005 < c < 0.380868`
