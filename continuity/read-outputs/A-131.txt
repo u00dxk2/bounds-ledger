@@ -1,0 +1,7 @@
+# read-output sidecar for A-131 — written by check-due-gates-dispositioned --run
+# readCommand: node scripts/render-agent-index.mjs --check
+# ran: 2026-12-21T21:37:58.056Z · exit: 0
+# lines: 1 · sha256: 92ca83a66cdc5396 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+RESULT: PASS — constants.json matches a fresh render (149 constants) and passes its guards; llms.txt matches its template and its links are regular files

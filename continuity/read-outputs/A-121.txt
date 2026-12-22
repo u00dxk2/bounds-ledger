@@ -1,6 +1,6 @@
 # read-output sidecar for A-121 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/bounds-ledger/scripts/extract-pins.mjs --selftest
-# ran: 2026-12-13T17:32:38.832Z · exit: 0
+# ran: 2026-12-21T21:35:17.821Z · exit: 0
 # lines: 1 · sha256: cea793d8e192c0f0 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

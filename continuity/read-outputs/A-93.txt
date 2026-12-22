@@ -1,6 +1,6 @@
 # read-output sidecar for A-93 — written by check-due-gates-dispositioned --run
 # readCommand: gh api repos/anthropics/formal-math/commits/HEAD --jq .sha
-# ran: 2026-12-18T16:08:18.001Z · exit: 0
+# ran: 2026-12-21T21:34:39.314Z · exit: 0
 # lines: 1 · sha256: 137fcf2377761249 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

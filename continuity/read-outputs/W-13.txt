@@ -1,83 +1,167 @@
 # read-output sidecar for W-13 — written by check-due-gates-dispositioned --run
 # readCommand: npm run served
-# ran: 2026-12-10T17:16:34.088Z · exit: 0
-# lines: 77 · sha256: 70c8ccac49c7ea81 (first 16 hex of the output below)
+# ran: 2026-12-22T00:05:22.825Z · exit: 0
+# lines: 161 · sha256: 389a8a06a92c318e (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 > bounds-ledger@0.0.0 served
 > node scripts/check-served.mjs
 
-# Served vs HEAD — 2026-12-10T17:15:16.703Z
-anchor b93d4e86f2 (2026-12-10T09:53:45-07:00), the last commit to touch a published page; 63 file(s) it changed, of 144 published
-SERVED      c/100a.html  11389 bytes
-SERVED      c/101a.html  9386 bytes
-SERVED      c/10a.html  18588 bytes
-SERVED      c/10c.html  15966 bytes
-SERVED      c/11b.html  11739 bytes
-SERVED      c/13a.html  14877 bytes
-SERVED      c/13b.html  16083 bytes
-SERVED      c/14a.html  12621 bytes
-SERVED      c/15a.html  14641 bytes
-SERVED      c/15b.html  13430 bytes
-SERVED      c/19a.html  13897 bytes
-SERVED      c/1a.html  16906 bytes
-SERVED      c/1b.html  24442 bytes
-SERVED      c/1d.html  13809 bytes
-SERVED      c/20a.html  13493 bytes
-SERVED      c/20b.html  11502 bytes
-SERVED      c/20c.html  14467 bytes
-SERVED      c/21a.html  14924 bytes
-SERVED      c/22a.html  15342 bytes
-SERVED      c/23c.html  13452 bytes
-SERVED      c/24a.html  13285 bytes
-SERVED      c/26a.html  11661 bytes
-SERVED      c/28a.html  14518 bytes
-SERVED      c/29a.html  13971 bytes
-SERVED      c/31a.html  14503 bytes
-SERVED      c/32a.html  12634 bytes
-SERVED      c/33a.html  15373 bytes
-SERVED      c/35a.html  14178 bytes
-SERVED      c/37a.html  11419 bytes
-SERVED      c/3a.html  16000 bytes
-SERVED      c/3b.html  16701 bytes
-SERVED      c/3c.html  13028 bytes
-SERVED      c/3e.html  15586 bytes
-SERVED      c/41a.html  11465 bytes
-SERVED      c/42a.html  12017 bytes
-SERVED      c/43a.html  14760 bytes
-SERVED      c/44a.html  12622 bytes
-SERVED      c/45a.html  12082 bytes
-SERVED      c/46a.html  17274 bytes
-SERVED      c/4a.html  13446 bytes
-SERVED      c/4b.html  14988 bytes
-SERVED      c/50a.html  13773 bytes
-SERVED      c/52a.html  13290 bytes
-SERVED      c/53a.html  13247 bytes
-SERVED      c/54a.html  13286 bytes
-SERVED      c/55a.html  12786 bytes
-SERVED      c/57a.html  12679 bytes
-SERVED      c/5b.html  13609 bytes
-SERVED      c/65a.html  14347 bytes
-SERVED      c/67a.html  13080 bytes
-SERVED      c/71a.html  17450 bytes
-SERVED      c/75a.html  13173 bytes
-SERVED      c/77a.html  16698 bytes
-SERVED      c/78a.html  15606 bytes
-SERVED      c/79a.html  14372 bytes
-SERVED      c/83a.html  11789 bytes
-SERVED      c/84a.html  15271 bytes
-SERVED      c/84b.html  14118 bytes
-SERVED      c/85a.html  12781 bytes
-SERVED      c/88a.html  14658 bytes
-SERVED      c/8a.html  13040 bytes
-SERVED      c/99a.html  11862 bytes
-SERVED      index.html  923456 bytes
+# Served vs HEAD — 2026-12-22T00:04:48.874Z
+anchor c3d5777883 (2026-12-21T15:10:49-07:00), the last commit to touch a published page; 152 file(s) it changed, of 156 published
+SERVED      c/100a.html  11083 bytes
+SERVED      c/101a.html  11917 bytes
+SERVED      c/102a.html  11140 bytes
+SERVED      c/102b.html  13778 bytes
+SERVED      c/102c.html  13442 bytes
+SERVED      c/102d.html  12424 bytes
+SERVED      c/102e.html  14124 bytes
+SERVED      c/103a.html  9834 bytes
+SERVED      c/104a.html  10760 bytes
+SERVED      c/105a.html  11476 bytes
+SERVED      c/106a.html  11247 bytes
+SERVED      c/107a.html  10358 bytes
+SERVED      c/10a.html  20280 bytes
+SERVED      c/10b.html  12962 bytes
+SERVED      c/10c.html  14547 bytes
+SERVED      c/11a.html  11084 bytes
+SERVED      c/11b.html  12329 bytes
+SERVED      c/12a.html  11215 bytes
+SERVED      c/13a.html  16425 bytes
+SERVED      c/13b.html  17750 bytes
+SERVED      c/14a.html  13211 bytes
+SERVED      c/15a.html  15231 bytes
+SERVED      c/15b.html  14735 bytes
+SERVED      c/16a.html  12691 bytes
+SERVED      c/17a.html  12674 bytes
+SERVED      c/17b.html  12379 bytes
+SERVED      c/18a.html  14852 bytes
+SERVED      c/19a.html  15464 bytes
+SERVED      c/1a.html  17478 bytes
+SERVED      c/1b.html  24656 bytes
+SERVED      c/1c.html  13419 bytes
+SERVED      c/1d.html  12198 bytes
+SERVED      c/20a.html  14083 bytes
+SERVED      c/20b.html  13195 bytes
+SERVED      c/20c.html  15573 bytes
+SERVED      c/21a.html  15752 bytes
+SERVED      c/21b.html  11589 bytes
+SERVED      c/21c.html  11890 bytes
+SERVED      c/22a.html  13618 bytes
+SERVED      c/22b.html  12129 bytes
+SERVED      c/22c.html  10817 bytes
+SERVED      c/23a.html  12219 bytes
+SERVED      c/23b.html  14973 bytes
+SERVED      c/23c.html  16285 bytes
+SERVED      c/24a.html  13832 bytes
+SERVED      c/25a.html  11250 bytes
+SERVED      c/26a.html  12251 bytes
+SERVED      c/26b.html  10233 bytes
+SERVED      c/27a.html  11407 bytes
+SERVED      c/27b.html  13852 bytes
+SERVED      c/28a.html  15524 bytes
+SERVED      c/29a.html  14561 bytes
+SERVED      c/2a.html  11764 bytes
+SERVED      c/30a.html  12018 bytes
+SERVED      c/31a.html  15522 bytes
+SERVED      c/31b.html  12600 bytes
+SERVED      c/32a.html  13224 bytes
+SERVED      c/33a.html  16296 bytes
+SERVED      c/34a.html  11701 bytes
+SERVED      c/35a.html  14346 bytes
+SERVED      c/35b.html  11561 bytes
+SERVED      c/36a.html  12184 bytes
+SERVED      c/36b.html  10912 bytes
+SERVED      c/37a.html  12011 bytes
+SERVED      c/38a.html  11815 bytes
+SERVED      c/39a.html  13210 bytes
+SERVED      c/3a.html  15881 bytes
+SERVED      c/3b.html  18004 bytes
+SERVED      c/3c.html  13638 bytes
+SERVED      c/3d.html  10330 bytes
+SERVED      c/3e.html  16127 bytes
+SERVED      c/40a.html  11582 bytes
+SERVED      c/40b.html  10425 bytes
+SERVED      c/41a.html  12055 bytes
+SERVED      c/41b.html  12633 bytes
+SERVED      c/42a.html  12848 bytes
+SERVED      c/43a.html  15997 bytes
+SERVED      c/44a.html  13212 bytes
+SERVED      c/45a.html  14072 bytes
+SERVED      c/46a.html  17864 bytes
+SERVED      c/47a.html  12756 bytes
+SERVED      c/48a.html  11589 bytes
+SERVED      c/49a.html  13491 bytes
+SERVED      c/4a.html  13928 bytes
+SERVED      c/4b.html  13861 bytes
+SERVED      c/4c.html  12842 bytes
+SERVED      c/50a.html  16855 bytes
+SERVED      c/51a.html  13629 bytes
+SERVED      c/52a.html  16114 bytes
+SERVED      c/53a.html  15949 bytes
+SERVED      c/54a.html  13876 bytes
+SERVED      c/55a.html  13370 bytes
+SERVED      c/56a.html  10574 bytes
+SERVED      c/57a.html  13658 bytes
+SERVED      c/57b.html  13949 bytes
+SERVED      c/57c.html  12033 bytes
+SERVED      c/58a.html  11517 bytes
+SERVED      c/59a.html  12022 bytes
+SERVED      c/5a.html  12279 bytes
+SERVED      c/5b.html  13987 bytes
+SERVED      c/60a.html  13128 bytes
+SERVED      c/61a.html  10577 bytes
+SERVED      c/62a.html  11538 bytes
+SERVED      c/62b.html  11510 bytes
+SERVED      c/63a.html  11035 bytes
+SERVED      c/64a.html  10428 bytes
+SERVED      c/65a.html  14937 bytes
+SERVED      c/66a.html  10437 bytes
+SERVED      c/67a.html  13670 bytes
+SERVED      c/68a.html  11329 bytes
+SERVED      c/69a.html  11442 bytes
+SERVED      c/6a.html  11735 bytes
+SERVED      c/70a.html  13056 bytes
+SERVED      c/71a.html  13389 bytes
+SERVED      c/72a.html  11457 bytes
+SERVED      c/73a.html  11684 bytes
+SERVED      c/74a.html  12305 bytes
+SERVED      c/75a.html  13773 bytes
+SERVED      c/76a.html  12030 bytes
+SERVED      c/77a.html  17288 bytes
+SERVED      c/78a.html  17475 bytes
+SERVED      c/79a.html  14962 bytes
+SERVED      c/7a.html  10986 bytes
+SERVED      c/7b.html  10767 bytes
+SERVED      c/80a.html  14096 bytes
+SERVED      c/81a.html  11365 bytes
+SERVED      c/82a.html  12439 bytes
+SERVED      c/83a.html  14350 bytes
+SERVED      c/84a.html  16225 bytes
+SERVED      c/84b.html  13138 bytes
+SERVED      c/85a.html  13495 bytes
+SERVED      c/86a.html  12055 bytes
+SERVED      c/87a.html  15261 bytes
+SERVED      c/88a.html  15248 bytes
+SERVED      c/88b.html  10806 bytes
+SERVED      c/89a.html  11075 bytes
+SERVED      c/89b.html  11975 bytes
+SERVED      c/89c.html  12181 bytes
+SERVED      c/89d.html  13425 bytes
+SERVED      c/8a.html  13603 bytes
+SERVED      c/90a.html  14074 bytes
+SERVED      c/91a.html  13499 bytes
+SERVED      c/92a.html  10707 bytes
+SERVED      c/93a.html  13616 bytes
+SERVED      c/94a.html  11180 bytes
+SERVED      c/95a.html  11501 bytes
+SERVED      c/96a.html  11219 bytes
+SERVED      c/97a.html  11999 bytes
+SERVED      c/98a.html  11130 bytes
+SERVED      c/99a.html  12307 bytes
+SERVED      c/9a.html  12726 bytes
+SERVED      index.html  1089136 bytes
 
-63 checked — 63 served, 0 in flight, 0 stale, 0 unreachable.
+152 checked — 152 served, 0 in flight, 0 stale, 0 unreachable.
 This is an INDICATOR: it never gates a build and never runs in CI. A page can also be stale for a reader behind a cache this read does not share.
 RESULT: PASS — every file the last page-changing commit touched is being served as committed (exit 0)
-npm notice
-npm notice New major version of npm available! 11.16.0 -> 12.2.3
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-npm notice To update run: npm install -g npm@12.2.3
-npm notice

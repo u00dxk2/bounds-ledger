@@ -64,7 +64,7 @@ population is three issues). Exit 1 names an issue whose state moved; read it be
 Each makes one attempt to send that run's aggregate event to PostHog (`docs/commands.md`, the `--send`
 entry). The first three real events and a synthetic control were read back from PostHog by uuid that
 day. A send that did not happen exits 4 on an otherwise-0 run; read the line, do not re-run in a loop.
-The parity read of these events against the readers' own records is `A-122`.
+The parity read of these events against the readers' own records is `A-122`, done and closed 2026-12-21: they agree, with one same-day repeat explained on the row.
 
 Run from the repo root, one command per line, **no leading `cd`** and no `&&` chain — a compound the
 permission classifier cannot statically resolve parks the pane at a silent prompt that reads exactly

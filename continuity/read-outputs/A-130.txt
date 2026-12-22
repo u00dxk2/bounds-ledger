@@ -1,0 +1,7 @@
+# read-output sidecar for A-130 — written by check-due-gates-dispositioned --run
+# readCommand: git -C C:/dev/skylark/bounds-ledger log --oneline --grep=A-130
+# ran: 2026-12-21T21:35:06.892Z · exit: 0
+# lines: 1 · sha256: 6a45306d27e5359a (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+055505f1 docs: restate the mission, agents first and AI-era tracking (A-129, A-130, A-131)

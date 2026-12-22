@@ -1,0 +1,7 @@
+# read-output sidecar for A-129 — written by check-due-gates-dispositioned --run
+# readCommand: gh api "search/code?q=%22u00dxk2.github.io/bounds-ledger%22+-user:u00dxk2&per_page=100" --jq "[.total_count, .incomplete_results, ([.items[].repository.id] | unique | length)]"
+# ran: 2026-12-22T00:08:54.867Z · exit: 0
+# lines: 1 · sha256: 01a0cce2644cca63 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+[2,false,2]

@@ -1,14 +1,14 @@
 # read-output sidecar for W-4 — written by check-due-gates-dispositioned --run
 # readCommand: node scripts/reverify.test.mjs
-# ran: 2026-12-10T16:03:24.742Z · exit: 0
-# lines: 77 · sha256: 972061958ae576f6 (first 16 hex of the output below)
+# ran: 2026-12-22T00:05:37.720Z · exit: 0
+# lines: 77 · sha256: 85c0f98c8e1706b6 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 Retrying https://example.invalid/a20-transient: attempt 2/3 after HTTP 502
 A-20 transient recovery assertion: PASS (injected HTTP 502, read completed on attempt 2, retry logged)
 Retrying https://example.invalid/a20-persistent: attempt 2/3 after HTTP 503
 Retrying https://example.invalid/a20-persistent: attempt 3/3 after HTTP 503
-# Claim check — 2026-12-10T15:56:55.104Z
+# Claim check — 2026-12-22T00:05:23.599Z
 UNREACHABLE A-20-test  persistent transport failure
             https://example.invalid/a20-persistent — HTTP 503
 
@@ -27,26 +27,26 @@ Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; 
 Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8000ms, Retry-After: not-a-date)
 Retrying https://example.invalid/a39-exhausted: attempt 2/3 after HTTP 429 (rate limited; waiting 2000ms)
 Retrying https://example.invalid/a39-exhausted: attempt 3/3 after HTTP 429 (rate limited; waiting 8000ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2131ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9412ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2019ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9104ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2364ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9223ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2266ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8827ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2312ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8645ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2471ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9692ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2156ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8566ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2321ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8585ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2386ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9109ms)
-Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2039ms)
-Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8435ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2296ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8586ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2240ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8432ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2054ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9129ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2103ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9614ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2391ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9986ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2111ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9530ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2133ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9960ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2238ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9367ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2381ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 8253ms)
+Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2429ms)
+Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9022ms)
 Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
 Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
 Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; waiting 2250ms)
@@ -69,8 +69,8 @@ Retrying https://example.invalid/a39: attempt 2/3 after HTTP 429 (rate limited; 
 Retrying https://example.invalid/a39: attempt 3/3 after HTTP 429 (rate limited; waiting 9000ms)
 A-39 rate-limit assertion: PASS (429 on its own ladder; Retry-After honoured at 5s and capped at 30s; unparseable header falls back; exhausted 429 still returned RED; ten jittered delays spread, and the constant-rng control lands on one value)
 A-20 F1 junction assertion: PASS (through a junction reverify reaches main and exits 2 with usage; check-claims --selftest runs and prints its PASS line)
-# Drift report — teorth/optimizationproblems (constants/ + README.md) — 2026-12-10T16:00:04.793Z
-Snapshot: 25a0cfb6e088eea26d827b7c5d903e0a73a91252 · Live: (local)
+# Drift report — teorth/optimizationproblems (constants/ + README.md) — 2026-12-22T00:05:28.217Z
+Snapshot: 6bea031e084b9550fbbbd6401fd12701be38f753 · Live: (local)
 
 (A-33 leg 2 DID NOT RUN: ledger/upstream-reports.json could not be read or failed validation — ENOENT: no such file or directory, open 'C:\dev\skylark\bounds-ledger\tmp\reverify-test-live\no-such-report-map.json'.
  No file below has been checked against the reports we have filed, so silence here means nothing.)

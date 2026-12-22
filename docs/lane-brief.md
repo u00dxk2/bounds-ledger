@@ -14,7 +14,7 @@
 >
 > The wording that went out is the corrected version below - with the false "and the source-paper abstracts" clause removed, which *he* caught at his pre-send read.
 >
-> **What we're waiting for, and it isn't the same thing as being done:** sending is not acknowledgement. The lane's one real metric - externally-acknowledged corrections - is **still 0**. It moves only when the maintainer replies, or the page's ceiling value - the upper end of the bracket it publishes - changes to 0.380868, or the date at the foot of the page saying when it was last touched moves.
+> **What we're waiting for, and it isn't the same thing as being done:** sending is not acknowledgement. The lane's one real metric - externally-acknowledged corrections - is **still 0**. It moves only when the maintainer replies. *(Corrected 21 December 2026: this used to say a changed ceiling or a moved last-edited date would also count. The page was edited that day, and an edit does not say why it was made, so it is not counted.)*
 >
 > **One thing to send my way** - forward any reply from the maintainer. Tracked as **W-3**. (Separately, one *decision* stays his: whether we ever comment publicly if the email goes unanswered. See the update below.)
 >
@@ -238,7 +238,7 @@ Nothing is owed by anyone right now. The open question is whether it lands, and 
 
 - **Any reply from the maintainer** - paste or forward it. That is the acknowledgement, and it's what moves the lane's metric off zero for the first time.
 
-The other half of this ask used to be yours and no longer is. Both page-side signals - the bound changing to 0.380868, and the last-edited date moving off 23 January - are now pinned and read mechanically whenever a session works this lane (26 July; both checked today, page unchanged). If either moves, it surfaces here without you looking.
+The other half of this ask used to be yours and no longer is. Both page-side signals - the bound changing to 0.380868, and the last-edited date moving off 23 January - are now pinned and read mechanically whenever a session works this lane (26 July; both checked today, page unchanged). If either moves, it surfaces here without you looking. *(Update, 21 December 2026: both have changed, the ceiling to 0.380854836… rather than 0.380868. That is recorded as a change to the page, not as an acknowledgement.)*
 
 No reply is also an answer, just a slower one. Maintainers of personal projects have their own cadence, and a factual note that sits unanswered for weeks isn't a rejection.
 

@@ -1,12 +1,12 @@
 # read-output sidecar for A-112 — written by check-due-gates-dispositioned --run
 # readCommand: git -C C:/dev/skylark/bounds-ledger diff c2501c8 4210b26 -- ledger/claims.json
-# ran: 2026-12-09T16:21:37.402Z · exit: 0
-# lines: 410 · sha256: 2920c3dffa6e827d (first 16 hex of the output below)
+# ran: 2026-12-21T21:38:04.272Z · exit: 0
+# lines: 410 · sha256: 27eadee8acc94d5c (first 16 hex of the output below)
 # truncated: false
 # secretsRedacted: 6 (shapes: long-hex; each replaced by "[redacted:<shape>]" BEFORE the byte cap and the sha256, which describe the redacted bytes below)
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
 diff --git a/ledger/claims.json b/ledger/claims.json
-index 5b20348..f4abcd0 100644
+index 5b203487..f4abcd00 100644
 --- a/ledger/claims.json
 +++ b/ledger/claims.json
 @@ -127,7 +127,7 @@
