@@ -1,62 +1,143 @@
 {
   "purpose": "Open pull requests on teorth/optimizationproblems and the constant files each changes (A-83), read by scripts/open-pulls.mjs --fetch and shown on each constant's c/ page. Numbers, dates and file names only: no titles and no author names.",
   "repository": "teorth/optimizationproblems",
-  "readAt": "2026-12-21T21:54:16Z",
-  "count": 10,
+  "readAt": "2026-12-22T16:36:05Z",
+  "count": 20,
   "pulls": [
     {
-      "number": 1381,
-      "createdOn": "2026-12-21",
+      "number": 1408,
+      "createdOn": "2026-12-22",
       "constants": [
-        "1b"
+        "36a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1380,
-      "createdOn": "2026-12-21",
+      "number": 1407,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "108a",
+        "108b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1406,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "10b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1405,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "49a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1404,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "98a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1403,
+      "createdOn": "2026-12-22",
       "constants": [
         "9a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1379,
-      "createdOn": "2026-12-21",
+      "number": 1402,
+      "createdOn": "2026-12-22",
       "constants": [
-        "1a"
+        "17a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1378,
-      "createdOn": "2026-12-21",
+      "number": 1401,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "13a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1400,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "94a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1399,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "41b"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1398,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "90a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1395,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "49a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1393,
+      "createdOn": "2026-12-22",
       "constants": [
         "9a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1377,
-      "createdOn": "2026-12-21",
+      "number": 1392,
+      "createdOn": "2026-12-22",
       "constants": [
-        "52a"
+        "49a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1250,
-      "createdOn": "2026-12-19",
+      "number": 1391,
+      "createdOn": "2026-12-22",
       "constants": [
-        "12a"
+        "90a"
       ],
       "byThisLedger": false
     },
     {
-      "number": 1235,
-      "createdOn": "2026-12-18",
+      "number": 1390,
+      "createdOn": "2026-12-22",
       "constants": [
-        "12a"
+        "9a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1389,
+      "createdOn": "2026-12-22",
+      "constants": [
+        "106a"
       ],
       "byThisLedger": false
     },

@@ -804,7 +804,7 @@
       "leg": "value-vs-source",
       "citedRef": "IX2026",
       "rowFile": "ledger/teorth-optimizationproblems/constants/1a.md",
-      "rowLine": 61,
+      "rowLine": 62,
       "rowLineBefore2026_12_17": 49,
       "rowLineBefore2026_12_12": 48,
       "rowLineBefore2026_12_11": 47,
@@ -836,7 +836,8 @@
       "retry2026_10_11": "RETRIED 2026-10-11 MT under A-63: a read verdict that named no claim, re-read under a claim named first (A-63.cycle6Draw2026_10_11, committed in 935349f and pushed at 08:02:13Z before any source was re-opened). Recorded here as a dated attempt on the existing entry (collisionRule2026_10_01's shape), so the audited count does not rise. The reading agent was not shown this store or any earlier verdict. The verdict is unchanged (SOUND).",
       "review2026_10_11": " REVIEW r1 (Codex, read-only, on d5012e9c18d84f366cbfd53f27e3a44ffac20a25, 2026-10-11): sourceRead narrowed to what the saved evidence shows (SHOULD/UNVERIFIABLE-HERE taken).",
       "rowLineBefore2026_12_18": 53,
-      "rowLineBefore2026_12_21": 55
+      "rowLineBefore2026_12_21": 55,
+      "rowLineBefore2026_12_22": 61
     },
     {
       "id": "A-47-0026",
@@ -2481,7 +2482,7 @@
       "leg": "value-vs-source",
       "citedRef": "S1958",
       "rowFile": "ledger/teorth-optimizationproblems/constants/1b.md",
-      "rowLine": 76,
+      "rowLine": 78,
       "rowLineBefore2026_12_17": 59,
       "rowLineBefore2026_12_12": 56,
       "rowLineBefore2026_12_11": 54,
@@ -2501,7 +2502,8 @@
       "rowText": "| $(4-\\sqrt{6})/5 \\approx 0.310102$ | [S1958] |  |",
       "rowTextSha256": "1812810c5011345c",
       "rowLineBefore2026_12_18": 70,
-      "rowLineBefore2026_12_21": 72
+      "rowLineBefore2026_12_21": 72,
+      "rowLineBefore2026_12_22": 76
     },
     {
       "id": "A-47-0092",
