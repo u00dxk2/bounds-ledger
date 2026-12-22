@@ -21,7 +21,7 @@ sentry_open_p2: null
 
 ## BLUF
 
-Eleven of the constants we publish show older numbers than the source does, until today's update ships.
+Eleven of the constants we publish had older numbers than the source; the update is live and they now match it.
 
 ## What changed
 
@@ -94,3 +94,38 @@ Eleven of the constants we publish show older numbers than the source does, unti
   - (b) owed child rows in the orchestrator's ledger: none — read "rows owed to you", 0 of 867.
   - (c) state reads CROSSED: HEAD CI RED, which is the choice above. The kickoff also reads "no list yet" for this lane's `docs/key-metrics.json`.
 - **Prior-day retro findings that bear on the choice:** `22b` upper lists 6.992002 and cites a bundle that states 6.9828; the re-read is owed by 2026-12-28 on `A-2`, and upstream did not touch 22b in this drift.
+
+### Close
+
+ACTION: COMPLETED · item A-2 (the drift-resolution log; issue #96) · P3 msgId cde37e63. The acceptance in force (the P1 packet as approved, plus the manager's condition on the mirrored commit) is met: all 67 local steps passed on the reviewed version, the reverify and page-check runs passed on `c9785772`, the commit message names what was not read, and the issue is closed by hand.
+
+**Delivered:** `68f6b360` (our copy and the pins), `139a8c2b` (the pages and the README row), `c9785772` (this report). A live fetch of all 165 changed public files matched the commit. `npm run served` later read 151 of 152 pages and got a 503 on `13b`; that page, fetched again on its own, matches too.
+
+**Review:** one Codex round, five wording findings, no wrong number. Two were ours from today and were fixed before the push. Three are older page sentences, now on `A-134`.
+
+Changed since the P3 post, all in the ledger:
+- `A-134` — three page sentences promise more than the pages show. Corrected: its list left out the `52a` page. A search of the 11 pages whose bounds moved found the sentence on exactly five: 1b, 50a, 52a, 57a and 9a. Its read now covers those five, the index and the source links. On `c9785772` it counts 153 lines on the index and 3 on each page; when the work is done it lists no file.
+- `A-135` — new: hand claim C-1 still calls 0.380868 the current best upper bound, while 1b's last-listed upper row is 0.3808548 and further digits. Due 2026-12-29, done together with `A-134` so the pages render once.
+- `A-127` — nothing can show a reader meeting a changed page. Its trigger still called a reader instrument David's decision; he approved one on 2026-12-12, so it now waits on `A-129` (the design for counting readers).
+- `A-133` — the 2026-12-21 prompt audit. David's approval is recorded in the orchestrator's primer, so it no longer waits. It covers two of the 17 findings: skip most local checks when GitHub is green, and let the global helper rules replace the August wording. Nothing applied yet. Due 2026-12-24.
+- `A-70` — phone tap targets and the copy button: closed. It shipped on 2026-10-04 and 2026-10-10; the notes saying otherwise were wrong. The page check that passed after today's last render pins both. The targets were not measured again on the live pages today.
+
+Hygiene draft: 13 lines — 13 accepted · 0 amended · 0 rejected (12 holds, 1 close). Its six READ-MUTATED lines (three on `A-93` — the Anthropic release map; one each on `G-5` — tracking AI-era results, `W-8` — whether amended outward text goes back to David, and `A-110` — the first-screen design) name only files this lane was editing or committing at the time.
+
+Checks at the close:
+- check-due-gates-dispositioned: "snapshot: tmp\due-gates-snapshot.json — CURRENT (taken 2026-12-22)" and "verdict: CLEAR — every gate due at Phase 0 was dispositioned."
+- check-wait-justification, from the draft: "RESULT: PASS — 3 of 158 row(s) carry `waitJustification`; 0 warn / 0 info". No wait was touched since.
+- check-engineering-zero, from the draft: "RESULT: PASS — lane bounds-ledger: 0 findings, 0 unreadable".
+- Dependabot: 0 open alerts (`gh api repos/u00dxk2/bounds-ledger/dependabot/alerts?state=open`). Sentry: this lane has no Sentry project, so there is no count to give.
+
+W-7 — one instrument read against its own claim: `check-claims.mjs`. It read "314 hold, 0 broken" this session while 13 pins had been overtaken. It proves a pinned row is still somewhere in its table, not that it is still the last one. The drift check is what catches that, and did. C-1 above is the same blindness in a hand-written claim.
+
+Findings, record-facing or instrument-facing: instrument-facing only. All 13 moved pins were numeric, and none disagreed with the material read. The run of consecutive instrument-facing days is 1. The standing prediction is untouched: the alarm fired on updates that agree with what was read, which is the alarm working.
+
+Pending reads: the scheduled reverify run on 2026-12-23, with A-81 and W-17 (the two weekly paper searches), A-115 (its dated read) and W-20 (the open-pull-requests fetch refuses at 200); `G-6` (a second outside project cites this ledger) and `A-133` on 2026-12-24; `A-59`, `A-89`, `A-98` and `A-127` on 2026-12-25; `A-2`'s re-reads of 22b upper and 106a lower on 2026-12-28; `A-129`, `A-134` and `A-135` on 2026-12-29.
+
+Order of next work: a new drift first if the scheduled run is red; then `G-6`, the outside search running by itself; then the two paper searches; then the approved prompt edit; then `A-134` with `A-135`.
+
+Instruction lines that cost time (searched: today's run against CLAUDE.md, AGENTS.md and the P1, P3 and P5 prompts; minutes estimated unless marked measured):
+1. `AGENTS.md`, the `npm run resnap` entry, asks for a second render after the commit. The renders took 7m40s and all 67 steps 20m50s, both measured on a loaded machine; the two render checks were the longest steps. No fix proposed; worth a look if it recurs.
+2. The P1 packet's own review step had no order for the report commit, so it landed between the drift and its pages and made a commit message false. About 5 minutes. Fix: commit the report last. Written into the primer.

@@ -1,7 +1,23 @@
 # read-output sidecar for A-121 — written by check-due-gates-dispositioned --run
-# readCommand: node C:/dev/skylark/bounds-ledger/scripts/extract-pins.mjs --selftest
-# ran: 2026-12-21T21:35:17.821Z · exit: 0
-# lines: 1 · sha256: cea793d8e192c0f0 (first 16 hex of the output below)
+# readCommand: git -C C:/dev/skylark/bounds-ledger grep -n -P "startsWith\(.\x7c" -- scripts/
+# ran: 2026-12-22T16:37:02.877Z · exit: 0
+# lines: 17 · sha256: 449f32f9a4f67a6a (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-extract-pins selftest: PASS (6 extraction cases incl. a table with no leading pipes, the shared table rule, the constant-id rule both ways)
+scripts/arxiv-watch.mjs:209:    const lines = m ? m[1].split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|")) : [];
+scripts/check-resolvability.mjs:41:  if (!s.startsWith("|")) return s;
+scripts/decimal-vs-exact.mjs:441:    const isSep = SEPARATOR.test(t) && i > 0 && lines[i - 1].startsWith("|");
+scripts/decimal-vs-exact.mjs:442:    const isHeader = t.startsWith("|") && i + 1 < lines.length && SEPARATOR.test(lines[i + 1]);
+scripts/depth-audit.mjs:215:      const isHeader = all[i].trim().startsWith('|') && i + 1 < end && isSeparatorRow(all[i + 1].trim());
+scripts/depth-audit.mjs:221:        if (l.startsWith('|')) {
+scripts/extract-pins.mjs:76:    if (section.split("\n").some((l) => l.trim().startsWith("|"))) throw new Error(`${label}: its pipe lines are not one contiguous table, so the last-listed row is not well defined`);
+scripts/gap-table.mjs:33:  const lines = section.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|"));
+scripts/lib/table-row.mjs:65:  const piped = header.startsWith("|");
+scripts/lib/table-row.mjs:74:    const styled = piped ? t.startsWith("|") : t.startsWith("$");
+scripts/lib/table-row.mjs:84:    if (l.trim().startsWith("|")) out.extraPipeLines++;
+scripts/lib/table-row.mjs:102:  if (s.trimStart().startsWith("|")) return parts.length > 1 ? parts[1] : s;
+scripts/lib/table-row.mjs:113:  if (row.trimStart().startsWith("|")) parts.shift();
+scripts/render-agent-index.mjs:357:  const dateOf = (e) => (e.startsWith("| 2.28") ? "2026-12-07" : e.startsWith("| 1.84") ? "2026-02-31" : null);
+scripts/render-constant-pages.mjs:304:  if (!t.startsWith("|")) return false;
+scripts/render-site.mjs:289:      if (!c.expect.trimStart().startsWith("|")) continue;
+scripts/render-site.mjs:604:    if (!line.trimStart().startsWith("|")) continue;

@@ -1,8 +1,6 @@
 # read-output sidecar for A-114 — written by check-due-gates-dispositioned --run
-# readCommand: node C:/dev/skylark/bounds-ledger/scripts/extract-pins.mjs --selftest
-# ran: 2026-12-21T21:35:17.821Z · exit: 0
-# lines: 1 · sha256: cea793d8e192c0f0 (first 16 hex of the output below)
+# readCommand: git -C C:/dev/skylark/bounds-ledger log --oneline --grep=A-114 -- scripts/
+# ran: 2026-12-22T16:37:13.902Z · exit: 0
+# lines: 0 · sha256: e3b0c44298fc1c14 (first 16 hex of the output below)
 # truncated: false
-# stampedVia: A-121 (one execution, shared byte-identical readCommand — this row was not spawned)
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-extract-pins selftest: PASS (6 extraction cases incl. a table with no leading pipes, the shared table rule, the constant-id rule both ways)
