@@ -1,6 +1,6 @@
 {
   "purpose": "Newer constructions this ledger has checked itself that the mirrored source table does not list (A-82). Rendered as a note BESIDE a constant's table on its c/ page, never inside a bound cell; the mirrored rows stay byte-identical. Each entry is one construction we evaluated against the constant's own mirrored definition, with scripts/step-overlap.mjs (node scripts/step-overlap.mjs --store re-derives every 1b entry from its pinned file). Added only after a cross-family claims pass and an adversarial review, on David's 2026-10-16 decision (card 73149a3b) and, for the pull-request entry, his answer to card 99b614ec the same evening (2026-10-16 MT); his words are paraphrased in this repo, on A-82.",
-  "checkedThrough": "2026-12-13",
+  "checkedThrough": "2026-12-23",
   "windowFrom": "2026-09-26",
   "tools": [
     "AlphaEvolve",
@@ -8,8 +8,9 @@
     "TTT-Discover",
     "OpenEvolve"
   ],
-  "papersFound": 29,
-  "searched": ["100a", "101a", "10a", "10b", "10c", "11a", "11b", "12a", "13a", "13b", "14a", "15a", "15b", "16a", "17a", "17b", "18a", "19a", "1a", "1b", "1c", "1d", "20a", "20b", "20c", "21a", "21b", "21c", "22a", "22b", "22c", "23a", "23b", "23c", "24a", "25a", "26a", "26b", "27a", "27b", "28a", "29a", "2a", "30a", "31a", "31b", "32a", "33a", "34a", "35a", "35b", "36a", "37a", "38a", "39a", "3a", "3b", "3c", "3d", "3e", "40a", "40b", "41a", "41b", "42a", "43a", "44a", "45a", "46a", "47a", "48a", "49a", "4a", "4b", "4c", "50a", "51a", "52a", "53a", "54a", "55a", "56a", "57a", "57b", "57c", "58a", "59a", "5a", "5b", "60a", "61a", "62a", "62b", "63a", "64a", "65a", "66a", "67a", "68a", "69a", "6a", "70a", "71a", "72a", "73a", "74a", "75a", "76a", "77a", "78a", "79a", "7a", "7b", "80a", "81a", "82a", "83a", "84a", "84b", "85a", "86a", "87a", "88a", "88b", "89a", "89b", "89c", "89d", "8a", "90a", "91a", "92a", "93a", "94a", "95a", "96a", "97a", "98a", "99a", "9a"],
+  "papersFound": 33,
+  "readInFull": 5,
+  "searched": ["100a", "101a", "102a", "102b", "102c", "102d", "102e", "103a", "104a", "105a", "106a", "107a", "10a", "10b", "10c", "11a", "11b", "12a", "13a", "13b", "14a", "15a", "15b", "16a", "17a", "17b", "18a", "19a", "1a", "1b", "1c", "1d", "20a", "20b", "20c", "21a", "21b", "21c", "22a", "22b", "22c", "23a", "23b", "23c", "24a", "25a", "26a", "26b", "27a", "27b", "28a", "29a", "2a", "30a", "31a", "31b", "32a", "33a", "34a", "35a", "35b", "36a", "36b", "37a", "38a", "39a", "3a", "3b", "3c", "3d", "3e", "40a", "40b", "41a", "41b", "42a", "43a", "44a", "45a", "46a", "47a", "48a", "49a", "4a", "4b", "4c", "50a", "51a", "52a", "53a", "54a", "55a", "56a", "57a", "57b", "57c", "58a", "59a", "5a", "5b", "60a", "61a", "62a", "62b", "63a", "64a", "65a", "66a", "67a", "68a", "69a", "6a", "70a", "71a", "72a", "73a", "74a", "75a", "76a", "77a", "78a", "79a", "7a", "7b", "80a", "81a", "82a", "83a", "84a", "84b", "85a", "86a", "87a", "88a", "88b", "89a", "89b", "89c", "89d", "8a", "90a", "91a", "92a", "93a", "94a", "95a", "96a", "97a", "98a", "99a", "9a"],
   "perConstant": {
     "1a": { "papers": 6, "stronger": "none" },
     "1b": { "papers": 6, "stronger": "none" },
@@ -19,6 +20,6 @@
     "3d": { "papers": 1, "stronger": "none" },
     "93a": { "papers": 3, "stronger": "none" }
   },
-  "watchScope": "arXiv papers submitted from 2026-09-26 to 2026-12-13 whose abstracts name AlphaEvolve, ThetaEvolve, TTT-Discover or OpenEvolve (open pull requests on the source table's repository are listed separately, with the date we read them, on each constant's page that one changes; a read of that list is used only when every pull request in it is open, names exactly as many files as it reports changed, names each file once, and names each as added, modified or deleted with a path, and any other read is refused whole)",
+  "watchScope": "arXiv papers submitted from 2026-09-26 to 2026-12-23 whose abstracts name AlphaEvolve, ThetaEvolve, TTT-Discover or OpenEvolve (open pull requests on the source table's repository are listed separately, with the date we read them, on each constant's page that one changes; a read of that list is used only when every pull request in it is open, names exactly as many files as it reports changed, names each file once, and names each as added, modified or deleted with a path, and any other read is refused whole)",
   "entries": []
 }
