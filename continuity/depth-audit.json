@@ -184,7 +184,7 @@
       "leg": "value-vs-source",
       "citedRef": "KS2009",
       "rowFile": "ledger/teorth-optimizationproblems/constants/13a.md",
-      "rowLine": 34,
+      "rowLine": 35,
       "rowLineBefore2026_12_17": 27,
       "rowLineBefore2026_11_25": 26,
       "rowText": "| $0.227498$ | [KS2009] | Uses “V”-worms (equilateral-triangle hull) and “U”-worms (square hull) |",
@@ -210,7 +210,8 @@
       "claimResult": "What we read supports the bound and the two shapes: Theorem 2 states that a convex universal cover for a unit-length arc has area at least 0.227498, and the proof uses an equilateral triangle of side 1/2 and a square of side 1/3, with a unit segment, as shapes every convex cover must contain. The paper does not use the words V-worm or U-worm",
       "retry2026_10_11": "RETRIED 2026-10-11 MT (day batch) under A-63: a read verdict that named no claim, re-read under a claim named first (A-63.cycle6Draw2026_10_11, committed in 935349f and pushed at 08:02:13Z before any source was re-opened; the reading agents' first requests were at 16:19Z). Recorded here as a dated attempt on the existing entry (collisionRule2026_10_01's shape), so the audited count does not rise. The reading agent was not shown this store or any earlier verdict. The verdict is unchanged (SOUND).",
       "rowLineBefore2026_12_18": 28,
-      "rowLineBefore2026_12_21": 33
+      "rowLineBefore2026_12_21": 33,
+      "rowLineBefore2026_12_23": 34
     },
     {
       "id": "A-47-0005",
@@ -744,7 +745,7 @@
       "leg": "value-vs-source",
       "citedRef": "L2026",
       "rowFile": "ledger/teorth-optimizationproblems/constants/10c.md",
-      "rowLine": 59,
+      "rowLine": 60,
       "rowLineBefore2026_12_17": 54,
       "rowLineBefore2026_12_13": 52,
       "rowLineBefore2026_12_09": 51,
@@ -775,7 +776,8 @@
       "claimResult": "What we read supports it: the printed matrix is 17 by 17 with entries ±1, has 16 distinct rows with one repeated, and its discrepancy recomputes to exactly 7, which by the file's definition gives the lower bound 7/√17 ≈ 1.697749",
       "retry2026_10_11": "RETRIED 2026-10-11 MT (day batch) under A-63: a read verdict that named no claim, re-read under a claim named first (A-63.cycle6Draw2026_10_11, committed in 935349f and pushed at 08:02:13Z before any source was re-opened; the reading agents' first requests were at 16:19Z). Recorded here as a dated attempt on the existing entry (collisionRule2026_10_01's shape), so the audited count does not rise. The reading agent was not shown this store or any earlier verdict. The verdict is unchanged (SOUND).",
       "rowLineBefore2026_12_18": 57,
-      "rowLineBefore2026_12_21": 58
+      "rowLineBefore2026_12_21": 58,
+      "rowLineBefore2026_12_23": 59
     },
     {
       "id": "A-47-0024",
@@ -804,7 +806,7 @@
       "leg": "value-vs-source",
       "citedRef": "IX2026",
       "rowFile": "ledger/teorth-optimizationproblems/constants/1a.md",
-      "rowLine": 62,
+      "rowLine": 63,
       "rowLineBefore2026_12_17": 49,
       "rowLineBefore2026_12_12": 48,
       "rowLineBefore2026_12_11": 47,
@@ -837,7 +839,8 @@
       "review2026_10_11": " REVIEW r1 (Codex, read-only, on d5012e9c18d84f366cbfd53f27e3a44ffac20a25, 2026-10-11): sourceRead narrowed to what the saved evidence shows (SHOULD/UNVERIFIABLE-HERE taken).",
       "rowLineBefore2026_12_18": 53,
       "rowLineBefore2026_12_21": 55,
-      "rowLineBefore2026_12_22": 61
+      "rowLineBefore2026_12_22": 61,
+      "rowLineBefore2026_12_23": 62
     },
     {
       "id": "A-47-0026",
