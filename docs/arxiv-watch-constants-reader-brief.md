@@ -1,6 +1,6 @@
 # Reader brief: arXiv watcher, optimization constants (bounds-ledger, 2026-10-16)
 
-You are reading arXiv papers for a ledger that mirrors the constants in `teorth/optimizationproblems`: 115 named mathematical constants (autocorrelation constants, packing constants, Kakeya-type constants, and so on), each with tables of known upper and lower bounds. The question for each paper is narrow: **does this paper STATE an explicit numerical upper or lower bound for one of the listed constants?**
+You are reading arXiv papers for a ledger that mirrors the constants in `teorth/optimizationproblems`: named mathematical constants (151 on 2026-12-23; the list file is the count), such as autocorrelation, packing and Kakeya-type constants, each with tables of known upper and lower bounds. The question for each paper is narrow: **does this paper STATE an explicit numerical upper or lower bound for one of the listed constants?**
 
 You do NOT compare against the ledger and you are not told its values. Report only what the paper states. A script does the comparison.
 

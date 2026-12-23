@@ -43,6 +43,6 @@ Return as your FINAL MESSAGE a single JSON array, and nothing else after it:
 ## Rules
 
 - Fetch only from arxiv.org and export.arxiv.org. Send no email address, name or other identity to any service. Do not use Unpaywall or any service that asks for an email.
-- Write no files, except a helper script if you really need one, and only inside `C:/dev/skylark/bounds-ledger/tmp/arxiv-watch/2026-10-15/reader-<your batch number>/`. Never edit anything else in the repository, run no git command, and post nothing anywhere.
+- Write no files, except a helper script if you really need one, and only inside `C:/dev/skylark/bounds-ledger/tmp/arxiv-watch/<MT date>/reader-<your batch number>/`. Never edit anything else in the repository, run no git command, and post nothing anywhere.
 - On this Windows machine use ONE command per Bash call with absolute paths (no `&&`, `;`, pipes or `$VAR`); use the PowerShell tool for anything compound, and the Read tool for files. Space arXiv requests at least three seconds apart.
 - Never invent a quote. If you are unsure whether a statement is about the classical two-colour number, read the paper's definitions. If still unsure, record the claim and say so in `why`.
