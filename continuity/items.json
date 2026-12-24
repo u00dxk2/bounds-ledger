@@ -4385,19 +4385,23 @@
       "id": "A-119",
       "title": "history-sweep.mjs: build every printed line in one place from fixed sentences",
       "type": "action",
-      "status": "open",
+      "status": "closed",
       "owner": "bounds-ledger",
       "created": "2026-12-06",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "expectedSignalBy": "2026-12-29",
       "nextCheckDate": "2026-12-29",
       "links": "scripts/history-sweep.mjs .github/workflows/history-sweep.yml",
       "onTrigger": "Get the cross-family review of the change, then close this row or fix what the review finds.",
       "closeWhen": "The change is on main with its self-test shown failing before it and passing after it, and a cross-family review of it returns no HIGH.",
       "readCommand": "git -C C:/dev/skylark/bounds-ledger log --oneline --grep=A-119 a1ae6db..HEAD -- scripts/history-sweep.mjs",
-      "notes": "Minted 2026-12-06 from a review of this script. 2026-12-23: the change is written and tested, and its review is owed.",
+      "notes": "Minted 2026-12-06 from a review of this script. 2026-12-23: the change is written and tested, and its review is owed. | 2026-12-24: CLOSED. The change went to main in ea2378df. Its self-test was shown failing before it and passing after it, and the last cross-family review returned no HIGH.",
       "linkedCommits": [
-        "a1ae6db"
+        "a1ae6db",
+        "c3118aa7",
+        "e65fccd1",
+        "b89537a4",
+        "cc372bf7"
       ],
       "readCommandLastRun": "2026-12-21T21:40:47.446Z",
       "readCommandLastExit": 0,
@@ -4406,7 +4410,8 @@
         "lines": 0,
         "sha256": "e3b0c44298fc1c14"
       },
-      "lastEvaluated": "2026-12-21"
+      "lastEvaluated": "2026-12-24",
+      "closedAt": "2026-12-24"
     },
     {
       "id": "A-120",
@@ -4922,13 +4927,13 @@
       "owner": "bounds-ledger",
       "expectedSignalBy": "2027-01-08",
       "nextCheckDate": "2027-01-08",
-      "links": "scripts/gap-table.mjs scripts/open-pulls.mjs scripts/newer-results.mjs scripts/check-resolvability.mjs .githooks/pre-commit A-139 A-45",
-      "onTrigger": "Faults: gap-table.mjs reads a fraction or root as its last integer (29 cells; 1/6 reads 6) and ranks some of them; open-pulls.mjs shows the UTC day a pull request opened beside a Mountain Time read date; newer-results.mjs accepts 2026-99-99 (do it with A-139); check-resolvability.mjs counts a two-value cell as found on one value; the hook's report and primer checks skip renamed files; check-deferrals.mjs accepts an impossible date; check-notation-coverage.mjs takes 10^-335 for 10^-3; citation-footprint.mjs calls a two-index comparison unsupported when two indices answered; search/27b/verifier.mjs accepts a certificate with no claimed number; report-rate.mjs would cut at 500 issues silently. Comments or messages to correct: pre-commit, reverify.yml, check-brief-advisory, check-brief, check-claims, check-next-primer, check-self-attribution, check-served, citation-footprint, gap-table, lib/html, lookup, render-state-block, report-rate, depth-audit, render-ramsey.",
+      "links": "scripts/render-site.mjs scripts/gap-table.mjs scripts/open-pulls.mjs scripts/newer-results.mjs scripts/check-resolvability.mjs .githooks/pre-commit A-139 A-45",
+      "onTrigger": "Faults: gap-table.mjs reads a fraction or root as its last integer (29 cells; 1/6 reads 6) and ranks some of them; open-pulls.mjs shows the UTC day a pull request opened beside a Mountain Time read date; newer-results.mjs accepts 2026-99-99 (do it with A-139); check-resolvability.mjs counts a two-value cell as found on one value; the hook's report and primer checks skip renamed files; check-deferrals.mjs accepts an impossible date; check-notation-coverage.mjs takes 10^-335 for 10^-3; citation-footprint.mjs calls a two-index comparison unsupported when two indices answered; search/27b/verifier.mjs accepts a certificate with no claimed number; report-rate.mjs would cut at 500 issues silently. render-site.mjs dates the front page by the UTC day of the mirror fetch (buildIndexHtml) while the constant pages use the Mountain Time day, so the two differ after a refresh between 17:00 and midnight Mountain Time in winter (18:00 in summer). Comments or messages to correct: pre-commit, reverify.yml, check-brief-advisory, check-brief, check-claims, check-next-primer, check-self-attribution, check-served, citation-footprint, gap-table, lib/html, lookup, render-state-block, report-rate, depth-audit, render-ramsey.",
       "closeWhen": "Each fault is fixed with a test shown to fail, or declined here with a reason; each listed comment is true.",
       "readCommand": "git -C C:/dev/skylark/bounds-ledger grep -c \"rightmost literal is the stated value\" HEAD -- scripts/gap-table.mjs",
-      "notes": "Found by a read-only pass over the scripts on 2026-12-23. Nothing is fixed yet. The hook and report-rate.mjs faults are from reading; the others were reproduced. gap-table.mjs feeds no page. The date fault in open-pulls.mjs is on public pages: the day shown can be one later than the Mountain Time day. The readCommand prints a count of 1 while the gap-table fault is open.",
+      "notes": "Found by a read-only pass over the scripts on 2026-12-23. Nothing is fixed yet. The hook and report-rate.mjs faults are from reading; the others were reproduced. gap-table.mjs feeds no page. The date fault in open-pulls.mjs is on public pages: the day shown can be one later than the Mountain Time day. The readCommand prints a count of 1 while the gap-table fault is open. | 2026-12-24: the front-page date fault added, found by reading. It did not show in that day's refresh, taken at 07:30 Mountain Time.",
       "created": "2026-12-23",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     },
     {
       "id": "A-144",
