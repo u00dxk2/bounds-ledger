@@ -18,9 +18,8 @@ This repository holds no secrets, by design and by verification:
   `actions/setup-node`), which are pinned by **release tag, not commit SHA** — a tag is mutable, so a
   repointed tag would execute in a job holding `issues: write` on this repository. The job holds no
   other credential and can reach nothing else.
-- **What the code does with the network:** read-only fetches of public sources (mainly GitHub, arXiv,
-  Wikipedia, erdosproblems.com, the Electronic Journal of Combinatorics and paper indexes) and of this
-  project's own pages. It sends two things out: CI files issues in this repository, and three scripts the
+- **What the code does with the network:** it reads public sources, this project's own pages and this
+  repository's own GitHub data, which includes traffic figures only the owner can see. It sends two things out: CI files issues in this repository, and three scripts the
   maintainer runs send aggregate counts to PostHog when given `--send`. Contact with people outside the
   project is approved by a person first.
 
