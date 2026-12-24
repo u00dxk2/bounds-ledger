@@ -4,8 +4,8 @@
 
 import { cp, readFile, writeFile, rm, readdir, mkdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { execFileSync } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { execFileSync, spawnSync } from "node:child_process";
 import { symlinkSync } from "node:fs";
 import assert from "node:assert";
 import { fetchWithRetry, check, filedReports } from "./reverify.mjs";
@@ -418,6 +418,57 @@ await rm(readmePath, { force: true });
 const readmeGone = runCheck();
 assert.equal(readmeGone.code, 1, `a missing README should exit 1, got ${readmeGone.code}`);
 assert.ok(readmeGone.out.includes("REMOVED README.md"), `report should name the removal:\n${readmeGone.out}`);
+
+// ---- Each report line prints as exactly one line, whatever upstream's text holds ----
+// The report is published in an issue, so its line structure has to be ours. Upstream text reaches it as a
+// table line, a file name, a failed request and a retry line; each is run through the real script here
+// with a stubbed fetch, and through the claim check's own printing.
+{
+  const BREAKS = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/;
+  const MARK = "ZZMARK";
+  const oneLine = (label, out) => {
+    assert.ok(out.includes(MARK), `${label}: positive control, the planted text must be in the output:\n${out}`);
+    assert.doesNotMatch(out, BREAKS, `${label}: a control character reached the output`);
+    assert.deepEqual(out.split("\n").filter((l) => l.startsWith(MARK)), [], `${label}: planted text must never start a line of its own`);
+  };
+  await freshLive();
+  const planted = join(TMP, "constants", victim);
+  await writeFile(planted, `${await readFile(planted, "utf8")}\n- note\r${MARK} \u2028${MARK} \u202e${MARK}\tend\n`);
+  const textRun = runCheck({ CI: "true" });
+  assert.equal(textRun.code, 1, "a planted line is still drift");
+  oneLine("a table line", textRun.out);
+  assert.ok(textRun.out.includes(`  + - note\\u{d}${MARK} \\u{2028}${MARK} \\u{202e}${MARK}\tend`), `the character must be shown, not dropped, and a tab kept:\n${textRun.out}`);
+
+  const preload = join(TMP, "stub-fetch.mjs");
+  await writeFile(preload, `
+    const name = "constants/x\\n${MARK}\\r${MARK}.md";
+    globalThis.fetch = async (url) => {
+      const json = (v) => ({ ok: true, status: 200, json: async () => v });
+      if (String(url).includes("/commits/HEAD")) return json({ sha: "f".repeat(40) });
+      if (String(url).includes("/git/trees/")) return json({ tree: [{ type: "blob", path: name }] });
+      const status = Number(process.env.STUB_STATUS);
+      return { ok: status === 200, status, text: async () => "text" };
+    };`);
+  const stubbed = (status) => {
+    const r = spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, SCRIPT, "--check"], { encoding: "utf8", env: { ...process.env, CI: "true", STUB_STATUS: String(status) } });
+    return { code: r.status, out: r.stdout + r.stderr };
+  };
+  const [named, failed, retried] = [stubbed(200), stubbed(404), stubbed(503)];
+  assert.equal(named.code, 1, `a new file is drift:\n${named.out}`);
+  oneLine("a file name", named.out);
+  assert.equal(failed.code, 2, `a failed request is an error:\n${failed.out}`);
+  assert.match(failed.out, /^error: fetch constants/m);
+  oneLine("a failed request", failed.out);
+  assert.match(retried.out, /^Retrying /m);
+  oneLine("a retry line", retried.out);
+
+  const { lines: claimLines } = await captureStdout(() => runClaims({
+    claims: [{ id: "T-1", statement: "planted", url: "https://example.invalid/t", expect: `a\r${MARK}` }],
+    fetchImpl: async () => ({ ok: true, status: 200, text: async () => "nothing here" }),
+  }));
+  oneLine("a claim row", claimLines.join("\n"));
+  console.log("report line assertion: PASS (planted line breaks in a table line, a file name, a failed request, a retry line and a claim row each stay on one line and are shown; a tab is kept)");
+}
 
 await rm(TMP, { recursive: true, force: true });
 

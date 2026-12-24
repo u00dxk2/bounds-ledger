@@ -16,7 +16,7 @@ import { readFile } from "node:fs/promises";
 import { realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { fetchWithRetry } from "./reverify.mjs";
+import { fetchWithRetry, printable } from "./reverify.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CLAIMS = join(ROOT, "ledger", "claims.json");
@@ -179,7 +179,8 @@ export async function run({
   }
 
   console.log(`# Claim check — ${new Date().toISOString()}`);
-  if (rows.length) console.log(rows.join("\n"));
+  // A pin's own newline still splits a row; any other control character is shown, never printed raw.
+  if (rows.length) console.log(rows.join("\n").split("\n").map(printable).join("\n"));
   console.log(`\n${claims.length} claim(s): ${held} hold, ${broken} broken/unreachable, ${unverified} unverified (manual).`);
   if (broken) console.log(`\nA broken claim means a cited surface moved. Re-verify against primary sources, update the claim (and the note that asserts it), then commit.`);
   return broken ? 1 : 0;
@@ -195,7 +196,7 @@ if (entry === import.meta.url) {
     if (process.argv.includes("--selftest")) selftest();
     else process.exitCode = await run();
   } catch (err) {
-    console.error(`error: ${err.message}`);
+    console.error(printable(`error: ${err.message}`));
     process.exitCode = 2;
   }
 } else if (process.argv[1]?.endsWith("check-claims.mjs")) {

@@ -43,6 +43,11 @@ if (process.env.GITHUB_TOKEN) UA.authorization = `Bearer ${process.env.GITHUB_TO
 
 const norm = (s) => s.replace(/\r\n/g, "\n");
 
+// One report entry prints as exactly one line. Upstream text and file names may hold a lone carriage
+// return or another control character; each is shown as \u{hex}, so a reader can see it and it cannot
+// break the line. A tab stays. Every line this script prints from upstream goes through here.
+export const printable = (s) => String(s).replace(/[\u0000-\u0008\u000a-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, (c) => `\\u{${c.codePointAt(0).toString(16)}}`);
+
 const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
 const RETRY_DELAYS_MS = [500, 1500];
 // A-39: a 429 is NOT a server hiccup, it is the limiter already refusing us, so it gets its own
@@ -113,14 +118,14 @@ export async function fetchWithRetry(url, options = {}, {
       if (RATE_LIMIT_STATUSES.has(res.status)) {
         const header = res.headers?.get?.("retry-after") ?? null;
         delay = rateLimitDelayMs(RATE_LIMIT_DELAYS_MS[attempt - 1], header, rng);
-        console.log(`Retrying ${url}: attempt ${attempt + 1}/${totalAttempts} after HTTP ${res.status} (rate limited; waiting ${delay}ms${header ? `, Retry-After: ${header}` : ""})`);
+        console.log(printable(`Retrying ${url}: attempt ${attempt + 1}/${totalAttempts} after HTTP ${res.status} (rate limited; waiting ${delay}ms${header ? `, Retry-After: ${header}` : ""})`));
       } else {
-        console.log(`Retrying ${url}: attempt ${attempt + 1}/${totalAttempts} after HTTP ${res.status}`);
+        console.log(printable(`Retrying ${url}: attempt ${attempt + 1}/${totalAttempts} after HTTP ${res.status}`));
       }
       try { await res.body?.cancel(); } catch { /* best effort: release this failed response */ }
     } catch (err) {
       if (!isTransientFetchError(err) || attempt === totalAttempts) throw err;
-      console.log(`Retrying ${url}: attempt ${attempt + 1}/${totalAttempts} after ${fetchErrorText(err)}`);
+      console.log(printable(`Retrying ${url}: attempt ${attempt + 1}/${totalAttempts} after ${fetchErrorText(err)}`));
     }
     await wait(delay);
   }
@@ -277,11 +282,11 @@ export async function check(liveDir, reportsPath = REPORTS, causal = !process.en
     }
   }
   if (!drift) {
-    console.log(`No drift. ${snap.size} files match upstream ${live.sha}.`);
+    console.log(printable(`No drift. ${snap.size} files match upstream ${live.sha}.`));
     return 0;
   }
   lines.push("", `${drift} file(s) drifted. Re-verify against primary sources, then run --snapshot and commit.`);
-  console.log(lines.join("\n"));
+  console.log(lines.map(printable).join("\n"));
   return 1;
 }
 
@@ -305,7 +310,7 @@ if (entry === import.meta.url) {
       process.exitCode = 2;
     }
   } catch (err) {
-    console.error(`error: ${err.message}`);
+    console.error(printable(`error: ${err.message}`));
     process.exitCode = 2;
   }
 } else if (process.argv[1]?.endsWith("reverify.mjs")) {
