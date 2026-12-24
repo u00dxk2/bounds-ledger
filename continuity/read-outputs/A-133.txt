@@ -1,0 +1,6 @@
+# read-output sidecar for A-133 — written by check-due-gates-dispositioned --run
+# readCommand: git -C C:/dev/skylark/bounds-ledger log --oneline --grep=A-133 -- CLAUDE.md AGENTS.md docs/daily-config.md
+# ran: 2026-12-24T15:36:24.244Z · exit: 0
+# lines: 0 · sha256: e3b0c44298fc1c14 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

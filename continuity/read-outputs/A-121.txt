@@ -1,6 +1,6 @@
 # read-output sidecar for A-121 — written by check-due-gates-dispositioned --run
 # readCommand: git -C C:/dev/skylark/bounds-ledger grep -n -P "startsWith\(.\x7c" -- scripts/
-# ran: 2026-12-23T17:40:18.913Z · exit: 0
+# ran: 2026-12-24T17:15:55.398Z · exit: 0
 # lines: 17 · sha256: 449f32f9a4f67a6a (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

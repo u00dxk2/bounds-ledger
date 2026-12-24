@@ -1,6 +1,6 @@
 # read-output sidecar for G-6 — written by check-due-gates-dispositioned --run
 # readCommand: gh api "search/code?q=%22u00dxk2/bounds-ledger%22+-user:u00dxk2&per_page=100" --jq "[.total_count, .incomplete_results, ([.items[].repository.id] | unique | length)]"
-# ran: 2026-12-22T00:09:14.195Z · exit: 0
+# ran: 2026-12-24T15:34:34.212Z · exit: 0
 # lines: 1 · sha256: 556e243525a01210 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
