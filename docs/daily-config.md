@@ -12,8 +12,9 @@ git pull --ff-only
 node scripts/sky.mjs update-david-board.mjs --list --json --full-ids --project bounds-ledger
 git rev-parse HEAD origin/main
 git rev-list --count origin/main...HEAD
-npm run verify > tmp/verify-out.txt 2>&1
 node scripts/sky.mjs check-ci-status.mjs --workflow reverify.yml
+npm run check:drift > tmp/drift-out.txt 2>&1
+npm run check:claims > tmp/claims-out.txt 2>&1
 npm run upstream -- --send
 npm run traffic -- --send
 npm run reports -- --send
@@ -95,11 +96,11 @@ loudly, which is correct — an unread board is not an empty board.
 verdict — green or red — describes a different tree. Both polarities demonstrated on 2026-08-27 at
 adoption (KP-78): with two unpushed commits it printed `2`; after the push, `0`.
 
-**The `npm run verify` line is the day's first GATE command and the reason this fence exists** (it was "the first real
-command" until other lines went in above it from 2026-08-28) — `npm run verify` writes
-`tmp/.verify-receipt.json` at the current HEAD, and `agent-status` refuses the day's first bus post
-without one. A bare `npm run check` leaves you refused later, at a worse moment. Its output goes to a
-file because piping it is refused by the pre-commit corruption guard, correctly.
+**The two `npm run check:*` lines are the first gate on a day when GitHub is green for your exact commit**
+(`A-133` finding 8, approved 2026-12-21; the rule is in `AGENTS.md` § Commands). If the
+`check-ci-status` line reads anything but GREEN, run `npm run verify > tmp/verify-out.txt 2>&1` in
+their place. Output goes to a file because piping a gate is refused by the pre-commit corruption
+guard, correctly.
 
 **`npm run verify` took about 3 minutes on 2026-08-30 (15:04→15:07Z). It has grown since: it now includes the
 constant-page check, which alone takes several minutes. Time the next run and reset this figure. Give the call a
@@ -111,10 +112,9 @@ not the file's existence. What a foreground run returns when the timeout does cu
 measured here; do not assert a failure mode for it.
 
 **Why this fence and not the CI-truth fence below** (declared 2026-08-27): the orchestrator's two
-candidates were both CI-truth reads, and neither is what a cold agent runs first. `npm run verify` is,
-per `AGENTS.md`. Declaring a CI read as the first action would have mechanically installed a wrong
-instruction into every generated primer from here on — the CI read answers *may I claim green*, which
-is a question you reach after the gate has run, not before.
+candidates were both CI-truth reads, and the local gate was put first instead. Since 2026-12-24 the CI
+read comes before the gate because it decides which gate is owed. It still does not replace the local
+drift and claims reads.
 
 **CI truth (R-2, 2026-08-15):** before any "shipped and verified" / "CI green" claim, run
 
