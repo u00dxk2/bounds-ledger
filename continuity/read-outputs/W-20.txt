@@ -1,7 +1,0 @@
-# read-output sidecar for W-20 — written by check-due-gates-dispositioned --run
-# readCommand: gh pr list -R teorth/optimizationproblems --state open --limit 200 --json number --jq length
-# ran: 2026-12-23T17:32:31.716Z · exit: 0
-# lines: 1 · sha256: 44cb730c420480a0 (first 16 hex of the output below)
-# truncated: false
---8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-43
