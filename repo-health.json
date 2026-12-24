@@ -38,7 +38,7 @@
       "node scripts/check-quoted-replies.mjs --staged — checks every index blob for an unmarked quotation of four or more words near the maintainer's name or an attribution cue (a stated rule, and a floor)",
       "node scripts/check-render-ids.mjs — checks every index blob for a Render resource id with one of four prefixes",
       "check-staged-shas-resolve, check-primer-first-command, check-primer-warn-counts and check-cold-readability — on staged reports, primers and the item ledger; these live in the maintainers' second repository",
-      "node scripts/check-self-attribution.mjs — on staged Markdown in docs/daily/ and docs/findings/, a self-attributed cause must carry its control",
+      "node scripts/check-self-attribution.mjs",
       "node scripts/render-site.mjs --check — only when index.html is staged"
     ],
     "additional": [

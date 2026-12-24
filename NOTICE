@@ -8,8 +8,7 @@ is redistributed under.
 
 `ledger/teorth-optimizationproblems/constants/` holds every Markdown file from the
 `constants/` directory of the project below, and `README.md` beside it is that
-project's own README. We do not edit them. A script reads each file as
-UTF-8 text and writes it back with LF line endings:
+project's own README. We do not edit them:
 
 - **Project:** teorth/optimizationproblems — "A collection of optimization problems in mathematics"
 - **Source:** https://github.com/teorth/optimizationproblems
@@ -36,8 +35,7 @@ included here:
 
 You may also read it at http://www.apache.org/licenses/LICENSE-2.0
 
-As required by section 4 of that license, the mirrored files carry no edits
-of ours beyond the copying described above and no added or removed notices, and are accompanied by the license above.
+The mirrored files are accompanied by the license above.
 The upstream repository contains no `NOTICE` file of its own (checked against
 the source on 2026-08-06), so there is no upstream notice text to carry
 forward here.

@@ -19,8 +19,8 @@ This repository holds no secrets, by design and by verification:
   repointed tag would execute in a job holding `issues: write` on this repository. The job holds no
   other credential and can reach nothing else.
 - **What the code does with the network:** it reads public sources, this project's own pages and this
-  repository's own GitHub data, which includes traffic figures only the owner can see. It sends two things out: CI files issues in this repository, and three scripts the
-  maintainer runs send aggregate counts to PostHog when given `--send`. Contact with people outside the
+  repository's own GitHub data, which includes traffic figures only the owner can see. CI files
+  issues in this repository, and some scripts the maintainer runs can send aggregate counts to PostHog. Contact with people outside the
   project is approved by a person first.
 
 **Reporting:** open a GitHub issue on this repository. If a report is sensitive, say only that in the issue
