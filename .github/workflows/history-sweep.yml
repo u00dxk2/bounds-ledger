@@ -49,7 +49,7 @@ jobs:
           node-version: 22
       # Not piped: reading an exit code through a pipe is this lane's founding defect. The run's
       # output is the record — it prints the reachable-commit count, the count its own scan walked,
-      # and every dispositioned hit with the reason it was dispositioned.
+      # and every dispositioned hit with the key that finds its reason.
       - name: Sweep the full reachable history for secret-shaped content
         env:
           DRILL: ${{ inputs.drill && '--drill' || '' }}
@@ -62,5 +62,5 @@ jobs:
           KIND: ${{ inputs.drill && 'drill' || 'red' }}
         run: |
           title="History sweep ${KIND}: $(date -u +%F)"
-          printf 'The scheduled history sweep failed. Run: %s\n\nThe run log names each hit by pattern, file and line hash; the matched text is withheld from it and from this issue.\n' "$RUN_URL" > issue-body.md
+          printf 'The scheduled history sweep failed. Run: %s\n\nThe run log names each hit by pattern, commit, line number and line hash; the matched text is withheld from it and from this issue.\n' "$RUN_URL" > issue-body.md
           gh issue create --title "$title" --body-file issue-body.md --repo "$GITHUB_REPOSITORY"
