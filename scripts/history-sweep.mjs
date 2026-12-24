@@ -99,6 +99,7 @@ const DIFF_ARGS = ["-p", "-M", "--no-color", "--text"];
 const COMMIT_ARGS = ["diff-tree", ...DIFF_ARGS, "--root", "--always", "--diff-merges=first-parent", "--notes", "--format=medium"];
 const oneOf = (list) => (v) => list.includes(v);
 const KINDS = {
+  base: (v) => v === "HEAD" || KINDS.hash(v),
   n: (v) => Number.isSafeInteger(v) && v >= 0,
   hash: (v) => typeof v === "string" && /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(v),
   pattern: oneOf([...PATTERNS.map(([name]) => name), "drill"]),
@@ -127,7 +128,7 @@ const LINES = {
   scheduledClean: "\nCLEAN — {n:known} known fixture hit(s), each dispositioned above; no secret-shaped content in reachable history that is not accounted for.",
   stagedClean: "pre-commit sweep — CLEAN ({n:patterns} pattern(s) over the staged diff).",
   stagedFound: "pre-commit sweep — COMMIT BLOCKED, {n:hits} secret-shaped hit(s) staged (matched text and file names withheld: this output reaches terminals and transcripts):",
-  stagedRule: `Nothing was committed. To read a hit on your own machine: git -c core.quotePath=false diff-index --cached ${DIFF_ARGS.join(" ")} HEAD, then go to that line.\nCredentials come from the operator's environment at run time, never from a repo file — remove the value and re-stage. This repo is PUBLIC.`,
+  stagedRule: `Nothing was committed. To read a hit on your own machine: git -c core.quotePath=false diff-index --cached ${DIFF_ARGS.join(" ")} {base:against}, then go to that line.\nCredentials come from the operator's environment at run time, never from a repo file — remove the value and re-stage. This repo is PUBLIC.`,
   error: "error: the sweep did not complete (error code {code:code}, git exit status {n:status}). The message is withheld because it can carry scanned text; run the git command by hand to see it.",
 };
 export function render(key, values = {}) {
@@ -146,18 +147,25 @@ const toConsole = (line) => console.log(line);
 // continuity/history-sweep-dispositions.json like any other known fixture.
 
 let gitCwd; // set only by the selftest, which runs the real modes against a scratch repository
+let feedIds = (ids) => ids; // replaced only by the selftest, to make a real walk come up short
 // core.quotePath=false: a non-ASCII path arrives as itself. A path git still quotes is decoded by
 // unquoteGitPath, so the "+++" line always names the file it belongs to.
 const git = (args, { input, maxBuffer = 512 * 1024 * 1024 } = {}) => execFileSync("git", ["-c", "core.quotePath=false", ...args], { encoding: "utf8", maxBuffer, cwd: gitCwd, input, stdio: [input === undefined ? "ignore" : "pipe", "pipe", "ignore"] }); // git's own stderr can name scanned content
 
 // Shared by every mode that reads history, so the gate, the monitor and the key lister can never
 // disagree about what "all of history" means. The commits are listed first and then printed in that
-// order, so the scan knows which id each header must carry. `walked` counts the headers it met; a mode
-// that finds it short of `reachable` refuses, because neither its silence nor its locations can be trusted.
-function readHistory() {
+// order, so the scan knows which id each header must carry. `walked` counts the headers it met. When it
+// is short of `reachable` this says so and returns null, because neither silence nor a location can be
+// trusted then. A mode that forgot to check would throw on the null and exit 2, never report a result.
+function readHistory(out) {
   const ids = git(["rev-list", "--all"]).split(/\r?\n/).filter(Boolean);
-  const text = git([...COMMIT_ARGS, "--stdin"], { input: ids.map((id) => `${id}\n`).join("") });
-  return { ...scan(text, ids), reachable: ids.length, chars: text.length };
+  const text = git([...COMMIT_ARGS, "--stdin"], { input: feedIds(ids).map((id) => `${id}\n`).join("") });
+  const seen = scan(text, ids);
+  if (seen.walked !== ids.length) {
+    out(render("partial", { walked: seen.walked, reachable: ids.length }));
+    return null;
+  }
+  return { ...seen, reachable: ids.length, chars: text.length };
 }
 
 export function unquoteGitPath(p) {
@@ -206,12 +214,10 @@ function scan(text, ids = []) {
 }
 
 function sweep({ log: out = toConsole } = {}) {
-  const { hits, walked, reachable, chars } = readHistory();
+  const history = readHistory(out);
+  if (!history) return 2;
+  const { hits, reachable, chars } = history;
   out(render("sweepHead", { commits: reachable, patterns: PATTERNS.length, chars }));
-  if (walked !== reachable) {
-    out(render("partial", { walked, reachable }));
-    return 2;
-  }
   if (!hits.length) {
     out(render("sweepClean"));
     return 0;
@@ -265,11 +271,9 @@ export function partitionHits(hits, dispositions) {
 // This is how that file is BUILT — by copying keys a run produced, never by retyping a line that
 // contains secret-shaped text. It prints no matched text for the same reason.
 function listKeys({ log: out = toConsole } = {}) {
-  const { hits, walked, reachable } = readHistory();
-  if (walked !== reachable) {
-    out(render("partial", { walked, reachable }));
-    return 2;
-  }
+  const history = readHistory(out);
+  if (!history) return 2;
+  const { hits } = history;
   const seen = new Set();
   for (const h of hits) {
     const key = lineKey(h);
@@ -295,18 +299,16 @@ function scheduled({ dispositions: given, drill = false, log: out = toConsole } 
     out(render("shallow"));
     return 2;
   }
-  const { hits, walked, reachable, chars } = readHistory();
+  const history = readHistory(out);
+  if (!history) return 2;
+  const { hits, walked, reachable, chars } = history;
   out(render("scheduledHead", { reachable, walked, patterns: PATTERNS.length, chars }));
-  if (walked !== reachable) {
-    out(render("partial", { walked, reachable }));
-    return 2;
-  }
   if (reachable < 2) {
     out(render("tooFew", { reachable }));
     return 2;
   }
   const dispositions = given ?? (existsSync(DISPOSITIONS) ? JSON.parse(readFileSync(DISPOSITIONS, "utf8")).dispositions : []);
-  // A record with no hash is a broken file, not a stale record: exit 2, as an unreadable file does.
+  // A record whose hash is not a string is a broken file, not a stale record: exit 2, as an unreadable file does.
   if (!dispositions.every((d) => typeof d?.sha256 === "string")) throw new TypeError("a disposition record has no sha256");
   if (drill) hits.push(DRILL_HIT);
   const { dispositioned, undispositioned, stale } = partitionHits(hits, dispositions);
@@ -358,7 +360,7 @@ function staged({ log: out = toConsole } = {}) {
   }
   out(render("stagedFound", { hits: hits.length }));
   for (const h of hits) out(renderHit(h));
-  out(render("stagedRule"));
+  out(render("stagedRule", { against }));
   return 1;
 }
 
@@ -611,6 +613,14 @@ function realHistoryLegs() {
     lines.length = 0;
     if (sweep(quiet) !== 1) return "the no-flag sweep did not find the committed secret";
     if (lines.some((l) => l.includes(TOKEN))) return "the no-flag sweep printed the matched secret";
+    // A walk that misses one commit: every mode that reads history must refuse, and report nothing as found.
+    for (const [name, mode] of [["the no-flag sweep", () => sweep(quiet)], ["--list-keys", () => listKeys(quiet)], ["--scheduled", () => scheduled({ dispositions: [], ...quiet })]]) {
+      lines.length = 0;
+      feedIds = (ids) => ids.slice(0, -1);
+      let code;
+      try { code = mode(); } finally { feedIds = (ids) => ids; }
+      if (code !== 2 || lines.length !== 1 || !lines[0].startsWith("REFUSED")) return `${name} did not refuse a walk that missed a commit (exit ${code}, ${lines.length} line(s))`;
+    }
     sh(["reset", "-q", "--hard"]);
     const clone = join(root, "shallow");
     sh(["clone", "-q", "--depth", "1", `file://${repo.replace(/\\/g, "/")}`, clone], root);
@@ -654,7 +664,14 @@ function outputLegs() {
     judge("file name, --staged", run(["--staged"]), 1);
     // The same scan in a repository with no commit yet.
     sh(["checkout", "-q", "--orphan", "fresh"]);
-    judge("file name, --staged before the first commit", run(["--staged"]), 1);
+    const fresh = run(["--staged"]);
+    judge("file name, --staged before the first commit", fresh, 1);
+    // The command it prints must work there too, and lead to the hit.
+    const [, told] = fresh.text.match(/on your own machine: git (.+), then go to that line/) ?? [];
+    const [, line] = fresh.text.match(/\] line (\d+) of the staged diff/) ?? [];
+    let found;
+    try { found = sh(told.split(" ")).split(/\r?\n/)[Number(line) - 1]; } catch { found = undefined; }
+    if (found !== `+${TOKEN}`) failures.push("the command --staged prints before the first commit does not lead to the hit");
     sh(["symbolic-ref", "HEAD", "refs/heads/main"]);
     sh(["commit", "-q", "-m", "second"]);
     judge("file name, no flag", run([]), 1);
