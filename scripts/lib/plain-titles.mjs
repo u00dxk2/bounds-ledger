@@ -46,6 +46,9 @@ export const PLAIN_TITLES = new Map([
   ["Ramsey multiplicity constant of $K\\_5$", "Ramsey multiplicity constant of K₅"],
   ["Ramsey multiplicity constant of $K\\_6$", "Ramsey multiplicity constant of K₆"],
   ["Ramsey multiplicity constant of $K\\_7$", "Ramsey multiplicity constant of K₇"],
+  ["Ramsey multiplicity constant of $K\\_8$", "Ramsey multiplicity constant of K₈"],
+  ["Granville–Lumley constant $c\\_+$: the normalised largest number of integers coprime to a primorial in an interval of length $p^2$", "Granville–Lumley constant c₊: the normalised largest number of integers coprime to a primorial in an interval of length p²"],
+  ["Granville–Lumley constant $c\\_-$: the normalised least number of integers coprime to a primorial in an interval of length $p^2$", "Granville–Lumley constant c₋: the normalised least number of integers coprime to a primorial in an interval of length p²"],
   ["Reciprocal Fourier extremal constant at $A=4$", "Reciprocal Fourier extremal constant at A=4"],
 ]);
 
