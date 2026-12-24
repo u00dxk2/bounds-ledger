@@ -467,6 +467,17 @@ assert.ok(readmeGone.out.includes("REMOVED README.md"), `report should name the 
     fetchImpl: async () => ({ ok: true, status: 200, text: async () => "nothing here" }),
   }));
   oneLine("a claim row", claimLines.join("\n"));
+  // A line feed in any value of a claim is shown too, in each of the four kinds of row.
+  const planted4 = { id: "T-2", statement: `s\n${MARK}`, url: `https://example.invalid/t\n${MARK}`, expect: "pinned", nothingAfter: `\n${MARK}`, note: `n\n${MARK}` };
+  for (const [kind, claim, body, status] of [
+    ["added", planted4, "pinned then something new", 200],
+    ["gone", { ...planted4, expect: `x\n${MARK}` }, "nothing here", 200],
+    ["unreachable", planted4, "", 404],
+    ["manual", { ...planted4, manual: true }, "pinned then something new", 200],
+  ]) {
+    const { lines } = await captureStdout(() => runClaims({ claims: [claim], fetchImpl: async () => ({ ok: status === 200, status, text: async () => body }), wait: async () => {} }));
+    oneLine(`a claim row (${kind})`, lines.join("\n"));
+  }
   console.log("report line assertion: PASS (planted line breaks in a table line, a file name, a failed request, a retry line and a claim row each stay on one line and are shown; a tab is kept)");
 }
 

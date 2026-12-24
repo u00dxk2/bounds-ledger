@@ -130,7 +130,8 @@ export async function run({
   wait,
 } = {}) {
   const claims = suppliedClaims ?? JSON.parse(await readFile(CLAIMS, "utf8"));
-  const rows = [];
+  const rows = []; // one entry per printed LINE, each shown through printable(), so no value can start another
+  const row = (head, ...details) => rows.push(head, ...details.map((d) => `            ${d}`));
   let broken = 0, unverified = 0, held = 0;
   const bodies = new Map(); // many pins share a source URL — fetch each once
 
@@ -147,7 +148,7 @@ export async function run({
       } catch (err) {
         advisory = `advisory fetch failed (${err.message}) — expected from datacenter IPs (CI); hand/local verification still required`;
       }
-      rows.push(`UNVERIFIED  ${c.id}  ${c.statement}\n            source blocks automated fetch (${c.url}) — ${c.note ?? "hand-verify"}\n            ${advisory}`);
+      row(`UNVERIFIED  ${c.id}  ${c.statement}`, `source blocks automated fetch (${c.url}) — ${c.note ?? "hand-verify"}`, advisory);
       continue;
     }
     let body = bodies.get(c.url);
@@ -159,7 +160,7 @@ export async function run({
         bodies.set(c.url, body);
       } catch (err) {
         broken++;
-        rows.push(`UNREACHABLE ${c.id}  ${c.statement}\n            ${c.url} — ${err.message}`);
+        row(`UNREACHABLE ${c.id}  ${c.statement}`, `${c.url} — ${err.message}`);
         continue;
       }
     }
@@ -171,16 +172,15 @@ export async function run({
       // an ADDITION, i.e. the event this lane exists to catch — say so, don't report it as a
       // vanished pin and send the reader hunting for a deletion that never happened.
       broken++;
-      rows.push(`BROKEN      ${c.id}  ${c.statement}\n            "${c.expect}" is still present at ${c.url}, but is NO LONGER followed by "${c.nothingAfter}" — SOMETHING WAS ADDED BELOW IT.\n            On a record surface that is the north-star event, not a defect: verify against primary sources, then re-pin deliberately.`);
+      row(`BROKEN      ${c.id}  ${c.statement}`, `"${c.expect}" is still present at ${c.url}, but is NO LONGER followed by "${c.nothingAfter}" — SOMETHING WAS ADDED BELOW IT.`, "On a record surface that is the north-star event, not a defect: verify against primary sources, then re-pin deliberately.");
     } else {
       broken++;
-      rows.push(`BROKEN      ${c.id}  ${c.statement}\n            expected "${c.expect}" at ${c.url} — no longer present`);
+      row(`BROKEN      ${c.id}  ${c.statement}`, `expected "${c.expect}" at ${c.url} — no longer present`);
     }
   }
 
   console.log(`# Claim check — ${new Date().toISOString()}`);
-  // A pin's own newline still splits a row; any other control character is shown, never printed raw.
-  if (rows.length) console.log(rows.join("\n").split("\n").map(printable).join("\n"));
+  if (rows.length) console.log(rows.map(printable).join("\n"));
   console.log(`\n${claims.length} claim(s): ${held} hold, ${broken} broken/unreachable, ${unverified} unverified (manual).`);
   if (broken) console.log(`\nA broken claim means a cited surface moved. Re-verify against primary sources, update the claim (and the note that asserts it), then commit.`);
   return broken ? 1 : 0;

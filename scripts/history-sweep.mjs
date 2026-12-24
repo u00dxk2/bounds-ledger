@@ -12,10 +12,11 @@
 // fifty days with no fleet date (bus 63246b2b asked, b5932dd5 answered). It runs from
 // .github/workflows/history-sweep.yml at fetch-depth 0.
 //
-// WHAT IS READ (LOG_ARGS below): every commit reachable from any ref, with `--text` so a file git
-// would call binary is still diffed, and `--diff-merges=first-parent` so a MERGE commit's own diff
-// is scanned. Plain `git log -p` prints no diff for a merge at all, so a secret introduced while
-// resolving a conflict was invisible; the selftest builds exactly that history and requires a hit.
+// WHAT IS READ (readHistory below): every commit reachable from any ref, its message, its default git
+// notes and its diff, with `--text` so a file git would call binary is still diffed, and
+// `--diff-merges=first-parent` so a MERGE commit's own diff is scanned. Plain `git log -p` prints no
+// diff for a merge at all, so a secret introduced while resolving a conflict was invisible; the
+// selftest builds exactly that history and requires a hit.
 //
 // CEILING (named, not hidden): commits no ref reaches are NOT scanned, and that includes commits
 // a history rewrite removed — which GitHub can go on serving by sha until its cached views are
@@ -89,6 +90,13 @@ const PATTERNS = [
 // number in that commit's diff; the file name is read there, by hand, on the reader's own machine.
 // Two exceptions: --selftest reports on invented fixtures and scans no real content, and Node's own
 // start-up errors come before any line of this script runs.
+// HOW GIT IS READ (2026-12-23). Only git's plumbing commands (diff-tree, diff-index, rev-list), never
+// `git log` or `git diff`. Those two are made for people, and a person's own settings change what they
+// print: short commit ids, decorations, another format, no path prefixes, an external diff program.
+// Plumbing ignores the log.*, format.* and diff.* display settings, so there is no list of settings to
+// switch off here. The selftest sets nine of them and requires the same output.
+const DIFF_ARGS = ["-p", "-M", "--no-color", "--text"];
+const COMMIT_ARGS = ["diff-tree", ...DIFF_ARGS, "--root", "--always", "--diff-merges=first-parent", "--notes", "--format=medium"];
 const oneOf = (list) => (v) => list.includes(v);
 const KINDS = {
   n: (v) => Number.isSafeInteger(v) && v >= 0,
@@ -103,11 +111,11 @@ const LINES = {
   hit: "  [{pattern:pattern}] commit {hash:commit}, line {n:at} of its diff\n      line sha256 {hash:key}",
   hitStaged: "  [{pattern:pattern}] line {n:at} of the staged diff\n      line sha256 {hash:key}",
   hitDrill: "  [{pattern:pattern}] synthetic drill hit, not a real finding\n      line sha256 {hash:key}",
-  howToFind: "To read a hit on your own machine: git -c core.quotePath=false log -1 -p --no-color --text --diff-merges=first-parent --format=medium --no-show-signature <commit>, then go to that line.",
+  howToFind: `To read a hit on your own machine: git -c core.quotePath=false ${COMMIT_ARGS.join(" ")} <commit>, then go to that line.`,
   keyRow: "{pattern:pattern}\t{hash:commit}\t{n:at}\t{hash:key}",
   keyTotal: "# {n:hits} hit(s), {n:distinct} distinct line(s); columns: pattern, commit, line of that commit's diff, line sha256",
   shallow: "REFUSED — this is a shallow checkout. A sweep here would scan a fraction of history and print CLEAN, which is worse than not running. Check out with fetch-depth: 0.",
-  scheduledHead: "scheduled history sweep — {n:reachable} reachable commit(s) per git rev-list --all --count; the scan walked {n:walked}; {n:patterns} pattern(s), {n:chars} characters of diff",
+  scheduledHead: "scheduled history sweep — {n:reachable} reachable commit(s) per git rev-list --all; the scan walked {n:walked}; {n:patterns} pattern(s), {n:chars} characters of diff",
   partial: "REFUSED — the scan walked {n:walked} commit(s) but {n:reachable} are reachable. It did not see all of history, so a CLEAN result would mean nothing.",
   tooFew: "REFUSED — only {n:reachable} commit(s) are reachable; this is not a full history.",
   known: "DISPOSITIONED [{pattern:pattern}] commit {hash:commit}, line {n:at} of its diff\n    line sha256 {hash:key}; the entry with this sha256 in continuity/history-sweep-dispositions.json gives the reason",
@@ -119,7 +127,7 @@ const LINES = {
   scheduledClean: "\nCLEAN — {n:known} known fixture hit(s), each dispositioned above; no secret-shaped content in reachable history that is not accounted for.",
   stagedClean: "pre-commit sweep — CLEAN ({n:patterns} pattern(s) over the staged diff).",
   stagedFound: "pre-commit sweep — COMMIT BLOCKED, {n:hits} secret-shaped hit(s) staged (matched text and file names withheld: this output reaches terminals and transcripts):",
-  stagedRule: "Nothing was committed. To read a hit on your own machine: git -c core.quotePath=false diff --cached --no-color --text, then go to that line.\nCredentials come from the operator's environment at run time, never from a repo file — remove the value and re-stage. This repo is PUBLIC.",
+  stagedRule: `Nothing was committed. To read a hit on your own machine: git -c core.quotePath=false diff-index --cached ${DIFF_ARGS.join(" ")} HEAD, then go to that line.\nCredentials come from the operator's environment at run time, never from a repo file — remove the value and re-stage. This repo is PUBLIC.`,
   error: "error: the sweep did not complete (error code {code:code}, git exit status {n:status}). The message is withheld because it can carry scanned text; run the git command by hand to see it.",
 };
 export function render(key, values = {}) {
@@ -137,14 +145,20 @@ const toConsole = (line) => console.log(line);
 // history, written before this, carry literal fixtures; each such line is dispositioned in
 // continuity/history-sweep-dispositions.json like any other known fixture.
 
-// Shared by every mode that reads history, so the gate, the monitor and the key lister can never
-// disagree about what "all of history" means. See the header for why each flag is there.
-// The three format flags are git's defaults, stated so that a person's own settings cannot change them.
-const LOG_ARGS = ["log", "-p", "--all", "--no-color", "--text", "--diff-merges=first-parent", "--format=medium", "--no-decorate", "--no-show-signature"];
 let gitCwd; // set only by the selftest, which runs the real modes against a scratch repository
 // core.quotePath=false: a non-ASCII path arrives as itself. A path git still quotes is decoded by
 // unquoteGitPath, so the "+++" line always names the file it belongs to.
-const git = (args, maxBuffer = 512 * 1024 * 1024) => execFileSync("git", ["-c", "core.quotePath=false", ...args], { encoding: "utf8", maxBuffer, cwd: gitCwd, stdio: ["ignore", "pipe", "ignore"] }); // git's own stderr can name scanned content
+const git = (args, { input, maxBuffer = 512 * 1024 * 1024 } = {}) => execFileSync("git", ["-c", "core.quotePath=false", ...args], { encoding: "utf8", maxBuffer, cwd: gitCwd, input, stdio: [input === undefined ? "ignore" : "pipe", "pipe", "ignore"] }); // git's own stderr can name scanned content
+
+// Shared by every mode that reads history, so the gate, the monitor and the key lister can never
+// disagree about what "all of history" means. The commits are listed first and then printed in that
+// order, so the scan knows which id each header must carry. `walked` counts the headers it met; a mode
+// that finds it short of `reachable` refuses, because neither its silence nor its locations can be trusted.
+function readHistory() {
+  const ids = git(["rev-list", "--all"]).split(/\r?\n/).filter(Boolean);
+  const text = git([...COMMIT_ARGS, "--stdin"], { input: ids.map((id) => `${id}\n`).join("") });
+  return { ...scan(text, ids), reachable: ids.length, chars: text.length };
+}
 
 export function unquoteGitPath(p) {
   if (!p.startsWith('"')) return p;
@@ -159,15 +173,17 @@ export function unquoteGitPath(p) {
   return Buffer.from(bytes).toString("utf8");
 }
 
-function scan(text) {
+// `ids` are the commits whose headers the text must carry, in order; without them no line is a header.
+function scan(text, ids = []) {
   const hits = [];
   const lines = text.split(/\r?\n/);
   let file = "(unknown)";
   let commit = null; // the commit a line belongs to, and the line that commit starts on
   let start = 0;
+  let walked = 0;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    // A commit HEADER resets the file, because `git log -p` prints the commit message between the
+    // A commit HEADER resets the file, because git prints the commit message between the
     // header and the first diff — and without this reset those message lines are attributed to
     // whatever file the PREVIOUS commit happened to end on. Found 2026-09-17 while dispositioning
     // the known hits: a secret-shaped line quoted in one commit's message was reported as living in
@@ -176,7 +192,7 @@ function scan(text) {
     // branches skips matching. Until 2026-10-05 each ended in `continue`, so an added CONTENT line
     // that happened to begin "+++ b/" (a file containing "++ b/" before a token) was taken for a
     // header and never matched — the label decided what was read. Now it only keys the disposition.
-    if (/^commit [0-9a-f]{40}$/.test(line)) { file = "(commit message)"; commit = line.slice(7); start = i; }
+    if (walked < ids.length && line === `commit ${ids[walked]}`) { file = "(commit message)"; commit = ids[walked++]; start = i; }
     else if (line.startsWith("diff --git ") || line.startsWith("diff --cc ") || line.startsWith("diff --combined ")) file = "(unparsed path)";
     else {
       const fm = line.match(/^\+\+\+ (b\/.+|"b\/.+")$/);
@@ -186,14 +202,16 @@ function scan(text) {
       if (re.test(line)) hits.push({ name, file, full: line, commit, at: i - start + 1 });
     }
   }
-  return hits;
+  return { hits, walked };
 }
 
 function sweep({ log: out = toConsole } = {}) {
-  const log = git(LOG_ARGS);
-  const commits = Number(git(["rev-list", "--all", "--count"]).trim());
-  const hits = scan(log);
-  out(render("sweepHead", { commits, patterns: PATTERNS.length, chars: log.length }));
+  const { hits, walked, reachable, chars } = readHistory();
+  out(render("sweepHead", { commits: reachable, patterns: PATTERNS.length, chars }));
+  if (walked !== reachable) {
+    out(render("partial", { walked, reachable }));
+    return 2;
+  }
   if (!hits.length) {
     out(render("sweepClean"));
     return 0;
@@ -224,7 +242,7 @@ function sweep({ log: out = toConsole } = {}) {
 // THE SHALLOW-CLONE TRAP, which is the one this control most needs to survive: a sweep run in a
 // depth-1 checkout scans ONE commit and prints CLEAN. That is worse than no sweep. So the run
 // refuses a shallow repository outright, and it requires the number of commits its own scan walked
-// to equal `git rev-list --all --count` — the positive control the orchestrator named.
+// to equal the number `git rev-list --all` lists — the positive control the orchestrator named.
 const lineKey = (hit) => createHash("sha256").update(`${hit.name}|~|${hit.file}|~|${hit.full}`).digest("hex");
 const renderHit = (h) => render(h === DRILL_HIT ? "hitDrill" : h.commit ? "hit" : "hitStaged", { pattern: h.name, commit: h.commit, at: h.at, key: lineKey(h) });
 
@@ -247,7 +265,11 @@ export function partitionHits(hits, dispositions) {
 // This is how that file is BUILT — by copying keys a run produced, never by retyping a line that
 // contains secret-shaped text. It prints no matched text for the same reason.
 function listKeys({ log: out = toConsole } = {}) {
-  const hits = scan(git(LOG_ARGS));
+  const { hits, walked, reachable } = readHistory();
+  if (walked !== reachable) {
+    out(render("partial", { walked, reachable }));
+    return 2;
+  }
   const seen = new Set();
   for (const h of hits) {
     const key = lineKey(h);
@@ -273,10 +295,8 @@ function scheduled({ dispositions: given, drill = false, log: out = toConsole } 
     out(render("shallow"));
     return 2;
   }
-  const log = git(LOG_ARGS);
-  const reachable = Number(git(["rev-list", "--all", "--count"]).trim());
-  const walked = (log.match(/^commit [0-9a-f]{40}$/gm) ?? []).length;
-  out(render("scheduledHead", { reachable, walked, patterns: PATTERNS.length, chars: log.length }));
+  const { hits, walked, reachable, chars } = readHistory();
+  out(render("scheduledHead", { reachable, walked, patterns: PATTERNS.length, chars }));
   if (walked !== reachable) {
     out(render("partial", { walked, reachable }));
     return 2;
@@ -286,7 +306,8 @@ function scheduled({ dispositions: given, drill = false, log: out = toConsole } 
     return 2;
   }
   const dispositions = given ?? (existsSync(DISPOSITIONS) ? JSON.parse(readFileSync(DISPOSITIONS, "utf8")).dispositions : []);
-  const hits = scan(log);
+  // A record with no hash is a broken file, not a stale record: exit 2, as an unreadable file does.
+  if (!dispositions.every((d) => typeof d?.sha256 === "string")) throw new TypeError("a disposition record has no sha256");
   if (drill) hits.push(DRILL_HIT);
   const { dispositioned, undispositioned, stale } = partitionHits(hits, dispositions);
 
@@ -321,13 +342,16 @@ function scheduled({ dispositions: given, drill = false, log: out = toConsole } 
 // this machine and not the repository — core.hooksPath is per-clone config, never a repo-wide
 // guarantee. It is the cheap first layer of a three-layer stack, not the stack.
 function staged({ log: out = toConsole } = {}) {
-  const diff = git(["diff", "--cached", "--no-color", "--text"], 64 * 1024 * 1024);
+  // Before the first commit there is no HEAD; the empty tree then makes every staged line an added one.
+  let against = "HEAD";
+  try { git(["rev-parse", "--verify", "--quiet", "HEAD"]); } catch { against = git(["hash-object", "-t", "tree", "--stdin"], { input: "" }).trim(); }
+  const diff = git(["diff-index", "--cached", ...DIFF_ARGS, against], { maxBuffer: 64 * 1024 * 1024 });
   // Judge only what this commit ADDS. Removed and context lines are content that already exists in
   // history, where the scheduled sweep judges it; judging a REMOVED line refused the very commit
   // that deleted a secret-shaped string (found 2026-10-05, removing this file's literal fixtures).
   // Other lines are blanked, not dropped, so a hit's line number is its line in the staged diff.
   const added = diff.split(/\r?\n/).map((l) => (l.startsWith("diff --") || l.startsWith("+") ? l : "")).join("\n");
-  const hits = scan(added);
+  const { hits } = scan(added);
   if (!hits.length) {
     out(render("stagedClean", { patterns: PATTERNS.length }));
     return 0;
@@ -345,7 +369,7 @@ function staged({ log: out = toConsole } = {}) {
 // at run time, so this file's SOURCE matches no pattern and needs no exemption (it had one until
 // 2026-10-05; review showed a crafted diff could borrow it).
 const J = (s) => s.replaceAll("\u00a7", "");
-const scanT = (text) => scan(J(text));
+const scanT = (text, ids) => scan(J(text), ids).hits;
 
 function selftest() {
   const FIRE = [
@@ -461,9 +485,16 @@ function selftest() {
     "+const x = 1;",
     "commit 0123456789abcdef0123456789abcdef01234567",
     "    dismissing an alert for gh§p_A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8",
-  ].join("\n"));
+  ].join("\n"), ["0123456789abcdef0123456789abcdef01234567"]);
   if (msgHits.length !== 1 || msgHits[0].file !== "(commit message)") {
     console.error(`history-sweep selftest FAIL: a secret-shaped line in a commit message was reported as ${JSON.stringify(msgHits.map((h) => h.file))}, expected ["(commit message)"]`);
+    return 1;
+  }
+  // A header counts only for the commit that is due next; any other leaves the count short, and every
+  // mode that reads history refuses on a short count.
+  const [due, other40] = ["a".repeat(40), "b".repeat(40)];
+  if (scan(`commit ${other40}`, [due]).walked !== 0 || scan(`commit ${due}`, [due]).walked !== 1 || scan(`commit ${due}`).walked !== 0) {
+    console.error("history-sweep selftest FAIL: a commit header was counted for a commit other than the one due next");
     return 1;
   }
   const rotted = partitionHits([], list);
@@ -490,7 +521,7 @@ function selftest() {
   }
   // So this file's own source must match nothing, or the scheduled sweep goes red on it.
   const ownSource = readFileSync(fileURLToPath(import.meta.url), "utf8");
-  const ownHits = scan(`+++ b/scripts/history-sweep.mjs\n${ownSource}`);
+  const ownHits = scan(`+++ b/scripts/history-sweep.mjs\n${ownSource}`).hits;
   if (ownHits.length) {
     console.error(`history-sweep selftest FAIL: this file's own source matches ${ownHits.length} pattern(s) (${[...new Set(ownHits.map((h) => h.name))].join(", ")}); write the fixture with a section sign inside its prefix`);
     return 1;
@@ -545,6 +576,7 @@ function realHistoryLegs() {
     sh(["config", "user.name", "selftest"]);
     sh(["config", "commit.gpgsign", "false"]);
     write("x.txt", "a\n"); sh(["add", "x.txt"]); sh(["commit", "-q", "-m", "base"]);
+    sh(["commit", "-q", "--allow-empty", "-m", "no diff"]); // must still be walked, or the count refuses
     sh(["checkout", "-q", "-b", "side"]);
     write("x.txt", "b\n"); sh(["commit", "-q", "-am", "side"]);
     sh(["checkout", "-q", "main"]);
@@ -552,7 +584,7 @@ function realHistoryLegs() {
     gitCwd = repo;
     const lines = [];
     const quiet = { log: (s) => lines.push(s) };
-    if (scheduled({ dispositions: [], ...quiet }) !== 0) return `a clean four-commit history did not read CLEAN:\n${lines.join("\n")}`;
+    if (scheduled({ dispositions: [], ...quiet }) !== 0) return `a clean history did not read CLEAN:\n${lines.join("\n")}`;
     if (scheduled({ dispositions: [], drill: true, log: () => {} }) !== 1) return "--drill did not exit 1";
     // A conflict whose RESOLUTION introduces the secret: it exists in no parent, only in the merge.
     try { sh(["merge", "-q", "side"]); } catch { /* conflict expected */ }
@@ -560,7 +592,7 @@ function realHistoryLegs() {
     lines.length = 0;
     if (scheduled({ dispositions: [], ...quiet }) !== 1) return `a secret introduced only in a merge resolution was not found:\n${lines.join("\n")}`;
     if (lines.some((l) => l.includes(TOKEN))) return "the scheduled output printed the matched secret";
-    // BL-R5: a CONTENT line "++ b/<secret>" prints in `git log -p` as "+++ b/<secret>", which the
+    // BL-R5: a CONTENT line "++ b/<secret>" prints in a diff as "+++ b/<secret>", which the
     // scanner takes as a file label. The public log must not carry the secret through the label.
     write("z.txt", `++ b/${TOKEN}\n`); sh(["add", "z.txt"]); sh(["commit", "-q", "-m", "header-shaped"]);
     lines.length = 0;
@@ -620,19 +652,34 @@ function outputLegs() {
       if (c.text.includes(PLAIN.slice(0, 8)) || c.text.includes(TOKEN)) failures.push(`${name} printed text taken from what it scanned`);
     };
     judge("file name, --staged", run(["--staged"]), 1);
+    // The same scan in a repository with no commit yet.
+    sh(["checkout", "-q", "--orphan", "fresh"]);
+    judge("file name, --staged before the first commit", run(["--staged"]), 1);
+    sh(["symbolic-ref", "HEAD", "refs/heads/main"]);
     sh(["commit", "-q", "-m", "second"]);
     judge("file name, no flag", run([]), 1);
     judge("file name, --scheduled", run(["--scheduled"]), 1);
     const keys = run(["--list-keys"]);
     judge("file name, --list-keys", keys, 0);
     const [, commit, at, key] = keys.text.split("\n")[0].split("\t");
-    const shown = sh(["-c", "core.quotePath=false", "log", "-1", "-p", "--no-color", "--text", "--diff-merges=first-parent", commit]).split(/\r?\n/)[Number(at) - 1];
+    const shown = sh(["-c", "core.quotePath=false", ...COMMIT_ARGS, commit]).split(/\r?\n/)[Number(at) - 1];
     if (shown !== `+${TOKEN}`) failures.push("the commit and line number --list-keys prints do not lead to the hit");
     if (/plainvalue/.test(render("hit", { pattern: PLAIN, commit: PLAIN, at: PLAIN, key: PLAIN }) + render(PLAIN) + render("known", { pattern: PLAIN, commit: PLAIN, at: PLAIN, key: PLAIN }) + render("error", { code: PLAIN, status: PLAIN }))) failures.push("render() printed a value that is none of its kinds");
     if (key !== lineKey({ name: "github-pat", file: PLAIN, full: `+${TOKEN}` })) failures.push("--list-keys printed a line hash that is not the hit's own");
     // A person's git settings can change how a commit header prints; the location must survive them.
-    const settings = { GIT_CONFIG_COUNT: "2", GIT_CONFIG_KEY_0: "log.decorate", GIT_CONFIG_VALUE_0: "short", GIT_CONFIG_KEY_1: "format.pretty", GIT_CONFIG_VALUE_1: "fuller" };
-    if (run(["--list-keys"], settings).text !== keys.text) failures.push("the reader's own git settings changed what --list-keys prints");
+    const chosen = { "log.abbrevCommit": "true", "log.decorate": "full", "log.showSignature": "true", "format.pretty": "oneline", "diff.noprefix": "true", "diff.mnemonicPrefix": "true", "diff.renames": "false", "diff.context": "0" };
+    const settings = { GIT_CONFIG_COUNT: String(Object.keys(chosen).length) };
+    Object.entries(chosen).forEach(([k, v], i) => { settings[`GIT_CONFIG_KEY_${i}`] = k; settings[`GIT_CONFIG_VALUE_${i}`] = v; });
+    for (const mode of [["--list-keys"], [], ["--scheduled"]]) {
+      if (run(mode, settings).text !== run(mode).text) failures.push(`the reader's own git settings changed what ${mode[0] ?? "the no-flag sweep"} prints`);
+    }
+    // The staged scan too: an external diff program would otherwise replace the text it reads.
+    writeFileSync(join(repo, "c.txt"), `one\n${TOKEN}\n`); sh(["add", "c.txt"]);
+    const external = { ...settings, GIT_CONFIG_COUNT: String(Object.keys(chosen).length + 1), [`GIT_CONFIG_KEY_${Object.keys(chosen).length}`]: "diff.external", [`GIT_CONFIG_VALUE_${Object.keys(chosen).length}`]: "true" };
+    const plainStaged = run(["--staged"]);
+    judge("file name, --staged again", plainStaged, 1);
+    if (run(["--staged"], external).text !== plainStaged.text) failures.push("the reader's own git settings changed what --staged prints");
+    sh(["reset", "-q", "--hard"]);
     // git names the directory it could not open, in its stderr and so in the exception's message.
     judge("exception text", run([], { GIT_DIR: join(root, PLAIN) }), 2);
     // A JSON parse error quotes the file it failed on, so here the exception's own message holds file text.
@@ -642,9 +689,17 @@ function outputLegs() {
     writeFileSync(copy, readFileSync(self));
     writeFileSync(join(root, "continuity", "history-sweep-dispositions.json"), PLAIN);
     judge("exception message", run(["--scheduled"], {}, copy), 2);
+    writeFileSync(join(root, "continuity", "history-sweep-dispositions.json"), JSON.stringify({ dispositions: [{ reason: PLAIN }] }));
+    judge("a disposition record with no hash", run(["--scheduled"], {}, copy), 2);
+    // Text in a git note is part of what the sweep reads, under the commit it is attached to.
+    sh(["notes", "add", "-m", TOKEN, "HEAD~1"]);
+    const noted = run(["--list-keys"]);
+    judge("a git note", noted, 0);
+    if (!noted.text.includes(lineKey({ name: "github-pat", file: "(commit message)", full: `    ${TOKEN}` }))) failures.push("a secret-shaped line in a git note was not found under its commit");
+    sh(["update-ref", "-d", "refs/notes/commits"]);
     gitCwd = repo;
     const lines = [];
-    const hit = scan(git(LOG_ARGS))[0];
+    const hit = readHistory().hits[0];
     const free = { pattern: PLAIN, file: PLAIN, reason: PLAIN, dispositionedOn: PLAIN };
     scheduled({ dispositions: [{ ...free, sha256: lineKey(hit) }, { ...free, sha256: PLAIN }], log: (l) => lines.push(l) });
     // The same record with values that LOOK right: a real pattern name, a date and a 64-character hash.
