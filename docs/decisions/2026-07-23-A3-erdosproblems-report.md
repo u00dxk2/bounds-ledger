@@ -1,5 +1,7 @@
 # Decision — A-3: report the erdosproblems.com/36 staleness upstream? (RECOMMEND yes, David-gated)
 
+> **Note, 2026-12-23.** Settled: the correction was emailed on 2026-07-24 and `A-3` closed that day. The page was updated on 2026-12-21; no reply is recorded.
+
 **Date:** 2026-07-23 · **Status:** DECISION FILED — held for David's outward-send gate · **Item:** A-3
 
 ## The confirmed fact

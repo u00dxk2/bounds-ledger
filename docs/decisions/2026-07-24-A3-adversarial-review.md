@@ -1,5 +1,7 @@
 # Adversarial refute-it review — A-3 upstream correction to erdosproblems.com/36
 
+> **Note, 2026-12-23.** Settled: the amended message was sent on 2026-07-24, after this review.
+
 **Date:** 2026-07-24 · **Status:** REVIEW COMPLETE — correction SURVIVES with 2 required amendments · **Item:** A-3
 **Reviews:** `docs/decisions/2026-07-23-A3-erdosproblems-report.md` (gate 1 of 2; gate 2 = David's outward-send gate, still closed)
 

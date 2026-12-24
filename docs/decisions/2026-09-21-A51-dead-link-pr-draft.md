@@ -1,5 +1,7 @@
 # A-51 — draft upstream pull request: a dead citation link in two files
 
+> **Note, 2026-12-23.** Settled: sent on 2026-09-21 as upstream pull request 194 and merged on 2026-09-26 (`W-12`).
+
 **Status:** DRAFT. Nothing is sent. The send decision is David's, on his board. This file is the
 text he is asked to approve; the adversarial review of it is recorded at the foot.
 

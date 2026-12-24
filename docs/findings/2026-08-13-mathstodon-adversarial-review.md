@@ -1,5 +1,7 @@
 # Adversarial review — the Mathstodon announcement post
 
+> **Note, 2026-12-23.** Settled: the post was never sent (`A-15`).
+
 **Date:** 2026-08-13 (MT)
 **Items:** G-1 (the north star), W-6 (arrival watch)
 **Artifact under review:** `docs/decisions/2026-08-13-mathstodon-announcement.md`
@@ -138,7 +140,7 @@ write it.** The lane's founding finding is that a widely-cited index page has sh
 bound since January. On an instance of mathematicians, "here is a number your favourite index page
 has had wrong for seven months" is *by far* the most arresting thing we could say — and saying it
 publicly is functionally the public comment on erdosproblems.com/36 that was **decided NO on
-2026-08-02** ("I sent the email. I don't want to add a comment as well"), delivered on a louder
+2026-08-02** (the email had been sent, and he did not want a comment as well), delivered on a louder
 channel than the one that was declined.
 **Fix applied:** neither the site nor the page is mentioned in the post, in any form. The
 announcement stands on the upstream-merge story, which is weaker as a hook and is the one we are

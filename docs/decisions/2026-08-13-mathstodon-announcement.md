@@ -1,5 +1,7 @@
 # Mathstodon announcement — the post, ready for David's send
 
+> **Note, 2026-12-23.** Settled: never sent. The 2026-08-28 version replaced it and was not sent either (`A-15`).
+
 **Date:** 2026-08-13 (MT)
 **Items:** G-1 (the north star), W-6 (arrival watch)
 **Status:** **DRAFT, GATE 1 CLEARED, NOT SENT.** Nothing has been posted anywhere and no account

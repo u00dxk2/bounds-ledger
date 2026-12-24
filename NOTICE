@@ -6,13 +6,13 @@ is redistributed under.
 
 ## What is copied
 
-`ledger/teorth-optimizationproblems/constants/` holds 111 Markdown files copied
-without modification from the `constants/` directory of:
+`ledger/teorth-optimizationproblems/constants/` holds every Markdown file from the
+`constants/` directory of the project below, and `README.md` beside it is that
+project's own README. All are copied without modification:
 
 - **Project:** teorth/optimizationproblems — "A collection of optimization problems in mathematics"
 - **Source:** https://github.com/teorth/optimizationproblems
-- **Commit pinned:** `dee1660ef081c56f6b6f6e7f40f5a92471c187d6`
-- **Copied on:** 2026-08-02
+- **Commit and date of the current copy:** in `ledger/teorth-optimizationproblems/manifest.json`
 
 These files are a **byte-for-byte mirror**. Nothing in that directory is our
 work and nothing in it has been edited by us. It exists so this project can

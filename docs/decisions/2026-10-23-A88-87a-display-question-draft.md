@@ -1,5 +1,7 @@
 # A-88 — the display-convention question, narrowed to one row (87a), held for a maintainer reply on 244
 
+> **Note, 2026-12-23.** Superseded by `docs/decisions/2026-10-29-A88-87a-display-question-final.md`, whose text was sent as upstream issue 289.
+
 Drafted 2026-10-23 (MT). Nothing was sent, and nothing will be without David's yes. Ledger row `A-88` (draft the question once upstream answers pull request 244). David's answer on board card abab2375, paraphrased: wait for a reply on 244, then bring him the text. The census that raised the question is `A-76` (`scripts/decimal-vs-exact.mjs`).
 
 ## State of pull request 244 (read 2026-10-23, about 15:00Z)

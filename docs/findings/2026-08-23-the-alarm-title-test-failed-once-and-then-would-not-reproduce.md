@@ -1,5 +1,7 @@
 # The alarm-title test failed once and then would not reproduce
 
+> **Note, 2026-12-23.** Closed 2026-09-22 (`W-10`): seen once, not seen again. The steps below still apply if it returns.
+
 **2026-08-23 · instrument-facing · UNRESOLVED, recorded rather than diagnosed**
 
 ## What happened

@@ -1,5 +1,7 @@
 # Findability menu — how a stranger could arrive
 
+> **Note, 2026-12-23.** Correction and outcome: pull request 141 had already merged on 2026-08-11, so the line below that calls it open was wrong when written. `A-14` was dropped on 2026-08-12 and the Mathstodon post was never sent (`A-15`).
+
 **Date:** 2026-08-12 (MT)
 **Items:** G-1 (the north star), W-6 (arrival watch), A-2
 **Status:** menu. Everything marked **David-send** is a proposal and has not been sent.
@@ -81,8 +83,8 @@ a PR lands.
 
 ## Off the table — recorded so it is not rediscovered as a new idea
 
-- **A public comment on erdosproblems.com/36 — DECIDED NO, 2026-08-02.** David's words: "I
-  sent the email. I don't want to add a comment as well." This is a decision, not a deferral.
+- **A public comment on erdosproblems.com/36 — DECIDED NO, 2026-08-02.** David had sent the
+  email and did not want a comment as well (paraphrased). This is a decision, not a deferral.
   Do not re-propose it.
 - **Anything that contacts the erdosproblems.com maintainer again.** The July email is
   unanswered; W-3 holds, and the standing instruction is check, do not poll, do not nudge.

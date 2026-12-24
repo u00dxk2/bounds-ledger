@@ -1,5 +1,7 @@
 # A-92 — results that rest on the Exponential Time Hypothesis: design and pilot (2026-10-30)
 
+> **Note, 2026-12-23.** Status on 2026-12-23: paused, not built. The frame run of 2026-11-03 refused itself; find out why before another fetch (`A-92`).
+
 Written 2026-10-30 (MT), cycle 2. **Design and pilot only. Nothing renders and nothing is sent.** David adopted this area in chat at about 13:40 MT on 2026-10-30 (paraphrased: he said yes to designing and piloting a third watched area, results that rest on ETH). Adopting an area is his call alone (CLAUDE.md, second-surface rule), and this paraphrase is the record of that call. Ledger row `A-92`; it links `G-4` (an outside party acts on a watched item without us filing the report) and `A-47` (the depth audit, whose draw-before-read pattern the pilot uses).
 
 ## The idea

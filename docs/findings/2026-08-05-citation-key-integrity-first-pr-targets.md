@@ -1,5 +1,7 @@
 # Citation-key integrity across the mirror — and the first-PR targets it produced
 
+> **Note, 2026-12-23.** Settled: the 15a fix went upstream as pull request 141 on 2026-08-05 and merged on 2026-08-11.
+
 **Date:** 2026-08-05 (MT)
 **Item:** A-13 (launch critical path — first-PR target selection, note5 left this channel with no target)
 **Status:** Targets identified and verified. **Nothing drafted, nothing sent.** A PR is outward contact:

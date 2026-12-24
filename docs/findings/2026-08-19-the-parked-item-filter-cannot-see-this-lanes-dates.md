@@ -1,5 +1,7 @@
 # The "deliberately parked" filter cannot see this lane's dates — 2026-08-19
 
+> **Note, 2026-12-23.** Fixed 2026-08-20 in the maintainers' second repository and read back the same day (`A-21`).
+
 **Class: measurement fit.** Not a defect in this repo. A defect in a fleet instrument that reads
 this repo, found by checking a number instead of acting on it.
 

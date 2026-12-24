@@ -1,5 +1,7 @@
 # The brief check blamed the porter for a login wall
 
+> **Note, 2026-12-23.** Settled: `A-12` closed on 2026-08-03. The page is behind a sign-in, so the check reports UNVERIFIABLE by design (`A-41`, closed 2026-09-08).
+
 **2026-08-02** · found by the ordinary steward cadence · `scripts/check-brief.mjs`, A-12
 
 ## What happened

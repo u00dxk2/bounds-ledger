@@ -1,5 +1,7 @@
 # A-16 — draft upstream report, awaiting David's sign-off on the text
 
+> **Note, 2026-12-23.** Settled: sent on 2026-08-20 as upstream issue 150 after seven amendments, so the text below is not the text that was sent. The issue closed on 2026-08-23.
+
 **Status:** David approved *reporting it* on 2026-08-20 and asked to see the draft first. Nothing is
 sent. **Channel: a GitHub issue on `teorth/optimizationproblems`, not a pull request** — we can show
 the row contradicts itself, but we cannot supply the correct value, and a PR would imply we can.

@@ -1,5 +1,7 @@
 # Finding — Haugland 2016 final digit: 0.380927 vs 0.380926 (W-2)
 
+> **Note, 2026-12-23.** Settled 2026-09-16 (`A-43`): no report was sent. See `docs/findings/2026-09-15-a43-asserted-two-states-about-the-same-work.md`.
+
 **Date:** 2026-07-23 · **Status:** REOPENED 2026-09-05 — upstream changed to the form this finding
 called not-bound-safe; see the reversal at the foot. The 2026-07-23 verdict below is left exactly as
 written, because it was correct about the table it read · **Item:** W-2

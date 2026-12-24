@@ -1,5 +1,7 @@
 # The README leg fires in anger — and the improvement line disagrees with the table
 
+> **Note, 2026-12-23.** Refuted 2026-08-12: the 3b mismatch was a deliberate upstream edit, so nothing was sent. See `docs/decisions/2026-08-12-A14-pr-draft.md`.
+
 **Date:** 2026-08-11 (MT), evening session
 **Items:** A-2 (drift-resolution log), W-5 (mirror blind class, closed 2026-08-10), G-1
 **Commit:** `d30d4e4`

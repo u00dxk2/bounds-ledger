@@ -1,5 +1,7 @@
 # Copy — first screen and search flow (design pass, 2026-11-17 MT)
 
+> **Note, 2026-12-23.** Closed 2026-12-04: the issue draft listed below as a known gap is now titled as a search (`A-109`).
+
 The copy of the picked first screen (variant c, the table set as a handbook page), as
 `scripts/render-site.mjs` renders it in its "handbook" mode. `{N}` is the entry count, counted from
 the rendered rows (120 in the checkout on 2026-11-17). Product facts used here are on the Known

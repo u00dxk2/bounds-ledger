@@ -1,5 +1,7 @@
 # The alarm called a rate limit a record movement
 
+> **Note, 2026-12-23.** Landed 2026-08-18 (`A-17`, merge `95c12f1`). Retries were added later.
+
 **2026-08-17.** Found in production, while validating something else.
 
 > **Where the fix lives.** The code described below — the workflow's title precedence and its guard
@@ -103,7 +105,7 @@ repo already refuses to launder an unanswerable question into a pass (`UNVERIFIE
 
 1. **I asserted a cause I had not established — and it was the wrong one.** The first version of
    this finding, of the commit that carried it, of `A-5 note4`, of `CLAUDE.md`'s new gotcha and of
-   two issue-closing comments all said flatly: *"I caused the rate limit"* — two dispatches in ten
+   two issue-closing comments all said flatly: *"I caused the rate limit"* (control: the githubstatus.com incident record, below) — two dispatches in ten
    minutes, ~220 fetches each. **GitHub was in a critical outage from 2026-08-17T13:40:03Z**
    (githubstatus.com incident API, read directly; Actions degraded from 13:42Z, ~20% error rates,
    API/Issues/PRs/Actions all majorly impacted). My first dispatch was **14:32Z — fifty-two minutes

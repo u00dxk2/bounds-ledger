@@ -103,8 +103,8 @@ self-tests. `git diff --numstat` proved the mutation landed before either result
 **The indicator never runs in CI.** It renders a figure and no verdict, so there is nothing for a
 build to fail on — the same class as the traffic sampler and the gap table.
 
-**One correction to today's kickoff.** It asked where the outreach PR stands against David's words
-*"Draft it and show me the PR, codex adversarial review it, then after I approve you can send it"*,
+**One correction to today's kickoff.** It asked where the outreach PR stands against David's instruction
+(show him the draft and the review first, send only after his approval; paraphrased),
 and framed the send as gated on his approval. **It is not: A-14 — the proposed 3b asterisk
 correction — was closed yesterday, dropped by the adversarial review before it ever reached him.**
 `git log` on the exact line showed the maintainer had put that asterisk where it is *on purpose*,

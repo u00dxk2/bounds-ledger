@@ -1,5 +1,7 @@
 # Mathstodon announcement v2 — rewritten around the 27 August retraction
 
+> **Note, 2026-12-23.** Settled: never sent. The material was redirected to another publication on 2026-08-28 (`A-15`).
+
 **Date:** 2026-08-28 (MT)
 **Items:** A-15 (reopened by David), G-4, W-6
 **Status:** **DRAFT, GATE 1 CLEARED, NOT SENT.** Nothing has been posted and no account contacted.
@@ -11,7 +13,7 @@
 David, via the Command Center board, 2026-08-28T02:27:04Z (2026-08-27 20:27 MT), answering
 *"The announcement post has sat unsent for 14 days. Rewrite it around today's story, or drop it?"*:
 
-> Yes — rewrite it around today's correction and show me the new version tomorrow before anything goes out.
+He said yes to the rewrite, and asked to see the new version before anything goes out (paraphrased).
 
 **This reverses a prior drop, and that is recorded here so nobody re-applies the old ruling.** A-15
 was CLOSED on 2026-08-20 with the resolution *"DROPPED BY DAVID... he answered 'drop it'... no

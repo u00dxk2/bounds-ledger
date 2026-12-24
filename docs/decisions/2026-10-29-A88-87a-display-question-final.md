@@ -1,5 +1,7 @@
 # A-88 — the 87a display question, final text for David (2026-10-29)
 
+> **Note, 2026-12-23.** Outcome: issue 289 closed on 2026-11-22, and the row now prints the exact form with its decimal marked as an approximation. Nothing shows the issue caused the edit (`W-16`, closed 2026-11-26).
+
 Written 2026-10-29 (MT). This is the successor to `docs/decisions/2026-10-23-A88-87a-display-question-draft.md`, which holds the history and the two 10-23 review rounds. **SENT 2026-10-29 at 15:59:10Z as teorth/optimizationproblems#289** (an upstream issue; its number does not exist in this repo), after David's yes on card d09e082b and a third, confirming review round (record at the foot). Its title and body were read back with `gh issue view 289` and are identical to the text below. The maintainer's reply is watched by ledger row `W-16`. Ledger row `A-88` (draft the display-convention question once upstream answers pull request 244). The census that raised the question is `A-76` (`scripts/decimal-vs-exact.mjs`).
 
 ## What changed since the 10-23 draft

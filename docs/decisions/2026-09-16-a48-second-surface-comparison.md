@@ -1,5 +1,7 @@
 # A-48 — the second-surface comparison, for David
 
+> **Note, 2026-12-23.** Outcome: on 2026-09-16 David chose to adopt the first surface, Small Ramsey Numbers. See `docs/decisions/2026-09-17-a54-adopt-small-ramsey-numbers.md`.
+
 **2026-09-16.** This is the comparison promised for today. It scores two candidate surfaces against the four criteria and recommends a small trial of one. **Adopting a surface is David's call; this document does not adopt anything.**
 
 ## What the question is

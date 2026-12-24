@@ -1,5 +1,7 @@
 # The explicit witness on C_87's record row computes to the *previous* record
 
+> **Note, 2026-12-23.** Settled: reviewed on 2026-08-15 and reported on 2026-08-20 as upstream issue 150, which closed on 2026-08-23.
+
 **Date:** 2026-08-14 (MT)
 **Surface:** `teorth/optimizationproblems`, `constants/87a.md`, added upstream `e70b4a4` (an upstream sha; it does not exist in this repo) on 2026-08-14T07:03:36Z
 **Status:** verified by exact arithmetic; **not reported upstream** — that is outward contact and needs an adversarial review plus David's gate

@@ -1,5 +1,7 @@
 # A-13 — package-level adversarial review of the public-flip set
 
+> **Note, 2026-12-23.** Settled: question F-1 was answered on 2026-08-05 (publish with the correspondence removed). A wider review then found eight more blockers, and the repository went public on 2026-08-08.
+
 **Date:** 2026-08-04 (MT) · **Gate:** the last one before David's flip decision · **Verdict:** **SURVIVES WITH ONE REQUIRED DECISION** (F-1)
 
 The four artifact-level reviews each asked *"is this artifact right?"* This one asks the only question

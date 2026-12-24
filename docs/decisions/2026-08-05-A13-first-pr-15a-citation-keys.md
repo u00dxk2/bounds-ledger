@@ -1,5 +1,7 @@
 # First PR package — `constants/15a.md` citation keys (teorth/optimizationproblems)
 
+> **Note, 2026-12-23.** Settled: sent on 2026-08-05 as upstream pull request 141 and merged on 2026-08-11.
+
 **Date:** 2026-08-05 (MT)
 **Item:** A-13 (launch critical path — the correction-shaped PR channel; target approved by the orchestrator today)
 **Status:** **DRAFTED AND ADVERSARIALLY REVIEWED. NOTHING SENT.** No fork, no branch, no PR, no account

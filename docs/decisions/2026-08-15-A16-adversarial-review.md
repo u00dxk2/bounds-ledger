@@ -1,5 +1,7 @@
 # A-16 adversarial refute-it review — the C_87 witness defect
 
+> **Note, 2026-12-23.** Settled: reported on 2026-08-20 as upstream issue 150, closed on 2026-08-23.
+
 **Date:** 2026-08-15 (MT)
 **Artifact under review:** `docs/findings/2026-08-14-the-witness-attached-to-c87s-record-row-proves-the-previous-record.md`
 **Reviewer:** Codex (GPT-5-class), dispatched as an independent cross-model refutation pass — told to

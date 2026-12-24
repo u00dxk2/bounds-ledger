@@ -6,9 +6,7 @@
 
 The question on his board (card `ba297b25`, delivered with `docs/decisions/2026-09-16-a48-second-surface-comparison.md`) was: *should the ledger adopt a second area to watch?* The recommendation was **not yet**: first run a small trial that checks a handful of Small Ramsey Numbers results against the papers they cite. The drafted reply read "Not yet. Run the small trial first."
 
-He did not send that reply. He typed, on 2026-09-16:
-
-> Yes let's do it! Scope and let's do it with excellence.
+He did not send that reply. On 2026-09-16 he said yes to adopting, and asked for it to be scoped and done well (paraphrased).
 
 **Reading acted on:** adopt the candidate the comparison ranked first, Small Ramsey Numbers, the Electronic Journal of Combinatorics dynamic survey DS1 by Stanisław Radziszowski (DOI 10.37236/21). The trial is not a gate before adoption. The check it described, records read against the papers they cite, becomes one leg of the adoption (phase 4 below), because it is the leg that produced this ledger's one accepted correction. His reply named no survey. DS1 is taken because it was the only one the recommendation proposed to try. **This reading departs from our recommendation, and it can be challenged in `A-54.davidRuling2026_09_16`.**
 

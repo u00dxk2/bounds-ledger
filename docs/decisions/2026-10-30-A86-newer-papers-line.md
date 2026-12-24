@@ -1,5 +1,7 @@
 # A-86 — the reader-facing newer-papers line (draft, 2026-10-30 MT)
 
+> **Note, 2026-12-23.** Settled: live since 2026-10-30. The sentence was reworded on 2026-12-23 (`A-138`), so the wording below is no longer what a page says.
+
 Status: DRAFT. It renders on public pages only after a cross-family claims pass, an adversarial review, and David's yes on a board card (`A-86`'s onTrigger).
 
 ## What a reader sees

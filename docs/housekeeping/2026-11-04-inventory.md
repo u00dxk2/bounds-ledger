@@ -1,5 +1,7 @@
 # Housekeeping inventory — bounds-ledger, 2026-11-04 (Stage 1, read-only)
 
+> **Note, 2026-12-23.** Done: Stage 2 ran on 2026-11-04. This is the list as it stood before it.
+
 Stage 1 of the orchestrator's housekeeping night (bus prompt `5f719164`, 2026-11-04T22:30Z). Nothing has been moved, deleted or edited except this file. Each proposal waits for the orchestrator's review before Stage 2.
 
 Tags: **REPRODUCED** means a read-only command was run. **STATIC** means the files were only read. **UNREAD** means it was not verified. Four read-only helpers (Opus) did the long reads. I spot-checked their load-bearing claims against `package.json` and the gate output. Their reports are summarized here rather than pasted.

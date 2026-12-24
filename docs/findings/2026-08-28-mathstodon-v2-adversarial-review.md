@@ -1,5 +1,7 @@
 # Adversarial review — Mathstodon announcement v2
 
+> **Note, 2026-12-23.** Settled: the post was never sent (`A-15`).
+
 **Date:** 2026-08-28 (MT)
 **Artifact:** `docs/decisions/2026-08-28-mathstodon-announcement-v2.md`
 **Verdict:** SURVIVES. Five amendments in the first pass, plus one added paragraph in a second pass

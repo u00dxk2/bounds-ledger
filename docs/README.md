@@ -35,7 +35,7 @@ Read the first five in order. The rest are for the moment each one names.
 - `arxiv-watch-constants-reader-brief.md` — the same brief for the constants-area watcher (`arxiv-watch.mjs --area constants`).
 - `agents-md-archive.md` — passages cut from `AGENTS.md` in past compressions (provenance only).
 - `claude-md-archive.md` — passages cut from `CLAUDE.md` in past compressions (provenance only).
-- `gap-table.json` — output of `scripts/gap-table.mjs` (the G-2 ranker); data, not prose.
+- `gap-table.json` — output of `scripts/gap-table.mjs` (the G-2 ranker), last written 2026-08-20 for the 112 constants of that day; `G-2` is closed and nothing reads it.
 - `journey-walk-2026-11-07.md` — the first cold first-run walk of the live page (phone and desktop), the seams it found, and the rows it minted (`A-100`, `A-101`); its screenshots are in `journey-walk-2026-11-07/`.
 - `journey-walk-2026-12-18.md` — the second cold walk of the live page.
 
