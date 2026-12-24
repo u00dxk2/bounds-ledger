@@ -4931,6 +4931,22 @@
       "notes": "Found by a read-only pass over the scripts on 2026-12-23. Nothing is fixed yet. The hook and report-rate.mjs faults are from reading; the others were reproduced. gap-table.mjs feeds no page. The date fault in open-pulls.mjs is on public pages: the day shown can be one later than the Mountain Time day. The readCommand prints a count of 1 while the gap-table fault is open.",
       "created": "2026-12-23",
       "updated": "2026-12-23"
+    },
+    {
+      "id": "A-144",
+      "title": "Periodic review of two pre-commit checks",
+      "type": "action",
+      "status": "open",
+      "owner": "bounds-ledger",
+      "expectedSignalBy": "2026-12-30",
+      "nextCheckDate": "2026-12-30",
+      "links": "scripts/history-sweep.mjs scripts/check-orphan-shas.mjs",
+      "onTrigger": "Review the rules in history-sweep.mjs and check-orphan-shas.mjs against what they are meant to cover, one change at a time. Each change ships with a self-test shown to fail first, a run over the whole history or tree before and after, and a review by the other model family. The working notes are kept outside the repository.",
+      "closeWhen": "Both reviews are done, and each change is on main or declined.",
+      "readCommand": "git -C C:/dev/skylark/bounds-ledger log -1 --format=%cs -- scripts/history-sweep.mjs scripts/check-orphan-shas.mjs",
+      "notes": "Opened 2026-12-23 on the orchestrator's instruction. The readCommand prints the day either script last changed.",
+      "created": "2026-12-23",
+      "updated": "2026-12-23"
     }
   ],
   "meta": {
