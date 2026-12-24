@@ -5024,6 +5024,22 @@
       "notes": "2026-12-24: run 51641178625 on 8021faf7 is red on the claims step only. 334 claims: 330 hold, 2 unread (these), 2 read by hand only. Two local tries timed out the same way. No changed record is implied.",
       "created": "2026-12-24",
       "updated": "2026-12-24"
+    },
+    {
+      "id": "A-149",
+      "title": "Publish the local documents commits of 2026-12-24: one outside review, then David's yes on one exact commit",
+      "type": "action",
+      "status": "open",
+      "owner": "bounds-ledger",
+      "expectedSignalBy": "2026-12-26",
+      "nextCheckDate": "2026-12-26",
+      "links": "local commits 0d230b6c, edf0d46c, d86e76f9 and the close commit that adds this row (git log --oneline origin/main..main names it); A-133",
+      "onTrigger": "In order. (1) One review by the other model family of every line these commits add to AGENTS.md, CLAUDE.md and docs/daily-config.md (0d230b6c changes all three, d86e76f9 changes AGENTS.md), and of the report, primer and ledger text, because all of it becomes public. (2) Fix what is confirmed. (3) One card to David that names one exact commit id and says what goes out with it. (4) On that yes, push that commit id alone, never the branch, then read the deployment and the live bytes. Until then nothing above 8021faf7 is pushed.",
+      "closeWhen": "The approved commit is on public main and its checks have been read, or David says no and that is recorded here.",
+      "readCommand": "git -C C:/dev/skylark/bounds-ledger log --oneline origin/main..main # lines = still local, and they are the list to review; EMPTY = all published. It reads the local copy of origin/main, so run git fetch first",
+      "notes": "Opened 2026-12-24 on the orchestrator's review of the P5 post: no row owned this publish. David's approval that day covered 8021faf7 only.",
+      "created": "2026-12-24",
+      "updated": "2026-12-24"
     }
   ],
   "meta": {
