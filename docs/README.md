@@ -1,8 +1,10 @@
 # docs — index
 
-Every document in this folder, with one line on what it is for. Agents start at `../AGENTS.md`; this index is for finding the rest.
+Every document in this folder, with one line on what it is for. Agents start at `../AGENTS.md`; this index is for finding the rest. Reports land in `daily/`, session primers in `cold-starts/`, findings in `findings/`, and decisions in `decisions/`.
 
 ## Start here (agents)
+
+Read the first five in order. The rest are for the moment each one names.
 
 1. `../AGENTS.md` — the invariants and commands every agent follows (loaded every session).
 2. `../CLAUDE.md` — Claude-specific conventions and the reasons behind the invariants (Claude only).
@@ -35,6 +37,7 @@ Every document in this folder, with one line on what it is for. Agents start at 
 - `claude-md-archive.md` — passages cut from `CLAUDE.md` in past compressions (provenance only).
 - `gap-table.json` — output of `scripts/gap-table.mjs` (the G-2 ranker); data, not prose.
 - `journey-walk-2026-11-07.md` — the first cold first-run walk of the live page (phone and desktop), the seams it found, and the rows it minted (`A-100`, `A-101`); its screenshots are in `journey-walk-2026-11-07/`.
+- `journey-walk-2026-12-18.md` — the second cold walk of the live page.
 
 ## Folders
 

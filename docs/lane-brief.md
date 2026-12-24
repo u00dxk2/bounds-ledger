@@ -14,7 +14,7 @@
 >
 > The wording that went out is the corrected version below - with the false "and the source-paper abstracts" clause removed, which *he* caught at his pre-send read.
 >
-> **What we're waiting for, and it isn't the same thing as being done:** sending is not acknowledgement. The lane's one real metric - externally-acknowledged corrections - is **still 0**. It moves only when the maintainer replies. *(Corrected 21 December 2026: this used to say a changed ceiling or a moved last-edited date would also count. The page was edited that day, and an edit does not say why it was made, so it is not counted.)*
+> **What we're waiting for, and it isn't the same thing as being done:** sending is not acknowledgement. The lane's one real metric - externally-acknowledged corrections - was **still 0** when this was sent in July. It moves only when the maintainer replies. *(Corrected 21 December 2026: this used to say a changed ceiling or a moved last-edited date would also count. The page was edited that day, and an edit does not say why it was made, so it is not counted.)*
 >
 > **One thing to send my way** - forward any reply from the maintainer. Tracked as **W-3**. (Separately, one *decision* stays his: whether we ever comment publicly if the email goes unanswered. See the update below.)
 >
@@ -139,7 +139,7 @@
 
 ---
 
-An index of Erdős problems lists a number that two later results have beaten. Below is everything behind the correction that was sent, including what we did *not* check.
+In July, an index of Erdős problems listed a number that two later results had beaten. Below is everything behind the correction that was sent, including what we did *not* check.
 
 ---
 

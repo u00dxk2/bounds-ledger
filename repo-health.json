@@ -25,18 +25,21 @@
   "secrets": {
     "source": "operator environment at run time",
     "envFiles": "none — this repo has no .env of any kind",
-    "repoSecrets": "none. Deliberate and load-bearing: no check is allowed to need a credential that would have to be added to a public repo's Actions secrets. `check-brief.mjs` sends no credential (its page is behind an interactive sign-in, so it reports unverified); `traffic-snapshot.mjs` delegates entirely to the `gh` CLI and never handles a token itself.",
-    "ciCredential": "the ephemeral github.token issued per workflow run, used only to file a finding issue on drift",
+    "repoSecrets": "none. Deliberate and load-bearing: no check is allowed to need a credential that would have to be added to a public repo's Actions secrets. `check-brief.mjs` sends no credential (its page is behind an interactive sign-in, so it reports unverified); `traffic-snapshot.mjs` uses the `gh` CLI for GitHub; with `--send`, run locally only, it also uses a PostHog capture key from the user environment.",
+    "ciCredential": "the ephemeral github.token issued per workflow run, used only to file or update issues in this repository",
     "shippedKeys": []
   },
   "requiredChecks": {
-    "enforcement": "GitHub Actions on push to main, on a daily schedule, and on manual dispatch",
+    "enforcement": "GitHub Actions on push to main, on pull requests into main, on a daily schedule, and on manual dispatch",
     "ci": "the network-free self-tests and tree checks that `npm test` runs (each has its own workflow step, which reverify.test.mjs asserts), then the live mirror-drift check and the cross-surface claim check; a red run files a finding issue titled with what actually moved",
     "preCommit": [
       "node scripts/history-sweep.mjs --staged — refuses a commit whose staged diff carries secret-shaped content",
       "node scripts/check-orphan-shas.mjs — checks every index blob for a citation of a listed commit that a history rewrite removed",
       "node scripts/check-quoted-replies.mjs --staged — checks every index blob for an unmarked quotation of four or more words near the maintainer's name or an attribution cue (a stated rule, and a floor)",
-      "node scripts/check-render-ids.mjs — checks every index blob for a Render resource id with one of four prefixes"
+      "node scripts/check-render-ids.mjs — checks every index blob for a Render resource id with one of four prefixes",
+      "check-staged-shas-resolve, check-primer-first-command, check-primer-warn-counts and check-cold-readability — on staged reports, primers and the item ledger; these live in the maintainers' second repository",
+      "node scripts/check-self-attribution.mjs — on staged files, a self-attributed cause must carry its control",
+      "node scripts/render-site.mjs --check — only when index.html is staged"
     ],
     "additional": [
       "reverify.test.mjs asserts every self-test in `npm test` has a workflow step, so a check cannot be added without CI coverage",
@@ -61,8 +64,7 @@
     "traffic": "npm run traffic accumulates GitHub's 14-day traffic window into continuity/traffic.json (W-6)"
   },
   "knownGaps": [
-    "A-7 — remaining engineering-health items, fleet-coordinated",
-    "W-5 — upstream's own README is outside the mirrored surface, so a record demoted from headline to asterisked is not yet visible to the drift alarm"
+    "the open lines of docs/housekeeping-ledger.md, which include Dependabot security updates being off until the first dependency lands"
   ],
   "lastReview": "2026-07-29",
   "reviewDoc": "docs/engineering-health-review-2026-07-29.md",

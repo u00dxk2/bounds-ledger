@@ -1,8 +1,8 @@
 # DESIGN.md — Bounds Ledger
 
 Written 2026-11-17 (MT) for the design and copy pass. It sets the art direction and the tokens for
-the first screen of the index page and its search flow. It is a brief: none of its new treatments is
-built or live. `docs/PRODUCT.md` is its companion and governs every sentence of copy.
+the first screen of the index page and its search flow. It was written as a brief.
+The chosen treatment has been live since 2026-11-17; `docs/SCREENS.md` records what shipped. `docs/PRODUCT.md` is its companion and governs every sentence of copy.
 
 **Not changed by this pass:** the product name, the favicon, the brand colour, the page's
 navigation and structure, the generated pins, the citation text and its caveat, and the guards
@@ -112,9 +112,9 @@ citation; the per-entry "looks wrong?" link.
 ## The flag, and why it is a build argument
 
 Every push to this repository's main branch publishes the site, so a switch inside the published
-page would itself be a change a visitor could reach. The proposal is a renderer mode that writes
-variants to a scratch folder only. **It does not exist yet.** It has to be built to fail closed,
-because today an argument the renderer does not recognise can fall through to writing
+page would itself be a change a visitor could reach. The proposal was a renderer mode that writes
+variants to a scratch folder only. (A scratch generator was used for the pass and then retired.) It had to
+fail closed, because at that time an argument the renderer does not recognise can fall through to writing
 `index.html`. The default render and the committed `index.html` stay byte-identical until a variant
 is picked. Rollback after a variant is published is a separate step, a revert of that commit, and
 is specified when a variant is chosen.

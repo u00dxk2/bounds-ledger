@@ -14,17 +14,17 @@ The user is a researcher, writer, or curator who **quotes a record** — a bound
 
 | # | Flow | Who | Exists today? |
 |---|---|---|---|
-| F-1 | **Drift alarm** — a tracked record moves, and the steward learns within a day | us (steward) | yes — daily CI, as of today actually armed |
+| F-1 | **Drift alarm** — a tracked record moves, and the steward learns within a day | us (steward) | yes — daily CI, armed since the July 2026 fix |
 | F-2 | **Spot-check one claim** — "is the number I'm about to cite current?" | outside researcher | **live surface since 2026-08-21** — https://u00dxk2.github.io/bounds-ledger/ plus `scripts/lookup.mjs` |
+| F-3 | **Receive a correction** — a curator is told their published record is behind | upstream maintainer | several times since 2026-07-24: the erdosproblems.com correction is still watched (W-3); issues 150, 218 and 289 to the constants repository are closed |
 
 **Already ships, read 2026-09-03 out of the code rather than out of this document.** One row per tracked constant with both pinned bounds, a change-kind label, filter, order-by-recency, a per-row `looks wrong?` report link, a per-constant page at `c/<id>.html`, and a `cite` block carrying that page's canonical address. Reads: `node -e "..."` counting `<tr id=` in `index.html` → **115**, equal to the mirror's constant-file count, with `grep -c 'bounds-ledger/c/' index.html` → 115 canonical cite URLs and `grep -c 'bounds-ledger/#c-' index.html` → **0**. Both figures are now ASSERTED rather than remembered: `render-site.mjs --selftest` fails if a cite block emits the anchor form, and `render-state-block.mjs --check` fails if the README's coverage sentences disagree with the page's row count.
-| F-3 | **Receive a correction** — a curator is told their published record is behind | upstream maintainer | sent once, 2026-07-24 (A-3, David-sent); awaiting reply — tracked as W-3 |
 
-F-2 is where the core problem lives. **Partial surface as of 2026-08-20** (`ce25d76`): the README now names twelve tracked constants and links each to its rendered bounds table, so a visitor can read the watched rows in one click with no clone. That answers *"is my number in here, and what does it say?"* for a recognisable subset. It does **not** answer it for an arbitrary constant, and it does not show when a row last moved — `scripts/lookup.mjs` does both from a clone and is on `main` as `npm run lookup` (it was held on PR #26 for the review lane when this was written; corrected 2026-11-04). Treat F-2 as started, not done.
+F-2 is where the core problem lives. **Partial surface as of 2026-08-20** (`ce25d76`): the README now names twelve tracked constants and links each to its rendered bounds table, so a visitor can read the watched rows in one click with no clone. That answers *"is my number in here, and what does it say?"* for a recognisable subset. It does **not** answer it for an arbitrary constant, and it does not show when a row last moved — `scripts/lookup.mjs` does both from a clone and is on `main` as `npm run lookup` (it was held on PR #26 for the review lane when this was written; corrected 2026-11-04). **Superseded 2026-08-21:** the index page answers both for every mirrored constant.
 
 > **⚠ STALE BLOCKER, CORRECTED 2026-08-17.** This paragraph read: *"closing it means a public status surface, which is the public-repo flip — David-gated. Not a micro-fix; do not ship it unasked."* **That gate cleared on 2026-08-08** — David approved making it public and the repo has been public for nine days ([A-13](../continuity/items.json) closed). The stated reason F-2 had no surface expired, nobody re-read the sentence, and the highest-value flow in this document sat behind a condition that no longer existed. This is the second stale blocker found in this repo in two days — A-7's said the repo was private and needed paid add-ons, corrected 2026-08-16 in `a896dfb`. **A ledger whose product is noticing stale records has now twice been the thing holding a stale record.** The pattern is specific enough to name: a blocker written while a gate was pending does not re-read itself when the gate opens, so *closing a gate must include a sweep for text that cited it.*
 
-What is still true: F-2 needs a surface a stranger can use without cloning anything, and that is more than a micro-fix. What is no longer true: that it needs David first. It is now ordinary engineering work, and it is the one flow that addresses the core problem in the user's own words.
+F-2 has had a surface a stranger can use without cloning anything since 2026-08-21: the index page. It is the one flow that addresses the core problem in the user's own words.
 
 ---
 
@@ -593,7 +593,7 @@ order, so the rotation critiques the shipped flow and not only the step it last 
 3. **Near-match message** (rounded number found by its first digits; A-80).
 4. **Older-row match**: a pasted number found only in a value outside the two shown rows. Today this
    shows the `nothing highlighted` count line and no explanation at the card. **Weakest step of the
-   walk** (`A-100`).
+   walk** (`A-100`, closed 2026-11-14).
 5. **Empty state** with the issue link, titled "Searched for: <term>" (before 2026-12-04, "Constant not tracked: <term>", `A-109`).
 6. **Card**: two last-listed rows, change labels, audit line, `source · page · looks wrong? · cite`.
 7. **cite disclosure** with Copy citation.

@@ -46,8 +46,8 @@ environment variable to a file outside git, and git history), and its `--check` 
 working tree. So no lighter procedure is claimed here.
 
 **The 200 ceiling:** `--fetch` refuses at 200 open pull requests (`scripts/open-pulls.mjs:76`). On
-11-11 there were 89, and about 30 opened in the week before, so at that rate it could arrive around
-early December unless upstream merges faster. When it refuses it writes nothing, so the pages keep
+11-11 there were 89, and about 30 opened in the week before, so at that rate it could have arrived
+around early December. It did not: on 2026-12-23 there were 43. When it refuses it writes nothing, so the pages keep
 their last good list and read date, and the out-of-date sentence shows once that list is more than
 seven days old. Fix the fetch then (paginate); never just raise the limit. Recorded on `A-96`
 (field `ceiling2026_11_11`).
@@ -101,7 +101,8 @@ command" until other lines went in above it from 2026-08-28) — `npm run verify
 without one. A bare `npm run check` leaves you refused later, at a worse moment. Its output goes to a
 file because piping it is refused by the pre-commit corruption guard, correctly.
 
-**`npm run verify` takes ≈3 minutes (~450 network requests; measured 2026-08-30, 15:04→15:07Z) — give the call a
+**`npm run verify` took about 3 minutes on 2026-08-30 (15:04→15:07Z). It has grown since: it now includes the
+constant-page check, which alone takes several minutes. Time the next run and reset this figure. Give the call a
 10-minute tool timeout.** That is longer than the common 120-second default, so a run left on the
 default can be cut off before it finishes. Do NOT background it instead: on this machine a
 backgrounded run's exit code is only knowable from a completion notification, and the presence of

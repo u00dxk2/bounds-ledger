@@ -12,14 +12,17 @@ This repository holds no secrets, by design and by verification:
   not dispositioned. Structural patterns are a floor, not a proof. The only credential any workflow uses
   is the CI-injected `GITHUB_TOKEN` (used to file issues), and every checkout step is configured with
   `persist-credentials: false`.
-- **Zero runtime dependencies.** Node stdlib + `fetch` only; `npm install` is a no-op. The remaining
+- **Zero runtime dependencies.** Node stdlib + `fetch` only; `npm install` installs no
+  package; it only points git at this repository's hooks. The remaining
   supply chain is Node itself and two first-party GitHub Actions (`actions/checkout`,
   `actions/setup-node`), which are pinned by **release tag, not commit SHA** — a tag is mutable, so a
   repointed tag would execute in a job holding `issues: write` on this repository. The job holds no
   other credential and can reach nothing else.
-- **What the code does with the network:** read-only fetches of public mathematical sources
-  (raw.githubusercontent.com, arxiv.org, en.wikipedia.org, erdosproblems.com) for re-verification. Nothing
-  is ever sent outward by code; outward contact is human-gated policy, not automation.
+- **What the code does with the network:** read-only fetches of public sources (mainly GitHub, arXiv,
+  Wikipedia, erdosproblems.com, the Electronic Journal of Combinatorics and paper indexes) and of this
+  project's own pages. It sends two things out: CI files issues in this repository, and three scripts the
+  maintainer runs send aggregate counts to PostHog when given `--send`. Contact with people outside the
+  project is approved by a person first.
 
 **Reporting:** open a GitHub issue on this repository. If a report is sensitive, say only that in the issue
 and a maintainer will provide a private channel.
