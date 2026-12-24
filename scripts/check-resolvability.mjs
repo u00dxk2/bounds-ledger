@@ -236,7 +236,7 @@ function main() {
   console.log(`    dropped silently — a denominator that quietly shrinks is its own defect.`);
   console.log("");
   if (misses.length) {
-    console.log(`MISSES — a reader holding one of these gets the empty state:`);
+    console.log(`MISSES — no match for these in their own constant's row (this does not say what the page shows a reader):`);
     for (const m of misses) {
       console.log(`  ${m.value}`);
       const typed = m.cores.length ? `digits a reader would type: ${m.cores.join(", ")}` : "no digits: matched on its own text";
