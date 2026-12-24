@@ -1,5 +1,5 @@
 ---
-north_star_metric: a second outside project cites this ledger, seen when it happens (G-6; read with its readCommand, a GitHub code search for the site's address outside our repositories)
+north_star_metric: a second outside project cites this ledger, seen when it happens (G-6; the value is the count accepted on that row; its readCommand searches GitHub's indexed public code for the repository's name, and the site-address search is A-129's)
 north_star_value: 0
 north_star_status: expected-zero
 north_star_classification: expected-zero
@@ -44,7 +44,7 @@ The site matches its source again: 21 bounds were refreshed and nine new constan
 ## Outputs (lagging)
 
 - Repository-name search, 2026-12-24: `[12,false,6]`, unchanged since 2026-12-21. It covers GitHub's indexed public code only. Positive control: it returned 12 files.
-- Prompt-audit read, 2026-12-24: empty, its first run. No audit edit has been committed to the three instruction files it searches.
+- Prompt-audit read, 2026-12-24: empty, its first run. It finds commits that name `A-133` and touch one of three instruction files, so it says only that there was none.
 
 ## Recommendation
 
@@ -70,7 +70,7 @@ Written before the work. The Close section at the end says what happened.
 - **What the existing rule does today:** the daily alarm caught the change and public issue `#98` is open. Nothing on our pages says that the source has moved since, beyond the date of our copy.
 - **User problem** (our own illustration, from `docs/evangelism-bar.md`; no real reader said it): "I cited a bound and a referee told me it had been improved. I had no way to know."
 - **Evidence:**
-  - OBSERVED — the published copy is stale. Comparing `ledger/claims.json` at `ea2378df` and `21ba9078`: 25 pins changed, 18 were added, none was removed. In 21 of the 25 the bound moved. Limits: a pin is a table's last-listed row, not a record.
+  - OBSERVED — the published copy is stale. Comparing `ledger/claims.json` at `ea2378df` and `21ba9078`: 25 pins changed, 18 were added, none was removed. In 4 of the 25 the bound did not move. Limits: a pin is a table's last-listed row, not a record.
   - OBSERVED — upstream has not moved since our snapshot. `git ls-remote` this session gives `25e9ad2a` (an upstream sha; it does not exist in this repo). <!-- pragma: allowlist sha -->
   - OBSERVED — `21ba9078` is local only; the public `main` is still `ea2378df`.
   - SUPPLIED by the last session, not re-run at P1: 60 of 63 offline steps passed on this content, and the other three were the page checks that the render satisfies.
@@ -95,7 +95,7 @@ Written before the work. The Close section at the end says what happened.
 
 ACTION: COMPLETED · item `A-2` (the drift-resolution log) · P3 `30cbb1eb`
 
-**What is live.** `91224404` (the refreshed copy) and `8021faf7` (README and pages), both commits of this repo, pushed after David approved `8021faf7` by name on card `6555ef0b` (paraphrased; this repo is public). The site has 160 constants, nine of them new. 25 existing rows changed: 20 show a stronger bound, 4 the same bound, and 1 a weaker one. The weaker one is 96a upper, 0.338396 to 0.33866: the source lists the weaker row last, and our pages show the last row. The push changed 240 files. All 240 match the commit on the live site: 194 compared here, 46 by the orchestrator. The completion post said 194 was all of them, and that was wrong.
+**What is live.** `91224404` (the refreshed copy) and `8021faf7` (README and pages), both commits of this repo, pushed after David approved `8021faf7` by name on card `6555ef0b` (paraphrased; this repo is public). The site has 160 constants, nine of them new. 25 existing rows changed, 4 of them with the same bound. One is weaker than before, 96a upper, 0.338396 to 0.33866: the source lists the weaker row last, and our pages show the last row. The push changed 240 files. All 240 match the commit on the live site: 194 compared here, 46 by the orchestrator. The completion post said 194 was all of them, and that was wrong.
 
 **Checks on `8021faf7`.** page-check run 51641178529 passed. reverify run 51641178625 is red on the claims step only. Of 334 claims, 330 hold, 2 are read by hand only, and 2 are UNREAD: `C-13` and `C-14` (the Small Ramsey survey's revision). Their host did not answer GitHub, this machine twice, or the orchestrator. Its drift step passed. The local run read 66 of 67 steps passed, with the same one failing.
 
@@ -105,7 +105,7 @@ ACTION: COMPLETED · item `A-2` (the drift-resolution log) · P3 `30cbb1eb`
 
 **Ledger changes.** New rows: `A-145` (script split 1, built and not reviewed, 2026-12-26), `A-146` (script split 2, not started, 2026-12-29), `A-147` (no terms page, 2026-12-31), `A-148` (the two unread claims, 2026-12-25). `A-133` (the prompt audit) moved to 2026-12-28 with findings 8 and 14 applied. `G-6` (a second outside citation) moved to 2026-12-29, the one date for it. `A-2` carries this cycle.
 
-**Hygiene draft:** 14 lines, 13 accepted, 1 amended, 0 rejected. The amended one is `A-133`, because finding 8 landed after the draft was written. READ-MUTATED: none, 12 reads guarded. Due gates: "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT. Wait-justification: "RESULT: PASS — 3 of 173 row(s) carry `waitJustification`; 0 warn / 0 info (exit 0)". Engineering zero, from the draft: "RESULT: PASS — lane bounds-ledger: 0 findings, 0 unreadable (exit 0)".
+**Hygiene draft:** 14 lines, 13 accepted, 1 amended, 0 rejected. The amended one is `A-133`, because finding 8 landed after the draft was written. READ-MUTATED: none, 12 reads guarded. Due gates: "verdict: CLEAR — every gate due at Phase 0 was dispositioned", snapshot CURRENT. Wait-justification: "RESULT: PASS — 3 of 173 row(s) carry `waitJustification`; 0 warn / 0 info (exit 0)".
 
 **Pending reads.** 2026-12-25: the scheduled reverify run of 09:17 UTC, for `A-148`. 2026-12-29: `G-6`.
 
@@ -113,7 +113,7 @@ ACTION: COMPLETED · item `A-2` (the drift-resolution log) · P3 `30cbb1eb`
 
 W-7 — one instrument read against its own claim: `npm run served`. It printed "161 checked — 161 served, 0 in flight, 0 stale, 0 unreachable" and named `8021faf7` as its anchor. It can say STALE, and it compares bytes at the reader. Its claim is narrower than it sounds: it reads web pages only, so 79 of the 240 files this push changed, `constants.json` and the feeds among them, were outside it. The completion post warned that GitHub's builds list could mislead this tool. That was wrong; the tool never reads that list.
 
-**Findings, one judgment.** Instrument-facing only, the third such day in a row by the reports. The counted movement was numeric, and no number disagreed with a source that was read. The alarm fired on updates that check out, which is the alarm working. The standing prediction is untouched.
+**Findings, one judgment.** Instrument-facing only, the third such day in a row by the reports. The counted movement was numeric. The README row for `91224404` names the rows whose source was not read, gave no number or gave fewer digits. The alarm fired because the source had moved, which is the alarm working. The standing prediction is untouched.
 
 **Stale-value search** (`A-45`, a floor and not a trend): 1 miss, an older value of 22c. Release: `node scripts/check-resolvability.mjs`.
 

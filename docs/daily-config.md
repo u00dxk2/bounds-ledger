@@ -14,6 +14,7 @@ git rev-parse HEAD origin/main
 git rev-list --count origin/main...HEAD
 node scripts/sky.mjs check-ci-status.mjs --workflow reverify.yml
 node scripts/sky.mjs check-ci-status.mjs --workflow page-check.yml
+# The next two lines are the short gate. AGENTS.md, Commands, says when npm run verify is owed in their place
 npm run check:drift > tmp/drift-out.txt 2>&1
 npm run check:claims > tmp/claims-out.txt 2>&1
 npm run upstream -- --send
@@ -93,14 +94,13 @@ and the day would have closed reporting no blockers. Read the `state` field: `wa
 ALREADY replied and the ball is with us. Needs `CC_PROMPTS_PIN`; if it is missing the command fails
 loudly, which is correct — an unread board is not an empty board.
 
-**The `git rev-list --count` line MUST print `0`.** Any other number means your HEAD is not the commit CI read, so the `check-ci-status` line's
-verdict — green or red — describes a different tree. Both polarities demonstrated on 2026-08-27 at
+**The `git rev-list --count` line MUST print `0`.** Any other number means your HEAD and public `main` differ, so check which commit the
+`check-ci-status` line names. Both polarities demonstrated on 2026-08-27 at
 adoption (KP-78): with two unpushed commits it printed `2`; after the push, `0`.
 
-**The two `npm run check:*` lines are the first gate on a day when GitHub is green for your exact commit**
-(`A-133` finding 8, approved 2026-12-21; the rule is in `AGENTS.md` § Commands). If either
-`check-ci-status` line reads anything but GREEN, run `npm run verify > tmp/verify-out.txt 2>&1` in
-their place. Output goes to a file because piping a gate is refused by the pre-commit corruption
+**The two `npm run check:*` lines are the first gate only when the rule in `AGENTS.md` § Commands allows
+the short one** (`A-133` finding 8, approved 2026-12-21). When it does not, run
+`npm run verify > tmp/verify-out.txt 2>&1` in their place. Output goes to a file because piping a gate is refused by the pre-commit corruption
 guard, correctly.
 
 **`npm run verify` took about 3 minutes on 2026-08-30 (15:04→15:07Z). It has grown since: it now includes the
@@ -121,10 +121,11 @@ drift and claims reads.
 
 ```
 node scripts/sky.mjs check-ci-status.mjs --workflow reverify.yml
+node scripts/sky.mjs check-ci-status.mjs --workflow page-check.yml
 node scripts/sky.mjs check-posted-unpushed.mjs --project bounds-ledger
 ```
 
-Exit 0 GREEN (a completed run's headSha matches YOUR HEAD) · **2 UNKNOWN (never a pass)** · 3 RED. The second finds task-completes citing commits absent from origin >3h (exit 3 = findings).
+Exit 0 GREEN (a completed run's headSha matches YOUR HEAD) · **2 UNKNOWN (never a pass)** · 3 RED. The last one finds task-completes citing commits absent from origin >3h (exit 3 = findings).
 
 ⚠ Keep `--workflow reverify.yml`, but **know which guard is actually protecting this lane** — checked live 2026-08-16 rather than inherited from the dispatch. The fleet warning is about multi-workflow repos where a cron workflow's success masks a red `ci.yml`; this lane now has three workflows (`reverify.yml`, `page-check.yml`, `history-sweep.yml`; read `.github/workflows/`), so `--workflow` does name which one you mean, and the primer runs the read once per build-triggered workflow. What protects us is the **event filter**, which is unconditional in `classifyCiRuns` and not gated on the flag: a `schedule` run can prove RED but never GREEN.
 
@@ -181,7 +182,7 @@ G-1 closed 2026-08-22 with `north_star_value: 1` / `green`; carrying that forwar
 CLOSED goal's value as the headline while the live Tier-0 goal reads zero.
 
 ```yaml
-north_star_metric: a second outside project cites this ledger, seen when it happens (G-6; read with its readCommand, a GitHub code search for the site's address outside our repositories)
+north_star_metric: a second outside project cites this ledger, seen when it happens (G-6; the value is the count accepted on that row; its readCommand searches GitHub's indexed public code for the repository's name, and the site-address search is A-129's)
 north_star_value: 0
 north_star_status: expected-zero
 north_star_classification: expected-zero
