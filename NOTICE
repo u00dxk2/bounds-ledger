@@ -8,13 +8,14 @@ is redistributed under.
 
 `ledger/teorth-optimizationproblems/constants/` holds every Markdown file from the
 `constants/` directory of the project below, and `README.md` beside it is that
-project's own README. All are copied without modification:
+project's own README. Their text is copied without edits; the one change the copy can make
+is to line endings, where a CRLF becomes LF:
 
 - **Project:** teorth/optimizationproblems — "A collection of optimization problems in mathematics"
 - **Source:** https://github.com/teorth/optimizationproblems
 - **Commit and date of the current copy:** in `ledger/teorth-optimizationproblems/manifest.json`
 
-These files are a **byte-for-byte mirror**. Nothing in that directory is our
+Apart from those line endings, these files are a **byte-for-byte mirror**. Nothing in that directory is our
 work and nothing in it has been edited by us. It exists so this project can
 detect when the upstream content changes — the whole point of the mirror is
 that it matches the source exactly, so any difference is a real change
@@ -35,8 +36,8 @@ included here:
 
 You may also read it at http://www.apache.org/licenses/LICENSE-2.0
 
-As required by section 4 of that license, the mirrored files are unmodified,
-carry no added or removed notices, and are accompanied by the license above.
+As required by section 4 of that license, the mirrored files are unmodified
+apart from the line endings described above, carry no added or removed notices, and are accompanied by the license above.
 The upstream repository contains no `NOTICE` file of its own (checked against
 the source on 2026-08-06), so there is no upstream notice text to carry
 forward here.

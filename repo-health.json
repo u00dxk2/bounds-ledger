@@ -26,7 +26,7 @@
     "source": "operator environment at run time",
     "envFiles": "none — this repo has no .env of any kind",
     "repoSecrets": "none. Deliberate and load-bearing: no check is allowed to need a credential that would have to be added to a public repo's Actions secrets. `check-brief.mjs` sends no credential (its page is behind an interactive sign-in, so it reports unverified); `traffic-snapshot.mjs` uses the `gh` CLI for GitHub; with `--send`, run locally only, it also uses a PostHog capture key from the user environment.",
-    "ciCredential": "the ephemeral github.token issued per workflow run, used only to file or update issues in this repository",
+    "ciCredential": "the ephemeral github.token issued per workflow run, used to file or update issues in this repository and to authenticate the drift check's GitHub API reads of the upstream commit and file list",
     "shippedKeys": []
   },
   "requiredChecks": {

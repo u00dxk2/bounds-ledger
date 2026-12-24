@@ -1,6 +1,6 @@
 # Housekeeping inventory — bounds-ledger, 2026-11-04 (Stage 1, read-only)
 
-> **Note, 2026-12-23.** Done: Stage 2 ran on 2026-11-04. This is the list as it stood before it.
+> **Note, 2026-12-23.** Done: Stage 2 ran on 2026-11-04. This is the list as it stood before it. Since then, 33 captured outputs of closed rows in `continuity/read-outputs/` were removed. The question left open in that row is answered: skylark-site's `check-due-gates-dispositioned.mjs` and `orchestrator-kickoff.mjs` look a capture up from the due list, and that list leaves closed rows out. The closed rows keep their stamps as a record of what was read.
 
 Stage 1 of the orchestrator's housekeeping night (bus prompt `5f719164`, 2026-11-04T22:30Z). Nothing has been moved, deleted or edited except this file. Each proposal waits for the orchestrator's review before Stage 2.
 
