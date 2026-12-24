@@ -4397,7 +4397,7 @@
       "onTrigger": "Get the cross-family review of the change, then close this row or fix what the review finds.",
       "closeWhen": "The change is on main with its self-test shown failing before it and passing after it, and a cross-family review of it returns no HIGH.",
       "readCommand": "git -C C:/dev/skylark/bounds-ledger log --oneline --grep=A-119 a1ae6db..HEAD -- scripts/history-sweep.mjs",
-      "notes": "Minted 2026-12-06 from a review of this script. 2026-12-23: the change is written and tested, and its review is owed. | 2026-12-24: CLOSED. The change went to main in ea2378df. Its self-test was shown failing before it and passing after it, and the last cross-family review returned no HIGH.",
+      "notes": "Minted 2026-12-06 from a review of this script. 2026-12-23: the change is written and tested, and its review is owed. | 2026-12-24: CLOSED. The change went to main in ea2378df. Its self-test was shown failing before it and passing after it, and the last cross-family review returned one MEDIUM and seven LOW findings, no HIGH.",
       "linkedCommits": [
         "a1ae6db",
         "c3118aa7",

@@ -13,6 +13,7 @@ node scripts/sky.mjs update-david-board.mjs --list --json --full-ids --project b
 git rev-parse HEAD origin/main
 git rev-list --count origin/main...HEAD
 node scripts/sky.mjs check-ci-status.mjs --workflow reverify.yml
+node scripts/sky.mjs check-ci-status.mjs --workflow page-check.yml
 npm run check:drift > tmp/drift-out.txt 2>&1
 npm run check:claims > tmp/claims-out.txt 2>&1
 npm run upstream -- --send
@@ -97,7 +98,7 @@ verdict — green or red — describes a different tree. Both polarities demonst
 adoption (KP-78): with two unpushed commits it printed `2`; after the push, `0`.
 
 **The two `npm run check:*` lines are the first gate on a day when GitHub is green for your exact commit**
-(`A-133` finding 8, approved 2026-12-21; the rule is in `AGENTS.md` § Commands). If the
+(`A-133` finding 8, approved 2026-12-21; the rule is in `AGENTS.md` § Commands). If either
 `check-ci-status` line reads anything but GREEN, run `npm run verify > tmp/verify-out.txt 2>&1` in
 their place. Output goes to a file because piping a gate is refused by the pre-commit corruption
 guard, correctly.
