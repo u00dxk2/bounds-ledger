@@ -81,16 +81,18 @@ const PATTERNS = [
 
 // WHAT THIS SCRIPT PRINTS (2026-12-23). Every line any mode prints is a fixed sentence from LINES,
 // built by render(). A value goes into a sentence only as one of the kinds in KINDS: a whole number, a
-// hash, a date, a known pattern name, a known error code. Anything else prints as "(withheld)". So no
+// hash, a known pattern name, a known error code. Anything else prints as "(withheld)". A kind checks
+// shape, not origin, so every caller passes a value this script computed or git gave as a commit id,
+// never one copied from a disposition record. So no
 // file name, commit message, exception text or disposition free text is printed in any mode, and
 // nothing has to decide whether such text looks secret. A hit is located by its commit and its line
 // number in that commit's diff; the file name is read there, by hand, on the reader's own machine.
-// The one exception is --selftest, which reports on invented fixtures and scans no real content.
+// Two exceptions: --selftest reports on invented fixtures and scans no real content, and Node's own
+// start-up errors come before any line of this script runs.
 const oneOf = (list) => (v) => list.includes(v);
 const KINDS = {
   n: (v) => Number.isSafeInteger(v) && v >= 0,
   hash: (v) => typeof v === "string" && /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(v),
-  date: (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v),
   pattern: oneOf([...PATTERNS.map(([name]) => name), "drill"]),
   code: oneOf(["ENOBUFS", "ENOENT", "EACCES", "EPERM", "ETIMEDOUT"]),
 };
@@ -101,18 +103,18 @@ const LINES = {
   hit: "  [{pattern:pattern}] commit {hash:commit}, line {n:at} of its diff\n      line sha256 {hash:key}",
   hitStaged: "  [{pattern:pattern}] line {n:at} of the staged diff\n      line sha256 {hash:key}",
   hitDrill: "  [{pattern:pattern}] synthetic drill hit, not a real finding\n      line sha256 {hash:key}",
-  howToFind: "To read a hit on your own machine: git -c core.quotePath=false log -1 -p --no-color --text --diff-merges=first-parent <commit>, then go to that line.",
+  howToFind: "To read a hit on your own machine: git -c core.quotePath=false log -1 -p --no-color --text --diff-merges=first-parent --format=medium --no-show-signature <commit>, then go to that line.",
   keyRow: "{pattern:pattern}\t{hash:commit}\t{n:at}\t{hash:key}",
   keyTotal: "# {n:hits} hit(s), {n:distinct} distinct line(s); columns: pattern, commit, line of that commit's diff, line sha256",
   shallow: "REFUSED — this is a shallow checkout. A sweep here would scan a fraction of history and print CLEAN, which is worse than not running. Check out with fetch-depth: 0.",
   scheduledHead: "scheduled history sweep — {n:reachable} reachable commit(s) per git rev-list --all --count; the scan walked {n:walked}; {n:patterns} pattern(s), {n:chars} characters of diff",
   partial: "REFUSED — the scan walked {n:walked} commit(s) but {n:reachable} are reachable. It did not see all of history, so a CLEAN result would mean nothing.",
   tooFew: "REFUSED — only {n:reachable} commit(s) are reachable; this is not a full history.",
-  known: "DISPOSITIONED [{pattern:pattern}] on {date:on} · line sha256 {hash:key}\n    reason: the entry with this sha256 in continuity/history-sweep-dispositions.json",
+  known: "DISPOSITIONED [{pattern:pattern}] commit {hash:commit}, line {n:at} of its diff\n    line sha256 {hash:key}; the entry with this sha256 in continuity/history-sweep-dispositions.json gives the reason",
   newHits: "\nFOUND {n:hits} secret-shaped hit(s) with no disposition (matched text and file names withheld; this log is public):",
   newHitsRule: "\nEvery hit is named and dispositioned in writing, or the sweep stays red. A hit nobody can account for is a finding, never an entry in that file.",
   stale: "\nSTALE DISPOSITION(S) — {n:count} recorded hit(s) no longer match anything in history:",
-  staleRow: "  [{pattern:pattern}] line sha256 {hash:key}",
+  staleRow: "  entry {n:at} of the list in continuity/history-sweep-dispositions.json, counting from 1",
   staleRule: "History cannot normally lose a line, so this means the disposition file is wrong or history was rewritten. Re-derive the list; do not delete the entry to make this quiet.",
   scheduledClean: "\nCLEAN — {n:known} known fixture hit(s), each dispositioned above; no secret-shaped content in reachable history that is not accounted for.",
   stagedClean: "pre-commit sweep — CLEAN ({n:patterns} pattern(s) over the staged diff).",
@@ -137,7 +139,8 @@ const toConsole = (line) => console.log(line);
 
 // Shared by every mode that reads history, so the gate, the monitor and the key lister can never
 // disagree about what "all of history" means. See the header for why each flag is there.
-const LOG_ARGS = ["log", "-p", "--all", "--no-color", "--text", "--diff-merges=first-parent"];
+// The three format flags are git's defaults, stated so that a person's own settings cannot change them.
+const LOG_ARGS = ["log", "-p", "--all", "--no-color", "--text", "--diff-merges=first-parent", "--format=medium", "--no-decorate", "--no-show-signature"];
 let gitCwd; // set only by the selftest, which runs the real modes against a scratch repository
 // core.quotePath=false: a non-ASCII path arrives as itself. A path git still quotes is decoded by
 // unquoteGitPath, so the "+++" line always names the file it belongs to.
@@ -287,8 +290,8 @@ function scheduled({ dispositions: given, drill = false, log: out = toConsole } 
   if (drill) hits.push(DRILL_HIT);
   const { dispositioned, undispositioned, stale } = partitionHits(hits, dispositions);
 
-  for (const { hit, disposition } of dispositioned) {
-    out(render("known", { pattern: hit.name, on: disposition.dispositionedOn, key: disposition.sha256 }));
+  for (const { hit } of dispositioned) {
+    out(render("known", { pattern: hit.name, commit: hit.commit, at: hit.at, key: lineKey(hit) }));
   }
   // BOTH are reported before returning. An earlier draft returned on the stale list first, which
   // would have let a stale record hide a genuinely new secret found in the same run — the more
@@ -301,7 +304,7 @@ function scheduled({ dispositions: given, drill = false, log: out = toConsole } 
   }
   if (stale.length) {
     out(render("stale", { count: stale.length }));
-    for (const d of stale) out(render("staleRow", { pattern: d.pattern, key: d.sha256 }));
+    for (const d of stale) out(render("staleRow", { at: dispositions.indexOf(d) + 1 }));
     out(render("staleRule"));
   }
   if (undispositioned.length || stale.length) return 1;
@@ -622,10 +625,14 @@ function outputLegs() {
     judge("file name, --scheduled", run(["--scheduled"]), 1);
     const keys = run(["--list-keys"]);
     judge("file name, --list-keys", keys, 0);
-    const [, commit, at] = keys.text.split("\n")[0].split("\t");
+    const [, commit, at, key] = keys.text.split("\n")[0].split("\t");
     const shown = sh(["-c", "core.quotePath=false", "log", "-1", "-p", "--no-color", "--text", "--diff-merges=first-parent", commit]).split(/\r?\n/)[Number(at) - 1];
     if (shown !== `+${TOKEN}`) failures.push("the commit and line number --list-keys prints do not lead to the hit");
-    if (/plainvalue/.test(render("hit", { pattern: PLAIN, commit: PLAIN, at: PLAIN, key: PLAIN }) + render(PLAIN) + render("known", { pattern: PLAIN, on: PLAIN, key: PLAIN }) + render("error", { code: PLAIN, status: PLAIN }))) failures.push("render() printed a value that is none of its kinds");
+    if (/plainvalue/.test(render("hit", { pattern: PLAIN, commit: PLAIN, at: PLAIN, key: PLAIN }) + render(PLAIN) + render("known", { pattern: PLAIN, commit: PLAIN, at: PLAIN, key: PLAIN }) + render("error", { code: PLAIN, status: PLAIN }))) failures.push("render() printed a value that is none of its kinds");
+    if (key !== lineKey({ name: "github-pat", file: PLAIN, full: `+${TOKEN}` })) failures.push("--list-keys printed a line hash that is not the hit's own");
+    // A person's git settings can change how a commit header prints; the location must survive them.
+    const settings = { GIT_CONFIG_COUNT: "2", GIT_CONFIG_KEY_0: "log.decorate", GIT_CONFIG_VALUE_0: "short", GIT_CONFIG_KEY_1: "format.pretty", GIT_CONFIG_VALUE_1: "fuller" };
+    if (run(["--list-keys"], settings).text !== keys.text) failures.push("the reader's own git settings changed what --list-keys prints");
     // git names the directory it could not open, in its stderr and so in the exception's message.
     judge("exception text", run([], { GIT_DIR: join(root, PLAIN) }), 2);
     // A JSON parse error quotes the file it failed on, so here the exception's own message holds file text.
@@ -640,7 +647,14 @@ function outputLegs() {
     const hit = scan(git(LOG_ARGS))[0];
     const free = { pattern: PLAIN, file: PLAIN, reason: PLAIN, dispositionedOn: PLAIN };
     scheduled({ dispositions: [{ ...free, sha256: lineKey(hit) }, { ...free, sha256: PLAIN }], log: (l) => lines.push(l) });
-    if (lines.length < 3) failures.push("disposition record: the scheduled run printed too little to judge");
+    // The same record with values that LOOK right: a real pattern name, a date and a 64-character hash.
+    const shaped = { pattern: "aws-access-key", dispositionedOn: "2037-04-19", sha256: "0123456789abcdef".repeat(4) };
+    const looksRight = [];
+    scheduled({ dispositions: [{ ...shaped, sha256: lineKey(hit) }, shaped], log: (l) => looksRight.push(l) });
+    if (Object.values(shaped).some((v) => looksRight.join("\n").includes(v))) failures.push("disposition record: the scheduled run printed a record's own value because it had the right shape");
+    const text = looksRight.join("\n");
+    if (!text.includes(`commit ${hit.commit}, line ${hit.at} of its diff`) || !text.includes(lineKey(hit))) failures.push("a dispositioned hit is printed without its commit, line and hash");
+    if (!text.includes("entry 2 of")) failures.push("a stale disposition is printed without its place in the file");
     if (lines.some((l) => l.includes(PLAIN))) failures.push("disposition record: the scheduled run printed a record's free text");
     return failures;
   } finally {
