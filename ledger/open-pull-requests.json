@@ -1,14 +1,33 @@
 {
   "purpose": "Open pull requests on teorth/optimizationproblems and the constant files each changes (A-83), read by scripts/open-pulls.mjs --fetch and shown on each constant's c/ page. Numbers, dates and file names only: no titles and no author names.",
   "repository": "teorth/optimizationproblems",
-  "readAt": "2026-12-24T14:31:57Z",
+  "readAt": "2026-12-25T09:43:56Z",
   "count": 10,
   "pulls": [
     {
-      "number": 1461,
+      "number": 1471,
+      "createdOn": "2026-12-25",
+      "constants": [
+        "95a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1470,
       "createdOn": "2026-12-24",
       "constants": [
-        "9a"
+        "113a",
+        "114a",
+        "115a",
+        "116a"
+      ],
+      "byThisLedger": false
+    },
+    {
+      "number": 1462,
+      "createdOn": "2026-12-24",
+      "constants": [
+        "3e"
       ],
       "byThisLedger": false
     },
@@ -21,26 +40,10 @@
       "byThisLedger": false
     },
     {
-      "number": 1459,
-      "createdOn": "2026-12-24",
-      "constants": [
-        "106a"
-      ],
-      "byThisLedger": false
-    },
-    {
       "number": 1458,
       "createdOn": "2026-12-24",
       "constants": [
         "4a"
-      ],
-      "byThisLedger": false
-    },
-    {
-      "number": 1457,
-      "createdOn": "2026-12-24",
-      "constants": [
-        "47a"
       ],
       "byThisLedger": false
     },
