@@ -1,0 +1,7 @@
+# read-output sidecar for A-148 — written by check-due-gates-dispositioned --run
+# readCommand: gh issue view 100 --repo u00dxk2/bounds-ledger --json state,updatedAt
+# ran: 2026-12-25T16:50:51.919Z · exit: 0
+# lines: 1 · sha256: 18ab9362d3a332c0 (first 16 hex of the output below)
+# truncated: false
+--8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
+{"state":"CLOSED","updatedAt":"2026-12-25T15:05:28Z"}

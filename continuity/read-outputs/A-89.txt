@@ -1,7 +1,7 @@
 # read-output sidecar for A-89 — written by check-due-gates-dispositioned --run
 # readCommand: node C:/dev/skylark/bounds-ledger/scripts/decimal-vs-exact.mjs
-# ran: 2026-12-18T16:08:06.204Z · exit: 2
-# lines: 1 · sha256: 1ba81e2cd3f60a23 (first 16 hex of the output below)
+# ran: 2026-12-25T16:51:11.013Z · exit: 2
+# lines: 1 · sha256: 1e5f5bac1c1e6f1c (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-decimal-vs-exact: REFUSED — 18 line(s) holding a pipe in a bounds section are not a row, header or separator the parser read (22c.md:13, 22c.md:14, 22c.md:15); a row this census cannot see must not read as not looked at
+decimal-vs-exact: REFUSED — 20 line(s) holding a pipe in a bounds section are not a row, header or separator the parser read (22c.md:13, 22c.md:14, 22c.md:15); a row this census cannot see must not read as not looked at

@@ -1,6 +1,6 @@
 # read-output sidecar for A-98 — written by check-due-gates-dispositioned --run
 # readCommand: node scripts/check-import-inert.mjs
-# ran: 2026-12-18T16:08:46.831Z · exit: 0
+# ran: 2026-12-25T16:51:41.632Z · exit: 0
 # lines: 1 · sha256: b4a6d0d002a5a05d (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--

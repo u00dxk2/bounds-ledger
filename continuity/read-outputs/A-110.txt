@@ -1,22 +1,6 @@
 # read-output sidecar for A-110 — written by check-due-gates-dispositioned --run
-# readCommand: npm run reports
-# ran: 2026-12-24T17:19:25.216Z · exit: 0
-# lines: 16 · sha256: 67dc52a0545f5fb1 (first 16 hex of the output below)
+# readCommand: git -C C:/dev/skylark/bounds-ledger log --oneline --since=2026-12-22 --grep=A-110 -- scripts/render-site.mjs scripts/render-constant-pages.mjs
+# ran: 2026-12-25T16:52:21.323Z · exit: 0
+# lines: 0 · sha256: e3b0c44298fc1c14 (first 16 hex of the output below)
 # truncated: false
 --8<-- READ OUTPUT BELOW (check-due-gates-dispositioned --run) --8<--
-> bounds-ledger@0.0.0 reports
-> node scripts/report-rate.mjs
-
-# Report arrivals — 2026-12-24 MT · 138 day(s) since the public flip
-raw issues fetched: 85 (pull requests excluded by construction — gh issue list, not the REST issues endpoint)
-  ours (CI bot + owner), excluded: 85
-  outside, not an arrival:        0
-  OUTSIDE ARRIVALS:               0
-
-parts reconcile: 85 + 0 + 0 = 85.
-So 0 is a MEASURED figure: the probe demonstrably sees 85 issue(s) and accounts for every one.
-This counts ARRIVALS, never clicks — the page is static and carries no analytics.
-A click measures curiosity; a filed report measures someone who read a row, disbelieved it, and acted.
-G-4 asks for n=1, and this stopped being a LEADING indicator when G-3 closed 2026-08-26:
-an issue arriving through a per-row link has no artifact we authored in its causal path,
-which is G-4's whole condition — so this is the thing itself. It renders no verdict.
