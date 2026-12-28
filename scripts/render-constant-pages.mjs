@@ -1442,7 +1442,7 @@ ${auditBlock(r.id, audits, [r.upper, r.lower])}${noteBlock(r.oai)}${newerBlock(n
 </dl>
 ${starLine(r, sha, starDef)}<div class="actions">
 <a href="${esc(upstream)}">the mirrored file</a> &middot;
-<a href="${esc(readable(r.url) || upstream)}">upstream source</a> &middot;
+<a href="${esc(readable(r.url, sha) || upstream)}">upstream source</a> &middot;
 <a href="${esc(flagUrl(r, sha))}">looks wrong?</a>
 </div>
 ${watchLine(r)}
@@ -2546,8 +2546,9 @@ async function selftest() {
   const rawClaims = claims.map((c) => ({ ...c, url: "https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/9z.md" }));
   const [rawRow] = buildRows(rawClaims, { withDates: false, reports: [] });
   const rawPage = renderPage(rawRow, "abc1234def");
-  assert.match(rawPage, /<a href="https:\/\/github\.com\/teorth\/optimizationproblems\/blob\/main\/constants\/9z\.md">upstream source<\/a>/,
-    "upstream source must link the rendered GitHub page");
+  assert.match(rawPage, /<a href="https:\/\/github\.com\/teorth\/optimizationproblems\/blob\/abc1234def\/constants\/9z\.md">upstream source<\/a>/,
+    "upstream source must link the rendered GitHub page at the mirrored commit");
+  assert.ok(!rawPage.includes("optimizationproblems/blob/main/"), "no constant-page link may open upstream's moving main branch");
   assert.ok(!rawPage.includes("raw.githubusercontent.com"), "no raw.githubusercontent.com link may survive on a constant page");
 
   // (c4) F-2 rotation 9 (2026-10-12): an observed-change label links upstream's history of the file

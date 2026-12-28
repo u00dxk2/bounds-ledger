@@ -83,10 +83,14 @@ export function constantIds(claims) {
 // id 404ing as the negative control), and those are nicer than a blob view. Linking there would
 // need the self-contained-page assertion below to separate an ASSET fetch from a NAVIGATION link,
 // which is a guard change and does not belong inside a product ship.
-export const readable = (u) =>
-  typeof u === "string"
-    ? u.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(.+)$/, "https://github.com/$1/$2/blob/$3")
-    : u;
+// With `sha` (the mirrored commit), a link into upstream's `main` opens the version we copied instead, so
+// the reader compares our row with the text it came from; upstream's `main` can be newer (A-134 part 1,
+// Codex r1 of the 2026-12-28 refresh). Any other URL is left alone.
+export const readable = (u, sha = null) => {
+  if (typeof u !== "string") return u;
+  const page = u.replace(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(.+)$/, "https://github.com/$1/$2/blob/$3");
+  return sha ? page.replace(/^(https:\/\/github\.com\/teorth\/optimizationproblems\/blob\/)main\//, (_, head) => `${head}${sha}/`) : page;
+};
 
 // A visitor who doubts a row can tell us from THAT row, and the report arrives already naming the
 // constant and the mirror sha. Nielsen heuristic 6, recognition rather than recall: the page knows
@@ -1013,7 +1017,7 @@ export function renderHtml(rows, manifest, generatedOn, manualCount = null, quie
 <th scope="row"><a href="${esc(REPO)}/blob/main/ledger/teorth-optimizationproblems/constants/${esc(r.id)}.md" data-mark>${esc(name)}</a><a class="id" href="#c-${esc(r.id)}" aria-label="Permalink to ${esc(name)}" data-mark>${esc(r.id)}</a>${badges}</th>
 ${cell(r.upper, r.upperChanged, r.upperKind, UPPER_LABEL, historyUrl(r.url, sha))}
 ${cell(r.lower, r.lowerChanged, r.lowerKind, LOWER_LABEL, historyUrl(r.url, sha))}
-<td class="src">${badges ? `<div class="later">${badges}</div>` : ""}${olderLine(r)}${pinnedLine(r)}<a href="${esc(readable(r.url))}">source</a> · <a href="c/${esc(r.id)}.html" aria-label="The page for ${esc(name)}">page</a> · <a href="${esc(flagUrl(r, sha))}" aria-label="Report a problem with ${esc(name)}">looks wrong?</a> · <details class="cite"><summary aria-label="How to cite ${esc(name)}">cite</summary><code>${esc(citation(r, sha))}</code></details></td>
+<td class="src">${badges ? `<div class="later">${badges}</div>` : ""}${olderLine(r)}${pinnedLine(r)}<a href="${esc(readable(r.url, sha))}">source</a> · <a href="c/${esc(r.id)}.html" aria-label="The page for ${esc(name)}">page</a> · <a href="${esc(flagUrl(r, sha))}" aria-label="Report a problem with ${esc(name)}">looks wrong?</a> · <details class="cite"><summary aria-label="How to cite ${esc(name)}">cite</summary><code>${esc(citation(r, sha))}</code></details></td>
 </tr>`;
   }).join("\n");
 
@@ -1197,7 +1201,7 @@ ${indexStarNote(sha)}
 </div>
 
 <p class="hint">Each date is when that row&rsquo;s pinned text last changed <em>in this ledger</em> &mdash; or, for a row that has never changed here, the day this ledger started tracking it. Most rows share that bootstrap date. Ordering by movement puts the rows we have actually seen change first, most recent first; rows we have only ever watched sit still follow, still dated, each saying so in its own cell. That distinction is the one the date alone cannot make, because a later date can mean a bound changed here <em>or</em> that we only started watching it later. Neither date says anything about what a constant did before we began watching it, and a row we have never seen move may well have moved before we arrived.</p>
-<p class="hint">A line under a constant&rsquo;s name means we checked a claim in one of its bound rows against material for a source that row cites &mdash; that source itself, or, where we could not reach it, another copy or edition of it. The line names that row, and its page says what we reached and what we found. In such a line, <em>another row</em> means the named row is not one of those shown here; the rows shown may have readings of their own, listed on its page. A line in italics beginning <em>we could not open the source</em> is different. It names what we tried to check, and we were turned away or found nothing; a date, when it gives one, is the latest day recorded among those attempts. We have no reading we can match to what it names as it stands today. When an italic line says <em>another row</em>, the row it names is not one of those shown here. Either way, check a number yourself before citing it. A later attempt may succeed, because sites come back. Most constants carry no such line. It is not a sign that anything is wrong. Either way it is about a row matching its own source, never about whether it is the strongest bound known.</p>
+<p class="hint">A line under a constant&rsquo;s name means we checked a claim in one of its bound rows against material for a source that row cites &mdash; that source itself, or, where we could not reach it, another copy or edition of it. The line names that row, and its page says what we reached and what we found. In such a line, <em>another row</em> means the named row is not one of those shown here. A line in italics beginning <em>we could not open the source</em> is different. It names what we tried to check, and we were turned away or found nothing; a date, when it gives one, is the latest day recorded among those attempts. We have no reading we can match to what it names as it stands today. When an italic line says <em>another row</em>, the row it names is not one of those shown here. Either way, check a number yourself before citing it. A later attempt may succeed, because sites come back. Most constants carry no such line. It is not a sign that anything is wrong. Either way it is about a row matching its own source, never about whether it is the strongest bound known.</p>
 </section>
 
 <footer>
@@ -2309,7 +2313,7 @@ async function selftest() {
   // upper row has a SOUND reading). So the no-reading clause must be scoped to the italic line, and the
   // read line's own "another row" must be explained without it.
   assert.ok(!/When it says <em>another row<\/em>/.test(unreachablePage), "the unscoped wording must not return");
-  assert.match(unreachablePage, /In such a line, <em>another row<\/em> means the named row is not one of those shown here; the rows shown may have readings of their own/,
+  assert.match(unreachablePage, /In such a line, <em>another row<\/em> means the named row is not one of those shown here\. A line in italics/,
     "a read line's another row must be explained without claiming the shown rows are unread");
   // Review R2: a read line is not always about the number (26a's reading checked only the comment's
   // attribution), so the explanation must not say we read the number.
@@ -3786,14 +3790,19 @@ async function selftest() {
   assert.equal(readable("https://en.wikipedia.org/wiki/Chromatic_number"),
     "https://en.wikipedia.org/wiki/Chromatic_number", "a non-raw URL passes through untouched");
   assert.equal(readable(null), null, "a row with no pinned URL must not crash the transform");
+  assert.equal(readable("https://raw.githubusercontent.com/teorth/optimizationproblems/main/constants/1a.md", "abc1234"),
+    "https://github.com/teorth/optimizationproblems/blob/abc1234/constants/1a.md", "with the mirrored commit given, upstream's main becomes that commit");
+  assert.equal(readable("https://github.com/someone/else/blob/main/x.md", "abc1234"),
+    "https://github.com/someone/else/blob/main/x.md", "only upstream's own links are pinned to the mirrored commit");
+  assert.ok(!html.includes("optimizationproblems/blob/main/"), "no index link may open upstream's moving main branch");
   assert.ok(!/href="ledger\/teorth-optimizationproblems/.test(html),
     "the constant-name link must not point at the Pages-served .md, which browsers show as raw text");
   assert.ok(!/href="https:\/\/raw\.githubusercontent\.com[^"]*">source/.test(html),
     "the source link must not hand a reader the checker's raw URL");
   assert.equal((html.match(/href="https:\/\/github\.com\/u00dxk2\/bounds-ledger\/blob\/main\/ledger\/[^"]*" data-mark>/g) || []).length, rows.length,
     "every row's name must link to our mirror copy in a form that renders");
-  assert.ok(html.includes('href="https://github.com/teorth/optimizationproblems/blob/main/constants/10a.md">source'),
-    "a raw-URL row must render its source link as the blob view");
+  assert.ok(html.includes('href="https://github.com/teorth/optimizationproblems/blob/e70b4a45ae3a6218785088591e26521c20cfd49f/constants/10a.md">source'),
+    "a raw-URL row must render its source link as the blob view at the mirrored commit");
   assert.ok(html.includes('href="https://example.invalid/2a.md">source'),
     "a non-raw URL must reach the page untouched — readable() is a rewrite, not a rule about hosts");
 
