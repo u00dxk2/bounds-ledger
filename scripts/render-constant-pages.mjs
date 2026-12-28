@@ -149,8 +149,9 @@ const SITEMAP = join(ROOT, "sitemap.xml");
  * conclusion on the wrong clause — an old date is not neglect BECAUSE of the daily check, not
  * because of what publishing does.
  */
-export const FRESHNESS =
-  "This row is re-checked against upstream every day by a scheduled job, so an old date above does not mean nobody has looked. The dates and values above change only after an upstream change has been verified and published here, so an old date does not prove nothing has moved upstream either.";
+// The two sentences that stood here were DELETED on 2026-12-28 (release 1 of the split refresh): the first
+// gave a daily attempt as a result, and the second called every published change verified, which four rows
+// of that refresh are not. The footer keeps the link to the run history. A-156 decides what may replace them.
 
 // The handbook look (design rollout, 2026-11-18 MT; A-110's SCREENS.md NEXT row for these pages):
 // docs/DESIGN.md's cool tinted neutrals, its book serif for the headline from faces already on the
@@ -1135,9 +1136,6 @@ export function auditBlock(id, store, shown = []) {
     }).join("; ");
     parts.push(`${boundHere > 0 ? "Also attempted" : "Attempted"}, and the source could NOT be read: ${named}. ${tried.length === 1 ? "That row is" : "Those rows are"} not counted as read.`);
   }
-  if (boundHere === 0 && tried.length > 0 && otherHere === 0 && countRows(mine.filter(isStale)) === 0) {
-    parts.push("No bound row of this constant has been read against its source, including the last-listed rows shown above.");
-  }
   if (otherHere > 0) {
     const n = `${otherHere} reference entr${otherHere === 1 ? "y" : "ies"}`;
     const verb = otherHere === 1 ? "was" : "were";
@@ -1149,7 +1147,6 @@ export function auditBlock(id, store, shown = []) {
   if (staleHere > 0) {
     parts.push(`${staleHere} audited bound row(s) here no longer match the current table at the line they were checked against; those verdicts describe an earlier version and are not counted.`);
   }
-  parts.push("A row not listed here has NOT been checked.");
 
   // THE HEADING SAYS WHAT HAPPENED (2026-09-29, round 3). It read "Read against its cited source" above
   // a bullet saying the source could not be read at all. When no audit of this constant reached its
@@ -1452,7 +1449,7 @@ ${watchLine(r)}
 <div class="cite"><strong>Cite this row</strong><code>${esc(citation(r, sha))}</code></div>
 <footer><p>${esc(DISCLAIMER)}</p>
 <p>Mirrored from <code style="display:inline;padding:.1rem .3rem">teorth/optimizationproblems@${esc(String(sha).slice(0, 7))}</code>${mirroredOn ? ` on ${esc(mirroredOn)}` : ""} — a snapshot at that commit, not a live read.</p>
-<p>${esc(FRESHNESS)} The latest check and its verdict: <a href="${esc(RUNS)}">run history</a>.</p>
+<p>The latest check and its verdict: <a href="${esc(RUNS)}">run history</a>.</p>
 <p>For AI agents and other programs: <a href="${esc(SITE)}llms.txt">llms.txt</a> describes this site, and <a href="${esc(SITE)}constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p></footer>
 <script>
 ${copyCiteScript("div.cite")}
@@ -1463,7 +1460,7 @@ ${staleListScript()}
 
 // The footer's exact rendered text for the fixture below (sha abc1234def). Updated DELIBERATELY
 // when the footer changes; an added sentence cannot slip in unreviewed.
-const FOOTER_PIN = "These are the LAST-LISTED rows of this constant&#39;s bounds table upstream — a listing position, not a statement that either bound is the strongest or most recent known. Upstream keeps superseded and inferior rows because the tables are histories. Read the source file before citing. Mirrored from teorth/optimizationproblems@abc1234 — a snapshot at that commit, not a live read. This row is re-checked against upstream every day by a scheduled job, so an old date above does not mean nobody has looked. The dates and values above change only after an upstream change has been verified and published here, so an old date does not prove nothing has moved upstream either. The latest check and its verdict: run history. For AI agents and other programs: llms.txt describes this site, and constants.json lists each constant in the main index, with its last-listed rows as text.";
+const FOOTER_PIN = "These are the LAST-LISTED rows of this constant&#39;s bounds table upstream — a listing position, not a statement that either bound is the strongest or most recent known. Upstream keeps superseded and inferior rows because the tables are histories. Read the source file before citing. Mirrored from teorth/optimizationproblems@abc1234 — a snapshot at that commit, not a live read. The latest check and its verdict: run history. For AI agents and other programs: llms.txt describes this site, and constants.json lists each constant in the main index, with its last-listed rows as text.";
 
 async function selftest() {
   const claims = [
@@ -1512,16 +1509,15 @@ async function selftest() {
   assert.match(html, /abc1234/, "the page must name the upstream sha it is a snapshot of");
   assert.match(html, /canonical/, "each page needs a canonical URL or duplicates compete in search");
 
-  // FRESHNESS (2026-09-22). Meaning first: the page says it is re-checked, says an old date is not
-  // neglect, and hands the reader the live read. Scoped to the FOOTER, where it is rendered, and
+  // FRESHNESS (2026-09-22; sentences deleted 2026-12-28). Meaning first: the page claims neither a daily
+  // result nor a verified change, and hands the reader the live read. Scoped to the FOOTER, where it is rendered, and
   // proven non-empty before anything is asserted inside it.
   const footer = (html.match(/<footer>.*?<\/footer>/s) || [""])[0];
   assert.ok(footer.length > 100, "positive control: the footer must exist before anything is asserted inside it");
-  assert.ok(footer.includes("re-checked against upstream every day"), "a constant page must say it is re-checked, not only that it is a snapshot");
-  assert.ok(footer.includes("does not mean nobody has looked"), "a constant page must say an old date is not neglect");
+  assert.ok(!/every day|verified and published/.test(footer), "a constant page must not state the daily attempt as a result, or call a published change verified");
   assert.match(footer, /href="https:\/\/github\.com\/u00dxk2\/bounds-ledger\/actions\/workflows\/reverify\.yml"/, "a constant page must link the live read of the last check");
   // THE WHOLE FOOTER IS PINNED (adversarial review, 2026-09-22), for two reasons it found.
-  // (a) `footer.includes(esc(FRESHNESS))` was a TAUTOLOGY — the footer is built FROM esc(FRESHNESS),
+  // (a) `footer.includes(esc(FRESHNESS))` was a TAUTOLOGY — the footer was built FROM esc(FRESHNESS),
   //     so it compared the output with its own input and survived every rewrite of that constant.
   // (b) A literal guard on one steadiness phrasing was evaded by appending a fresh one ("An old date
   //     above means this bound has been steady."), selftest still green. Enumerating forbidden words
@@ -2692,7 +2688,7 @@ async function selftest() {
   assert.ok(Number.isSafeInteger(liveCited) && liveCited > 0 && liveCited !== 999, "positive control: the live cited-row figure is readable from the store and differs from the fixture");
   assert.ok(!audited.includes(String(liveCited)), "a fixture denominator of 999 must not render the LIVE figure — that would prove the number is baked in");
   assert.ok(audited.includes("2026-01-02"), "the denominator must carry the date it was measured, or it goes stale in silence");
-  assert.ok(audited.includes("has NOT been checked"), "the block must say plainly that unlisted rows are unchecked");
+  assert.ok(!audited.includes("has NOT been checked"), "the block must not say an unlisted row was never checked: a row can be read when the copy is updated");
 
   // (h) MEANING: populations are not conflated. The corpus figure counts cited BOUND ROWS, so a reference-entry
   //     check must be reported separately rather than folded into that ratio.
@@ -2746,8 +2742,8 @@ async function selftest() {
   assert.ok(!/further bound row/.test(unreadOnly), "with nothing read there is nothing for 'further' to be further than");
   assert.ok(/the bound row <code[^>]*>\$9\.555555\$<\/code> citing \[RU\]/.test(unreadOnly), "the attempted row is named by its value and key, not counted");
   assert.ok(!/one of the last-listed rows shown above/.test(unreadOnly), "a tried row that is not a displayed pin must not be called one");
-  assert.ok(unreadOnly.includes("No bound row of this constant has been read against its source, including the last-listed rows shown above."),
-    "the page must say the rows shown are unread too, so the attempt cannot be read as doubt about them alone");
+  assert.ok(!unreadOnly.includes("No bound row of this constant has been read against its source"),
+    "the page must not say the rows shown are unread: a row can be read when the copy is updated");
   // ...and when the tried row IS a displayed pin (0 of 7 live on 2026-09-29, so only a fixture can
   // reach this branch), the page says so. Whole-row equality: the fixture's pin is `| 2.5 |`.
   const shownUnread = renderPage(row, "abc1234def", {
