@@ -223,21 +223,6 @@ Coverage is every constant file in the mirror — an upper- and a lower-bound pi
 - **Limited scope.** This is not a survey of mathematical records; it watches files mirrored from one repository, one section of one survey, and a few pinned pages.
 - **Known limit:** this ledger checks that the text it copied or pinned is still there. It does not verify the mathematics behind any record — the depth audit above reads a sampled row against the source it cites, which is a different and much weaker thing than checking a proof. Where a bound is supported by a claimed proof that has not been refereed, the ledger tracks the row and upstream's own hedging — it does not adjudicate the proof.
 
-## One thing deliberately removed
-
-This repository records an outward correction sent to the maintainer of another site in July 2026. That
-person is not named here, and the text of the message is not reproduced — both were removed before this
-repository was made public. They were private correspondence with someone who never asked to be written
-about, and nothing in the mathematics depends on either.
-
-What remains is the finding itself, which is about a *page*, not a person: a public problem index listed an
-upper bound that later curated work had superseded. Where documents here discuss the wording of that
-message, they describe its substance and what review changed, which is the part with any methodological
-value.
-
-Citations of published papers by that author elsewhere in this repository are ordinary scholarly
-references in mirrored upstream content, and are untouched.
-
 ## Tell us this ledger is wrong
 
 **Open an issue.** A pinned value that no longer matches its source, a claim whose citation does not
