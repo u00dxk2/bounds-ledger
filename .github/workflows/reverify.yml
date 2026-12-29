@@ -115,6 +115,11 @@ jobs:
         run: node scripts/check-render-ids.mjs --selftest
       - name: Check no tracked file carries a Render resource id (no network)
         run: node scripts/check-render-ids.mjs
+      # A path into a Windows user folder prints an account name, and often a session id.
+      - name: Self-test user-folder path check (no network)
+        run: node scripts/check-user-paths.mjs --selftest
+      - name: Check no tracked file prints a user-folder path (no network)
+        run: node scripts/check-user-paths.mjs
       # A-103: the first leg of `npm run check` skips the fleet entry guard, saying so, when
       # the skylark-site checkout is not beside the clone (a visitor's clone, and this runner).
       # The selftest proves the skip, the forwarded exit code when the guard is present, and

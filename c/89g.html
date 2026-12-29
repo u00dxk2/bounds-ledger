@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramsey multiplicity constant of K₉: upper and lower bounds (89g) — Bounds Ledger</title>
+<meta name="description" content="Last-listed rows, mirrored 2026-12-29. Read the rows and any notes on the page before citing. Ramsey multiplicity constant of K₉ in teorth/optimizationproblems, with a link to the upstream source file and a citation you can copy.">
+<link rel="canonical" href="https://u00dxk2.github.io/bounds-ledger/c/89g.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bounds Ledger">
+<meta property="og:title" content="Ramsey multiplicity constant of K₉: upper and lower bounds (89g) — Bounds Ledger">
+<meta property="og:description" content="Last-listed rows, mirrored 2026-12-29. Read the rows and any notes on the page before citing. Ramsey multiplicity constant of K₉ in teorth/optimizationproblems, with a link to the upstream source file and a citation you can copy.">
+<meta property="og:url" content="https://u00dxk2.github.io/bounds-ledger/c/89g.html">
+<link rel="alternate" type="application/atom+xml" title="89g: recorded changes to its pinned bound cells" href="https://u00dxk2.github.io/bounds-ledger/c/89g.xml">
+<style>:root{--ink:#14181f;--muted:#566072;--line:#dde2ea;--code:#f2f5fa;--paper:#fbfcfe;--display:"Palatino Linotype",Palatino,"Iowan Old Style","Book Antiqua",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;padding:1.5rem 1.25rem 3rem;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);max-width:52rem;margin-inline:auto}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+h1{font-family:var(--display);font-weight:700;letter-spacing:-.01em;font-size:1.625rem;line-height:1.3;margin:.2rem 0 .1rem}
+.id{font-size:.875rem;color:var(--muted)}
+.back{font-size:.875rem;display:inline-block;margin-bottom:1.5rem}
+dl{margin:1.5rem 0;padding:.25rem 0 0;border-top:3px double var(--ink)}dt{font-weight:600;font-size:.875rem;color:var(--ink);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}dt:first-child{border-top:0}
+dd{margin:.375rem 0 0}code{display:block;background:var(--code);border-radius:2px;padding:.5rem .75rem;font-size:.875rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.when{display:block;font-size:.875rem;color:var(--muted);margin-top:.375rem}
+.when:has(a){display:block;width:max-content;max-width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:.25rem .5rem}
+.pin{font-size:.875rem;color:var(--muted);margin-top:.375rem}
+.refs{display:block;font-size:.875rem;margin-top:.375rem;overflow-wrap:anywhere}
+.sel{color:var(--muted);font-size:.875rem}
+.none{color:var(--muted)}
+ul.audit{margin:.375rem 0 0;padding-left:1rem}ul.audit li{margin:.25rem 0}
+ul.oai{margin:.375rem 0 0;padding-left:1rem}ul.oai li{margin:.25rem 0 .75rem}ul.oai p{margin:.375rem 0}ul.oai .tag{color:var(--muted);font-size:.875rem}
+.ours{display:block;width:max-content;max-width:100%;margin-top:.5rem;font-size:.875rem}
+.ours+.ours{margin-top:.25rem}
+.actions{margin:1.5rem 0;padding-top:1rem;border-top:1px solid var(--line);font-size:.875rem}
+.cite code{user-select:all;margin-top:.5rem}
+.copy{margin-left:.5rem;font:inherit;font-size:.875rem;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:.25rem .5rem;cursor:pointer}.copied{margin-left:.5rem;color:var(--muted);font-size:.875rem}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
+@media(max-width:60rem){
+.actions a{display:inline-block;min-height:44px;padding:.7rem .3rem}
+.copy{min-height:44px}
+}</style>
+<a class="back" href="https://u00dxk2.github.io/bounds-ledger/#c-89g">&larr; all constants</a>
+<h1>Ramsey multiplicity constant of K₉</h1>
+<div class="id">89g</div>
+
+<dl>
+<dt>Upper bound, last-listed row</dt><dd><code>| $0.593472801178 \cdot 2^{-35}$\* | [Bus2026-89g] | Exact value $\frac{20880967861231}{2^{45}} \cdot 2^{-35} = 0.59347280117751\ldots \cdot 2^{-35}$, rounded up in the Bound column. A step graphon on $16384$ equal blocks with labels $(u,z)$, $u,z \in \mathbb{F}\_2^7$, written as numbers from $0$ to $127$ with $7$ binary digits. For the difference $(du,dz)$ of two labels (bitwise XOR) the pair is red if $f=0$ and blue if $f=1$, also inside a block, where $f = du \cdot \pi(dz) + h(dz) \bmod 2$ and the dot product is the number of common digits $1$. The permutation $\pi$ is its own inverse. It exchanges $0,15$; $1,6$; $2,14$; $3,13$; $4,12$; $5,8$; $7,10$; $9,11$; and $2k,2k+1$ for $8 \le k \le 63$. The function $h$ is $1$ for $dz \in \\{0,1,2,3,4,5,7,9,16,19,20,22,24,26,28,31\\}$ and for odd $dz \ge 33$, and $0$ otherwise. The family (3) of [Mit2026-89g] is the special case in which $\pi$ exchanges $2k,2k+1$ for all $k$, $h(0)=0$, and $h(2k+1)=1-h(2k)$ for all $k$. The use of another permutation is taken from [Kin2026-89e], which has it for $K\_8$. The count puts one of the nine labels at $0$ and runs over $13049105476$ lists of the $z$ parts of the others. Each stands for a class of lists with equal terms, and the sizes of the classes add up to $2^{56}$. Three programs by the same project give the same fraction. All three use the same symmetry reductions, which are proved in `WHY.md`. Asterisked: self-hosted, unrefereed, and not replayed by a third party. |</code><span class="refs">In its reference column: <a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/89g.md?plain=1#L38">[Bus2026-89g]</a> (links: <a href="https://github.com/computationalcore/ramsey-multiplicity-k8/tree/4e4f2e9203e97d4dcfd822fdae917309153c9940">Description, proof of the count and program</a>).</span><span class="when">tracked since 2026-12-29 — no movement seen yet</span></dd>
+<dt>Lower bound, last-listed row</dt><dd><code>| $7.75 \times 10^{-17}$\* | [Sha2026-89gL] | As stated by the source, December 23, 2026. Not recomputed for this page. |</code><span class="refs">In its reference column: <a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/89g.md?plain=1#L46">[Sha2026-89gL]</a> (links: <a href="https://github.com/tee-20190/ramsey-multiplicity-lower-bounds/tree/ec6951b939812efe93d827e36f1a036f349f5093">Paper, certificates and programs</a>, <a href="https://doi.org/10.5281/zenodo.25575626">doi:10.5281/zenodo.25575626</a>).</span><span class="when">tracked since 2026-12-29 — no movement seen yet</span></dd>
+<dt>Pull request changing this constant's file, open upstream on 2026-12-29</dt><dd><ul class="oai"><li><a href="https://github.com/teorth/optimizationproblems/pull/1658">pull request 1658</a>, opened 2026-12-29</li></ul><span class="when">This list does not say what it proposes. The rows above come from our copy of the source table.</span></dd>
+</dl>
+<p class="star">Upstream marks bounds &ldquo;for which the level of available verification is currently at minimal levels&rdquo; with an asterisk (<a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/README.md">upstream&rsquo;s README</a>).</p>
+<div class="actions">
+<a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/89g.md?plain=1">the mirrored file</a> &middot;
+<a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/89g.md">upstream source</a> &middot;
+<a href="https://github.com/u00dxk2/bounds-ledger/issues/new?title=Row%20looks%20wrong%3A%20Ramsey%20multiplicity%20constant%20of%20%24K%5C_9%24%20(89g)&amp;body=Constant%3A%20Ramsey%20multiplicity%20constant%20of%20%24K%5C_9%24%20(89g)%0ALedger%20mirror%3A%20upstream%20493c248%0A%0AWhat%20the%20source%20says%3A%0A%0AWhere%20you%20saw%20it%20(link%20or%20citation)%3A">looks wrong?</a>
+</div>
+<p class="watch"><a href="https://u00dxk2.github.io/bounds-ledger/c/89g.xml">Atom feed</a> of changes we recorded in this constant's last-listed bound cells. <a href="https://u00dxk2.github.io/bounds-ledger/changes.xml">One feed for all the constants on this site's main list</a>.</p>
+<div class="cite"><strong>Cite this constant</strong><code>Bounds Ledger — Ramsey multiplicity constant of K₉ (89g)
+upper bound: $0.593472801178 \cdot 2^{-35}$\* (tracked since 2026-12-29 — no movement seen yet)
+lower bound: $7.75 \times 10^{-17}$\* (tracked since 2026-12-29 — no movement seen yet)
+Mirrored from teorth/optimizationproblems@493c248. These were the last-listed rows of that constant&#39;s bounds table at that commit — a listing position, not a statement that this bound is the strongest or most recent. A snapshot at that sha, not a live read.
+https://u00dxk2.github.io/bounds-ledger/c/89g.html</code></div>
+<footer><p>These were the last-listed rows of this constant&#39;s bounds table at the commit named below: a listing position, not a statement that either bound is the strongest or most recent known. Read the source file before citing.</p>
+<p>Mirrored from <code style="display:inline;padding:.1rem .3rem">teorth/optimizationproblems@493c248</code> on 2026-12-29 — a snapshot at that commit, not a live read.</p>
+<p>Runs of our check: <a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>.</p>
+<p>For AI agents and other programs: <a href="https://u00dxk2.github.io/bounds-ledger/llms.txt">llms.txt</a> describes this site, and <a href="https://u00dxk2.github.io/bounds-ledger/constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p></footer>
+<script>
+(function(){
+  var cites=document.querySelectorAll('div.cite');
+  for(var i=0;i<cites.length;i++)add(cites[i]);
+  function add(d){
+    var code=d.querySelector('code');
+    if(!code)return;
+    var b=document.createElement('button'),st=document.createElement('span');
+    b.type='button';b.className='copy';b.textContent='Copy citation';
+    st.className='copied';st.setAttribute('role','status');
+    d.insertBefore(b,code);d.insertBefore(st,code);
+    var last=0;
+    b.addEventListener('click',function(){
+      var text=code.textContent,me=++last;
+      st.textContent='';
+      function pick(){
+        if(me!==last)return;
+        var r=document.createRange();r.selectNodeContents(code);
+        var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+        st.textContent='Selected. Use your Copy command.';
+      }
+      try{navigator.clipboard.writeText(text).then(function(){if(me===last)st.textContent='Copied';},pick);}
+      catch(e){pick();}
+    });
+  }
+})();
+</script>
+</html>

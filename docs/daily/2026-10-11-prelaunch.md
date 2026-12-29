@@ -52,7 +52,7 @@ Cycle 6 of the rolling session (the third cycle since the 2026-10-10 evening), l
 
 **Next action:** improve. First command, the population read, to be re-run at the close:
 ```
-node C:/Users/david/AppData/Local/Temp/claude/C--dev-skylark-bounds-ledger/3f94d69e-b3b0-450b-af26-e2044f9a42cd/scratchpad/a63pop.mjs
+node a63pop.mjs   (a scratch script; its folder was removed from this line on 2026-12-29)
 ```
 (It is a scratch script and so not a durable read; the durable form is the Grep the row names: count `This page does not yet say which part` across `c/`, 19 files today.)
 

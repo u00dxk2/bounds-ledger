@@ -68,7 +68,7 @@ export const ABOUT =
 // The fixed reading of every lastListedRow, compared EXACTLY (Codex r1: a clause check passed a meaning
 // string with a contradicting sentence appended).
 export const MEANING =
-  "lastListedRow is the row that teorth/optimizationproblems lists last in that side's bounds table, as text, with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. The rows come from upstream's tables and the names are upstream's titles, some written here in plain text; neither is this ledger's judgment. When a row names a source, read the row with the constant's page and the upstream source file before citing that source.";
+  "lastListedRow is the row that was last in that side's bounds table in our copy of teorth/optimizationproblems, taken at the commit this file names, as text, with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. The rows come from upstream's tables and the names are upstream's titles, some written here in plain text; neither is this ledger's judgment. When a row names a source, read the row with the constant's page and the upstream source file before citing that source.";
 
 export const DATES =
   "currentTextSince is the date the constant's page shows beside that row. It comes from this ledger's own commit history, not upstream's: the author date of the newest commit on this ledger's main line where more of its claims held that exact row text than in the commit before. It can be the day this ledger started tracking the row. It is null when no such commit is found, the history could not be read, or that date is not a valid YYYY-MM-DD day.";
@@ -89,11 +89,11 @@ export function llmsText() {
 
 ## What a row means
 
-Each constant has a page showing, for each side that has one, the row upstream lists last in its upper-bound table and the row it lists last in its lower-bound table, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Read the row with its notes, and the upstream source file, before citing it.
+Each constant has a page showing, for each side that has one, the row that was last in upstream's upper-bound table and the row that was last in its lower-bound table when our copy was taken, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Read the row with its notes, and the upstream source file, before citing it.
 
 ## How to cite a constant
 
-When a row names a source, cite that source rather than this ledger. Each constant page links upstream's source file and has a "Cite this row" block naming the constant, the upstream commit the rows were mirrored at, and the page's address. Upstream may have changed since that commit; the page says when the mirror was taken.
+When a row names a source, cite that source rather than this ledger. Each constant page links upstream's source file and has a "Cite this constant" block naming the constant, the upstream commit the rows were mirrored at, and the page's address. Upstream may have changed since that commit; the page says when the mirror was taken.
 
 ## Files
 

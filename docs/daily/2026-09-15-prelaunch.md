@@ -85,7 +85,7 @@ _Written last, from live commands. A report cannot name the commit that lands it
 - **Gate:** exit 0 at `9c23621`, `failedGates: []`, `check:brief` UNVERIFIABLE by design (A-41) — release: `npm run verify > tmp/verify-out.txt 2>&1`, receipt at `tmp/.verify-receipt.json`.
 - **Claims:** 241 total, 239 hold, 0 broken/unreachable, 2 unverified (manual: `C-7`, `C-9`) — from the same gate run.
 - **Mirror:** no drift, 116 files match upstream `9d57db8` — same run.
-- **Ledger:** 62 rows, 18 open — release: `node C:/Users/.../stocktake.mjs` is a scratch script; the durable read is `node scripts/sky.mjs check-due-gates-dispositioned.mjs --print --today=2026-09-15`, which listed 2 due (both dispositioned) and 0 overdue.
+- **Ledger:** 62 rows, 18 open — release: `stocktake.mjs` is a scratch script; the durable read is `node scripts/sky.mjs check-due-gates-dispositioned.mjs --print --today=2026-09-15`, which listed 2 due (both dispositioned) and 0 overdue.
 - **Depth audit:** 19 entries — 10 sound, 0 defective, 5 unresolved, 4 unreachable; 10 drawn by position, 9 on suspicion — release: `node scripts/depth-audit.mjs`.
 - **Public page:** 115 constants; `c/1b.html` serves HTTP 200 at 8,426 bytes with the H2016 row present — release: a fetch of `https://u00dxk2.github.io/bounds-ledger/c/1b.html`.
 - **Issues:** 0 open — release: `gh issue list --repo u00dxk2/bounds-ledger --state open`.

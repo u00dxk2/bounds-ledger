@@ -141,6 +141,15 @@ function expectsAt(root, sha) {
 function occurrences(expects, expect) {
   return expects.reduce((n, e) => n + (e === expect ? 1 : 0), 0);
 }
+// One commit's own log line, read once per process (2026-12-29: about 350 pins ask about some 60 commits,
+// and each ask started a git process). A commit's fields never change under its sha; a failure throws and
+// is not remembered.
+const lineCache = new Map();
+function commitLine(root, sha, format) {
+  const key = `${root}\0${sha}\0${format}`;
+  if (!lineCache.has(key)) lineCache.set(key, gitText(root, ["log", "-1", `--format=${format}`, "--date=short", sha]).trim());
+  return lineCache.get(key);
+}
 function pickaxeLog(expect, format, root) {
   if (typeof expect !== "string" || expect === "") return "";
   const { revs, shallow } = mainLineRevs(root);
@@ -158,7 +167,7 @@ function pickaxeLog(expect, format, root) {
       if (shallow) return ""; // a grafted boundary, not a real root: its true parent is not here
       before = 0;
     }
-    if (now > before) return gitText(root, ["log", "-1", `--format=${format}`, "--date=short", sha]).trim();
+    if (now > before) return commitLine(root, sha, format);
   }
   return "";
 }

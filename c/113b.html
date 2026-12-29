@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Three-dimensional random Euclidean minimum matching constant: upper and lower bounds (113b) — Bounds Ledger</title>
-<meta name="description" content="Last-listed rows, mirrored 2026-12-28. Read the rows and any notes on the page before citing. Three-dimensional random Euclidean minimum matching constant in teorth/optimizationproblems, with a link to the upstream source file and a citation you can copy.">
+<meta name="description" content="Last-listed rows, mirrored 2026-12-29. Read the rows and any notes on the page before citing. Three-dimensional random Euclidean minimum matching constant in teorth/optimizationproblems, with a link to the upstream source file and a citation you can copy.">
 <link rel="canonical" href="https://u00dxk2.github.io/bounds-ledger/c/113b.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bounds Ledger">
 <meta property="og:title" content="Three-dimensional random Euclidean minimum matching constant: upper and lower bounds (113b) — Bounds Ledger">
-<meta property="og:description" content="Last-listed rows, mirrored 2026-12-28. Read the rows and any notes on the page before citing. Three-dimensional random Euclidean minimum matching constant in teorth/optimizationproblems, with a link to the upstream source file and a citation you can copy.">
+<meta property="og:description" content="Last-listed rows, mirrored 2026-12-29. Read the rows and any notes on the page before citing. Three-dimensional random Euclidean minimum matching constant in teorth/optimizationproblems, with a link to the upstream source file and a citation you can copy.">
 <meta property="og:url" content="https://u00dxk2.github.io/bounds-ledger/c/113b.html">
 <link rel="alternate" type="application/atom+xml" title="113b: recorded changes to its pinned bound cells" href="https://u00dxk2.github.io/bounds-ledger/c/113b.xml">
 <style>:root{--ink:#14181f;--muted:#566072;--line:#dde2ea;--code:#f2f5fa;--paper:#fbfcfe;--display:"Palatino Linotype",Palatino,"Iowan Old Style","Book Antiqua",Georgia,serif}
@@ -21,7 +21,6 @@ dl{margin:1.5rem 0;padding:.25rem 0 0;border-top:3px double var(--ink)}dt{font-w
 dd{margin:.375rem 0 0}code{display:block;background:var(--code);border-radius:2px;padding:.5rem .75rem;font-size:.875rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
 .when{display:block;font-size:.875rem;color:var(--muted);margin-top:.375rem}
 .when:has(a){display:block;width:max-content;max-width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:.25rem .5rem}
-.stale:not([hidden]){display:block;font-size:.875rem;font-weight:600;margin-top:.375rem}
 .pin{font-size:.875rem;color:var(--muted);margin-top:.375rem}
 .refs{display:block;font-size:.875rem;margin-top:.375rem;overflow-wrap:anywhere}
 .sel{color:var(--muted);font-size:.875rem}
@@ -43,25 +42,25 @@ footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:v
 <div class="id">113b</div>
 
 <dl>
-<dt>Upper bound, last-listed row</dt><dd><code>| $0.3990$\* | [Gup2026-3D] | Computer-assisted, not peer reviewed. The same rule in the same columns and with the same classes of height gaps, but with at most $5$ unmatched points, each matched at the latest $7$ points after it appeared. The full table would be too large, so the rule may only enter a fixed list of states: the number of unmatched points is capped depending on how long the oldest one has waited, very wide gaps are excluded when many points wait, and from every listed state some decision leads to a listed state again. A rule with such a restriction is still an online matching rule, so the inequality is needed only at the $12859754337$ listed states. Two programs give $0.3989238$ and $0.3989131$; the first starts from the potential function computed by the second, which is allowed because any nonnegative function may be used. |</code><span class="refs">Cited in this row: <a href="https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/113b.md?plain=1#L38">[Gup2026-3D]</a>, whose entry in upstream&#39;s reference list links to <a href="https://github.com/mnn31/random-euclidean-constants-3d/tree/0bf5f10be26fbaf86c0dcefb84d8bbbb278f6d8a/matching">random-euclidean-constants-3d @ 0bf5f10, folder matching/</a>.</span><span class="when">tracked since 2026-12-28 — no movement seen yet</span></dd>
-<dt>Lower bound, last-listed row</dt><dd><code>| $0.2934$\* | [Gup2026-3D] | Computer-assisted, not peer reviewed. The method is the &quot;charge at the other endpoint&quot; lower bound of [Eri2026-MM, Section 3] for the plane, transposed to $d = 3$. Each point $x$ gets $p\_x = (a r\_x + h\_x)/2$, with $r\_x$ the nearest-neighbour distance and $h\_x = \min\_{y \ne x} (\lvert x y\rvert - a r\_y)$. Then $p\_x + p\_y \le \lvert x y \rvert$, so by weak duality $C\_{113b} \ge \mathbb{E}^0 p\_0$ (Palm expectation). $\mathbb{E}^0 p\_0$ is bounded below by a first-moment exclusion over two balls, in closed form except for a two-dimensional integral. With $a = 3/4$, a program in ball arithmetic (python-flint) gives $0.293445$. A second, separately written program in interval arithmetic with directed rounding gives $0.2936088$. The float value of the bound is $0.29361$. |</code><span class="refs">Cited in this row: <a href="https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/113b.md?plain=1#L38">[Gup2026-3D]</a>, whose entry in upstream&#39;s reference list links to <a href="https://github.com/mnn31/random-euclidean-constants-3d/tree/0bf5f10be26fbaf86c0dcefb84d8bbbb278f6d8a/matching">random-euclidean-constants-3d @ 0bf5f10, folder matching/</a>.</span><span class="when">tracked since 2026-12-28 — no movement seen yet</span></dd>
-
+<dt>Upper bound, last-listed row</dt><dd><code>| $0.3990$\* | [Gup2026-3D] | Computer-assisted, not peer reviewed. The same rule in the same columns and with the same classes of height gaps, but with at most $5$ unmatched points, each matched at the latest $7$ points after it appeared. The full table would be too large, so the rule may only enter a fixed list of states: the number of unmatched points is capped depending on how long the oldest one has waited, very wide gaps are excluded when many points wait, and from every listed state some decision leads to a listed state again. A rule with such a restriction is still an online matching rule, so the inequality is needed only at the $12859754337$ listed states. Two programs give $0.3989238$ and $0.3989131$; the first starts from the potential function computed by the second, which is allowed because any nonnegative function may be used. |</code><span class="refs">In its reference column: <a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/113b.md?plain=1#L38">[Gup2026-3D]</a> (links: <a href="https://github.com/mnn31/random-euclidean-constants-3d/tree/0bf5f10be26fbaf86c0dcefb84d8bbbb278f6d8a/matching">random-euclidean-constants-3d @ 0bf5f10, folder matching/</a>).</span><span class="when">tracked since 2026-12-28 — no movement seen yet</span></dd>
+<dt>Lower bound, last-listed row</dt><dd><code>| $0.2934$\* | [Gup2026-3D] | Computer-assisted, not peer reviewed. The method is the &quot;charge at the other endpoint&quot; lower bound of [Eri2026-MM, Section 3] for the plane, transposed to $d = 3$. Each point $x$ gets $p\_x = (a r\_x + h\_x)/2$, with $r\_x$ the nearest-neighbour distance and $h\_x = \min\_{y \ne x} (\lvert x y\rvert - a r\_y)$. Then $p\_x + p\_y \le \lvert x y \rvert$, so by weak duality $C\_{113b} \ge \mathbb{E}^0 p\_0$ (Palm expectation). $\mathbb{E}^0 p\_0$ is bounded below by a first-moment exclusion over two balls, in closed form except for a two-dimensional integral. With $a = 3/4$, a program in ball arithmetic (python-flint) gives $0.293445$. A second, separately written program in interval arithmetic with directed rounding gives $0.2936088$. The float value of the bound is $0.29361$. |</code><span class="refs">In its reference column: <a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/113b.md?plain=1#L38">[Gup2026-3D]</a> (links: <a href="https://github.com/mnn31/random-euclidean-constants-3d/tree/0bf5f10be26fbaf86c0dcefb84d8bbbb278f6d8a/matching">random-euclidean-constants-3d @ 0bf5f10, folder matching/</a>).</span><span class="when">tracked since 2026-12-28 — no movement seen yet</span></dd>
+<dt>Pull request changing this constant's file, open upstream on 2026-12-29</dt><dd><ul class="oai"><li><a href="https://github.com/teorth/optimizationproblems/pull/1647">pull request 1647</a>, opened 2026-12-29</li></ul><span class="when">This list does not say what it proposes. The rows above come from our copy of the source table.</span></dd>
 </dl>
-<p class="star">Upstream marks bounds &ldquo;for which the level of available verification is currently at minimal levels&rdquo; with an asterisk (<a href="https://github.com/teorth/optimizationproblems/blob/0a990b535e383cc3220d76bac04589ca287f1093/README.md">upstream&rsquo;s README</a>).</p>
+<p class="star">Upstream marks bounds &ldquo;for which the level of available verification is currently at minimal levels&rdquo; with an asterisk (<a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/README.md">upstream&rsquo;s README</a>).</p>
 <div class="actions">
-<a href="https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/113b.md">the mirrored file</a> &middot;
-<a href="https://github.com/teorth/optimizationproblems/blob/0a990b535e383cc3220d76bac04589ca287f1093/constants/113b.md">upstream source</a> &middot;
-<a href="https://github.com/u00dxk2/bounds-ledger/issues/new?title=Row%20looks%20wrong%3A%20Three-dimensional%20random%20Euclidean%20minimum%20matching%20constant%20(113b)&amp;body=Constant%3A%20Three-dimensional%20random%20Euclidean%20minimum%20matching%20constant%20(113b)%0ALedger%20mirror%3A%20upstream%200a990b5%0A%0AWhat%20the%20source%20says%3A%0A%0AWhere%20you%20saw%20it%20(link%20or%20citation)%3A">looks wrong?</a>
+<a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/113b.md?plain=1">the mirrored file</a> &middot;
+<a href="https://github.com/teorth/optimizationproblems/blob/493c2489c7ae6dd56f355bd0479dca263d648c72/constants/113b.md">upstream source</a> &middot;
+<a href="https://github.com/u00dxk2/bounds-ledger/issues/new?title=Row%20looks%20wrong%3A%20Three-dimensional%20random%20Euclidean%20minimum%20matching%20constant%20(113b)&amp;body=Constant%3A%20Three-dimensional%20random%20Euclidean%20minimum%20matching%20constant%20(113b)%0ALedger%20mirror%3A%20upstream%20493c248%0A%0AWhat%20the%20source%20says%3A%0A%0AWhere%20you%20saw%20it%20(link%20or%20citation)%3A">looks wrong?</a>
 </div>
-<p class="watch"><a href="https://u00dxk2.github.io/bounds-ledger/c/113b.xml">Watch this constant</a> in an Atom feed. The feed's own description says what produces an entry and what an entry does not say; no entry quotes a bound cell, and this page shows the current rows. <a href="https://u00dxk2.github.io/bounds-ledger/changes.xml">One feed for all the constants on this site's main list</a>.</p>
-<div class="cite"><strong>Cite this row</strong><code>Bounds Ledger — Three-dimensional random Euclidean minimum matching constant (113b)
+<p class="watch"><a href="https://u00dxk2.github.io/bounds-ledger/c/113b.xml">Atom feed</a> of changes we recorded in this constant's last-listed bound cells. <a href="https://u00dxk2.github.io/bounds-ledger/changes.xml">One feed for all the constants on this site's main list</a>.</p>
+<div class="cite"><strong>Cite this constant</strong><code>Bounds Ledger — Three-dimensional random Euclidean minimum matching constant (113b)
 upper bound: $0.3990$\* (tracked since 2026-12-28 — no movement seen yet)
 lower bound: $0.2934$\* (tracked since 2026-12-28 — no movement seen yet)
-Mirrored from teorth/optimizationproblems@0a990b5. These are the last-listed rows of that constant&#39;s bounds table — a listing position, not a statement that this bound is the strongest or most recent. A snapshot at that sha, not a live read.
+Mirrored from teorth/optimizationproblems@493c248. These were the last-listed rows of that constant&#39;s bounds table at that commit — a listing position, not a statement that this bound is the strongest or most recent. A snapshot at that sha, not a live read.
 https://u00dxk2.github.io/bounds-ledger/c/113b.html</code></div>
-<footer><p>These are the LAST-LISTED rows of this constant&#39;s bounds table upstream — a listing position, not a statement that either bound is the strongest or most recent known. Upstream keeps superseded and inferior rows because the tables are histories. Read the source file before citing.</p>
-<p>Mirrored from <code style="display:inline;padding:.1rem .3rem">teorth/optimizationproblems@0a990b5</code> on 2026-12-28 — a snapshot at that commit, not a live read.</p>
-<p>The latest check and its verdict: <a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>.</p>
+<footer><p>These were the last-listed rows of this constant&#39;s bounds table at the commit named below: a listing position, not a statement that either bound is the strongest or most recent known. Read the source file before citing.</p>
+<p>Mirrored from <code style="display:inline;padding:.1rem .3rem">teorth/optimizationproblems@493c248</code> on 2026-12-29 — a snapshot at that commit, not a live read.</p>
+<p>Runs of our check: <a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>.</p>
 <p>For AI agents and other programs: <a href="https://u00dxk2.github.io/bounds-ledger/llms.txt">llms.txt</a> describes this site, and <a href="https://u00dxk2.github.io/bounds-ledger/constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p></footer>
 <script>
 (function(){
@@ -87,14 +86,6 @@ https://u00dxk2.github.io/bounds-ledger/c/113b.html</code></div>
       try{navigator.clipboard.writeText(text).then(function(){if(me===last)st.textContent='Copied';},pick);}
       catch(e){pick();}
     });
-  }
-})();
-(function(){
-  var ls=document.querySelectorAll('dd[data-read-at]');
-  for(var i=0;i<ls.length;i++){
-    var t=Date.parse(ls[i].getAttribute('data-read-at'));
-    if(!(t>0))continue;
-    if(Date.now()-t>604800000){var s=ls[i].querySelector('.stale');if(s)s.hidden=false;}
   }
 })();
 </script>

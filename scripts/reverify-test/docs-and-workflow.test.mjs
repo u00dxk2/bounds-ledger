@@ -47,7 +47,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
   assert.ok(agents.includes("git config core.hooksPath .githooks") && scripts.prepare.includes("git config core.hooksPath .githooks") && /^node scripts\/history-sweep\.mjs --staged/m.test(hook), "doc fact 5: the hook path or the hook's secret scan differs from AGENTS.md § Hard invariants");
 
   // 6. AGENTS.md § Commands: the public-tree checks run in the pre-commit hook.
-  for (const c of ["check-orphan-shas.mjs", "check-quoted-replies.mjs --staged", "check-render-ids.mjs"]) {
+  for (const c of ["check-orphan-shas.mjs", "check-quoted-replies.mjs --staged", "check-render-ids.mjs", "check-user-paths.mjs"]) {
     assert.ok(hook.includes(`node scripts/${c}`), `doc fact 6: the pre-commit hook no longer runs ${c} (AGENTS.md § Commands)`);
   }
 

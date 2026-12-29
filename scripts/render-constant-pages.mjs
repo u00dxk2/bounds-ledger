@@ -28,7 +28,7 @@ import crypto from "node:crypto";
 import { REPO, esc, unesc, copyCiteScript, ogMeta, ogMismatch } from "./lib/html.mjs";
 import { noteBlock } from "./openai-math.mjs";
 import { newerBlock, newerFor, searchLine, loadStore as loadNewerStore, validateStore as validateNewerStore, STORE as NEWER_STORE } from "./newer-results.mjs";
-import { pullsBlock, staleListScript, loadStore as loadPullsStore, validateStore as validatePullsStore, STORE as PULLS_STORE } from "./open-pulls.mjs";
+import { pullsBlock, loadStore as loadPullsStore, validateStore as validatePullsStore, STORE as PULLS_STORE } from "./open-pulls.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUTDIR = join(ROOT, "c");
@@ -131,7 +131,7 @@ const SITEMAP = join(ROOT, "sitemap.xml");
 /**
  * WHEN WE LAST LOOKED, said on the page a citer actually lands on (2026-09-22). The index has
  * said this since 2026-08-27; the constant pages never did. Those pages are what a search result
- * or a "Cite this row" link reaches, which makes them the page this lane's user reads just before
+ * or a "Cite this constant" link reaches, which makes them the page this lane's user reads just before
  * citing. Their only freshness words were "a snapshot at that commit, not a live read", which
  * answers the reader's question ("is it current, or has nobody looked since?", docs/evangelism-bar.md)
  * with half of the truth. A dated row can look abandoned when it has been checked every day.
@@ -171,7 +171,6 @@ dl{margin:1.5rem 0;padding:.25rem 0 0;border-top:3px double var(--ink)}dt{font-w
 dd{margin:.375rem 0 0}code{display:block;background:var(--code);border-radius:2px;padding:.5rem .75rem;font-size:.875rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
 .when{display:block;font-size:.875rem;color:var(--muted);margin-top:.375rem}
 .when:has(a){display:block;width:max-content;max-width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:.25rem .5rem}
-.stale:not([hidden]){display:block;font-size:.875rem;font-weight:600;margin-top:.375rem}
 .pin{font-size:.875rem;color:var(--muted);margin-top:.375rem}
 .refs{display:block;font-size:.875rem;margin-top:.375rem;overflow-wrap:anywhere}
 .sel{color:var(--muted);font-size:.875rem}
@@ -204,8 +203,11 @@ export function loadAudits() {
     const s = JSON.parse(readFileSync(join(ROOT, "continuity", "depth-audit.json"), "utf8"));
     const audits = Array.isArray(s.audits) ? s.audits : [];
     // COMPUTED HERE AND OVERWRITTEN ON EVERY ENTRY, so a stored `inMirror: true` can never assert it.
+    // `memo` lives for this one call: each mirror file and the folder listing are read once, not once per
+    // entry (2026-12-29; that was 80 of the selftest's 215 seconds). Nothing is kept between calls.
+    const memo = new Map();
     for (const a of audits) {
-      if (a && typeof a === "object") a.inMirror = mirrorHas(a.rowFile, a.rowLine, a.rowText);
+      if (a && typeof a === "object") a.inMirror = mirrorHas(a.rowFile, a.rowLine, a.rowText, ROOT, memo);
     }
     return { audits, corpus: s.meta?.corpus || null };
   } catch {
@@ -242,14 +244,15 @@ const MIRROR_PREFIX = "ledger/teorth-optimizationproblems/constants/";
  * NEW row. Identity is the recorded location plus the recorded text; an upstream insertion that moves
  * the row is correctly read as "cannot prove it", never guessed at.
  */
-export function mirrorHas(rowFile, rowLine, rowText, root = ROOT) {
+export function mirrorHas(rowFile, rowLine, rowText, root = ROOT, memo = new Map()) {
   if (typeof rowFile !== "string" || typeof rowText !== "string") return false;
   if (!Number.isInteger(rowLine) || rowLine < 1) return false;
-  if (!mirrorFileExact(rowFile, root)) return false;
+  if (!mirrorFileExact(rowFile, root, memo)) return false;
   const want = rowText.trim();
   if (!want) return false;
   try {
-    const line = readFileSync(join(root, rowFile), "utf8").split(/\r?\n/)[rowLine - 1];
+    if (!memo.has(rowFile)) memo.set(rowFile, readFileSync(join(root, rowFile), "utf8").split(/\r?\n/));
+    const line = memo.get(rowFile)[rowLine - 1];
     return typeof line === "string" && line.trim() === want;
   } catch {
     return false;
@@ -285,17 +288,26 @@ export function headingLine(file, heading, root = ROOT) {
  * `constants/.\10c.md` as `10c.md` while GitHub serves neither. So the path must be the mirror prefix
  * plus one plain file name, and that name must appear, case and all, in the mirror directory's listing.
  */
-export function mirrorFileExact(file, root = ROOT) {
+export function mirrorFileExact(file, root = ROOT, memo = new Map()) {
   if (typeof file !== "string" || !file.startsWith(MIRROR_PREFIX)) return false;
   const name = file.slice(MIRROR_PREFIX.length);
   // A-108: the file name is a constant id plus ".md", by the one shared rule (was /^[A-Za-z0-9_-]+\.md$/).
   if (!name.endsWith(".md") || !CONSTANT_ID.test(name.slice(0, -3))) return false;
-  try { return readdirSync(join(root, MIRROR_PREFIX)).includes(name); } catch { return false; }
+  try {
+    if (!memo.has(MIRROR_PREFIX)) memo.set(MIRROR_PREFIX, readdirSync(join(root, MIRROR_PREFIX)));
+    return memo.get(MIRROR_PREFIX).includes(name);
+  } catch { return false; }
 }
 
-/** The code view of one mirrored line; `?plain=1` is what makes the anchor work (see rowLink). */
+/**
+ * The code view of one mirrored line; `?plain=1` is what makes the anchor work (see rowLink). Since
+ * 2026-12-29 it opens upstream's own file AT THE MIRRORED COMMIT, never our main branch: main moves, and a
+ * line number is only true of the copy it was read in. The mirror is byte-equal to that commit
+ * (reverify.mjs), so the line is the same one.
+ */
+const MIRROR_SHA = JSON.parse(readFileSync(join(ROOT, "ledger", "teorth-optimizationproblems", "manifest.json"), "utf8")).sha;
 function mirrorLineHref(file, line) {
-  return `${REPO}/blob/main/${file.split("/").map(encodeURIComponent).join("/")}?plain=1#L${line}`;
+  return `https://github.com/teorth/optimizationproblems/blob/${MIRROR_SHA}/constants/${encodeURIComponent(file.slice(file.lastIndexOf("/") + 1))}?plain=1#L${line}`;
 }
 
 /** Is this audit PROVABLY about the row that stands at its recorded line today? */
@@ -335,7 +347,7 @@ const VERDICT_PROSE = {
   SOUND: { text: "what we read supports the claim we checked in this row", link: "source link" },
   DEFECTIVE: { text: "what we read does NOT support the claim we checked in this row", link: "source link" },
   UNRESOLVED: { text: "what we read could not settle the claim we checked in this row", link: "source link" },
-  UNREACHABLE: { text: "the cited source could not be read at all", link: "the source we could not read" },
+  UNREACHABLE: { text: "we could not open the cited source", link: "where we looked" },
 };
 
 /**
@@ -345,7 +357,7 @@ const VERDICT_PROSE = {
  * restatement of that claim (the store's `claimChecked` is written for us and never published). The
  * verdict sentence then names it in place of the vague phrase: "the claim we checked: <claimReader>.
  * <result>." The result is CLAIM_RESULT's default for the verdict, or the entry's own `claimResult`
- * where the claim is a question ("…, and whether it credits Lehec") that a bare "supports it" cannot
+ * where the claim is a question ("…, and whether it credits Lehec") that a bare "agrees with it" cannot
  * answer; `claimNotCovered` adds what the verdict does not cover. Review r1 rewrote seven of the
  * twenty restatements before any code existed.
  *
@@ -363,7 +375,7 @@ const VERDICT_PROSE = {
  * what the rule protects. Naming a claim for an entry WITHOUT a new reading stays forbidden.
  */
 const CLAIM_RESULT = {
-  SOUND: "What we read supports it",
+  SOUND: "What we read agrees with it",
   DEFECTIVE: "What we read does NOT support it",
   UNRESOLVED: "What we read could not settle it",
 };
@@ -568,20 +580,22 @@ export function entryLinks(text) {
 }
 function citedHtml(file, row, root = ROOT) {
   const keys = citedKeys(row);
-  if (keys.length === 0) return `<span class="refs">We read no reference key in this row&#39;s reference column.</span>`;
+  // A cell where this reader finds no key gets no line (2026-12-29): "We read no reference key" was false for
+  // 117a, whose cell is `[BBS1999, Theorem 10]`. The row's own text is shown either way.
+  if (keys.length === 0) return "";
   const parts = keys.map((k) => {
     const e = referenceEntry(file, k, root);
     // "could not match", not "has no entry" (Codex r1 finding 1): the entry rule reads the bold form and
     // the plain bullet forms inside the References section only (21a and 89c put an entry under a later
     // heading), so a null here is a fact about our matching only.
-    if (!e) return `[${esc(k)}], which we could not match to exactly one entry in upstream&#39;s reference list`;
+    if (!e) return `[${esc(k)}]`;
     const links = entryLinks(e.text);
     const keyLink = `<a href="${esc(mirrorLineHref(file, e.line))}">[${esc(k)}]</a>`;
     return links.length === 0
-      ? `${keyLink}, whose entry in upstream&#39;s reference list gives no web link`
-      : `${keyLink}, whose entry in upstream&#39;s reference list links to ${links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join(", ")}`;
+      ? keyLink
+      : `${keyLink} (links: ${links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join(", ")})`;
   });
-  return `<span class="refs">Cited in this row: ${parts.join("; ")}.</span>`;
+  return `<span class="refs">In its reference column: ${parts.join("; ")}.</span>`;
 }
 const referenceNoteShown = (a, root = ROOT) => {
   if (typeof a.referenceNote !== "string" || !referenceNoteOk(a)) return false;
@@ -591,28 +605,6 @@ const referenceNoteShown = (a, root = ROOT) => {
 
 /** What each audit leg actually examined. A reference entry is NOT a bound row. */
 const LEG_LABEL = { "value-vs-source": "bound row", "citation-well-formed": "reference entry" };
-
-/**
- * HOW THE ROW WAS CHOSEN, which decides what its count can mean. A row drawn by its position, without
- * looking at it, can accumulate into a coverage figure; a row chosen BECAUSE something already
- * looked wrong cannot — the set is selected on the outcome, so it carries no rate. The store has
- * said this in prose since 2026-09-10 and the PAGE said nothing, so a reader saw one undifferentiated
- * count with two suspicion-drawn rows inside it. Added 2026-09-13 with slice 4.
- *
- * AN ENTRY WITH NO `selection` COUNTS AS SUSPICION, never as systematic: the unlabelled direction
- * has to be the one that understates coverage rather than the one that flatters it.
- */
-// The systematic wording was "drawn by position before it was read" until 2026-10-01; the 2026-09-29
-// cold walk read it as jargon (A-53.walkCandidates2026_09_29r3), so it now says what "drawn by position"
-// means, in the same words the page's count sentence uses. "Before it was read" was dropped: a row
-// drawn this way may have been read earlier under suspicion (A-47-0052, 1b's row, first read
-// 2026-09-05). "Fixed list" was rejected by review: the list grew from 673 to 691 rows at slice 8.
-const SELECTION_PROSE = {
-  systematic: "drawn by its position in the list of cited rows, not because it looked wrong",
-  suspicion: "chosen because something already looked wrong",
-};
-const isSystematic = (a) => a.selection === "systematic";
-const selectionNote = (a) => SELECTION_PROSE[isSystematic(a) ? "systematic" : "suspicion"];
 
 /** Only http(s) reaches the page: `javascript:` survives attribute escaping and stays executable. */
 export function safeUrl(u) {
@@ -985,17 +977,16 @@ function rowLink(a) {
 }
 
 /**
- * The audit block for ONE constant. Empty string when nothing usable here has been audited.
+ * The audit block for ONE constant. Empty string when nothing usable and current here has been audited.
  *
- * THE COUNTS SEPARATE POPULATIONS, because the denominator does. The corpus figure counts CITED BOUND ROWS, so
- * only `value-vs-source` audits may be measured against it; a reference-entry check is real work and
- * a different population. It also counts DISTINCT rows actually READ — not audit entries, and not
- * attempts. Every one of those three distinctions was a way to overstate the work, and every one of
- * them landed in the sentence describing our own method, which is where this lane's defects live.
+ * NO COUNTS AND NO HISTORY (2026-12-29, release 2). The block used to end with counts of rows drawn and
+ * read, and it listed readings of rows upstream has since edited. The counts were read as coverage, and a
+ * reading of a row that no longer stands says nothing about the page it is printed on. Both are gone: a
+ * stale reading stays in the store, where depth-audit.mjs counts it, and reaches no page.
  */
 export function auditBlock(id, store, shown = []) {
   const all = (Array.isArray(store?.audits) ? store.audits : []).filter(usableAudit);
-  const mine = all.filter((a) => a.constant === id);
+  const mine = all.filter((a) => a.constant === id && !isStale(a));
   if (mine.length === 0) return "";
 
   // A ROW READ MORE THAN ONCE (A-47 slice 14, P1 review 2026-10-06): c/10a line 32 carries two readings
@@ -1009,7 +1000,7 @@ export function auditBlock(id, store, shown = []) {
   const items = mine.map((a) => {
     const repeatKey = isBoundRead(a) ? rowKey(a) : null;
     const again = repeatKey !== null && readBefore.has(repeatKey)
-      ? `<span class="again">Another reading of this same row is listed above.</span> `
+      ? `<span class="again">Another reading of a row listed above:</span> `
       : "";
     if (repeatKey !== null) readBefore.add(repeatKey);
     const v = VERDICT_PROSE[a.verdict];
@@ -1023,30 +1014,25 @@ export function auditBlock(id, store, shown = []) {
     // Named valueHtml, not `shown`: that name is the PARAMETER holding the pinned rows, and shadowing it
     // here would hand isShownRow a string (orchestrator review, 2026-10-01 round 2).
     const valueHtml = value ? ` <code style="display:inline;padding:.1rem .3rem">${esc(value)}</code>` : "";
-    // A pinned audit whose identity can no longer be proved keeps its reading but loses the live line
-    // link and the support claim — a reader must never be pointed at a row nobody read.
-    const stale = isStale(a);
     // WHICH ROW, RELATIVE TO THE ROWS SHOWN (2026-10-01 cold walk, finding 1): c/22a showed 10.02 and its
     // verdict was about 12.63, and a reader checking 10.02 took the verdict as being about it. Said only
-    // where whole-row equality can decide it: a bound row whose identity is still provable. A stale row
-    // gets neither phrase (we cannot say what it is today), nor does a reference entry (not a row).
+    // where whole-row equality can decide it: a bound row whose identity is still provable (a stale one
+    // never reaches here). A reference entry gets neither phrase: it is not a row.
     // "another row", never "an earlier/older row": nothing here proves where that row is listed.
-    const relation = leg === "bound row" && value
+    const relation = leg === "bound row" && value && again === ""
       ? `<span class="rel">${isShownRow(a, shown) ? "The row shown above:" : "Another row, not one shown above:"}</span> `
       : "";
     // "citing" pairs the value with the key; where the row credits its bound to someone else and names
     // the key only in its comment (26a, 35a), say so instead (review R2, 2026-10-01 round 2).
     const where = value ? citeLocation(a, a.citedRef) : "credit";
     const cites = where === "credit" ? "citing" : where === "comment" ? "whose comment cites" : "audited against";
-    const what = leg ? `${esc(leg)}${valueHtml}${leg === "bound row" && !stale ? rowLink(a) : ""} ${cites} ` : "";
+    const what = leg ? `${esc(leg)}${valueHtml}${leg === "bound row" ? rowLink(a) : ""} ${cites} ` : "";
     const note = a.sourceRead ? ` (${esc(a.sourceRead)})` : "";
     // A heading source (A-65) links its line, found now, and names the heading in plain words.
     const srcLine = a.sourceHeading !== undefined ? headingLine(a.sourceFile, a.sourceHeading) : null;
     const srcHref = srcLine ? mirrorLineHref(a.sourceFile, srcLine) : safeUrl(a.source);
     const atHeading = srcLine ? `, at the heading &ldquo;${esc(a.sourceHeadingReader)}&rdquo;` : "";
-    const verdictText = stale
-      ? (READ_VERDICTS.has(a.verdict) ? "this row was checked against material for its cited source on an earlier version of the table, and the row at that line has since changed or cannot be matched, so this verdict says nothing about the row there now" : "a check of this row was attempted on an earlier version of the table and the cited source could not be read; the row at that line has since changed or cannot be matched, so nothing is said about the row there now")
-      : a.verdict === "UNREACHABLE" ? unreachableText(a, v)
+    const verdictText = a.verdict === "UNREACHABLE" ? unreachableText(a, v)
         // Which claim was checked (A-63): named where it was named before the reading, said to be
         // unnamed where it was not. UNREACHABLE never reaches this branch (it read nothing).
         : READ_VERDICTS.has(a.verdict) && a.claimReader
@@ -1063,110 +1049,25 @@ export function auditBlock(id, store, shown = []) {
       : "";
     return `<li>${relation}${again}${what}<code style="display:inline;padding:.1rem .3rem">[${esc(a.citedRef)}]</code> &mdash; ` +
       `${esc(verdictText)}. <a href="${esc(srcHref)}">${esc(v.link)}</a>${atHeading}${note}. ` +
-      `${refNote}<span class="sel">Selected: ${esc(selectionNote(a))}.</span></li>`;
+      `${refNote}</li>`;
   }).join("");
-
-  const countRows = (rows) => new Set(rows.map(rowKey)).size;
-  /**
-   * PARTITION BY ROW, THEN BY SELECTION — never the other way round (adversarial review, 2026-09-13).
-   * Counting each selection's rows independently let ONE row audited twice, once by position and once
-   * on suspicion, enter both groups: the page printed "1 bound row(s) here" split into "1 drawn by
-   * position, 1 chosen because…", which both inflates the work and contradicts itself. A distinct row
-   * counts as systematic if ANY of its readings was drawn by position — that is a true statement about
-   * how the ladder reached it — and the two groups therefore always sum to the deduplicated count.
-   */
-  const splitRows = (rows) => {
-    const byRow = new Map();
-    for (const a of rows.filter(isBoundRead)) {
-      byRow.set(rowKey(a), (byRow.get(rowKey(a)) || false) || isSystematic(a));
-    }
-    const systematic = [...byRow.values()].filter(Boolean).length;
-    return { total: byRow.size, systematic, suspicion: byRow.size - systematic };
-  };
-  const here = splitRows(mine);
-  const boundHere = here.total;
-  const sysHere = here.systematic;
-  const susHere = here.suspicion;
-  /**
-   * THE LEDGER-WIDE SENTENCE DESCRIBES THE DRAW, so it counts every drawn row whether or not its
-   * source could be read (adversarial review, 2026-09-21). It had counted read rows only and called
-   * them "drawn by position", which dropped every unreachable draw from the sampling history. By row:
-   * drawn = any reading drawn by position; read = any reading that read the source. A row the ladder
-   * reached stays a draw even if a suspicion read later settled it. (splitRows, the page-local count,
-   * differs on purpose: it classifies only rows that were READ, so a row whose systematic attempt
-   * could not reach the source and which a suspicion read later settled counts as suspicion there and
-   * as a drawn-and-read row here.)
-   *
-   * BUT ONLY DRAWS THAT STILL MATCH THE CURRENT TABLE ARE COUNTED (A-47, Codex r1 on cfca170,
-   * 2026-12-07): `!isStale` drops every draw whose identity cannot be proved against today's mirror:
-   * identityVerified needs the stored row text, its hash, and inMirror (the row still standing at its
-   * recorded line, recomputed on every render by loadAudits). On 2026-12-07 that left
-   * 92 of 102 distinct draws, and the sentence said "92 row(s) have been drawn by position", which
-   * read as the whole sampling history. It now says the count is of draws that still match, which is
-   * what the filter measures; the historical draws stay in the store and are not counted here.
-   */
-  const readKeys = new Set(all.filter(isBoundRead).map(rowKey));
-  const drawnKeys = new Set(all.filter((a) => a.leg === "value-vs-source" && !isStale(a) && isSystematic(a)).map(rowKey));
-  const drawnAll = drawnKeys.size;
-  const drawnRead = [...drawnKeys].filter((k) => readKeys.has(k)).length;
-  const drawnUnread = drawnAll - drawnRead;
-  const susAll = [...readKeys].filter((k) => !drawnKeys.has(k)).length;
-  const unreachedHere = new Set(mine.filter((a) => a.leg === "value-vs-source" && !READ_VERDICTS.has(a.verdict) && !isStale(a)).map(rowKey)).size;
-  const otherHere = new Set(mine.filter((a) => a.leg !== "value-vs-source").map(rowKey)).size;
-
-  const cited = store?.corpus?.citedRows;
-  const citedOk = Number.isSafeInteger(cited) && cited >= 0;
-  const when = typeof store?.corpus?.measuredAt === "string" ? store.corpus.measuredAt : null;
-
-  const parts = [];
-  if (boundHere > 0) {
-    const split = `${boundHere} bound row(s) here have been checked against material for their cited source (${sysHere} drawn by position, ${susHere} chosen because something already looked wrong).`;
-    parts.push(citedOk
-      ? `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table, against ${esc(String(cited))} rows that ${when ? `named a source when the corpus was counted on ${esc(when)}` : "named a source when the corpus was last counted"}: ${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all. ${susAll} more that still match were chosen for suspicion and checked; they are counted apart, because a set selected for suspicion carries no rate.`
-      : `${split} Across this whole ledger ${drawnAll} row(s) drawn by position still match the current table (${drawnRead} were checked against material for their cited sources and for ${drawnUnread} the cited source could not be read at all) and ${susAll} more that still match were chosen for suspicion and checked. The size of the corpus they came from is not recorded, so this is a count and not a proportion.`);
-  }
-  // NAMED, NOT COUNTED (2026-09-29, round 3): "1 further bound row(s) here were attempted" did not say
-  // which row, and with nothing read there was nothing for "further" to be further than.
-  const tried = attemptedRows(mine);
-  if (tried.length > 0) {
-    const named = tried.map((a) => {
-      const value = verifiedValue(a);
-      const shownNote = isShownRow(a, shown) ? ", one of the last-listed rows shown above" : "";
-      return `the bound row${value ? ` <code style="display:inline;padding:.1rem .3rem">${esc(value)}</code>` : ""} citing ${refsOf(a).map((r) => `[${esc(r)}]`).join(", ")}${rowLink(a)}${shownNote}`;
-    }).join("; ");
-    parts.push(`${boundHere > 0 ? "Also attempted" : "Attempted"}, and the source could NOT be read: ${named}. ${tried.length === 1 ? "That row is" : "Those rows are"} not counted as read.`);
-  }
-  if (otherHere > 0) {
-    const n = `${otherHere} reference entr${otherHere === 1 ? "y" : "ies"}`;
-    const verb = otherHere === 1 ? "was" : "were";
-    parts.push(boundHere > 0
-      ? `${n} here ${verb} also checked; those are not bound rows and are not counted against that figure.`
-      : countRows(mine.filter(isStale)) > 0 ? `${n} here ${verb} checked. That is a citation check, not a bound row, and no bound row of this constant has been verified against the current table.` : `${n} here ${verb} checked. That is a citation check, not a bound row, so no bound row of this constant has been read against its source yet.`);
-  }
-  const staleHere = countRows(mine.filter(isStale));
-  if (staleHere > 0) {
-    parts.push(`${staleHere} audited bound row(s) here no longer match the current table at the line they were checked against; those verdicts describe an earlier version and are not counted.`);
-  }
 
   // THE HEADING SAYS WHAT HAPPENED (2026-09-29, round 3). It read "Read against its cited source" above
   // a bullet saying the source could not be read at all. When no audit of this constant reached its
   // source, it says it was tried and not opened, with the latest attempt's date.
-  // THREE cases, not two (review R3): a block holding both readings and failed attempts is headed as
-  // both, so neither a citation-only reading nor an attempt is presented as the other.
+  // A block holding any reading is headed by what we read; each line says for itself which source could not
+  // be opened. "Rows or references", because a citation check reads a reference entry, not a row.
   const anyRead = mine.some((a) => READ_VERDICTS.has(a.verdict));
-  const anyTried = mine.some((a) => a.verdict === "UNREACHABLE");
   const triedDates = mine.filter((a) => a.verdict === "UNREACHABLE").map((a) => attemptDate(a.fetchedAt)).filter(Boolean).sort();
-  const heading = !anyTried
-    ? "Checked against material for its cited source"
-    : anyRead
-      ? "Checked or tried against material for its cited source"
-      : `Tried, could not open its cited source${triedDates.length ? ` (${triedDates[triedDates.length - 1]})` : ""}`;
-  return `<dt>${esc(heading)}</dt><dd><ul class="audit">${items}</ul><span class="when">${parts.join(" ")}</span></dd>`;
+  const heading = anyRead
+    ? "What we read for some rows or references of this table"
+    : `Tried, could not open its cited source${triedDates.length ? ` (${triedDates[triedDates.length - 1]})` : ""}`;
+  return `<dt>${esc(heading)}</dt><dd><ul class="audit">${items}</ul></dd>`;
 }
 
 /** The one sentence every page owes, because a pinned row is a listing position and not a record. */
 export const DISCLAIMER =
-  "These are the LAST-LISTED rows of this constant's bounds table upstream — a listing position, not a statement that either bound is the strongest or most recent known. Upstream keeps superseded and inferior rows because the tables are histories. Read the source file before citing.";
+  "These were the last-listed rows of this constant's bounds table at the commit named below: a listing position, not a statement that either bound is the strongest or most recent known. Read the source file before citing.";
 
 // `hist` is upstream's history for this file at the mirrored sha (render-site historyUrl, F-2
 // rotation 9). whenHtml links only labels that record an observed change and passes esc() through,
@@ -1379,10 +1280,10 @@ export function feedSkeleton(doc) {
 export const FEED_TITLE_TAIL_ONE = "recorded changes to its pinned bound cells";
 export const ALL_FEED_TITLE = "Bounds Ledger: the constants on this site's main list, recorded changes to their pinned bound cells";
 export const feedLinkTitle = (id) => `${id}: ${FEED_TITLE_TAIL_ONE}`;
-export const FEED_SUBTITLE = "One entry for each change this ledger saw in the bound cell of a pinned row, as this ledger's extractor reads it, comparing each pinned version with the one before it on this ledger's main line. A pin's first appearance, an edit that leaves the bound cell byte for byte the same, and a version in which the pin is missing produce no entry. An entry identifies the constant, the side and the date of this ledger's commit, without quoting the bound cell, and never says what the bound is or whether it moved: a pin selects a row by its listing position in upstream's table, and that position alone says nothing about the bound's strength. The constant's page shows the current pinned rows; the linked commit shows the recorded edit.";
+export const FEED_SUBTITLE = "One entry for each change this ledger saw in the bound cell of a pinned row, as this ledger's extractor reads it, comparing each pinned version with the one before it on this ledger's main line. A pin's first appearance, an edit that leaves the bound cell byte for byte the same, and a version in which the pin is missing produce no entry. An entry identifies the constant, the side and the date of this ledger's commit, without quoting the bound cell, and never says what the bound is or whether it moved: a pin selects a row by its listing position in upstream's table, and that position alone says nothing about the bound's strength. The linked commit shows the recorded edit.";
 
 function watchLine(r) {
-  return `<p class="watch"><a href="${esc(feedUrl(r.id))}">Watch this constant</a> in an Atom feed. The feed's own description says what produces an entry and what an entry does not say; no entry quotes a bound cell, and this page shows the current rows. <a href="${esc(`${SITE}${ALL_FEED}`)}">One feed for all the constants on this site's main list</a>.</p>`;
+  return `<p class="watch"><a href="${esc(feedUrl(r.id))}">Atom feed</a> of changes we recorded in this constant's last-listed bound cells. <a href="${esc(`${SITE}${ALL_FEED}`)}">One feed for all the constants on this site's main list</a>.</p>`;
 }
 
 /**
@@ -1419,7 +1320,8 @@ export function starLine(r, sha, def = loadStarDefinition()) {
 
 // `mirroredOn` is the mirror's MT date (mirrorDate of the manifest's fetchedAt); main() always passes it.
 export function renderPage(r, sha, audits = loadAudits(), newer = loadNewerStore(), pulls = loadPullsStore(), mirroredOn = null, starDef = loadStarDefinition()) {
-  const upstream = `${REPO}/blob/main/ledger/teorth-optimizationproblems/constants/${encodeURIComponent(r.id)}.md`;
+  // The mirrored file's text, at the commit the mirror was taken from (byte-equal), never a moving branch.
+  const upstream = `https://github.com/teorth/optimizationproblems/blob/${sha}/constants/${encodeURIComponent(r.id)}.md?plain=1`;
   const description = pageDescription(r, mirroredOn);
   return `<!doctype html>
 <html lang="en">
@@ -1446,21 +1348,20 @@ ${starLine(r, sha, starDef)}<div class="actions">
 <a href="${esc(flagUrl(r, sha))}">looks wrong?</a>
 </div>
 ${watchLine(r)}
-<div class="cite"><strong>Cite this row</strong><code>${esc(citation(r, sha))}</code></div>
+<div class="cite"><strong>Cite this constant</strong><code>${esc(citation(r, sha))}</code></div>
 <footer><p>${esc(DISCLAIMER)}</p>
 <p>Mirrored from <code style="display:inline;padding:.1rem .3rem">teorth/optimizationproblems@${esc(String(sha).slice(0, 7))}</code>${mirroredOn ? ` on ${esc(mirroredOn)}` : ""} — a snapshot at that commit, not a live read.</p>
-<p>The latest check and its verdict: <a href="${esc(RUNS)}">run history</a>.</p>
+<p>Runs of our check: <a href="${esc(RUNS)}">run history</a>.</p>
 <p>For AI agents and other programs: <a href="${esc(SITE)}llms.txt">llms.txt</a> describes this site, and <a href="${esc(SITE)}constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p></footer>
 <script>
 ${copyCiteScript("div.cite")}
-${staleListScript()}
 </script>
 </html>`;
 }
 
 // The footer's exact rendered text for the fixture below (sha abc1234def). Updated DELIBERATELY
 // when the footer changes; an added sentence cannot slip in unreviewed.
-const FOOTER_PIN = "These are the LAST-LISTED rows of this constant&#39;s bounds table upstream — a listing position, not a statement that either bound is the strongest or most recent known. Upstream keeps superseded and inferior rows because the tables are histories. Read the source file before citing. Mirrored from teorth/optimizationproblems@abc1234 — a snapshot at that commit, not a live read. The latest check and its verdict: run history. For AI agents and other programs: llms.txt describes this site, and constants.json lists each constant in the main index, with its last-listed rows as text.";
+const FOOTER_PIN = "These were the last-listed rows of this constant&#39;s bounds table at the commit named below: a listing position, not a statement that either bound is the strongest or most recent known. Read the source file before citing. Mirrored from teorth/optimizationproblems@abc1234 — a snapshot at that commit, not a live read. Runs of our check: run history. For AI agents and other programs: llms.txt describes this site, and constants.json lists each constant in the main index, with its last-listed rows as text.";
 
 async function selftest() {
   const claims = [
@@ -1638,11 +1539,11 @@ async function selftest() {
         assert.ok(!/the changes this ledger records/.test(text), `the ${name} must not present the feed as every recorded change`);
       }
       const watch = (surfaces["constant page"].match(/<p class="watch">[\s\S]*?<\/p>/) || [""])[0];
-      assert.ok(watch.includes("The feed&#39;s own description says what produces an entry") || watch.includes("The feed's own description says what produces an entry"), `the watch line must point at the feed's own description: ${watch}`);
+      assert.ok(watch.includes("of changes we recorded in this constant's last-listed bound cells"), `the watch line must say whose record it is and of which cells: ${watch}`);
     }
     {
       const HOSTILE = "A bound improved from 4 to 3 (new record)";
-      const SK_HEAD = (title) => `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<id><URL></id>\n<title>${title}</title>\n<subtitle>One entry for each change this ledger saw in the bound cell of a pinned row, as this ledger&apos;s extractor reads it, comparing each pinned version with the one before it on this ledger&apos;s main line. A pin&apos;s first appearance, an edit that leaves the bound cell byte for byte the same, and a version in which the pin is missing produce no entry. An entry identifies the constant, the side and the date of this ledger&apos;s commit, without quoting the bound cell, and never says what the bound is or whether it moved: a pin selects a row by its listing position in upstream&apos;s table, and that position alone says nothing about the bound&apos;s strength. The constant&apos;s page shows the current pinned rows; the linked commit shows the recorded edit.</subtitle>\n<updated><DATE>T00:00:00Z</updated>\n<author><name>Bounds Ledger</name></author>\n<link rel="self" type="application/atom+xml" href="<URL>"/>\n<link rel="alternate" type="text/html" href="<URL>"/>\n`;
+      const SK_HEAD = (title) => `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<id><URL></id>\n<title>${title}</title>\n<subtitle>One entry for each change this ledger saw in the bound cell of a pinned row, as this ledger&apos;s extractor reads it, comparing each pinned version with the one before it on this ledger&apos;s main line. A pin&apos;s first appearance, an edit that leaves the bound cell byte for byte the same, and a version in which the pin is missing produce no entry. An entry identifies the constant, the side and the date of this ledger&apos;s commit, without quoting the bound cell, and never says what the bound is or whether it moved: a pin selects a row by its listing position in upstream&apos;s table, and that position alone says nothing about the bound&apos;s strength. The linked commit shows the recorded edit.</subtitle>\n<updated><DATE>T00:00:00Z</updated>\n<author><name>Bounds Ledger</name></author>\n<link rel="self" type="application/atom+xml" href="<URL>"/>\n<link rel="alternate" type="text/html" href="<URL>"/>\n`;
       const SK_ENTRY = (side) => `<entry>\n<id><URL></id>\n<title><ID> ${side} bound: pinned bound cell changed <DATE></title>\n<updated><DATE>T00:00:00Z</updated>\n<link rel="alternate" type="text/html" href="<URL>"/>\n<link rel="related" href="<URL>"/>\n<content type="text">This ledger&apos;s pinned copy of the ${side}-bound row of constant <ID>, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated <DATE>.\n\nThis feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.\n\nRead this constant&apos;s page and its source file before citing: <URL>\n\nThe date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: <URL></content>\n</entry>\n`;
       const sides = eventsFor("9z", events).map((e) => (e.pin.endsWith(":U") ? "upper" : "lower"));
       const body = sides.map(SK_ENTRY).join("");
@@ -1766,7 +1667,7 @@ async function selftest() {
     // The page links its own feed, in the head and in words, and the all-constants feed.
     const zHtml = renderPage(zRow, "abc1234def");
     assert.ok(zHtml.includes(`<link rel="alternate" type="application/atom+xml" title="9z: recorded changes to its pinned bound cells" href="${SITE}c/9z.xml">`), "the page head must point feed readers at this constant's feed");
-    assert.ok(zHtml.includes(`<a href="${SITE}c/9z.xml">Watch this constant</a>`) && zHtml.includes(`href="${SITE}${ALL_FEED}"`), "the page must link its feed in words, and the all-constants feed");
+    assert.ok(zHtml.includes(`<a href="${SITE}c/9z.xml">Atom feed</a>`) && zHtml.includes(`href="${SITE}${ALL_FEED}"`), "the page must link its feed in words, and the all-constants feed");
     // The agent files (journey walk 2026-12-18: no page linked them). Meaning first, the pin last.
     const zFoot = (zHtml.match(/<footer>[\s\S]*?<\/footer>/) || [""])[0];
     assert.ok(zFoot.includes(`<a href="${SITE}llms.txt">llms.txt</a>`), "the constant page footer must link llms.txt");
@@ -1905,7 +1806,7 @@ async function selftest() {
   const wired = html.match(new RegExp(`<${sel[1]} class="${sel[2]}">([\\s\\S]*?)</${sel[1]}>`));
   assert.ok(wired && /<code>[\s\S]+<\/code>/.test(wired[1]), `the page must render a ${sel[1]}.${sel[2]} block holding the citation's <code>, which is what the script queries`);
   // (4) The script, EXECUTED against a two-block stub DOM. Each block carries a heading as well as the
-  // code, so a script that copied the whole block would carry "Cite this row" and fail.
+  // code, so a script that copied the whole block would carry "Cite this constant" and fail.
   const CITE_FIXTURE = "Bounds Ledger — Classical zero-free region constant (8a)\nupper bound: $4.896$ (tracked since 2026-07-24 — no movement seen yet)\n" +
     "Mirrored from teorth/optimizationproblems@2c1968c. These are the last-listed rows of that constant's bounds table — a listing position.\n" +
     "https://u00dxk2.github.io/bounds-ledger/c/8a.html";
@@ -1913,7 +1814,7 @@ async function selftest() {
     const node = (tag) => ({ tag, attrs: {}, textContent: "", setAttribute(k, v) { this.attrs[k] = v; },
       addEventListener(ev, fn) { this["on" + ev] = fn; } });
     const block = (text) => {
-      const heading = { textContent: "Cite this row" }, code = { textContent: text }, kids = [];
+      const heading = { textContent: "Cite this constant" }, code = { textContent: text }, kids = [];
       const div = { textContent: heading.textContent + text,
         querySelector: (q) => (q === "code" ? code : null),
         insertBefore: (n, ref) => { assert.equal(ref, code, "the button must sit inside the block, just above the citation"); kids.push(n); } };
@@ -1946,7 +1847,7 @@ async function selftest() {
   ok.button.onclick();
   await new Promise((r) => setTimeout(r, 0));
   const copied = writes[copiedBefore] ?? null;
-  assert.ok(copied !== null && !copied.includes("Cite this row") && !copied.includes("Copy citation"),
+  assert.ok(copied !== null && !copied.includes("Cite this constant") && !copied.includes("Copy citation"),
     "the copied text must be the citation alone, never the block's heading or the button's label");
   assert.equal(ok.status.textContent, "Copied", "a successful copy must say so");
   const refused = runCopy({ writeText: () => Promise.reject(new Error("denied")) });
@@ -1962,31 +1863,12 @@ async function selftest() {
   assert.equal(copied, CITE_FIXTURE, "the copied text must equal the citation's own text, exactly");
   assert.equal(ok.code.textContent, CITE_FIXTURE, "the script must never alter the citation it copies");
 
-  // A-90 (2026-11-04) THE WIRING on a real rendered page: a page carrying an open-pull-requests block runs
-  // its OWN one script, and that script shows the block's stale sentence once the reader's clock is more
-  // than seven days past the read. The stub answers only the selector, attribute and class the PAGE's
-  // markup carries (read out of the html), so a script/markup mismatch shows nothing and fails here.
-  const ageStore = { readAt: "2026-10-28T19:54:15Z", pulls: [{ number: 7, createdOn: "2026-10-27", constants: ["9z"], byThisLedger: false }] };
-  const agedHtml = renderPage(row, "abc1234def", undefined, undefined, ageStore);
-  const agedScripts = [...agedHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  assert.equal(agedScripts.length, 1, "a page with a pull-request block still carries exactly one script");
-  const agedDd = agedHtml.match(/<dd ([a-z-]+)="([^"]+)"><ul class="oai">/);
-  assert.ok(agedDd, "positive control: the page must render the pull-request block with its read instant");
-  const staleClass = (agedHtml.match(/<span class="([a-z]+)" hidden>/) || [])[1];
-  assert.ok(staleClass, "positive control: the page must carry the hidden stale sentence");
-  const runPageAge = (nowIso) => {
-    const span = { hidden: true };
-    const dd = { getAttribute: (k) => (k === agedDd[1] ? agedDd[2] : null), querySelector: (q) => (q === `.${staleClass}` ? span : null) };
-    const doc = { querySelectorAll: (q) => (q === `dd[${agedDd[1]}]` ? [dd] : []), createElement: () => ({ setAttribute() {}, addEventListener() {} }) };
-    new Function("document", "navigator", "window", "Date", agedScripts[0])(doc, {}, {}, { parse: Date.parse, now: () => Date.parse(nowIso) });
-    return span.hidden === false;
-  };
-  assert.ok(runPageAge("2026-11-05T00:00:00Z"), "the page's own script must show the stale sentence once the list is more than seven days old");
-  assert.ok(!runPageAge("2026-10-30T00:00:00Z"), "…and must leave it hidden while the list is fresh");
-  // The UA's [hidden]{display:none} loses to any author display rule, so the stale class may set display
-  // only under :not([hidden]); `.when{display:block}` would have shown the sentence to every reader.
-  assert.ok(new RegExp(`\\.${staleClass}:not\\(\\[hidden\\]\\)\\{`).test(css), "the stale sentence's style must apply only when it is shown");
-  assert.ok(!new RegExp(`\\.${staleClass}\\{`).test(css) && !new RegExp(`class="[^"]*\\bwhen\\b[^"]*" hidden`).test(agedHtml), "no unscoped display rule may reach the hidden stale sentence");
+  // The pull-request block states the day of the read and nothing later (A-90's view-time sentence was
+  // removed 2026-12-29), and it adds no script to the page.
+  const pullStore = { readAt: "2026-10-28T19:54:15Z", pulls: [{ number: 7, createdOn: "2026-10-27", constants: ["9z"], byThisLedger: false }] };
+  const pullHtml = renderPage(row, "abc1234def", undefined, undefined, pullStore);
+  assert.ok(pullHtml.includes("open upstream on 2026-10-28</dt>"), "a page with an open pull request says the day the list was read");
+  assert.equal((pullHtml.match(/<script>/g) || []).length, 1, "a page with a pull-request block still carries exactly one script");
 
   // A missing side reads as "not pinned" rather than vanishing.
   const [oneSided] = buildRows([claims[0]], { withDates: false, reports: [] });
@@ -2042,7 +1924,7 @@ async function selftest() {
     corpus: { citedRows: 999 },
   });
   assert.ok(!/best known bound/i.test(smuggle), "an unrecognised verdict must never reach the page verbatim");
-  assert.ok(!smuggle.includes("Checked against material for its cited source"), "a store of only unusable rows must render no block at all");
+  assert.ok(!smuggle.includes("What we read for some rows or references of this table"), "a store of only unusable rows must render no block at all");
   assert.ok(!smuggle.includes('<ul class="audit">'), "no block under either heading");
 
   // (b) MEANING: the verdict is stated in words, and the link text matches the verdict — "the
@@ -2066,7 +1948,7 @@ async function selftest() {
   assert.ok(audited.includes("what we read could not settle the claim we checked in this entry"), "UNRESOLVED must read as its own outcome (the fixture's UNRESOLVED is T-2, a reference entry)");
   const unreach = renderPage(row, "abc1234def", { audits: [{ id: "T-U", constant: "9z", citedRef: "R", leg: "value-vs-source", verdict: "UNREACHABLE", source: "https://example.invalid/u", ...pinId("| $7.555555$ | [R] | x |") }], corpus: { citedRows: 999 } });
   assert.ok(!/>source link</.test(unreach), "an UNREACHABLE row must not offer the read verdicts' link text");
-  assert.ok(unreach.includes("the source we could not read"), "positive control: UNREACHABLE has its own link text");
+  assert.ok(unreach.includes(">where we looked</a>"), "positive control: UNREACHABLE has its own link text");
   // 2026-10-01 round 2: the stored `source` is not always the copy that was read (22a linked the
   // publisher that refused us under "the source we reached"), so no read verdict's link may say it was.
   for (const claim of [/>the source we read</, />the source we reached</]) {
@@ -2149,7 +2031,7 @@ async function selftest() {
     assert.ok(usableAudit({ ...claimStore.audits[3], claimReader: plain }), `positive control: plain-text notation passes the markup refusal (${plain})`);
   }
   for (const [bad, why] of [[{ claimReader: 5 }, "a non-string claimReader"], [{ claimReader: " " }, "an empty claimReader"],
-    [{ claimResult: "What we read supports it" }, "a claimResult with no claimReader"], [{ claimNotCovered: "x" }, "a claimNotCovered with no claimReader"],
+    [{ claimResult: "What we read agrees with it" }, "a claimResult with no claimReader"], [{ claimNotCovered: "x" }, "a claimNotCovered with no claimReader"],
     [{ claimReader: "that X", claimResult: "  " }, "a blank claimResult"], [{ claimReader: "that X", claimNotCovered: " " }, "a blank claimNotCovered"],
     [{ claimReader: "that X." }, "a claimReader ending in a full stop"], [{ claimReader: "that X", claimResult: "It does;" }, "a claimResult ending in punctuation"],
     [{ claimReader: "that X", leg: undefined }, "a claim on an entry with no leg"], [{ claimReader: "that X", leg: "something-else" }, "a claim on an entry with an unknown leg"]]) {
@@ -2192,7 +2074,7 @@ async function selftest() {
   // The stored claim and its result reach the page; the reading that would settle it follows them.
   assert.ok(ur1.includes(`The claim we meant to check: ${esc(unreachStore.audits[0].claimReader)}. ${esc(unreachStore.audits[0].claimResult)}.`), "an UNREACHABLE entry with claimReader must name the claim it meant to check, then its own result");
   assert.ok(ur1.includes(`What would settle it: ${esc(unreachStore.audits[0].settleReader)}.`), "an UNREACHABLE entry with settleReader must say what would settle it");
-  assert.ok(ur1.indexOf("The claim we meant to check") < ur1.indexOf("What would settle it") && ur1.indexOf("What would settle it") < ur1.indexOf("the source we could not read"), "claim, then settle line, then the source link");
+  assert.ok(ur1.indexOf("The claim we meant to check") < ur1.indexOf("What would settle it") && ur1.indexOf("What would settle it") < ur1.indexOf("where we looked"), "claim, then settle line, then the source link");
   assert.ok(!ur1.includes(esc(unreachStore.audits[0].claimNotCovered)), "claimNotCovered is not rendered on UNREACHABLE (with nothing read, every part is uncovered)");
   // A settle line needs no claim, and a claim with no stored result takes the UNREACHABLE default.
   assert.ok(ur2.includes(`What would settle it: ${esc(unreachStore.audits[1].settleReader)}.`) && !ur2.includes("meant to check"), "settleReader renders without a claim, and no claim sentence is invented");
@@ -2222,7 +2104,7 @@ async function selftest() {
     assert.ok(dropped.length === 1 && /source carries whitespace/.test(dropped[0].why), `a source carrying whitespace must be NAMED as such: ${JSON.stringify(dropped)}`);
   }
   // Exact pin last.
-  assert.ok(ur1.includes("the cited source could not be read at all (tried 2026-11-12). The claim we meant to check: that RU1 gives the bound 7.25. Not settled: no passage was reached. What would settle it: pages 14 to 15 of the RU1 issue. <a"), `exact UNREACHABLE line: ${ur1}`);
+  assert.ok(ur1.includes("we could not open the cited source (tried 2026-11-12). The claim we meant to check: that RU1 gives the bound 7.25. Not settled: no passage was reached. What would settle it: pages 14 to 15 of the RU1 issue. <a"), `exact UNREACHABLE line: ${ur1}`);
 
   // (b3) WHAT THE PAPER PRINTS ABOUT ITS OWN CITATION (A-74, 2026-10-10). MEANING FIRST: a sentence is
   //      printed only when its quoted text stands on its OWN reference line; it is withheld when that text
@@ -2328,15 +2210,15 @@ async function selftest() {
     const CITE = `${MIRROR_PREFIX}93z.md`;
     const twoCited = citedHtml(CITE, "| $x \\le 2$ | [AB1], [[CD2](#CD2)] | two works cited |", dupRoot);
     assert.ok(twoCited.includes(">[AB1]</a>") && twoCited.includes(">[CD2]</a>"), "a cell citing two works must list BOTH keys, never credit the bound to the first");
-    assert.ok(twoCited.startsWith(`<span class="refs">Cited in this row: `), "the line must say these are what the row cites, not which work proves the bound");
+    assert.ok(twoCited.startsWith(`<span class="refs">In its reference column: `), "the line must say where the keys stand, not which work proves the bound");
     assert.ok(!/paper/i.test(twoCited), "a link must never be called the paper: an entry can link code, an index or a preprint");
-    assert.ok(twoCited.includes("whose entry in upstream&#39;s reference list links to"), "each web link must be attributed to upstream's entry");
+    assert.ok(/>\[AB1\]<\/a> \(links: <a /.test(twoCited), "each web link must sit in the brackets of the key whose entry carries it");
     assert.ok(twoCited.includes(`href="${mirrorLineHref(CITE, 4)}">[AB1]</a>`), "a key must link to its own entry line in the mirrored file (line 4 here)");
-    assert.ok(citedHtml(CITE, "| 1 | [NL3] | x |", dupRoot).includes("gives no web link"), "an entry whose DOI has no URL must say it gives no web link");
+    assert.ok(citedHtml(CITE, "| 1 | [NL3] | x |", dupRoot).endsWith(">[NL3]</a>.</span>"), "an entry whose DOI has no URL shows its key and no web link");
     const noEntry = citedHtml(CITE, "| 1 | [ZZ9] | x |", dupRoot);
-    assert.ok(noEntry.includes("[ZZ9], which we could not match to exactly one entry") && !noEntry.includes("<a "), "a key we cannot match must say it is OUR matching that failed, unlinked (Codex r1 finding 1)");
+    assert.ok(noEntry.includes("[ZZ9]") && !noEntry.includes("<a "), "a key we cannot match is shown and unlinked");
     assert.ok(!/has no (single )?entry/.test(noEntry), "never claim upstream lacks an entry: the rule reads only the References section's bullet forms");
-    assert.equal(citedHtml(CITE, "| 1 | Trivial | x |", dupRoot), `<span class="refs">We read no reference key in this row&#39;s reference column.</span>`, "a cell with no key says what WE read, and only about the reference column (Codex r1 finding 3)");
+    assert.equal(citedHtml(CITE, "| 1 | Trivial | x |", dupRoot), "", "a cell with no key this reader knows gets no line, so nothing is said about what the cell holds");
     // A-121: a row with no leading pipe (22c.md's shape) cites from its SECOND column, not its third.
     assert.deepEqual(citedKeys("$32.7429345$ | [PP2014] | Numerical trefoil [NOTAKEY]"), ["PP2014"], "a row with no leading pipe must read its reference column, not its comment column (A-121)");
     assert.deepEqual(citedKeys("| a | [certificate](https://example.org/c.json) | n |"), [], "a markdown link label is not a key (16a, Codex r1 finding 2)");
@@ -2353,7 +2235,7 @@ async function selftest() {
     assert.ok(citedHtml(CITE, "| 1 | [JS4] | x |", dupRoot).indexOf("javascript:") < 0, "no javascript: href may reach the page");
     assert.deepEqual(entryLinks("[PDF at commit `adc7f124`](https://x.org/a.pdf)"), [{ label: "PDF at commit adc7f124", href: "https://x.org/a.pdf" }], "markdown backticks in a label are dropped, so the page shows no stray code marks");
     // Exact pin LAST.
-    assert.equal(citedHtml(CITE, "| 1 | [AB1] | x |", dupRoot), `<span class="refs">Cited in this row: <a href="${mirrorLineHref(CITE, 4)}">[AB1]</a>, whose entry in upstream&#39;s reference list links to <a href="https://arxiv.org/abs/2011.13266">arXiv:2011.13266</a>, <a href="https://doi.org/10.1/x">10.1/x</a>.</span>`, "exact emitted line for one linked key");
+    assert.equal(citedHtml(CITE, "| 1 | [AB1] | x |", dupRoot), `<span class="refs">In its reference column: <a href="${mirrorLineHref(CITE, 4)}">[AB1]</a> (links: <a href="https://arxiv.org/abs/2011.13266">arXiv:2011.13266</a>, <a href="https://doi.org/10.1/x">10.1/x</a>).</span>`, "exact emitted line for one linked key");
     writeFileSync(join(dupRoot, MIRROR_PREFIX, "94z.md"), "- [NH1] An entry in a file with no References heading.\n");
     writeFileSync(join(dupRoot, MIRROR_PREFIX, "95z.md"), "## References\n- [TH1] First.\n## References\n- [TH2] Second.\n");
     assert.equal(referenceEntryLine(`${MIRROR_PREFIX}94z.md`, "NH1", dupRoot), null, "a file with no References heading finds no line");
@@ -2417,7 +2299,7 @@ async function selftest() {
       `${why} must be NAMED, with its own entry and the referenceNote reason, by the render-side refusal: ${JSON.stringify(dropped)}`);
   }
   // Exact pin, LAST, so a mutation names the property above that it broke before this reports a diff.
-  assert.ok(rnLine("GH1976")[0].includes(`<span class="refnote">About the reference itself, not the bound: ${esc(rnShown.referenceNote)}.</span> <span class="sel">`),
+  assert.ok(rnLine("GH1976")[0].includes(`<span class="refnote">About the reference itself, not the bound: ${esc(rnShown.referenceNote)}.</span> </li>`),
     "the reference note's exact shape");
   // A-65 (2026-10-08): a source that is a HEADING in the mirror. The line is found at render time from
   // the stored heading text, against the real mirror file, so no line number is written here either.
@@ -2491,9 +2373,9 @@ async function selftest() {
   } finally { rmSync(hRoot, { recursive: true, force: true }); }
   for (const n of [1, 3, 4, 5, 7, 8]) assert.ok(usableAudit(fixture(n)), `positive control: well-formed fixture RC${n} passes`);
   // Exact pins, LAST.
-  assert.ok(hHtml.includes(`<a href="https://github.com/u00dxk2/bounds-ledger/blob/main/${H_FILE}?plain=1#L${hLine}">source link</a>, at the heading &ldquo;${esc(real.sourceHeadingReader)}&rdquo; (recomputed). `),
+  assert.ok(hHtml.includes(`<a href="https://github.com/teorth/optimizationproblems/blob/${MIRROR_SHA}/constants/${H_FILE.split("/").pop()}?plain=1#L${hLine}">source link</a>, at the heading &ldquo;${esc(real.sourceHeadingReader)}&rdquo; (recomputed). `),
     "exact pin on the heading-source sentence");
-  assert.ok(claimLi(1)[0].includes("&mdash; the claim we checked: that RC1 proves the bound 5.555555. What we read supports it. This verdict does not cover later work by others. <a href=\"https://example.invalid/c1\">source link</a> (read in the body)."),
+  assert.ok(claimLi(1)[0].includes("&mdash; the claim we checked: that RC1 proves the bound 5.555555. What we read agrees with it. This verdict does not cover later work by others. <a href=\"https://example.invalid/c1\">source link</a> (read in the body)."),
     "exact pin on the named-claim sentence");
   assert.ok(claimLi(7)[0].includes("&mdash; the claim we checked: that RC7 reports 6.5 in bits. Only a preprint was reached, and it prints 6.5 in nats. This verdict does not cover the published edition. <a href=\"https://example.invalid/c7\">source link</a>."),
     "exact pin on a named UNRESOLVED claim with its own result and exclusion");
@@ -2535,11 +2417,9 @@ async function selftest() {
   assert.ok(nowherePage.includes("audited against") && !/<\/code> citing <code/.test(nowherePage) && !nowherePage.includes("whose comment cites"),
     "a key the row places nowhere gets the claim-free form, neither credited nor comment-cited");
   assert.ok(!/<\/code>[^<]*<a [^>]*>line [^<]*<\/a> citing /.test(commentPage) && !/<\/code> citing <code/.test(commentPage), "and the value must not be said to be credited to it");
-  //      A STALE row gets no phrase: we cannot prove what the row at that line is today.
+  //      A STALE row reaches no page (2026-12-29): we cannot prove what the row at that line is today.
   const stalePage = renderPage(row, "abc1234def", { audits: [{ ...store.audits[0], inMirror: false }], corpus: { citedRows: 999 } });
-  assert.ok(stalePage.includes("earlier version of the table"), "positive control: the stale verdict rendered");
-  assert.ok(!/was read against its cited source/.test(stalePage), "a stale read verdict must not say the cited source itself was read (R5-3b)");
-  assert.deepEqual(rel(stalePage), [], "a stale verdict must not be placed relative to the rows shown");
+  assert.ok(stalePage.length > 800 && !stalePage.includes('<ul class="audit">'), "a constant whose only reading is stale carries no audit block");
 
   // (c3) "upstream source" opens the RENDERED GitHub page, never raw markdown (cold walk, finding 2):
   //      on a phone the raw file rendered at about 4px and its paper links could not be tapped.
@@ -2549,6 +2429,7 @@ async function selftest() {
   assert.match(rawPage, /<a href="https:\/\/github\.com\/teorth\/optimizationproblems\/blob\/abc1234def\/constants\/9z\.md">upstream source<\/a>/,
     "upstream source must link the rendered GitHub page at the mirrored commit");
   assert.ok(!rawPage.includes("optimizationproblems/blob/main/"), "no constant-page link may open upstream's moving main branch");
+  assert.ok(!/bounds-ledger\/blob\/main\//.test(audited + rawPage), "nor our own moving main branch: a line number is true of one copy only");
   assert.ok(!rawPage.includes("raw.githubusercontent.com"), "no raw.githubusercontent.com link may survive on a constant page");
 
   // (c4) F-2 rotation 9 (2026-10-12): an observed-change label links upstream's history of the file
@@ -2559,11 +2440,11 @@ async function selftest() {
   const histRow = { ...rawRow, upperChanged: "2026-09-26", upperKind: "expression", lowerChanged: "2026-07-24", lowerKind: "first" };
   const histPage = renderPage(histRow, histSha);
   const histHref = `https://github.com/teorth/optimizationproblems/commits/${histSha}/constants/9z.md`;
-  assert.ok(histPage.includes("bound cell edited 2026-09-26"), "positive control: the observed-change label must render");
+  assert.ok(histPage.includes("bound cell changed in our copy 2026-09-26"), "positive control: the observed-change label must render");
   assert.ok(histPage.includes(`<a href="${histHref}"`), "an observed-change label must link upstream's history of the file at the mirrored sha");
   assert.ok(!histPage.includes("&lt;a"), "no link markup may print as literal text anywhere on the page");
-  const histCite = (histPage.match(/<div class="cite"><strong>Cite this row<\/strong><code>([\s\S]*?)<\/code>/) || [])[1];
-  assert.ok(histCite && histCite.includes("bound cell edited 2026-09-26") && !histCite.includes("<a") && !histCite.includes("&lt;a"),
+  const histCite = (histPage.match(/<div class="cite"><strong>Cite this constant<\/strong><code>([\s\S]*?)<\/code>/) || [])[1];
+  assert.ok(histCite && histCite.includes("bound cell changed in our copy 2026-09-26") && !histCite.includes("<a") && !histCite.includes("&lt;a"),
     "the cite block must carry the dated label as plain text, with no link markup in it");
   assert.ok(histPage.includes('<span class="when">tracked since 2026-07-24 — no movement seen yet</span>'),
     "a first-pin label records no observed change and must stay unlinked and unchanged");
@@ -2599,33 +2480,33 @@ async function selftest() {
   assert.equal(ddCells[0], esc("| $10^{143}$ | [Bru2002] | x |"), "exact shown cell");
 
   // Codex review r1 finding 4: every observed kind, on the LOWER side too.
-  for (const [k, word] of [["value", "value changed"], ["text", "text edited"], ["expression", "bound cell edited"]]) {
+  for (const [k, word] of [["value", "bound cell changed in our copy"], ["text", "row text changed in our copy"], ["expression", "bound cell changed in our copy"]]) {
     const lowPage = renderPage({ ...histRow, upperKind: "first", upperChanged: "2026-07-24", lowerKind: k, lowerChanged: "2026-09-26" }, histSha);
     assert.ok(lowPage.includes(`${word} 2026-09-26`), `positive control: the lower ${k} label must render`);
     assert.ok(lowPage.includes(`<span class="when"><a href="${histHref}" title="upstream's history of this file, at the commit this ledger mirrors">${word} 2026-09-26`),
       `a LOWER-bound ${k} label must link upstream's history too`);
   }
-  assert.ok(histPage.includes(`<span class="when"><a href="${histHref}" title="upstream's history of this file, at the commit this ledger mirrors">bound cell edited 2026-09-26</a></span>`),
+  assert.ok(histPage.includes(`<span class="when"><a href="${histHref}" title="upstream's history of this file, at the commit this ledger mirrors">bound cell changed in our copy 2026-09-26</a></span>`),
     "exact markup of the linked label");
 
   // (d) MEANING: only http(s) is rendered. `javascript:` survives attribute escaping.
   const hostileUrl = renderPage(row, "abc1234def", { audits: [{ id: "T-J", constant: "9z", citedRef: "R", leg: "value-vs-source", verdict: "SOUND", source: "javascript:alert(1)" }], corpus: { citedRows: 999 } });
   assert.ok(!/javascript:/i.test(hostileUrl), "a javascript: source must never reach the published page");
-  assert.ok(!hostileUrl.includes("Checked against material for its cited source"), "a row whose only source is unusable is dropped, not rendered link-less");
+  assert.ok(!hostileUrl.includes("What we read for some rows or references of this table"), "a row whose only source is unusable is dropped, not rendered link-less");
   assert.ok(!hostileUrl.includes('<ul class="audit">'), "no block under either heading");
 
   // (e) MEANING: hostile store text is escaped rather than interpolated as markup.
   const hostileStore = renderPage(row, "abc1234def", {
-    audits: [{ id: "T-H", constant: "9z", citedRef: '<img src=x onerror=alert(1)>', leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/h", sourceRead: '<b>note</b>' }],
+    audits: [{ id: "T-H", constant: "9z", citedRef: '<img src=x onerror=alert(1)>', leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/h", sourceRead: '<b>note</b>', ...pinId("| $1.010101$ | [X] | x |") }],
     corpus: { citedRows: 999 },
   });
-  assert.ok(hostileStore.includes("Checked against material for its cited source"), "positive control: the hostile-store page DID render a block, so the absences below are real");
+  assert.ok(hostileStore.includes("What we read for some rows or references of this table"), "positive control: the hostile-store page DID render a block, so the absences below are real");
   assert.ok(!/<img src=x/.test(hostileStore), "a hostile citedRef reached the page as markup");
   assert.ok(!/<b>note<\/b>/.test(hostileStore), "a hostile sourceRead reached the page as markup");
 
   // (f) MEANING: a malformed entry must not take all 115 pages down with it.
   const withNull = renderPage(row, "abc1234def", { audits: [null, store.audits[0]], corpus: { citedRows: 999 } });
-  assert.ok(withNull.includes("Checked against material for its cited source"), "a null entry beside a good one must not abort rendering");
+  assert.ok(withNull.includes("What we read for some rows or references of this table"), "a null entry beside a good one must not abort rendering");
 
   // (f2) A-53 (b), 2026-10-01: the renderer above stays robust, and the GENERATORS refuse instead.
   //      Meaning first, the count last, so each mutation names the property it broke.
@@ -2681,21 +2562,15 @@ async function selftest() {
     rmSync(refusalDir, { recursive: true, force: true });
   }
 
-  // (g) MEANING, and the one that keeps this honest: it must never read as coverage. The
-  //     denominator is RENDERED FROM THE STORE (999 here, not the live corpus figure) and the not-checked
-  //     disclaimer is present.
-  assert.ok(audited.includes("999"), "the denominator must come from the store, not be hardcoded on the page");
-  const liveCited = JSON.parse(readFileSync(join(ROOT, "continuity", "depth-audit.json"), "utf8")).meta?.corpus?.citedRows;
-  assert.ok(Number.isSafeInteger(liveCited) && liveCited > 0 && liveCited !== 999, "positive control: the live cited-row figure is readable from the store and differs from the fixture");
-  assert.ok(!audited.includes(String(liveCited)), "a fixture denominator of 999 must not render the LIVE figure — that would prove the number is baked in");
-  assert.ok(audited.includes("2026-01-02"), "the denominator must carry the date it was measured, or it goes stale in silence");
+  // (g) MEANING, and the one that keeps this honest: it must never read as coverage. Since 2026-12-29 the
+  //     block carries no count at all, so neither the store's denominator nor how a row was chosen shows.
+  const auditDd = (h) => (h.match(/<dd><ul class="audit">[\s\S]*?<\/dd>/) || [""])[0];
+  assert.ok(auditDd(audited).length > 100, "positive control: the audit block is found before anything is asserted absent from it");
+  for (const count of [/999/, /2026-01-02/, /row\(s\)/, /drawn by/, /Selected:/, /not counted/, /corpus/]) {
+    assert.ok(!count.test(auditDd(audited)), `the audit block must carry no count and no selection note — matched ${count}`);
+  }
   assert.ok(!audited.includes("has NOT been checked"), "the block must not say an unlisted row was never checked: a row can be read when the copy is updated");
-
-  // (h) MEANING: populations are not conflated. The corpus figure counts cited BOUND ROWS, so a reference-entry
-  //     check must be reported separately rather than folded into that ratio.
-  assert.ok(/1 bound row\(s\) here/.test(audited), "bound rows are counted on their own against the bound-row denominator");
-  assert.ok(/1 reference entry here was also checked/.test(audited), "a reference-entry check must be named as a different population");
-  assert.ok(/ledger 2 row\(s\) drawn by position still match the current table/.test(audited), "the ledger-wide figure counts bound rows only (2 of the 3 fixtures), never every audit row");
+  assert.ok(auditDd(audited).endsWith("</li></ul></dd>"), "nothing follows the list of readings");
 
   // (h2) THE EXTREME CASE, and the fixture above could not show it: a constant with a reference
   //      check and NO bound rows. The first version said "also checked ... not counted against
@@ -2705,11 +2580,8 @@ async function selftest() {
     audits: [{ id: "T-R", constant: "9z", citedRef: "R", leg: "citation-well-formed", verdict: "UNRESOLVED", source: "https://example.invalid/r" }],
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
-  assert.ok(refOnly.includes("Checked against material for its cited source"), "positive control: the reference-only page renders a block");
-  assert.ok(!/also checked/.test(refOnly), "with no bound rows there is no earlier figure for 'also' to refer back to");
-  assert.ok(!/that figure/.test(refOnly), "a dangling 'that figure' points at a number the sentence never stated");
-  assert.ok(/no bound row of this constant has been read against its source yet/.test(refOnly),
-    "a reference-only constant must say plainly that none of its bound rows have been read");
+  assert.ok(refOnly.includes("What we read for some rows or references of this table"), "positive control: the reference-only page renders a block");
+  assert.ok(!refOnly.includes("bound row"), "a reference-only constant must not call its reference entry a bound row");
 
   // (h3) EVERY VERDICT IS RENDERED ON THE TARGET CONSTANT AND ITS MEANING ASSERTED. The review
   //      showed DEFECTIVE prose could be reversed to say the source SUPPORTS the row and the suite
@@ -2730,33 +2602,25 @@ async function selftest() {
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
   assert.ok(unreadOnly.includes('<ul class="audit">'), "positive control: the unreachable-only page renders a block");
-  assert.ok(!/have been checked against material for their cited source/.test(unreadOnly),
-    "a source that could not be read must not be counted as read");
-  assert.ok(/Attempted, and the source could NOT be read/.test(unreadOnly),
-    "an attempted-but-unreachable row must be disclosed as its own category");
   // (h4b) THE HEADING SAYS WHAT HAPPENED, AND THE ROW IS NAMED (2026-09-29, round 3). The block was
   //       headed "Read against its cited source" over a bullet saying the source could not be read at
   //       all, and it counted "1 further bound row(s)" without saying which. MEANING first, pins last.
-  assert.ok(!unreadOnly.includes("<dt>Checked against material for its cited source</dt>"), "a block where nothing was read must not be headed as a reading");
+  assert.ok(!unreadOnly.includes("<dt>What we read for some rows or references of this table</dt>"), "a block where nothing was read must not be headed as a reading");
   assert.ok(unreadOnly.includes("<dt>Tried, could not open its cited source (2026-09-16)</dt>"), "and is headed as an attempt, with the attempt's date");
-  assert.ok(unreadOnly.includes("could not be read at all (tried 2026-09-16)"), "the attempted row's own line carries the date the index line promised");
-  assert.ok(!/further bound row/.test(unreadOnly), "with nothing read there is nothing for 'further' to be further than");
-  assert.ok(/the bound row <code[^>]*>\$9\.555555\$<\/code> citing \[RU\]/.test(unreadOnly), "the attempted row is named by its value and key, not counted");
-  assert.ok(!/one of the last-listed rows shown above/.test(unreadOnly), "a tried row that is not a displayed pin must not be called one");
-  assert.ok(!unreadOnly.includes("No bound row of this constant has been read against its source"),
-    "the page must not say the rows shown are unread: a row can be read when the copy is updated");
-  // ...and when the tried row IS a displayed pin (0 of 7 live on 2026-09-29, so only a fixture can
-  // reach this branch), the page says so. Whole-row equality: the fixture's pin is `| 2.5 |`.
+  assert.ok(unreadOnly.includes("we could not open the cited source (tried 2026-09-16)"), "the attempted row's own line carries the date the index line promised");
+  assert.ok(/bound row <code[^>]*>\$9\.555555\$<\/code> citing <code[^>]*>\[RU\]<\/code>/.test(unreadOnly), "the attempted row is named by its value and key");
+  assert.ok(unreadOnly.includes("Another row, not one shown above:"), "a tried row that is not a displayed pin must say so");
+  // ...and when the tried row IS a displayed pin, the page says so. Whole-row equality: the pin is `| 2.5 |`.
   const shownUnread = renderPage(row, "abc1234def", {
     audits: [{ id: "T-U3", constant: "9z", citedRef: "RU", leg: "value-vs-source", verdict: "UNREACHABLE", source: "https://example.invalid/u3", ...pinId("| 2.5 |") }],
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
-  assert.ok(/one of the last-listed rows shown above/.test(shownUnread), "an attempt of a displayed row must say it is one of those shown");
+  assert.ok(shownUnread.includes("The row shown above:"), "an attempt of a displayed row must say it is the one shown");
   assert.ok(shownUnread.includes("<dt>Tried, could not open its cited source</dt>"), "an undated attempt gives the heading without a guessed date");
   // A page with a READING keeps the reading heading.
-  assert.ok(audited.includes("<dt>Checked against material for its cited source</dt>"), "a block with a reading keeps the reading heading");
-  // (h4c) Review R3 (2026-09-29): a citation-check READING beside a bound row that could only be
-  //       TRIED was headed as a reading over the attempt. A block holding both is headed as both.
+  assert.ok(audited.includes("<dt>What we read for some rows or references of this table</dt>"), "a block with a reading keeps the reading heading");
+  // (h4c) A block holding a reading AND an attempt is headed by the reading; the attempt's own line says it
+  //       could not be opened, so neither is presented as the other.
   const citeReadBoundTried = renderPage(row, "abc1234def", {
     audits: [
       { id: "T-C1", constant: "9z", citedRef: "RC", leg: "citation-well-formed", verdict: "SOUND", source: "https://example.invalid/c1" },
@@ -2764,32 +2628,14 @@ async function selftest() {
     ],
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
-  assert.ok(!citeReadBoundTried.includes("<dt>Checked against material for its cited source</dt>"), "an attempt must not sit under a reading-only heading because a citation check was read");
-  assert.ok(!citeReadBoundTried.includes("<dt>Tried, could not open"), "nor a reading under an attempt-only heading");
-  assert.ok(citeReadBoundTried.includes("<dt>Checked or tried against material for its cited source</dt>"), "a block with both is headed as both");
-  // (h4d) Review R2 (2026-09-29): a row that was tried AND later read is a read row. Naming it among
-  //       the attempted rows printed "That row is not counted as read" beside a count that included it.
-  const triedThenRead = renderPage(row, "abc1234def", {
-    audits: [
-      { id: "T-TR1", constant: "9z", citedRef: "RT", leg: "value-vs-source", verdict: "UNREACHABLE", source: "https://example.invalid/t1", fetchedAt: "2026-09-11", ...pinId("| $3.141592$ | [RT] | x |") },
-      { id: "T-TR2", constant: "9z", citedRef: "RT", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/t2", ...pinId("| $3.141592$ | [RT] | x |") },
-    ],
-    corpus: { citedRows: 999, measuredAt: "2026-01-02" },
-  });
-  assert.ok(/1 bound row\(s\) here have been checked/.test(triedThenRead), "positive control: the row is counted as read");
-  assert.ok(!/not counted as read/.test(triedThenRead), "a row that was read must never also be named as not counted as read");
+  assert.ok(!citeReadBoundTried.includes("<dt>Tried, could not open"), "a reading must not sit under an attempt-only heading");
+  assert.ok(citeReadBoundTried.includes("we could not open the cited source"), "and the attempt's own line says its source was not opened");
 
-  // (h5) A REPEAT AUDIT OF THE SAME ROW IS ONE ROW. Counting entries let a recheck inflate apparent
-  //      coverage without examining any new material.
   const pinned = { constant: "9z", citedRef: "RP", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/p", rowFile: "ledger/x/9z.md", rowLine: 33, rowTextSha256: "abc123", ...pinId("| $3.333333$ | [RP] | x |") };
   const repeated = renderPage(row, "abc1234def", {
     audits: [{ ...pinned, id: "T-P1" }, { ...pinned, id: "T-P2" }],
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
-  assert.ok(/1 bound row\(s\) here/.test(repeated),
-    "two audits of the SAME row are one row read — counting entries would inflate coverage on a recheck");
-  assert.ok(!/2 bound row\(s\) here/.test(repeated), "negative control: the inflated count must not appear");
-
   // (h6) THE AUDITED ROW IS IDENTIFIED. On the live 10a page both bounds cite the same reference,
   //      so "supports this row" is ambiguous without the line the audit actually covered.
   assert.match(repeated, /<a href="[^"]*9z\.md\?plain=1#L33">line 33<\/a>/,
@@ -2800,7 +2646,7 @@ async function selftest() {
     audits: [{ ...pinned, id: "T-W" }],
     corpus: { citedRows: 999, measuredAt: '<img src=x onerror=alert(1)>' },
   });
-  assert.ok(hostileWhen.includes("Checked against material for its cited source"), "positive control: the hostile-date page renders a block");
+  assert.ok(hostileWhen.includes("What we read for some rows or references of this table"), "positive control: the hostile-date page renders a block");
   assert.ok(!/<img src=x/.test(hostileWhen), "a hostile measuredAt reached the page as markup");
 
   // (h8) A MALFORMED FIELD TYPE must not abort generation of every page.
@@ -2810,47 +2656,19 @@ async function selftest() {
   });
   assert.ok(malformed.includes("line 33"), "a malformed entry must be dropped without taking the good one, or the page, down with it");
 
-  // (h9) HOW THE ROW WAS CHOSEN REACHES THE READER, and the two populations are counted apart.
-  //      Slice 1 was suspicion-drawn and sat inside the ledger-wide figure with nothing saying so.
-  //      The MEANING guards come first; the count pins last (the 2026-09-06 assertion-order rule).
+  // (h9) TWO READINGS OF ONE ROW. Two different rows here are the negative control for the label.
   const mixed = renderPage(row, "abc1234def", {
     audits: [
-      { id: "T-S1", constant: "9z", citedRef: "RS", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/s", rowFile: "ledger/x/9z.md", rowLine: 10, rowTextSha256: "s1", selection: "systematic", ...pinId("| $1.111111$ | [RS] | x |") },
-      { id: "T-S2", constant: "9z", citedRef: "RH", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/h2", rowFile: "ledger/x/9z.md", rowLine: 11, rowTextSha256: "s2", selection: "suspicion", ...pinId("| $1.222222$ | [RH] | x |") },
+      { id: "T-S1", constant: "9z", citedRef: "RS", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/s", rowFile: "ledger/x/9z.md", rowLine: 10, selection: "systematic", ...pinId("| $1.111111$ | [RS] | x |") },
+      { id: "T-S2", constant: "9z", citedRef: "RH", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/h2", rowFile: "ledger/x/9z.md", rowLine: 11, selection: "suspicion", ...pinId("| $1.222222$ | [RH] | x |") },
     ],
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
-  assert.ok(mixed.includes("Checked against material for its cited source"), "positive control: the mixed-selection page renders a block");
-  assert.ok(mixed.includes("drawn by its position in the list of cited rows, not because it looked wrong"), "a systematic row must say how it was drawn, in plain words that match the count sentence");
-  assert.ok(!mixed.includes("drawn by position before it was read"), "the retired jargon label must not come back");
-  assert.ok(mixed.includes("chosen because something already looked wrong"), "a suspicion-drawn row must say so on the page, not only in the store");
-  assert.ok(/carries no rate/.test(mixed), "the page must say why a suspicion-drawn set is counted apart");
-  assert.ok(/1 drawn by position, 1 chosen because/.test(mixed), "the per-page count names both populations");
-  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table, against 999 rows/.test(mixed),
-    "the ledger-wide coverage figure counts ONLY the rows drawn by position");
-  assert.ok(/1 more that still match were chosen for suspicion and checked; they are counted apart/.test(mixed), "and the suspicion-drawn rows are stated beside it, not hidden");
-
-  // ...and ONE ROW AUDITED TWICE under different selections is ONE row, in ONE group. Found by
-  // adversarial review 2026-09-13: counting each group's rows independently printed "1 bound row(s)
-  // here" beside "1 drawn by position, 1 chosen because…", inflating the work and contradicting the
-  // recheck invariant (h5) in the same sentence.
+  assert.ok(mixed.includes("What we read for some rows or references of this table"), "positive control: the mixed-selection page renders a block");
   const recheckPin = { constant: "9z", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/r2", rowFile: "ledger/x/9z.md", rowLine: 20, rowTextSha256: "same-row", ...pinId("| $2.222222$ | [RR] | x |") };
-  const rechecked = renderPage(row, "abc1234def", {
-    audits: [
-      { ...recheckPin, id: "T-R1", citedRef: "RR", selection: "systematic" },
-      { ...recheckPin, id: "T-R2", citedRef: "RR", selection: "suspicion" },
-    ],
-    corpus: { citedRows: 999, measuredAt: "2026-01-02" },
-  });
-  assert.ok(/1 bound row\(s\) here/.test(rechecked), "positive control: two audits of one row are one row read");
-  assert.ok(/\(1 drawn by position, 0 chosen because/.test(rechecked),
-    "a row read twice under different selections lands in ONE group — a row the ladder reached stays coverage");
-  assert.ok(!/1 drawn by position, 1 chosen because/.test(rechecked), "negative control: the double-counted split must not appear");
-  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table/.test(rechecked), "and the ledger-wide figure counts it once");
-  assert.ok(/0 more that still match were chosen for suspicion/.test(rechecked), "with nothing left over in the suspicion set");
   // A row read twice says so on the reading listed SECOND only, and claims no chronology (A-47 slice 14,
   // Codex r3). The ids are deliberately out of order so an id sort would move the label.
-  const againLabel = "Another reading of this same row is listed above.";
+  const againLabel = "Another reading of a row listed above:";
   const countAgain = (html) => html.split(againLabel).length - 1;
   const againHtml = renderPage(row, "abc1234def", {
     audits: [
@@ -2860,9 +2678,10 @@ async function selftest() {
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
   assert.strictEqual(countAgain(againHtml), 1, "a row read twice carries the another-reading label exactly once");
-  const earlierEnd = againHtml.indexOf("chosen because something already looked wrong.</span></li>");
-  assert.ok(earlierEnd > -1 && earlierEnd < againHtml.indexOf(againLabel),
+  const firstEnd = againHtml.indexOf("</li>", againHtml.indexOf('<ul class="audit">'));
+  assert.ok(firstEnd > -1 && firstEnd < againHtml.indexOf(againLabel),
     "the label sits on the reading stored second, below the one stored first, whatever their ids");
+  assert.equal((againHtml.match(/Another row, not one shown above:/g) || []).length, 1, "and the second reading is not also called another row");
   // A failed attempt is not a reading on either side (Codex r1, 2026-10-06): it neither earns the label
   // nor triggers it on a reading listed after it.
   const tried = { ...recheckPin, citedRef: "RR", verdict: "UNREACHABLE", selection: "systematic" };
@@ -2879,47 +2698,6 @@ async function selftest() {
   assert.ok(againReadThenTried.includes("[RR]"), "positive control: the read-then-tried page renders the row");
   assert.strictEqual(countAgain(againReadThenTried), 0, "a failed attempt listed after a reading carries no another-reading label");
   assert.ok(!mixed.includes(againLabel), "negative control: two different rows never carry the another-reading label");
-
-  // ...and the UNLABELLED case goes to suspicion, the direction that understates coverage. An
-  // entry with no `selection` must never be counted into the systematic figure by default.
-  const unlabelled = renderPage(row, "abc1234def", {
-    audits: [{ id: "T-N", constant: "9z", citedRef: "RN", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/n", rowFile: "ledger/x/9z.md", rowLine: 12, rowTextSha256: "n1", ...pinId("| $4.444444$ | [RN] | x |") }],
-    corpus: { citedRows: 999, measuredAt: "2026-01-02" },
-  });
-  assert.ok(/ledger 0 row\(s\) drawn by position still match the current table/.test(unlabelled), "an unlabelled row must NOT count as systematic coverage");
-  assert.ok(/1 more that still match were chosen for suspicion/.test(unlabelled), "an unlabelled row is counted with the suspicion set");
-
-  // ...and the ledger-wide DRAW counts every drawn row, read or not (adversarial review, 2026-09-21).
-  // The sentence counted only rows whose source was read and called them "drawn by position", so
-  // five draws whose sources could not be reached vanished from the sampling history it describes.
-  const drawnUnread = renderPage(row, "abc1234def", {
-    audits: [
-      { id: "T-D1", constant: "9z", citedRef: "RD", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/d1", rowFile: "ledger/x/9z.md", rowLine: 30, selection: "systematic", ...pinId("| $5.515151$ | [RD] | x |") },
-      { id: "T-D2", constant: "9z", citedRef: "RU", leg: "value-vs-source", verdict: "UNREACHABLE", source: "https://example.invalid/d2", rowFile: "ledger/x/9z.md", rowLine: 31, selection: "systematic", ...pinId("| $6.616161$ | [RU] | x |") },
-    ],
-    corpus: { citedRows: 999, measuredAt: "2026-01-02" },
-  });
-  assert.ok(drawnUnread.includes("<dt>Checked or tried against material for its cited source</dt>"), "positive control: the drawn-but-unread fixture renders a block, headed as both");
-  assert.ok(/ledger 2 row\(s\) drawn by position still match the current table/.test(drawnUnread), "a drawn row whose source could not be read is still a draw, and is counted as one");
-  assert.ok(/1 were checked against material for their cited sources and for 1 the cited source could not be read at all/.test(drawnUnread), "the sentence says how many drawn rows were read and how many were not");
-  // ...and it counts only draws that STILL MATCH the current table, and says so (A-47, Codex r1 on
-  // cfca170, 2026-12-07). `!isStale` drops a draw whose row no longer stands at its recorded line, so
-  // the sentence must not read as the whole sampling history. Both branches carry the words; the
-  // meaning guards run first and the absence of the retired wording last.
-  const drawnStaleAudits = [
-    { id: "T-D1", constant: "9z", citedRef: "RD", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/d1", rowFile: "ledger/x/9z.md", rowLine: 30, selection: "systematic", ...pinId("| $5.515151$ | [RD] | x |") },
-    { id: "T-D3", constant: "9z", citedRef: "RS", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/d3", rowFile: "ledger/x/9z.md", rowLine: 32, selection: "systematic", ...pinId("| $7.717171$ | [RS] | x |"), inMirror: false },
-  ];
-  const drawnStale = renderPage(row, "abc1234def", { audits: drawnStaleAudits, corpus: { citedRows: 999, measuredAt: "2026-01-02" } });
-  const drawnStaleNoCorpus = renderPage(row, "abc1234def", { audits: drawnStaleAudits, corpus: null });
-  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table, against 999 rows/.test(drawnStale),
-    "with a corpus: one fresh and one stale draw count as ONE draw that still matches the current table");
-  assert.ok(/ledger 1 row\(s\) drawn by position still match the current table \(1 were checked against material for their cited sources and for 0 the cited source could not be read at all\)/.test(drawnStaleNoCorpus),
-    "without a corpus: the same population, the same words");
-  assert.ok(/against 999 rows that named a source when the corpus was counted on 2026-01-02:/.test(drawnStale),
-    "the stored corpus size is a dated snapshot and must be stated in the past tense with its date");
-  assert.ok(!/have been drawn by position/.test(drawnStale) && !/have been drawn by position/.test(drawnStaleNoCorpus),
-    "the retired wording, which read as every draw ever made, must not come back in either branch");
 
   // ...and the prohibition runs on THIS new surface too, which is the guard that was missing when
   // the audit block itself was added (2026-09-10) and again when a second render path appeared.
@@ -2943,7 +2721,7 @@ async function selftest() {
     ],
     corpus: { citedRows: 999, measuredAt: "2026-01-02" },
   });
-  assert.ok(valued.includes("<dt>Checked or tried against material for its cited source</dt>"), "positive control: the valued page renders a block (a reading and an unreachable citation check, so headed as both)");
+  assert.ok(valued.includes("<dt>What we read for some rows or references of this table</dt>"), "positive control: the valued page renders a block (a reading and an unreachable citation check, so headed as both)");
   assert.ok(valued.includes("0.380876"), "a VERIFIED bound row must show the value that was checked, not only its line and citation");
   assert.ok(!valued.includes("9.111111"), "a reference entry must not print a first cell as though it were a checked bound");
   // THE LINE LINK LANDS ON ITS LINE (A-64, 2026-10-02). MEANING first: the anchor must be one GitHub
@@ -2958,26 +2736,26 @@ async function selftest() {
   const hasLineAnchor = (html) => /#L\d/.test(html);
   assert.equal(lineLinks(valued).length, 1, "positive control: a verified bound row carries exactly one line link (the reference entry carries none)");
   assert.match(lineLinks(valued)[0], /\?plain=1#L24$/, "a line link must open GitHub's code view (?plain=1), or the #L anchor does nothing and the reader lands at the top of the file");
-  assert.match(lineLinks(valued)[0], /\/blob\/main\/ledger\/x\/9z\.md\?plain=1#L24$/, "and it must name the audited row's own file and line");
+  assert.ok(lineLinks(valued)[0].endsWith(`/teorth/optimizationproblems/blob/${MIRROR_SHA}/constants/9z.md?plain=1#L24`), "and it must name the audited row's own file and line");
   const attemptedLive = renderPage(row, "abc1234def", { audits: [{ ...goodRow, verdict: "UNREACHABLE" }], corpus: { citedRows: 999, measuredAt: "2026-01-02" } });
-  // Linked twice (the verdict list and the "Attempted" sentence), so assert the shape of each.
   const attemptedHrefs = lineLinks(attemptedLive).map((h) => h.replace(/^.*\//, ""));
   assert.ok(attemptedHrefs.length > 0 && attemptedHrefs.every((h) => h === "9z.md?plain=1#L24"),
     `an attempted row that still stands at its line is linked the same way — got ${JSON.stringify(attemptedHrefs)}`);
   assert.ok(hasLineAnchor(valued) && hasLineAnchor(attemptedLive), "positive control for hasLineAnchor: both live fixtures carry a line anchor, so its absences below are not vacuous");
 
-  // A PINNED audit whose identity can no longer be proved renders as HISTORICAL (review round 2): the
-  // reading is kept, but the page must not say the source supports the row, must not link the live
-  // line, must not print the number, and must not count it as read. MEANING FIRST, so a mutation names
-  // the property it broke (the 2026-09-06 assertion-order rule).
+  // A PINNED audit whose identity can no longer be proved reaches NO page (2026-12-29; until then it was
+  // printed as historical). The reading stays in the store. A second, provable reading beside it proves the
+  // block still renders, so the absences are about the stale entry alone.
+  const freshText = "| $4.848484$ | [FR] | x |";
+  const fresh = { ...goodRow, id: "T-FR", citedRef: "FR", rowLine: 40, rowText: freshText, rowTextSha256: sha16(freshText) };
   const staleHtml = (a, msg) => {
-    const html = renderPage(row, "abc1234def", { audits: [a], corpus: { citedRows: 999, measuredAt: "2026-01-02" } });
-    assert.ok(html.includes("says nothing about the row there now"), `(${msg}) a pinned audit that fails identity must render as HISTORICAL`);
-    assert.ok(!html.includes("supports the claim we checked"), `(${msg}) and must NOT say the cited source supports the row there now`);
-    assert.ok(!hasLineAnchor(html), `(${msg}) and must NOT link the live line a reader would land on`);
-    assert.ok(!/have been checked against material for their cited source/.test(html), `(${msg}) and must NOT be counted as read`);
-    assert.ok(/no longer match the current table/.test(html), `(${msg}) and the page must disclose it rather than drop it`);
-    return html;
+    const alone = renderPage(row, "abc1234def", { audits: [a], corpus: { citedRows: 999, measuredAt: "2026-01-02" } });
+    assert.ok(alone.length > 800 && !alone.includes('<ul class="audit">'), `(${msg}) a constant with only a stale reading carries no block`);
+    assert.ok(!hasLineAnchor(alone), `(${msg}) and links no live line a reader would land on`);
+    const beside = renderPage(row, "abc1234def", { audits: [a, fresh], corpus: { citedRows: 999, measuredAt: "2026-01-02" } });
+    assert.ok(beside.includes("4.848484"), `(${msg}) positive control: the provable reading beside it still renders`);
+    assert.equal((auditDd(beside).match(/<li>/g) || []).length, 1, `(${msg}) and is the only line in the block`);
+    return alone + beside;
   };
   // (1) THE ROUND-1 REPRODUCTION: the stored value edited after its audit, hash left alone.
   assert.ok(!staleHtml({ ...goodRow, rowText: "| $9.999999$ | [RV] | TTT-Discover |" }, "edited value").includes("9.999999"),
@@ -3000,22 +2778,10 @@ async function selftest() {
   //     is historical too, with no live link, no support claim and no count, however complete it looks.
   staleHtml({ ...goodRow, rowText: undefined }, "unpinned");
   // (6) REVIEW ROUND 3, second reproduction: a stale UNREACHABLE audit must NOT claim the source was read.
-  const staleUnreach = renderPage(row, "abc1234def", { audits: [{ ...goodRow, verdict: "UNREACHABLE", inMirror: false }], corpus: { citedRows: 999, measuredAt: "2026-01-02" } });
-  // FIRST, because a highlighted line is the most confident wrong answer a stale row can give (A-64).
-  assert.ok(!hasLineAnchor(staleUnreach), "an attempted row that no longer stands at its line must carry no line link: the link highlights ONE line, and that line now holds a different row (positive control: attemptedLive above)");
-  assert.ok(staleUnreach.includes("attempted on an earlier version of the table and the cited source could not be read"), "a stale UNREACHABLE audit must say a check was ATTEMPTED, not that the source was read");
-  assert.ok(!staleUnreach.includes("was read against its cited source"), "and must never claim the source was read");
-  assert.ok(staleUnreach.includes("the source we could not read"), "positive control: its link text still says the source could not be read");
-  assert.ok(!staleUnreach.includes("were attempted and the source could NOT be read"), "and it is not double-counted in the current-table attempted sentence");
-  assert.ok(!staleUnreach.includes("Attempted, and the source could NOT be read"), "nor in that sentence's 2026-09-29 wording");
-  assert.ok(staleUnreach.includes("no longer match the current table"), "it is disclosed with the other historical audits instead");
-
-  // (7) REVIEW ROUND 4: every bound audit here historical AND a reference check present. The summary
-  //     must not deny readings the list above just described as historical.
+  staleHtml({ ...goodRow, verdict: "UNREACHABLE", inMirror: false }, "stale attempt");
+  // (7) A stale bound reading beside a reference check: only the reference check is listed.
   const staleWithRef = renderPage(row, "abc1234def", { audits: [{ ...goodRow, inMirror: false }, { id: "T-RF", constant: "9z", citedRef: "RF", leg: "citation-well-formed", verdict: "UNRESOLVED", source: "https://example.invalid/rf", selection: "suspicion" }], corpus: { citedRows: 999, measuredAt: "2026-01-02" } });
-  assert.ok(!staleWithRef.includes("has been read against its source yet"), "a page with historical bound reads must not claim no bound row was ever read");
-  assert.ok(staleWithRef.includes("has been verified against the current table"), "it says instead that none has been verified against the current table");
-  assert.ok(staleWithRef.includes("no longer match the current table"), "and the historical audit is still disclosed");
+  assert.ok(staleWithRef.includes("[RF]") && !staleWithRef.includes("0.380876"), "the reference check renders and the stale reading does not");
 
   // mirrorHas reads the live mirror AT THE RECORDED LINE, both polarities, and refuses a path outside
   // it. The positive leg is a row this lane audited on 2026-09-13, so a reader that always returned
@@ -3038,10 +2804,10 @@ async function selftest() {
   assert.ok(hostileValue.includes("&lt;img"), "positive control: the hostile value DID pass verification and render, so the absence below is escaping");
   assert.ok(!/<img src=x/.test(hostileValue), "a hostile rowText reached the page as markup");
   const oddValue = renderPage(row, "abc1234def", {
-    audits: [{ id: "T-OV", constant: "9z", citedRef: "RO", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/ov", rowText: { toString: null } }],
+    audits: [{ id: "T-OV", constant: "9z", citedRef: "RO", leg: "value-vs-source", verdict: "SOUND", source: "https://example.invalid/ov", rowText: { toString: null } }, fresh],
     corpus: { citedRows: 999 },
   });
-  assert.ok(oddValue.includes("Checked against material for its cited source"), "a malformed rowText must neither crash rendering nor drop the row");
+  assert.ok(oddValue.includes("4.848484") && !oddValue.includes("[RO]"), "a malformed rowText must neither crash rendering nor print a row we cannot identify");
   assert.match(valued, /<code style="display:inline;padding:\.1rem \.3rem">\$0\.380876\$<\/code>/, "and the value renders as an inline code span, exactly");
 
   // (i) MEANING: only THIS constant's audits appear.
@@ -3051,16 +2817,10 @@ async function selftest() {
   // (j) BOTH POLARITIES: no audits, no block — and the page still renders.
   const unaudited = renderPage(row, "abc1234def", { audits: [], corpus: { citedRows: 999 } });
   assert.ok(unaudited.length > 800, "positive control: the unaudited page must still render");
-  assert.ok(!unaudited.includes("Checked against material for its cited source"), "a constant nobody has audited must carry no audit block");
+  assert.ok(!unaudited.includes("What we read for some rows or references of this table"), "a constant nobody has audited must carry no audit block");
   assert.ok(!unaudited.includes('<ul class="audit">'), "no block under either heading");
-  assert.ok(audited.includes("Checked against material for its cited source"), "positive control: the heading IS present when there are audits");
+  assert.ok(audited.includes("What we read for some rows or references of this table"), "positive control: the heading IS present when there are audits");
 
-  // (k) A missing corpus renders a COUNT and explicitly refuses to imply a proportion.
-  const undated = renderPage(row, "abc1234def", { audits: [store.audits[0]], corpus: { citedRows: 999 } });
-  assert.ok(/against 999 rows that named a source when the corpus was last counted:/.test(undated),
-    "an undated stored count is still a snapshot, so it is stated in the past tense too (Codex r2, 2026-12-08)");
-  const noCorpus = renderPage(row, "abc1234def", { audits: [store.audits[0]], corpus: null });
-  assert.ok(noCorpus.includes("not recorded"), "with no denominator the block must say so rather than showing verdicts alone");
   // The filed-report disclosure appears only when the record maps this constant.
   // A-95: TWO reports on one constant, record order newest first, so the page proves it shows both,
   // oldest filing first, each carrying its own state (Codex r1 on 0b8c0c6: the page had no such test).
@@ -3075,9 +2835,9 @@ async function selftest() {
   assert.equal(pageOurs.length, 2, "a constant we filed two reports against must disclose both on its page");
   assert.match(pageOurs[0], /#1\b[\s\S]*· closed 2026-08-23$/, "the older, closed report reads first with its own state");
   assert.match(pageOurs[1], /#2\b[\s\S]*· open$/, "the newer, open report reads second with its own state");
-  assert.ok(!/we reported this row/.test(html), "a constant we filed nothing against must carry no disclosure");
+  assert.ok(!/we reported a row here/.test(html), "a constant we filed nothing against must carry no disclosure");
 
-  console.log(`render-constant-pages selftest: PASS (renders title, both pinned rows and the upstream sha after proving the page is non-empty; carries a canonical URL, and its cite block quotes the SHARED citation unchanged — so the table and the page hand out the same address for the same constant, and a re-added local substitution fails here; a missing side reads "not pinned"; a hostile title is escaped, with the raw fixture proven to contain the markup so the check tests the renderer; the filed-report disclosure appears only for a mapped constant; and the A-47 audit block carries the no-record prohibition on the AUDITED page rather than only the unaudited one, drops an unrecognised verdict instead of printing it, matches link text to verdict so UNREACHABLE never offers 'the source we read', links each source as an anchor whose href IS that source, refuses a javascript: scheme, escapes hostile citedRef and sourceRead, survives a null entry beside a good one, renders the denominator FROM THE STORE with a fixture of 999 proving it is not baked in, carries the date it was measured, counts bound rows separately from reference entries against a bound-row denominator, shows only THIS constant's rows with the other proven present in the fixture, is ABSENT for an unaudited constant, says 'not recorded' rather than implying a proportion when the corpus is missing, and — since 2026-09-13 — tells the reader how each row was CHOSEN, counts the ledger-wide coverage figure from rows drawn by position ONLY — and, since 2026-09-21, counts every drawn row whether or not its source could be read and says how many were read, files an unlabelled row with the suspicion set rather than as coverage, and carries the no-record prohibition on that selection-labelled surface too; and, since 2026-10-10 (A-70), puts a 44px floor on the action links and the copy button in the phone block only, carries exactly one inline script and nothing from another host, and runs that script — its selector read back out of the page and proven to match the page's own cite block — against a two-block stub DOM: it copies the citation alone, exactly, says Copied, and on a refused or absent clipboard selects the citation and never claims a copy)`);
+  console.log(`render-constant-pages selftest: PASS (renders title, both pinned rows and the upstream sha after proving the page is non-empty; carries a canonical URL, and its cite block quotes the SHARED citation unchanged — so the table and the page hand out the same address for the same constant, and a re-added local substitution fails here; a missing side reads "not pinned"; a hostile title is escaped, with the raw fixture proven to contain the markup so the check tests the renderer; the filed-report disclosure appears only for a mapped constant; and the A-47 audit block carries the no-record prohibition on the AUDITED page rather than only the unaudited one, drops an unrecognised verdict instead of printing it, matches link text to verdict so UNREACHABLE never offers 'the source we read', links each source as an anchor whose href IS that source, refuses a javascript: scheme, escapes hostile citedRef and sourceRead, survives a null entry beside a good one, shows only THIS constant's rows with the other proven present in the fixture, is ABSENT for an unaudited constant, and carries the no-record prohibition on a page with two kinds of selection too; and, since 2026-10-10 (A-70), puts a 44px floor on the action links and the copy button in the phone block only, carries exactly one inline script and nothing from another host, and runs that script — its selector read back out of the page and proven to match the page's own cite block — against a two-block stub DOM: it copies the citation alone, exactly, says Copied, and on a refused or absent clipboard selects the citation and never claims a copy)`);
 }
 
 // buildRowsFn is a test seam (A-84, Codex r1): newer-results.mjs's selftest passes a function that records

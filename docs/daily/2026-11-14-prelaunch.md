@@ -91,7 +91,7 @@ A visitor who clones this repo and runs the README's live check now gets every l
 - **Next action:** improve. First measure, in the fresh clone, what each of the other eleven legs does with no skylark-site beside it. Then pick one of two fixes: (a) the README sends a visitor to commands that run standalone for the live verdict, and describes `npm run check` as the maintainers' battery that needs the sibling checkout; or (b) a visitor-runnable script (the battery without the entry guard) that the README names, if every leg in it runs standalone. Correct README.md:55 and :87 in the same commit if their sources confirm them. Round 0 fact list, Codex review, claims pass, push, re-run in a fresh clone of the pushed sha. First command:
 
   ```
-  npm --prefix C:/Users/david/AppData/Local/Temp/claude/d9c8c09cfd7bdb18/03f3e3dc-f866-4403-9729-bb37969ab026/scratchpad/fresh-a103 run check:drift
+  npm --prefix <fresh clone> run check:drift
   ```
 
 - **Acceptance condition:** in a fresh clone of the pushed sha, with no skylark-site beside it, the command the README gives for the live verdict runs every check it names and exits 0 or with a real finding, never `NOT RUNNABLE`. No README sentence promises that exit meaning for a command that cannot deliver it there: `git grep -n "its exit code means what it says" -- README.md` either prints nothing or sits beside a command that runs standalone. README.md:55 and :87 either match their sources or are left unchanged with the reason recorded on `A-103`.

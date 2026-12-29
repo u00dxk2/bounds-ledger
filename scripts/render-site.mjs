@@ -120,7 +120,7 @@ export function flagUrl(r, sha) {
 const SITE = "https://u00dxk2.github.io/bounds-ledger/";
 // The index's title and description, named once so the link-preview tags repeat them exactly (2026-11-21).
 const INDEX_TITLE = "Bounds Ledger — is the number you cited still current?";
-const INDEX_DESCRIPTION = "A continuously re-verified ledger of mathematical records. Look up a constant and see the bounds rows we watch, a label on each saying what we have seen of it, and a link to upstream's file for each constant.";
+const INDEX_DESCRIPTION = "A copy of a community table of bounds on mathematical constants. Look up a constant to see its last-listed bounds rows, a date beside each where we have one, and a link to upstream's file.";
 
 // The page is TITLED "Is the number you cited still current?" and, until this shipped, gave the
 // reader nothing to cite with. The visitor this lane is built for is someone who QUOTES a record —
@@ -160,7 +160,7 @@ export function citation(r, sha) {
     `Bounds Ledger — ${plainTitle(r.title)} (${r.id})`,
     side("upper", r.upper, r.upperChanged, r.upperKind),
     side("lower", r.lower, r.lowerChanged, r.lowerKind),
-    `Mirrored from teorth/optimizationproblems@${String(sha).slice(0, 7)}. These are the last-listed rows of that constant's bounds table — a listing position, not a statement that this bound is the strongest or most recent. A snapshot at that sha, not a live read.`,
+    `Mirrored from teorth/optimizationproblems@${String(sha).slice(0, 7)}. These were the last-listed rows of that constant's bounds table at that commit — a listing position, not a statement that this bound is the strongest or most recent. A snapshot at that sha, not a live read.`,
     `${SITE}c/${r.id}.html`,
   ].join("\n");
 }
@@ -243,7 +243,7 @@ export function reportLabel(report) {
   const when = state === "CLOSED" && report.closedAt ? ` ${String(report.closedAt).slice(0, 10)}` : "";
   if (!Number.isInteger(report.issue) || report.issue <= 0) throw new Error(`upstream report: issue must be a positive integer, got ${JSON.stringify(report.issue)}`);
   const issue = ` · #${report.issue}`;
-  return `we reported this row${issue}, about ${reportTopic(report)} · ${state === "CLOSED" ? `closed${when}` : "open"}`;
+  return `we reported a row here${issue}, about ${reportTopic(report)} · ${state === "CLOSED" ? `closed${when}` : "open"}`;
 }
 
 /**
@@ -446,11 +446,11 @@ export function movementDate(upperChanged, upperKind, lowerChanged, lowerKind) {
 // decided separately. The sort key was then fixed on its own in fa4b407 (movementDate, above), and
 // A-42 closed 2026-09-11 with both halves done.
 export function whenLabel(changed, kind) {
-  if (kind === "value") return `value changed ${esc(changed)}`;
-  if (kind === "text") return `text edited ${esc(changed)} — bound unchanged`;
+  if (kind === "value") return `bound cell changed in our copy ${esc(changed)}`;
+  if (kind === "text") return `row text changed in our copy ${esc(changed)} — bound cell the same`;
   // BL-R4: same numerals, different bound cell. We do not interpret the expression, so we say what
   // we saw and claim nothing about whether the bound moved.
-  if (kind === "expression") return `bound cell edited ${esc(changed)}`;
+  if (kind === "expression") return `bound cell changed in our copy ${esc(changed)}`;
   if (kind === "first") return `tracked since ${esc(changed)} — no movement seen yet`;
   return `last changed ${esc(changed)}`;
 }
@@ -746,77 +746,18 @@ function olderAttrs(r) {
 // history alone cannot back, so the sentence claims less rather than growing a filter (portable rule
 // 2). It never says improved, superseded, older or the record. The table sentence wins when both could
 // fire, because a value still in a first cell of the mirrored tables is the stronger, checkable statement.
-function pinnedLine(r) {
+function pinnedLine(r, sha) {
   if (!(r.pinnedValues || []).length) return "";
-  return `<p class="older" data-pinned-line hidden>“<span data-pinned-q></span>” appears in an earlier pin this ledger kept for this constant, but not in the last-listed rows shown here now. <a href="${esc(REPO)}/blob/main/ledger/teorth-optimizationproblems/constants/${esc(r.id)}.md">Read the file</a> before citing it.</p>`;
+  return `<p class="older" data-pinned-line hidden>“<span data-pinned-q></span>” appears in an earlier pin this ledger kept for this constant, but not in the last-listed rows shown here now. <a href="${esc(readable(r.url, sha))}">Read the file</a> before citing it.</p>`;
 }
 
 // Round 0 (2026-11-08) narrowed the wording to what tableValuesFor reads: the first cell of EVERY
 // table row in the constant's mirrored file, which can hold several tables and a header with a
-// digit. So "a table row of this constant's mirrored file", never "the table". The link goes to OUR
-// mirrored copy (the same file the name link opens), because upstream's live file can differ.
-function olderLine(r) {
+// digit. So "a table row of this constant's file", never "the table". The link opens upstream's file
+// at the mirrored commit (2026-12-29), because a link into our own main branch moves with each refresh.
+function olderLine(r, sha) {
   if (!(r.tableValues || []).length) return "";
-  return `<p class="older" data-older hidden>“<span data-older-q></span>” appears in a table row of this constant's mirrored file, but not in the last-listed rows shown here. <a href="${esc(REPO)}/blob/main/ledger/teorth-optimizationproblems/constants/${esc(r.id)}.md">Read the file</a> before citing it.</p>`;
-}
-
-// THE QUIET-STRETCH FIGURE IS DERIVED, NOT TYPED, AND IT SAYS WHAT IT EXCLUDES (2026-09-22).
-//
-// The note used to say "The longest such quiet stretch so far was nine days." Two separate defects,
-// and the first draft of this block misdiagnosed them — it claimed that figure "went false on
-// 2026-09-15", which under the completed-gap definition adopted here it never did: 9 days was the
-// longest completed gap then and still is. What is actually wrong with the old sentence:
-//   (a) it was TYPED, so nobody could re-derive it and it would go stale silently after the next
-//       snapshot, exactly like the roster count in finding F5 below; and
-//   (b) it invited a comparison it never disclosed. The reader sees "last CHANGED 2026-09-05" at the
-//       top of the same note, and on 2026-09-22 the OPEN stretch is 17 days against a stated maximum
-//       of 9. A stranger with a calendar concludes the page is abandoned, which is the exact
-//       conclusion this paragraph exists to prevent, and the reassurance inverts precisely on the
-//       days a reader would be worried.
-// So the figure is derived from the dates the COMMITTED manifest changed, over COMPLETED gaps only,
-// AND the sentence says the open stretch is not counted. Completed gaps keep it dependent on
-// committed history and never on today's date: a figure keyed to "now" would make --check fail the
-// day after any regeneration, which is a permanently-red alarm and this repo's founding defect.
-export function longestQuietStretch(dates) {
-  const days = [...new Set((dates || []).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
-  if (days.length < 2) return null;
-  let best = null;
-  for (let i = 1; i < days.length; i++) {
-    const gap = Math.round((Date.parse(`${days[i]}T00:00:00Z`) - Date.parse(`${days[i - 1]}T00:00:00Z`)) / 86400000);
-    if (!best || gap > best.days) best = { days: gap, from: days[i - 1], to: days[i] };
-  }
-  return best;
-}
-
-// Null, never a guess, when history cannot be read. A shallow clone (CI checks out at depth 1) sees
-// one commit, so this returns ONE date if that commit happens to touch the manifest and ZERO lines
-// if it does not; both paths end at null through longestQuietStretch(), and the page then prints no
-// figure at all rather than a wrong one. `--check` never runs on a SHALLOW runner: reverify.yml runs
-// the selftest only, and the CI `--check` lives in page-check.yml, which checks out at fetch-depth 0
-// (2026-10-05, A-31/A-72), so no runner judges the page against a history it cannot see.
-export function manifestChangeDates(root = ROOT) {
-  try {
-    const out = execFileSync(
-      "git",
-      ["log", "--format=%ad", "--date=short", "--", "ledger/teorth-optimizationproblems/manifest.json"],
-      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
-    ).trim();
-    return out ? out.split(/\r?\n/) : null;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * THE PRODUCTION PATH, exported so the selftest drives the SAME call `main` makes (adversarial
- * review, 2026-09-22). Until this existed, `main` composed the two functions inline and nothing
- * asserted the composition: replacing that call with the hard-coded literal
- * `{ days: 9, from: "2026-08-14", to: "2026-08-23" }` — the very figure this change removed —
- * passed --selftest, --check AND the whole offline battery. The derivation was tested; the WIRING
- * was not, which is the only part a regression would touch.
- */
-export function quietForRender(root = ROOT) {
-  return longestQuietStretch(manifestChangeDates(root));
+  return `<p class="older" data-older hidden>“<span data-older-q></span>” appears in a table row of this constant's file, but not in the last-listed rows shown here. <a href="${esc(readable(r.url, sha))}">Read the file</a> before citing it.</p>`;
 }
 
 /**
@@ -831,7 +772,7 @@ export function buildIndexHtml(root = ROOT, { firstScreen = FIRST_SCREEN } = {})
   // The date shown is the MIRROR's fetch date, not "now" — see the note in the entry point below.
   const on = String(manifest.fetchedAt || "").slice(0, 10) || "an unrecorded date";
   const manualCount = (claims.claims || claims).filter((c) => c.manual === true).length;
-  return { html: renderHtml(buildRows(claims), manifest, on, manualCount, quietForRender(root), firstScreen), claims, manifest };
+  return { html: renderHtml(buildRows(claims), manifest, on, manualCount, firstScreen), claims, manifest };
 }
 
 // THE FIRST-SCREEN FLAG (design rollout, 2026-11-17 MT; A-110). Every push to main publishes, so the
@@ -930,7 +871,7 @@ export const HANDBOOK_BROWSE_SCRIPT = `<script>(function(){var b=document.getEle
 // third manual claim joins. Same class as the README state block this repo already generates
 // rather than types. Defaults to null so an omitted count prints a countless sentence instead of
 // a wrong number.
-export function renderHtml(rows, manifest, generatedOn, manualCount = null, quiet = null, screen = "classic") {
+export function renderHtml(rows, manifest, generatedOn, manualCount = null, screen = "classic") {
   // The first-screen flag is applied HERE, in the template, never by parsing rendered HTML: two review
   // rounds (r1 and r2 on 6e82d48 / 57f233e) each found a new HTML shape that slipped past a matcher
   // over the rendered page, so the matcher was replaced by choosing the markup where it is written.
@@ -939,9 +880,6 @@ export function renderHtml(rows, manifest, generatedOn, manualCount = null, quie
   // The handbook headline and Browse control state a count; an empty render would publish "0
   // mathematical constants", so it refuses, as the retired transform did (review r3 on da45cba).
   if (hb && rows.length === 0) throw new Error("first screen: the render has no entries; refusing a handbook page that counts zero constants");
-  const quietSentence = quiet
-    ? ` The longest COMPLETED stretch between two changes so far was ${esc(String(quiet.days))} days (${esc(quiet.from)} to ${esc(quiet.to)}); the stretch running from the date above is still open and is not counted here.`
-    : "";
   const manualPhrase = manualCount === null
     ? "Some claims cite"
     : manualCount === 1
@@ -1014,10 +952,10 @@ export function renderHtml(rows, manifest, generatedOn, manualCount = null, quie
     const name = plainTitle(r.title);
     const badges = `${reportLinks(r)}${r.audit?.kind === "tried" ? `<a class="tried" href="c/${esc(r.id)}.html" aria-label="${esc(name)}: ${esc(r.audit.text)}. Open its page for the row and what we tried">${esc(r.audit.text)}</a>` : r.audit ? `<a class="read read-${esc(r.audit.verdict.toLowerCase())}" href="c/${esc(r.id)}.html" aria-label="A bound row of ${esc(name)}: ${esc(r.audit.text)}. Open its page for which row and what was read">${esc(r.audit.text)}</a>` : ""}${r.oai && r.oai.length ? `<a class="oai" href="c/${esc(r.id)}.html" aria-label="${esc(name)}: ${esc(badgeText(r.oai))}. Open its page for the claim, its Lean statement and what we checked">${esc(badgeText(r.oai))}</a>` : ""}`;
     return `<tr id="c-${esc(r.id)}" data-find="${esc(findKey(r))}"${olderAttrs(r)} data-changed="${esc(r.changed || "")}" data-moved="${r.moved ? "1" : "0"}" data-moved-date="${esc(r.movedDate || "")}" data-when="${esc(whenLine(r))}">
-<th scope="row"><a href="${esc(REPO)}/blob/main/ledger/teorth-optimizationproblems/constants/${esc(r.id)}.md" data-mark>${esc(name)}</a><a class="id" href="#c-${esc(r.id)}" aria-label="Permalink to ${esc(name)}" data-mark>${esc(r.id)}</a>${badges}</th>
+<th scope="row"><a href="${esc(readable(r.url, sha))}" data-mark>${esc(name)}</a><a class="id" href="#c-${esc(r.id)}" aria-label="Permalink to ${esc(name)}" data-mark>${esc(r.id)}</a>${badges}</th>
 ${cell(r.upper, r.upperChanged, r.upperKind, UPPER_LABEL, historyUrl(r.url, sha))}
 ${cell(r.lower, r.lowerChanged, r.lowerKind, LOWER_LABEL, historyUrl(r.url, sha))}
-<td class="src">${badges ? `<div class="later">${badges}</div>` : ""}${olderLine(r)}${pinnedLine(r)}<a href="${esc(readable(r.url, sha))}">source</a> · <a href="c/${esc(r.id)}.html" aria-label="The page for ${esc(name)}">page</a> · <a href="${esc(flagUrl(r, sha))}" aria-label="Report a problem with ${esc(name)}">looks wrong?</a> · <details class="cite"><summary aria-label="How to cite ${esc(name)}">cite</summary><code>${esc(citation(r, sha))}</code></details></td>
+<td class="src">${badges ? `<div class="later">${badges}</div>` : ""}${olderLine(r, sha)}${pinnedLine(r, sha)}<a href="${esc(readable(r.url, sha))}">source</a> · <a href="c/${esc(r.id)}.html" aria-label="The page for ${esc(name)}">page</a> · <a href="${esc(flagUrl(r, sha))}" aria-label="Report a problem with ${esc(name)}">looks wrong?</a> · <details class="cite"><summary aria-label="How to cite ${esc(name)}">cite</summary><code>${esc(citation(r, sha))}</code></details></td>
 </tr>`;
   }).join("\n");
 
@@ -1164,7 +1102,7 @@ ${hb ? `<label for="q">Look up a bound you are about to cite</label>
 </div>
 ${hb ? `<p class="browse" id="browsewrap" hidden><button type="button" id="browse">Browse all ${rows.length} constants</button></p>
 ` : ""}<div class="answer" id="answer" aria-live="polite" hidden></div>
-<p class="fresh">Snapshot: this mirror last changed on <strong>${esc(generatedOn)}</strong>, which is not the last time it was checked (<a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>). Each bound row shown is the last-listed row of its table, not a claim about which bound is &ldquo;the record.&rdquo; Read <a href="#notes">the notes below the table</a> before citing a number.</p>
+<p class="fresh">Snapshot: our copy of upstream&rsquo;s tables was taken on <strong>${esc(generatedOn)}</strong>. For checks since then, see the <a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>. Each bound row shown is the last-listed row of its table, not a claim about which bound is &ldquo;the record.&rdquo; Read <a href="#notes">the notes below the table</a> before citing a number.</p>
 <p class="count" id="count">${rows.length} constants</p>
 ${indexWatchLine()}
 <div class="near" id="near" hidden>
@@ -1188,27 +1126,27 @@ ${body}
 </div>
 
 <section id="notes" aria-label="How to read this page">
-<p><strong>Also watched, on its own page:</strong> <a href="ramsey.html">small Ramsey numbers R(k, l)</a>, exactly as printed in Radziszowski&rsquo;s survey <em>Small Ramsey Numbers</em>, with the reference it credits for each value. It is a separate area and never mixed into the table above.</p>
+<p><strong>Also watched, on its own page:</strong> <a href="ramsey.html">small Ramsey numbers R(k, l)</a>, copied from Radziszowski&rsquo;s survey <em>Small Ramsey Numbers</em>. They are not part of the table above.</p>
 
 <div class="note">
 <p><strong>Read this before you trust a number here.</strong> This page is a <em>snapshot</em>, not a live read. It shows our mirror of <a href="https://github.com/teorth/optimizationproblems">teorth/optimizationproblems</a> at upstream commit <code style="display:inline;padding:.1rem .3rem">${esc(sha.slice(0, 7))}</code>.</p>
-<p><strong>${esc(generatedOn)} is the date this mirror last CHANGED &mdash; not the last time it was checked.</strong> Those are different dates.${quietSentence} To see the actual last check and its verdict, read the <a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a> &mdash; that is the live read, and this page is deliberately not.</p>
-<p>Each row&rsquo;s <strong>source</strong> link goes to upstream&rsquo;s own file for that constant, where the bounds table cites its references, so you can check our row against theirs in one click. It does not go to the paper itself: to check a number against its paper, follow the reference that table cites. If a row disagrees with its source, that is a bug worth reporting. Use the <strong>looks wrong?</strong> link on that row: the report arrives already naming the constant and the mirror commit (by its seven-character short id), so you never have to work out how to describe which of ${rows.length} rows you meant.</p>
-<p>Some rows carry one or more <strong>we reported this row</strong> links. Each means we ourselves filed a report upstream about that row; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and <strong>they are not a claim that anything upstream changed because of us</strong>. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer.</p>
-<p><strong>Every row has its own link.</strong> Click a row&rsquo;s short id — the grey code under the constant&rsquo;s name — and your address bar holds a link to that row alone. Send that to a colleague and they land on the constant, not on a page of two hundred.</p>
-<p><strong>These are last-listed table rows, not a claim about which bound is “the record.”</strong> Deciding that automatically is defeated by symbolic entries, negatives and asymptotic notation, so this ledger does not try; it reports position and leaves the judgement to you.</p>
+<p><strong>${esc(generatedOn)} is the date this copy was taken.</strong> It does not say when the copy was last checked. For the last check and its result, read the <a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>.</p>
+<p>Each row&rsquo;s <strong>source</strong> link goes to upstream&rsquo;s own file for that constant, at the commit this copy was taken from. It does not go to the paper itself: to check a number against its paper, follow the reference the row cites. If our row differs from upstream&rsquo;s, please tell us. Use the <strong>looks wrong?</strong> link on that row: it opens a report that already names the constant and the commit.</p>
+<p>Some constants carry one or more <strong>we reported a row here</strong> links. Each means we ourselves filed a report upstream about a row of that constant; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and <strong>they are not a claim that anything upstream changed because of us</strong>. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer.</p>
+<p><strong>Every row has its own link.</strong> Click a constant&rsquo;s short id, beside its name, and your address bar holds a link to that row.</p>
+<p><strong>These are last-listed table rows, not a claim about which bound is “the record.”</strong> This ledger does not decide which bound is strongest.</p>
 ${indexStarNote(sha)}
 </div>
 
-<p class="hint">Each date is when that row&rsquo;s pinned text last changed <em>in this ledger</em> &mdash; or, for a row that has never changed here, the day this ledger started tracking it. Most rows share that bootstrap date. Ordering by movement puts the rows we have actually seen change first, most recent first; rows we have only ever watched sit still follow, still dated, each saying so in its own cell. That distinction is the one the date alone cannot make, because a later date can mean a bound changed here <em>or</em> that we only started watching it later. Neither date says anything about what a constant did before we began watching it, and a row we have never seen move may well have moved before we arrived.</p>
-<p class="hint">A line under a constant&rsquo;s name means we checked a claim in one of its bound rows against material for a source that row cites &mdash; that source itself, or, where we could not reach it, another copy or edition of it. The line names that row, and its page says what we reached and what we found. In such a line, <em>another row</em> means the named row is not one of those shown here. A line in italics beginning <em>we could not open the source</em> is different. It names what we tried to check, and we were turned away or found nothing; a date, when it gives one, is the latest day recorded among those attempts. We have no reading we can match to what it names as it stands today. When an italic line says <em>another row</em>, the row it names is not one of those shown here. Either way, check a number yourself before citing it. A later attempt may succeed, because sites come back. Most constants carry no such line. It is not a sign that anything is wrong. Either way it is about a row matching its own source, never about whether it is the strongest bound known.</p>
+<p class="hint">A date beside a row is when its pinned text last changed <em>in this ledger</em>, or, for a row that has not changed here, the day this ledger started tracking it. It is not the date of the result, and it says nothing about what a constant did before we began watching it.</p>
+<p class="hint">A line beginning <em>checked against material</em> under a constant&rsquo;s name means we checked a claim in one of its bound rows against material for a source that row cites &mdash; that source itself, or, where we could not reach it, another copy or edition of it, and its page says what we reached and what we found. In such a line, <em>another row</em> means the named row is not one of those shown here. A line in italics beginning <em>we could not open the source</em> is different. It names what we tried to check, and we were turned away or found nothing; a date, when it gives one, is the latest day recorded among those attempts. We have no reading we can match to what it names as it stands today. When an italic line says <em>another row</em>, the row it names is not one of those shown here. A row with neither line may not have been checked. It is not a sign that anything is wrong. Either line is about a row and its own source, never about whether it is the strongest bound known. Check a number yourself before citing it.</p>
 </section>
 
 <footer>
-<p>Generated from <code style="display:inline;padding:.1rem .3rem">ledger/claims.json</code> by <code style="display:inline;padding:.1rem .3rem">scripts/render-site.mjs</code>. For the live verdict — whether every claim still holds right now — clone the repo and run <code style="display:inline;padding:.1rem .3rem">npm run check</code>.</p>
-<p>${manualPhrase} a page that refuses automated requests from data-centre addresses, so they report UNVERIFIED permanently and never count toward a pass. That is the ledger declining to launder an unverifiable fact into a green.</p>
+<p>Generated by <code style="display:inline;padding:.1rem .3rem">scripts/render-site.mjs</code> from files in our repository. To run the checks yourself, clone it and run <code style="display:inline;padding:.1rem .3rem">npm run check</code>.</p>
+<p>${manualPhrase} a page that has refused our automated checks. Those checks mark such a claim UNVERIFIED, and it does not change their result.</p>
 <p>For AI agents and other programs: <a href="llms.txt">llms.txt</a> describes this site, and <a href="constants.json">constants.json</a> lists each constant in the main index, with its last-listed rows as text.</p>
-<p><a href="https://github.com/u00dxk2/bounds-ledger">Source, method and every catch it has made &rarr;</a></p>
+<p><a href="https://github.com/u00dxk2/bounds-ledger">Source and method &rarr;</a></p>
 </footer>${hb ? `\n${HANDBOOK_BROWSE_SCRIPT}` : ""}
 </div>
 <script>
@@ -1437,7 +1375,7 @@ ${copyCiteScript("details.cite")}
 
 // The note block's exact rendered text for the fixture below. Updated DELIBERATELY when the note
 // changes; that is the point of pinning it — an added sentence cannot slip in unreviewed.
-const NOTE_PIN = "Read this before you trust a number here. This page is a snapshot, not a live read. It shows our mirror of teorth/optimizationproblems at upstream commit e70b4a4. 2026-08-20 is the date this mirror last CHANGED -- not the last time it was checked. Those are different dates. To see the actual last check and its verdict, read the run history -- that is the live read, and this page is deliberately not. Each row's source link goes to upstream's own file for that constant, where the bounds table cites its references, so you can check our row against theirs in one click. It does not go to the paper itself: to check a number against its paper, follow the reference that table cites. If a row disagrees with its source, that is a bug worth reporting. Use the looks wrong? link on that row: the report arrives already naming the constant and the mirror commit (by its seven-character short id), so you never have to work out how to describe which of 2 rows you meant. Some rows carry one or more we reported this row links. Each means we ourselves filed a report upstream about that row; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and they are not a claim that anything upstream changed because of us. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer. Every row has its own link. Click a row's short id — the grey code under the constant's name — and your address bar holds a link to that row alone. Send that to a colleague and they land on the constant, not on a page of two hundred. These are last-listed table rows, not a claim about which bound is “the record.” Deciding that automatically is defeated by symbolic entries, negatives and asymptotic notation, so this ledger does not try; it reports position and leaves the judgement to you. What upstream's asterisk means. Upstream marks bounds \"for which the level of available verification is currently at minimal levels\" with an asterisk (upstream's README).";
+const NOTE_PIN = "Read this before you trust a number here. This page is a snapshot, not a live read. It shows our mirror of teorth/optimizationproblems at upstream commit e70b4a4. 2026-08-20 is the date this copy was taken. It does not say when the copy was last checked. For the last check and its result, read the run history. Each row's source link goes to upstream's own file for that constant, at the commit this copy was taken from. It does not go to the paper itself: to check a number against its paper, follow the reference the row cites. If our row differs from upstream's, please tell us. Use the looks wrong? link on that row: it opens a report that already names the constant and the commit. Some constants carry one or more we reported a row here links. Each means we ourselves filed a report upstream about a row of that constant; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and they are not a claim that anything upstream changed because of us. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer. Every row has its own link. Click a constant's short id, beside its name, and your address bar holds a link to that row. These are last-listed table rows, not a claim about which bound is “the record.” This ledger does not decide which bound is strongest. What upstream's asterisk means. Upstream marks bounds \"for which the level of available verification is currently at minimal levels\" with an asterisk (upstream's README).";
 
 async function selftest() {
   const assert = (await import("node:assert/strict")).default;
@@ -1489,11 +1427,10 @@ async function selftest() {
   // The snapshot date must be labelled as LAST CHANGED, never as last checked. Measured 2026-08-27:
   // fetchedAt only moves on a --snapshot, which only happens when something drifted, so a quiet
   // stretch freezes it -- the longest as of that day was NINE days (2026-08-14 -> 2026-08-23), during which
-  // the scheduled job verified every row daily. (That figure is now derived, not typed: see the
-  // quiet-stretch block below and longestQuietStretch(), 2026-09-22.) Reading that date as "last looked at" makes a
+  // the scheduled job verified every row daily. Reading that date as "last looked at" makes a
   // diligently-checked ledger look abandoned -- the inverse of this repo's founding defect, and it
   // costs exactly the trust this page exists to earn.
-  assert.match(html, /last CHANGED/, "must label the snapshot date as last-changed, not last-checked");
+  assert.match(html, /is the date this copy was taken/, "must label the snapshot date as the copy's, not a check's");
   assert.match(html, /actions[/]workflows[/]reverify[.]yml/, "must hand the reader a live read for the last actual check");
   // NEGATIVE CONTROL: the old phrasing implied the date was when we last looked. It must be GONE,
   // not merely outnumbered by the new sentence.
@@ -1504,6 +1441,7 @@ async function selftest() {
   // (1) NO TYPED FIGURE. This render passes no derived stretch, so the page must carry no figure at
   //     all. The page it replaces carried a typed "nine days" that went false while this suite stayed green.
   assert.doesNotMatch(html, /quiet stretch/i, "with no derived figure the page must print none, never a typed one");
+  assert.doesNotMatch(html, /longest completed|still open/i);
   assert.doesNotMatch(html, /nine days/i, "the hand-typed figure must be gone from the template");
   // An old date must not be sold as "steady": during an unresolved drift upstream HAS moved and this
   // page still shows the old date, because it changes only after a person verifies and republishes.
@@ -1539,7 +1477,8 @@ async function selftest() {
   const freshStart = html.indexOf('<p class="fresh">');
   assert.ok(freshStart > -1, "positive control: the freshness line must exist above the table");
   const fresh = html.slice(freshStart, html.indexOf("</p>", freshStart));
-  assert.match(fresh, /not the last time it was checked/, "the freshness line must say the change date is not the last check");
+  assert.match(fresh, /was taken on <strong>2026-08-20<\/strong>\. For checks since then, see the /, "the freshness line must date the copy, not a check");
+  assert.doesNotMatch(fresh, /last checked on|checked on <strong>/, "the freshness line must not give the copy date as a check date");
   assert.equal((fresh.match(/<a href="([^"]*)">run history<\/a>/) || [])[1], "https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml", "the freshness line's run-history anchor must link THIS repository's run history, exactly");
   assert.match(fresh, /href="#notes"/, "the freshness line must point to the notes below the table");
   assert.match(fresh, /not a claim about which bound is &ldquo;the record\.&rdquo;/, "the freshness line must carry the last-listed, not-the-record caveat above the table (review 2026-10-02)");
@@ -1579,7 +1518,7 @@ async function selftest() {
     "</div>",
     "</div>",
     '<div class="answer" id="answer" aria-live="polite" hidden></div>',
-    '<p class="fresh">Snapshot: this mirror last changed on <strong>2026-08-20</strong>, which is not the last time it was checked (<a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>). Each bound row shown is the last-listed row of its table, not a claim about which bound is &ldquo;the record.&rdquo; Read <a href="#notes">the notes below the table</a> before citing a number.</p>',
+    '<p class="fresh">Snapshot: our copy of upstream&rsquo;s tables was taken on <strong>2026-08-20</strong>. For checks since then, see the <a href="https://github.com/u00dxk2/bounds-ledger/actions/workflows/reverify.yml">run history</a>. Each bound row shown is the last-listed row of its table, not a claim about which bound is &ldquo;the record.&rdquo; Read <a href="#notes">the notes below the table</a> before citing a number.</p>',
     '<p class="count" id="count">2 constants</p>',
   ].join("\n"), "the first-screen block (lede, controls, freshness line, count) is pinned exactly");
   // THE CARD ORDER (A-68, 2026-10-02). Below the breakpoint the badges carry numbers of their own
@@ -1701,13 +1640,13 @@ async function selftest() {
   // "classic", the page before the design pass; "handbook" is variant c; an unknown mode refuses.
   // The semantic guards come first and the exact strings last, so each mutation names what it broke.
   assert.ok(FIRST_SCREENS.includes(FIRST_SCREEN), `the committed flag must be a known mode (got ${JSON.stringify(FIRST_SCREEN)})`);
-  assert.equal(renderHtml(rows, manifest, "2026-08-20", null, null, "classic"), html, "classic must be the page before the design pass, byte for byte");
-  assert.throws(() => renderHtml(rows, manifest, "2026-08-20", null, null, "handbok"), /unknown mode/, "a mistyped flag must stop the render, never fall back");
-  assert.throws(() => renderHtml([], manifest, "2026-08-20", null, null, "handbook"), /no entries/, "a handbook page that would count zero constants must refuse");
+  assert.equal(renderHtml(rows, manifest, "2026-08-20", null, "classic"), html, "classic must be the page before the design pass, byte for byte");
+  assert.throws(() => renderHtml(rows, manifest, "2026-08-20", null, "handbok"), /unknown mode/, "a mistyped flag must stop the render, never fall back");
+  assert.throws(() => renderHtml([], manifest, "2026-08-20", null, "handbook"), /no entries/, "a handbook page that would count zero constants must refuse");
   assert.doesNotThrow(() => renderHtml([], manifest, "2026-08-20"), "the classic page keeps its old behaviour on an empty render");
   assert.ok(/buildIndexHtml\(\)/.test(cli.toString()) && !/buildIndexHtml\([^)]/.test(cli.toString()),
     "cli() must build with the committed flag, passing no mode of its own (review r2: a hard-coded mode at the CLI would survive every builder test)");
-  const hb = renderHtml(rows, manifest, "2026-08-20", null, null, "handbook");
+  const hb = renderHtml(rows, manifest, "2026-08-20", null, "handbook");
   const hbCss = (hb.match(/<style>([\s\S]*?)<\/style>/) || [, ""])[1];
   const hbScripts = [...hb.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   assert.ok(hbCss.length > indexCss.length && hbCss.startsWith(indexCss), "positive control: the handbook stylesheet is the classic one plus an addition, read before it is judged");
@@ -1931,24 +1870,7 @@ async function selftest() {
   // The exact rules, pinned LAST so each guard above names the property a mutation broke.
   assert.ok(card.includes("\n.src{white-space:normal;padding:0 .5rem}\n.src a,.cite summary{padding:.7rem .3rem;min-height:44px}\n.src a{display:inline-block}\n.copy{min-height:44px;margin-left:.3rem}\n"),
     "the A-70 card rules are pinned exactly, in this order");
-  // (2) THE PURE FUNCTION: the longest COMPLETED gap. Duplicates collapse, input order does not
-  //     matter, malformed dates are ignored, fewer than two dates is null (a shallow clone), and a
-  //     tie keeps the earliest gap.
-  const hist = ["2026-09-05", "2026-09-04", "2026-09-02", "2026-09-02", "2026-08-27", "2026-08-24", "2026-08-23", "2026-08-14", "2026-08-12", "not-a-date"];
-  assert.deepEqual(longestQuietStretch(hist), { days: 9, from: "2026-08-14", to: "2026-08-23" });
-  assert.equal(longestQuietStretch(["2026-09-05"]), null, "one date (a shallow clone) must yield no figure, never a zero");
-  assert.equal(longestQuietStretch([]), null);
-  assert.equal(longestQuietStretch(null), null);
-  assert.deepEqual(longestQuietStretch(["2026-01-01", "2026-01-04", "2026-01-07"]), { days: 3, from: "2026-01-01", to: "2026-01-04" }, "a tie keeps the earliest gap");
-  // (3) THE INPUT DRIVES THE SENTENCE: a different history moves the rendered figure, so it cannot be a constant.
-  const quietPage2 = renderHtml(rows, manifest, "2026-09-05", null, longestQuietStretch(["2026-01-01", "2026-03-01"]));
-  assert.match(quietPage2, /was 59 days \(2026-01-01 to 2026-03-01\)/, "the rendered figure must follow its input");
-  // (4) THE PRODUCTION PATH, against a throwaway repo. This is the assertion the adversarial review
-  //     showed was missing: with only the tests above, replacing main's derived call with a
-  //     hard-coded literal passed --selftest, --check and the whole offline battery, because every
-  //     test drove renderHtml directly and none drove the WIRING. quietForRender() is what main
-  //     calls, so a literal put back in its place fails here.
-  const tmp = mkdtempSync(join(tmpdir(), "quiet-stretch-"));
+  const tmp = mkdtempSync(join(tmpdir(), "index-build-"));
   try {
     const at = (date) => ({
       cwd: tmp, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
@@ -1967,20 +1889,10 @@ async function selftest() {
     writeFileSync(join(tmp, "unrelated.txt"), "x");
     execFileSync("git", ["add", "-A"], at("2026-01-03T12:00:00+0000"));
     execFileSync("git", ["commit", "-qm", "unrelated"], at("2026-01-03T12:00:00+0000"));
-    assert.equal(quietForRender(tmp), null, "one manifest commit is not a gap — it must read null, never a zero");
     commitManifest('{"sha":"bbb"}', "2026-01-05T12:00:00+0000");
     commitManifest('{"sha":"ccc"}', "2026-01-20T12:00:00+0000");
-    assert.deepEqual(quietForRender(tmp), { days: 15, from: "2026-01-05", to: "2026-01-20" },
-      "the production path must read the repo's OWN manifest history, not a literal");
-    // ...and the CALL SITE too: buildIndexHtml is what main runs, so a literal swapped in there —
-    // the review's actual mutation — fails here. Asserted against a fixture whose history nobody
-    // would ever type: a hard-coded 9-day figure cannot produce 15 days from this repo.
     writeFileSync(join(tmp, "ledger", "claims.json"), JSON.stringify(claims));
     const built = buildIndexHtml(tmp);
-    assert.match(built.html, /was 15 days \(2026-01-05 to 2026-01-20\)/,
-      "buildIndexHtml must derive the figure from the repo it is given, not from a constant");
-    assert.doesNotMatch(built.html, /2026-08-14 to 2026-08-23/,
-      "a figure from THIS repo's history reaching a render of ANOTHER repo means the call site is hard-coded");
     // The flag through the PRODUCTION path (review r1 on 6e82d48, finding 4): buildIndexHtml is what
     // cli() runs, so a call site that dropped the mode would pass every renderHtml assertion above.
     const builtHb = buildIndexHtml(tmp, { firstScreen: "handbook" });
@@ -1993,11 +1905,6 @@ async function selftest() {
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
-
-  // (5) EXACT WORDING LAST: the figure reaches the page with both endpoints and says what it
-  //     excludes, because a maximum printed beside an uncounted open stretch reads as abandonment.
-  const quietPage = renderHtml(rows, manifest, "2026-09-05", null, longestQuietStretch(hist));
-  assert.match(quietPage, /The longest COMPLETED stretch between two changes so far was 9 days \(2026-08-14 to 2026-08-23\); the stretch running from the date above is still open and is not counted here\./);
 
   // A missing side must be shown as missing, never silently blank — 2a has no lower pin here.
   assert.match(html, /not pinned/, "a constant with only one pinned side must say so");
@@ -2136,8 +2043,8 @@ async function selftest() {
     assert.ok(aria, "each disclosure link carries an accessible name");
     assert.ok(aria.startsWith(o[1]), `the accessible name must open with the whole visible label — got ${aria}`);
   }
-  assert.equal(oursAll[0][1], "we reported this row · #150, about which construction gives the value · closed 2026-08-23");
-  assert.equal(oursAll[1][1], "we reported this row · #289, about the printed value · open");
+  assert.equal(oursAll[0][1], "we reported a row here · #150, about which construction gives the value · closed 2026-08-23");
+  assert.equal(oursAll[1][1], "we reported a row here · #289, about the printed value · open");
 
   // SILENT: only the mapped row carries disclosures, so the unmapped row carries none. Counted in
   // the th: since A-69 each badge is emitted twice (the th copy and the card-layout copy), and the
@@ -2498,8 +2405,8 @@ async function selftest() {
 
   // An OPEN report reads "open" and gets no date — a closed-on date on an open report would be
   // a fabricated fact, and the label builds that date from state rather than from presence.
-  assert.equal(reportLabel({ issue: 7, topic: "the printed value", state: "OPEN", closedAt: null }), "we reported this row · #7, about the printed value · open");
-  assert.equal(reportLabel({ issue: 7, topic: "the printed value", state: "OPEN", closedAt: "2026-08-23T17:15:35Z" }), "we reported this row · #7, about the printed value · open");
+  assert.equal(reportLabel({ issue: 7, topic: "the printed value", state: "OPEN", closedAt: null }), "we reported a row here · #7, about the printed value · open");
+  assert.equal(reportLabel({ issue: 7, topic: "the printed value", state: "OPEN", closedAt: "2026-08-23T17:15:35Z" }), "we reported a row here · #7, about the printed value · open");
 
   // ONLY an approved topic renders; everything else is REFUSED, never dropped (Codex r1 and r2: two
   // rounds beat a matcher over free text). The causal phrasings both rounds found come first, then a
@@ -2513,7 +2420,7 @@ async function selftest() {
   for (const t of APPROVED_REPORT_TOPICS) {
     assert.ok(!/caus|because|thanks|led to|fixed|prompt|record|\b(we|us|our)\b|[<>&"`]/i.test(t), `approved topic ${JSON.stringify(t)} breaks the set's own rule`);
   }
-  assert.equal(reportLabel({ issue: 9, state: "OPEN", topic: "the printed value" }), "we reported this row · #9, about the printed value · open",
+  assert.equal(reportLabel({ issue: 9, state: "OPEN", topic: "the printed value" }), "we reported a row here · #9, about the printed value · open",
     "positive control: an approved topic renders");
   // The canonical list cannot be changed through its export, and the check takes no override (Codex r3).
   assert.ok(Object.isFrozen(APPROVED_REPORT_TOPICS), "the approved-topic list must be frozen");
@@ -3083,7 +2990,7 @@ async function selftest() {
   assert.ok(plainTr.length > 0, "positive control: the table-less row must render");
   assert.doesNotMatch(plainTr, /data-older|data-table=|data-shown=/, "a row with no table values must carry no sentence and no attribute");
   // Wording, last: listing position only.
-  assert.ok(olderTr.includes("” appears in a table row of this constant's mirrored file, but not in the last-listed rows shown here. <a href=\"https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/1b.md\">Read the file</a> before citing it."),
+  assert.ok(olderTr.includes("” appears in a table row of this constant's file, but not in the last-listed rows shown here. <a href=\"https://example.invalid/1b.md\">Read the file</a> before citing it."),
     "the sentence's wording, and its link to our mirrored copy");
 
   // --- A-45 (2026-12-03): a value this ledger pinned two or more changes ago must still find its row,
@@ -3183,12 +3090,12 @@ async function selftest() {
   assert.ok(tr81.includes(" data-pinned=\"2.288513&#10;2.288490\""), "the row's pinned attribute, &#10;-separated");
   // The WHOLE paragraph, from its opening tag: a span moved out of it, or words added before the quote,
   // both change this string (Codex r2).
-  assert.ok(tr81.includes("<p class=\"older\" data-pinned-line hidden>“<span data-pinned-q></span>” appears in an earlier pin this ledger kept for this constant, but not in the last-listed rows shown here now. <a href=\"https://github.com/u00dxk2/bounds-ledger/blob/main/ledger/teorth-optimizationproblems/constants/81a.md\">Read the file</a> before citing it.</p>"),
+  assert.ok(tr81.includes("<p class=\"older\" data-pinned-line hidden>“<span data-pinned-q></span>” appears in an earlier pin this ledger kept for this constant, but not in the last-listed rows shown here now. <a href=\"https://example.invalid/81a.md\">Read the file</a> before citing it.</p>"),
     "the pinned sentence's whole paragraph, its wording, and its link to our mirrored copy");
 
   // --- A-104 (2026-11-14): the answer line under the search box. Executed against the page's own
   // script. Meaning guards first (what the line may and may not say, when it shows), exact text last.
-  const OLDER_TAIL = "” appears in a table row of this constant's mirrored file, but not in the last-listed rows shown here. Read the file before citing it.";
+  const OLDER_TAIL = "” appears in a table row of this constant's file, but not in the last-listed rows shown here. Read the file before citing it.";
   const ansRow = (id, name, idText, when, find, older = null, cells = []) => {
     const targets = [fakeEl("a", name), fakeEl("a", idText), ...cells.map((c) => fakeEl("code", c))];
     const attrs = { "data-find": find, "data-when": when };
@@ -3203,11 +3110,11 @@ async function selftest() {
     return { id, hidden: false, targets, p, getAttribute: (k) => attrs[k] || "",
       querySelectorAll: (sel) => (sel === "[data-mark]" ? targets : sel === "[data-older]" && p ? [p] : []) };
   };
-  const W_SOFA = `${UPPER_LABEL}: value changed 2026-10-28 · ${LOWER_LABEL}: tracked since 2026-07-24 — no movement seen yet`;
+  const W_SOFA = `${UPPER_LABEL}: bound cell changed in our copy 2026-10-28 · ${LOWER_LABEL}: tracked since 2026-07-24 — no movement seen yet`;
   const W_SOFA2 = `${UPPER_LABEL}: tracked since 2026-09-03 — no movement seen yet · ${LOWER_LABEL}: not pinned`;
   const W_1B = `${UPPER_LABEL}: tracked since 2026-07-24 — no movement seen yet · ${LOWER_LABEL}: tracked since 2026-07-24 — no movement seen yet`;
   const HOSTILE = '<img src=x onerror="alert(1)">Evil & co';
-  const W_HOSTILE_LABEL = `${UPPER_LABEL}: value changed <b onclick="x()">2026</b> & "q" · ${LOWER_LABEL}: not pinned`;
+  const W_HOSTILE_LABEL = `${UPPER_LABEL}: bound cell changed in our copy <b onclick="x()">2026</b> & "q" · ${LOWER_LABEL}: not pinned`;
   const aRows = [
     ansRow("c-41a", "Moving sofa", "41a", W_SOFA, "moving sofa 41a | $2.2195$ |"),
     ansRow("c-41b", "Ambidextrous sofa", "41b", W_SOFA2, "ambidextrous sofa 41b"),
@@ -3354,16 +3261,15 @@ async function selftest() {
     assert.equal(decoded, `${UPPER_LABEL}: ${whenOf(tr, 0)} · ${LOWER_LABEL}: ${whenOf(tr, 1)}`, `data-when must repeat the cells' own date lines (kind ${kind})`);
   }
   // (11) The banned promise words over the WHOLE line as the real label code writes it, for every kind
-  // (Codex r1: checking only the framing would let a promise added to whenLabel() pass). The one exempt
-  // phrase is the card's own "— bound unchanged", which says the bound held across a text edit.
+  // (Codex r1: checking only the framing would let a promise added to whenLabel() pass).
   for (const kind of ["value", "text", "expression", "first", null]) {
     const wl = whenLine({ upper: "x", lower: "y", upperChanged: "2026-08-02", lowerChanged: null, upperKind: kind, lowerKind: null });
     const full = "Name (1a), matched in its name — " + wl + " “0.1" + OLDER_TAIL;
-    assert.doesNotMatch(full.replace(/— bound unchanged/g, ""), /\b(held|holds|steady|current|up to date|unchanged|guaranteed|certified)\b/i,
+    assert.doesNotMatch(full, /\b(held|holds|steady|current|up to date|unchanged|guaranteed|certified)\b/i,
       `the answer line, built from the real labels, must not promise the numbers held (kind ${kind})`);
   }
   const unpinned = renderHtml([{ ...olderBase, tableValues: [] }], manifest, "2026-11-14");
-  assert.match(unpinned, / data-when="Upper-bound row \(last listed\): value changed 2026-08-02 · Lower-bound row \(last listed\): not pinned"/,
+  assert.match(unpinned, / data-when="Upper-bound row \(last listed\): bound cell changed in our copy 2026-08-02 · Lower-bound row \(last listed\): not pinned"/,
     "a side with no pinned row must say not pinned, as its cell does");
   const olderText = ((olderTr.match(/<p class="older"[^>]*>([\s\S]*?)<\/p>/) || [, ""])[1]).replace(/<[^>]*>/g, "");
   assert.ok(olderText.includes("Read the file before citing it."), "positive control: the sentence's own text was read");
@@ -3489,14 +3395,14 @@ async function selftest() {
   };
   const histPage = renderHtml([histRow], manifest, "2026-10-12");
   const histHref = `https://github.com/teorth/optimizationproblems/commits/${manifest.sha}/constants/71a.md`;
-  assert.ok(histPage.includes('<tr id="c-71a"') && histPage.includes("bound cell edited 2026-08-02"),
+  assert.ok(histPage.includes('<tr id="c-71a"') && histPage.includes("bound cell changed in our copy 2026-08-02"),
     "positive control: the row and its observed-change label must render before the link is asserted");
   assert.ok(!/optimizationproblems\/commits\/main\//.test(histPage),
     "the history link must be pinned to the mirrored sha, never `main`, or it drifts after the next upstream edit");
   assert.ok(histPage.includes(`<a href="${histHref}"`),
     "a label recording an observed change must link upstream's history of that file — the F-2 rotation 9 fix");
   const histCite = (histPage.match(/<details class="cite">[\s\S]*?<code>([\s\S]*?)<\/code>/) || [])[1];
-  assert.ok(histCite && histCite.includes("bound cell edited 2026-08-02"),
+  assert.ok(histCite && histCite.includes("bound cell changed in our copy 2026-08-02"),
     "positive control: the cite block must carry the dated label before link markup is asserted absent from it");
   assert.ok(!histCite.includes("&lt;a") && !histCite.includes("<a"),
     "the plain-text citation must never carry link markup — the link belongs at the HTML call site, not in whenLabel()");
@@ -3508,13 +3414,13 @@ async function selftest() {
   // Codex review r1 finding 4: the cases above link only an UPPER `expression` label, so dropping
   // the lower call site's argument, or linking one kind only, passed them. Every observed kind, on
   // the LOWER side too.
-  for (const [k, word] of [["value", "value changed"], ["text", "text edited"], ["expression", "bound cell edited"]]) {
+  for (const [k, word] of [["value", "bound cell changed in our copy"], ["text", "row text changed in our copy"], ["expression", "bound cell changed in our copy"]]) {
     const lowPage = renderHtml([{ ...histRow, upperKind: "first", upperChanged: "2026-07-24", lowerKind: k, lowerChanged: "2026-09-26" }], manifest, "2026-10-12");
     assert.ok(lowPage.includes(`${word} 2026-09-26`), `positive control: the lower ${k} label must render`);
     assert.ok(lowPage.includes(`<a href="${histHref}" title="upstream's history of this file, at the commit this ledger mirrors">${word} 2026-09-26`),
       `a LOWER-bound ${k} label must link upstream's history too`);
   }
-  assert.ok(histPage.includes(`<a href="${histHref}" title="upstream's history of this file, at the commit this ledger mirrors">bound cell edited 2026-08-02</a>`),
+  assert.ok(histPage.includes(`<a href="${histHref}" title="upstream's history of this file, at the commit this ledger mirrors">bound cell changed in our copy 2026-08-02</a>`),
     "exact markup of the linked label");
 
   // --- F-2 rotation 10 (2026-10-12): a shown bound cell reads upstream's citation anchor as its
@@ -3768,8 +3674,8 @@ async function selftest() {
   // The three wordings a reader sees. The `first` case WAS the page's single worst documented
   // misreading — most pins carry the bootstrap date, which is when tracking started and not a day
   // anything moved — and it was reworded 2026-09-06 (A-42 instance 3) to claim only what we saw.
-  assert.match(whenLabel("2026-08-23", "value"), /^value changed 2026-08-23$/, "value wording");
-  assert.match(whenLabel("2026-08-24", "text"), /bound unchanged$/, "text wording must say the bound held");
+  assert.match(whenLabel("2026-08-23", "value"), /^bound cell changed in our copy 2026-08-23$/, "value wording");
+  assert.match(whenLabel("2026-08-24", "text"), /— bound cell the same$/, "text wording must say the bound cell is the same");
   // The two halves that CARRY the fix go FIRST, and the exact-match pin goes last. Order is
   // load-bearing here and it cost a red-arm to learn: with the equality assertion first, EVERY
   // mutation trips it and short-circuits, so the two semantic guards below could never fire — they
@@ -3799,8 +3705,10 @@ async function selftest() {
     "the constant-name link must not point at the Pages-served .md, which browsers show as raw text");
   assert.ok(!/href="https:\/\/raw\.githubusercontent\.com[^"]*">source/.test(html),
     "the source link must not hand a reader the checker's raw URL");
-  assert.equal((html.match(/href="https:\/\/github\.com\/u00dxk2\/bounds-ledger\/blob\/main\/ledger\/[^"]*" data-mark>/g) || []).length, rows.length,
-    "every row's name must link to our mirror copy in a form that renders");
+  assert.equal((html.match(/href="https:\/\/[^"]*" data-mark>/g) || []).length, rows.length, "every row's name must be a link");
+  assert.ok(html.includes('href="https://github.com/teorth/optimizationproblems/blob/e70b4a45ae3a6218785088591e26521c20cfd49f/constants/10a.md" data-mark>'),
+    "a row's name must link upstream's rendered file at the mirrored commit");
+  assert.ok(!html.includes("bounds-ledger/blob/main/ledger/teorth-optimizationproblems/"), "no index link may open our mirror on our own moving main branch");
   assert.ok(html.includes('href="https://github.com/teorth/optimizationproblems/blob/e70b4a45ae3a6218785088591e26521c20cfd49f/constants/10a.md">source'),
     "a raw-URL row must render its source link as the blob view at the mirrored commit");
   assert.ok(html.includes('href="https://example.invalid/2a.md">source'),

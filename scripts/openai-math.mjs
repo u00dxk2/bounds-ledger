@@ -33,7 +33,7 @@ export const MAP_PATH = join(ROOT, "ledger", "openai-math-map.json");
 export const RELEASE = "https://github.com/openai/math";
 
 export const TAGS = {
-  "formal-proof": "a Lean statement of it is published with a proof by its authors. We read the statement and it matches this constant's definition; we have not compiled the proof, and we have not read the paper",
+  "formal-proof": "its authors publish a Lean statement and a file they give as its proof. We read the statement and it matches this constant's definition; we have not compiled the proof, and we have not read the paper",
   partial: "a Lean statement covers only part of the claim (see the statement below); we have not compiled the proof",
   none: "the release publishes no Lean statement of this claim",
   unchecked: "claimed; statement not yet checked",
@@ -53,7 +53,7 @@ const READ_NO_NOTE = "read-no-note";
 export const STATUS_VARIANTS = {
   derivation: {
     tag: "formal-proof",
-    text: "a Lean statement of it is published with a proof by its authors. We read the statement and checked the derivation above against this constant's definition; we have not compiled the proof, and we have not read the paper",
+    text: "its authors publish a Lean statement and a file they give as its proof. We read the statement and checked the derivation above against this constant's definition; we have not compiled the proof, and we have not read the paper",
   },
 };
 

@@ -13,8 +13,8 @@ name: page-check
 # nothing, so a stale page can still be live for the minutes before this job goes red. A gate before
 # publish is A-31's original shape (Pages build_type: workflow) and is a separate decision.
 #
-# Its own workflow, not a step in reverify.yml, for three reasons. (1) The page's dates and its
-# quiet-stretch figure come from `git log` over committed history, so this job needs fetch-depth: 0,
+# Its own workflow, not a step in reverify.yml, for three reasons. (1) The page's dates
+# come from `git log` over committed history, so this job needs fetch-depth: 0,
 # while reverify's check job stays at depth 1 on purpose (its lookup selftest exercises the shallow
 # path). (2) It can be dispatched on a branch without the drift run's ~450 network requests.
 # (3) A stale page is not a record moving, so it must never reach reverify's drift-issue filer,
@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # load-bearing: dates and the quiet-stretch figure read git history
+          fetch-depth: 0 # load-bearing: dates read git history
           persist-credentials: false # no step pushes; the token stays off disk
       - uses: actions/setup-node@v4
         with:

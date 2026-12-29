@@ -25,6 +25,8 @@ node scripts/check-orphan-shas.mjs || refuse_leg "check-orphan-shas"
 node scripts/check-quoted-replies.mjs --staged || refuse_leg "check-quoted-replies"
 # No Render resource id: this repo runs nothing on Render, so one would name another project's service.
 node scripts/check-render-ids.mjs || refuse_leg "check-render-ids"
+# No path into a Windows user folder: it prints an account name.
+node scripts/check-user-paths.mjs || refuse_leg "check-user-paths"
 
 # ── WHERE THE SHARED skylark-site SCRIPTS LIVE (S-20260906-75, 2026-09-06) ──
 # `../skylark-site/scripts` is correct from the lane ROOT and WRONG from every linked worktree,

@@ -30,12 +30,8 @@
 //
 // REFRESH. `node scripts/open-pulls.mjs --fetch`, then render-constant-pages. `npm run resnap` runs it,
 // because a pull request that merges into a constant's file is exactly what turns the drift alarm red.
-// Between refreshes the page's date says how old the list is, and (A-90, 2026-11-04) once that read is
-// more than STALE_AFTER_MS old the block says so in a sentence of its own. The age is judged when the
-// page is VIEWED, by staleListScript() in the page's one inline script, against the read instant the
-// block carries as data-read-at: a render-time clock would make the committed pages differ between runs
-// and break render-constant-pages --check. The sentence is in the markup, `hidden`, so its wording stays
-// here where the word guards see it; a reader without scripts still has the dated sentence beside it.
+// Between refreshes the page's date says how old the list is. A view-time sentence for a list more than a
+// week old (A-90) was removed on 2026-12-29: the heading now carries the date and claims nothing later.
 // Read-only: commenting on a pull request stays behind the outward gate.
 
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
@@ -138,27 +134,6 @@ export function pullsFor(id, store = loadStore()) {
   return store && Array.isArray(store.pulls) ? store.pulls.filter((p) => Array.isArray(p.constants) && p.constants.includes(id)) : [];
 }
 
-/** A-90: how old the list may get before the page says so. More than seven days, judged at view time. */
-export const STALE_AFTER_MS = 7 * 24 * 60 * 60 * 1000;
-
-/** The sentence a stale list shows. Rendered into the markup, hidden, so every word guard reads it. */
-export const staleSentence = (readAt) => `This list was last checked on ${mtDay(readAt)}, more than a week ago, so it may be missing newer pull requests and may still show ones that have since closed.`;
-
-/**
- * A-90's view-time age check, appended to the page's one inline script. For each block carrying a
- * read instant, it shows that block's hidden stale sentence when the reader's clock is more than
- * STALE_AFTER_MS past the read. An unparseable instant leaves the sentence hidden (the store's own
- * validation refuses one before it reaches a page). It reads no clock but the browser's, and loads nothing.
- */
-export const staleListScript = () => `(function(){
-  var ls=document.querySelectorAll('dd[data-read-at]');
-  for(var i=0;i<ls.length;i++){
-    var t=Date.parse(ls[i].getAttribute('data-read-at'));
-    if(!(t>0))continue;
-    if(Date.now()-t>${STALE_AFTER_MS}){var s=ls[i].querySelector('.stale');if(s)s.hidden=false;}
-  }
-})();`;
-
 /** The constant-page block: a <dt>/<dd> pair for the page's <dl>. Empty string when none. */
 export function pullsBlock(id, store = loadStore()) {
   const list = pullsFor(id, store);
@@ -169,7 +144,7 @@ export function pullsBlock(id, store = loadStore()) {
   // and "the rows above include none of these changes". Neither is established by a listing (another
   // merge can carry part of an open request's change, and a newer-results entry can evaluate one), so
   // the block now says only what the listing and the mirror's own mechanism establish.
-  return `<dt>Open pull ${many ? "requests that change" : "request that changes"} this constant's file upstream</dt><dd data-read-at="${esc(store.readAt)}"><ul class="oai">${items}</ul><span class="when">${many ? "Each was" : "It was"} open and not merged when we read the source repository's list on ${esc(mtDay(store.readAt))}. This list does not say what ${many ? "any of them proposes" : "it proposes"}. The rows above come from the source table's merged version.</span><span class="stale" hidden>${esc(staleSentence(store.readAt))}</span></dd>`;
+  return `<dt>Pull ${many ? "requests" : "request"} changing this constant's file, open upstream on ${esc(mtDay(store.readAt))}</dt><dd><ul class="oai">${items}</ul><span class="when">This list does not say what ${many ? "any of them proposes" : "it proposes"}. The rows above come from our copy of the source table.</span></dd>`;
 }
 
 function fetchListing() {
@@ -203,41 +178,17 @@ export async function selftest() {
   const refusesAt = (rows, frag) => { try { buildStore(rows, at); return false; } catch (e) { return e.message.includes(frag); } };
   check("a MERGED or CLOSED pull request appears on no page: the fetch that carries one is refused", pullsBlock("1b", s) === "" && refusesAt([...fixture, merged], 'state "MERGED"') && refusesAt([...fixture, closed], 'state "CLOSED"'));
   check("this ledger's own pull request is labelled as ours, and another's is not", /pull\/244"[^<]*>pull request 244<\/a>, opened 2026-10-20, by this ledger</.test(pullsBlock("13a", s)) && !/pull request 223<\/a>, opened 2026-10-12, by this ledger/.test(pullsBlock("13a", s)));
-  check("the page says the list does not say what they propose, and where the rows above come from", pullsBlock("13a", s).includes("This list does not say what any of them proposes. The rows above come from the source table's merged version.") && pullsBlock("31a", s).includes("This list does not say what it proposes."));
+  check("the page says the list does not say what they propose, and where the rows above come from", pullsBlock("13a", s).includes("This list does not say what any of them proposes. The rows above come from our copy of the source table.") && pullsBlock("31a", s).includes("This list does not say what it proposes."));
   check("Codex r1 #3: neither unsupported negative claim survives in any variant", ["13a", "31a", "1a"].every((id) => !/have not checked|include none of/.test(pullsBlock(id, s))));
-  check("the date shown is the MT day of the read", pullsBlock("31a", s).includes("when we read the source repository's list on 2026-10-22") && mtDay("2026-10-23T03:00:00Z") === "2026-10-22");
-  check("one pull request renders the singular, two the plural", pullsBlock("31a", s).includes("Open pull request that changes this constant's file upstream") && pullsBlock("31a", s).includes("It was open") && pullsBlock("13a", s).includes("Open pull requests that change") && pullsBlock("13a", s).includes("Each was open"));
+  check("the date shown is the MT day of the read", pullsBlock("31a", s).includes("open upstream on 2026-10-22</dt>") && mtDay("2026-10-23T03:00:00Z") === "2026-10-22");
+  check("one pull request renders the singular, two the plural", pullsBlock("31a", s).startsWith("<dt>Pull request changing this constant's file, open upstream on ") && pullsBlock("13a", s).startsWith("<dt>Pull requests changing this constant's file, open upstream on "));
   check("a pull request changing two constant files is stored on both, sorted", s.pulls.find((p) => p.number === 223).constants.join(",") === "13a,1a");
   check("newest first", pullsFor("13a", s).map((p) => p.number).join(",") === "244,223");
   check("positive control: the titled row is stored, on 2a", pullsFor("2a", s).some((p) => p.number === 251));
   check("no title and no author name is stored, though the input carried both", !JSON.stringify(s).includes("someone") && !JSON.stringify(s).includes(OURS) && !JSON.stringify(s).includes("alert(1)") && !s.pulls.some((p) => "title" in p || "author" in p));
   check("no block ever says 'record' or carries the title's markup, though one input title did", ["31a", "13a", "2a"].every((id) => !FORBIDDEN.test(pullsBlock(id, s)) && !pullsBlock(id, s).includes("<script")));
   check("a constant with no open pull request gets no block", pullsBlock("9z", s) === "" && pullsBlock("9z", null) === "");
-  // A-90 (2026-11-04): the stale sentence, judged at VIEW time. The script is EXECUTED (never pattern-
-  // matched) against a stub DOM built from the block's own markup, with the reader's clock injected, so
-  // a script whose selector, attribute or class no longer matches the markup shows nothing and fails here.
-  const READ = "2026-10-28T19:54:15Z";
-  const runAge = (nowIso, { readAt = READ, attrOverride } = {}) => {
-    const block = pullsBlock("31a", { ...s, readAt });
-    const attr = attrOverride ?? (block.match(/<dd data-read-at="([^"]*)">/) || [])[1];
-    const span = { hidden: true };
-    const hasStale = /<span class="stale" hidden>/.test(block);
-    const dd = { getAttribute: (k) => (k === "data-read-at" ? attr : null), querySelector: (q) => (q === ".stale" && hasStale ? span : null) };
-    const doc = { querySelectorAll: (q) => (q === "dd[data-read-at]" && attr !== undefined ? [dd] : []) };
-    new Function("document", "Date", staleListScript())(doc, { parse: Date.parse, now: () => Date.parse(nowIso) });
-    return { shown: span.hidden === false, block };
-  };
-  check("A-90: a list read more than seven days before the reader's clock SHOWS the stale sentence", runAge("2026-11-04T19:54:16Z").shown);
-  check("A-90: a list read exactly seven days before stays quiet (the rule is MORE than seven)", !runAge("2026-11-04T19:54:15Z").shown);
-  check("A-90: a list read one day before stays quiet", !runAge("2026-10-29T19:54:15Z").shown);
-  check("A-90: a reader clock BEHIND the read instant stays quiet", !runAge("2026-10-20T00:00:00Z").shown);
-  check("A-90: an unparseable read instant stays quiet rather than throwing", (() => { try { return !runAge("2026-12-01T00:00:00Z", { attrOverride: "not a date" }).shown; } catch { return false; } })());
-  const ageBlock = runAge("2026-11-04T19:54:16Z").block;
-  check("A-90: the sentence is in the markup and HIDDEN by default, so a reader without scripts sees only the dated line", /<span class="stale" hidden>[^<]+<\/span><\/dd>$/.test(ageBlock) && ageBlock.includes('<span class="when">'));
-  check("A-90: the sentence names the read's MT day and says how old 'stale' is", ageBlock.includes("last checked on 2026-10-28, more than a week ago") && mtDay(READ) === "2026-10-28");
-  check("A-90: the sentence says what is wrong in both directions (missing new ones, showing closed ones)", ageBlock.includes("may be missing newer pull requests") && ageBlock.includes("may still show ones that have since closed"));
-  check("A-90: the age script loads nothing and reads no clock but the browser's", !/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|importScripts|Image|Audio|Worker|SharedWorker)\b|\bimport\s*\(|\.src\s*=/.test(staleListScript()) && STALE_AFTER_MS === 604800000);
-  check("A-90: no stale sentence says 'record'", !FORBIDDEN.test(staleSentence(READ)));
+  check("no block claims anything about now: the only time it states is the day of the read", !["31a", "13a"].some((id) => /\b(is|are) (still )?open\b|data-read-at|class="stale"/.test(pullsBlock(id, s))));
   check("the built store validates (the silent half)", validateStore(s).length === 0);
   const refuses = (rows, frag) => { try { buildStore(rows, at); return false; } catch (e) { return e.message.includes(frag); } };
   check("REFUSES an empty listing", refuses([], "empty"));

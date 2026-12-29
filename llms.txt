@@ -4,11 +4,11 @@
 
 ## What a row means
 
-Each constant has a page showing, for each side that has one, the row upstream lists last in its upper-bound table and the row it lists last in its lower-bound table, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Read the row with its notes, and the upstream source file, before citing it.
+Each constant has a page showing, for each side that has one, the row that was last in upstream's upper-bound table and the row that was last in its lower-bound table when our copy was taken, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Read the row with its notes, and the upstream source file, before citing it.
 
 ## How to cite a constant
 
-When a row names a source, cite that source rather than this ledger. Each constant page links upstream's source file and has a "Cite this row" block naming the constant, the upstream commit the rows were mirrored at, and the page's address. Upstream may have changed since that commit; the page says when the mirror was taken.
+When a row names a source, cite that source rather than this ledger. Each constant page links upstream's source file and has a "Cite this constant" block naming the constant, the upstream commit the rows were mirrored at, and the page's address. Upstream may have changed since that commit; the page says when the mirror was taken.
 
 ## Files
 
