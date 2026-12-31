@@ -10,7 +10,7 @@
       "strongerRow": "| $2.5049$\\* | [Don2026-4c5] | Candidate, unrefereed. Folded-seam construction at exact rational rate $3629/6250$ (cut $253/360$, activation $1016/2375$), giving limiting coefficient $2.50484990840 < \\sqrt{8\\log\\_2(6250/3629)} < 2.50484990842 < 2.5049$ (upper bound only; lower endpoint is not a lower bound on $C\\_{4c}$). Dual exact Python `Fraction` verifiers (`verify.py` and `one.py` reading shared `exact/table.json`, zero rational difference across 3,525 ordinary intervals and 26 folded pieces, 6/6 negative controls rejected) plus scoped zero-Mathlib Lean 4.35.0 kernel checks (121 audited targets via `leanchecker` and `nanoda_bin`; `FoldEnvelope.everyLength` and `FoldBinary.eventual` are conditional on `FoldEnvelope.Family J`, not end-to-end Lean). See [STATEMENT.md](https://github.com/0thernes/erdos142-folded-seam-25049/blob/v1.0.1/STATEMENT.md). |",
       "shownDecimal": "2.505332611",
       "strongerDecimal": "2.5049",
-      "status": "The source calls it an unrefereed candidate and says its Lean checks are conditional and not end-to-end."
+      "quote": "Candidate, unrefereed."
     },
     {
       "id": "8a",
@@ -21,7 +21,7 @@
       "strongerRow": "| $2/\\log \\gamma\\_{1} \\approx 0.755106$* | [[OAI2026](#OAI2026)], [[PT2021](#PT2021)] | Deduced from the $7/8$ quasi-Riemann hypothesis ([OAI2026], Theorem 1.1, which covers $\\zeta$) and the verification of RH up to height $3\\cdot 10^{12}$ ([PT2021]). A zero $\\beta+i\\gamma$ with $2 \\le \\lvert\\gamma\\rvert \\le 3\\cdot 10^{12}$ has $\\beta = 1/2$, so it lies outside the region exactly when $R \\ge 2/\\log\\lvert\\gamma\\rvert$, and the worst case is $\\gamma\\_{1}$. A zero with $\\lvert\\gamma\\rvert > 3\\cdot 10^{12}$ has $\\beta \\le 7/8$, so it lies outside when $R \\ge 8/\\log\\lvert\\gamma\\rvert$, and $8/\\log(3\\cdot 10^{12}) < 0.279$. So $R = 2/\\log\\gamma\\_{1}$ is admissible and matches the lower bound. RH up to height $\\gamma\\_{1}^{4} < 4\\cdot 10^{4}$ already suffices. **The deduction is the contributing author's, not the source's:** [OAI2026] does not state a bound for $C\\_{8}$, and this step has not been refereed. [OAI2026] is itself an unrefereed preprint; its $\\zeta$ statement is formalized in Lean as [`OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re`](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean); no verification-service registration is cited here. |",
       "shownDecimal": "4.81398",
       "strongerDecimal": "0.755106",
-      "status": "The source says this is the contributing author's own deduction from an unrefereed preprint, and that the deduction has not been refereed."
+      "quote": "this step has not been refereed"
     },
     {
       "id": "20b",
@@ -32,7 +32,7 @@
       "strongerRow": "| $C\\_{20b}\\le 1/e\\approx 0.3678794412$\\* | [OAI2026-20b] | Theorem 1.2, (1.4), states $h(X)\\ge n+\\tfrac12\\log\\det\\operatorname{Cov}(X)$. Thus $\\log L\\_\\mu=-h(X)/n+\\tfrac{1}{2n}\\log\\det\\operatorname{Cov}(X)\\le -1$. Independent mean-one exponentials attain equality. Unrefereed. |",
       "shownDecimal": "0.3890",
       "strongerDecimal": "0.3678794412",
-      "status": "The source marks it unrefereed."
+      "quote": "Unrefereed."
     },
     {
       "id": "22b",
@@ -43,7 +43,7 @@
       "strongerRow": "| $\\le 7838413051599330/2^{50} < 6.961909317127$\\* | [Schoen2026-22b-v3] | Same periodic four-strand superhelix construction and limiting argument as [Schoen2026-22b-v2], at rational twist $387/25$, with 64 Fourier modes. Improves [Schoen2026-22b-v2] ($< 6.961950375776$\\*) by about $4.1\\times 10^{-5}$ (and the earlier 48-mode candidate $< 6.961909350587$\\* in this PR by $3.3\\times 10^{-8}$). Certified body cost $[7838413051543684, 7838413051599330]/2^{50}$, verified by the C++17 signed `__int128` fixed-point interval verifier generalized to 64 harmonics (1,159,624 separation boxes, finest dyadic denominator 32,768; negative controls shrinking $R$ by 1% or pitch by $10^{-4}$ rejected). [Candidate, verifier and replay logs (`22b/upper_k64/`) @ `622d3e8`](https://github.com/andrewaschoen/optimization-constants-certificates/tree/622d3e8d2031b989969df9ec3af0cd113bc340f2/22b/upper_k64). |",
       "shownDecimal": "6.961950375776",
       "strongerDecimal": "6.961909317127",
-      "status": "The source says the reported AI checks are not peer review and that no human has independently verified the proofs or code. In a correction dated 30 December 2026 it says one argument was incomplete, that a corrected verifier replaces the one the higher row cites, and that the bound is unchanged."
+      "quote": "The argument for exact integration of that polynomial on the original 16,384-point grid is incomplete."
     },
     {
       "id": "22g",
@@ -54,7 +54,7 @@
       "strongerRow": "| $2+2\\sqrt{2}$\\* | [Sch2026-22g] | Unit-width eight-fold flat annular trefoil family for all $0<t\\le 10^{-6}$ with pairwise disjoint closed projected fold segments and layer conditions (L1)-(L3), satisfying $H+(12+8\\sqrt{2})t < L(t) < H+(12+8\\sqrt{2})t+8t^4 < 3\\sqrt{3}$ where $H=2+2\\sqrt{2}\\approx 4.828427124746$ (approaching $2+2\\sqrt{2}$ from above; both mirror images valid; creases overlap at $t=0$). Concrete witness at $t=10^{-12}$ has $L(10^{-12}) \\in [4.828427124769503, 4.828427124769504]$. Verified by two zero-shared-code pure-Python 3 stdlib exact/interval verifiers: uniform continuum checker `verify_stage2.py` over $\\mathbb{Q}(\\sqrt{2})$ and $10^{-36}$ outward-rounded intervals (12/12 upper-bound negative controls rejected, 9 Fox 3-colorings) and independent `indep_verify_22g.py` at $t=10^{-12}$ ($10^{-100}$ interval `sqrt`, confirming all 16 positive rim lengths, 28 disjoint closed folds, 16 L2/L3 clearances, and trefoil Jones polynomial $V(t)=t^{-1}+t^{-3}-t^{-4}$). The eight-crease limiting value was previously noted by Maksym Yaromych ([Short paper bands with three to eleven half-twists](https://hexagonmath.org/2612.09149v1)). [Certificate, proof note and dual verifiers (`22g/upper_trefoil/`) @ `622d3e8`](https://github.com/andrewaschoen/optimization-constants-certificates/tree/622d3e8d2031b989969df9ec3af0cd113bc340f2/22g/upper_trefoil). |",
       "shownDecimal": "5.196152",
       "strongerDecimal": "4.828428",
-      "status": "The source marks it unrefereed and says no human has independently verified the proof or code."
+      "quote": "No human has independently verified the proof or code; this is not peer review."
     },
     {
       "id": "45a",
@@ -65,7 +65,7 @@
       "strongerRow": "| $\\ge 0.111491321092422$* | [Tir2026-45a-v4] | +2.21e-5 improvement over [Tir2026-45a-v3] (+8.25e-5 over [S2026d]) via unconditional Tier-1 Selberg-8 97-prime modulus (71 $L\\_{4S}$ primes + 15 phase-averaged $Q$ primes + 11 new coprime-cluster primes across 31 clusters) with $X = 10^{10}$ singular-series tail bound $\\theta\\_{\\mathrm{up}} \\approx 2.288 \\times 10^{-5}$. Verified by standalone zero-float Python 3 stdlib checker (`verify_c45a_lb_v3.py`, 1.04s, 0 floats, 0 asserts, 8/8 negative controls rejected; verifier SHA-256 `86b691db353f3c1584a1219b588e8c36c3bd1b148ece298cb33c9b736481a9a5`, certificate SHA-256 `20f14020b6a99f9fde51c56321bed0e3b73ae6d90da7596f644d82848c34c07e`). Marked `*` pending independent third-party replay. |",
       "shownDecimal": "0.10834",
       "strongerDecimal": "0.111491321092422",
-      "status": "The source calls it unrefereed and marks it as pending independent third-party replay."
+      "quote": "pending independent third-party replay"
     },
     {
       "id": "53a",
@@ -76,7 +76,7 @@
       "strongerRow": "| $\\frac{16}{5}=3.2$\\* | <a href=\"#Ye2026-53a-v2\">[Ye2026-53a-v2]</a> | The 169-term estimate $s\\_{\\le17}(C\\_{13}^3)\\le169$ gives $D(C\\_{221}^3)\\le705$. Subgroup induction and two exact evaluations of 959 divisor cases give the uniform bound. Version 2 includes the full proof and two exact checkers. Independent review is pending. |",
       "shownDecimal": "3.246479",
       "strongerDecimal": "3.2",
-      "status": "The source says independent review is pending."
+      "quote": "Independent review is pending."
     },
     {
       "id": "88a",
@@ -87,7 +87,7 @@
       "strongerRow": "| $186$ | [OAI26] | Establishes $\\mathrm{DHL}[40,2]$: every admissible $40$-tuple has infinitely many translates containing at least two primes.  Combines the equidistribution estimates of [Pol14a] and [Sta25] with factorization conditions making suitable least common multiples of divisor products *triply* densely divisible, which widens the support of the multidimensional Selberg sieve, together with an improved numerical optimization.  Applied to the admissible $40$-tuple $\\\\{0, 2, 6, \\dots, 182, 186\\\\}$ of diameter $186$.  Preprint of 30 August 2026, one day before [Sta26], which it describes as independent concurrent work; the proof is attributed to the model GPT 6 Astra.  See the note on its formalization below. |",
       "shownDecimal": "240",
       "strongerDecimal": "186",
-      "status": "It comes from a preprint. The source says the Lean proof is conditional on three declared axioms, and that the proof's repository reports no independent human semantic review."
+      "quote": "conditional on three declared axioms"
     },
     {
       "id": "92a",
@@ -98,7 +98,7 @@
       "strongerRow": "| $0.4006953723\\ldots$ | [Yu2024] | Optimizing the mass at $0$ in a continuous variant of the construction (Dec 2024), adopted in [BF2024] from the third version on; the optimum is $p=r=0.4743464554\\ldots$. |",
       "shownDecimal": "0.389",
       "strongerDecimal": "0.4006953723",
-      "status": "It comes from a 2024 MathOverflow answer. The source says a cited paper adopted this variant of the construction from its third version on."
+      "quote": null
     }
   ]
 }
