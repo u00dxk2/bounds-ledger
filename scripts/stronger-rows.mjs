@@ -4,7 +4,7 @@
  *
  * WHY. The site shows the LAST-LISTED row of each table, and upstream's tables are not in order of strength.
  * On 2026-12-31 nine entries showed a row that a higher row of the same table beats (88a showed 240 while the
- * table also lists 186); that day's refresh gave 13a a stronger last row, which left eight. No rule ranks these cells (extract-pins.mjs says why), so a person reads each one.
+ * table also lists 186); that day's two refreshes gave 13a a stronger last row and 22g a weaker one, so there are still nine. No rule ranks these cells (extract-pins.mjs says why), so a person reads each one.
  *
  * WHAT A NOTE CLAIMS: a row higher in the same table, at our copy, lists a stronger bound on that side, and
  * what the source says about that row. The value and the reference are cut from the row, never typed.

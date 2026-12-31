@@ -8,6 +8,20 @@
 <link rel="self" type="application/atom+xml" href="https://u00dxk2.github.io/bounds-ledger/c/89g.xml"/>
 <link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/89g.html"/>
 <entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/89g.xml#pin:89g:U@3a2a01ba54483511373ec5ae9c1503a831b690d8</id>
+<title>89g upper bound: pinned bound cell changed 2026-12-31</title>
+<updated>2026-12-31T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/89g.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/3a2a01ba54483511373ec5ae9c1503a831b690d8"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 89g, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2026-12-31.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/89g.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/3a2a01ba54483511373ec5ae9c1503a831b690d8</content>
+</entry>
+<entry>
 <id>https://u00dxk2.github.io/bounds-ledger/c/89g.xml#pin:89g:U@947c6298d0e401db0a1305237166cc36f7966d72</id>
 <title>89g upper bound: pinned bound cell changed 2026-12-31</title>
 <updated>2026-12-31T00:00:00Z</updated>
