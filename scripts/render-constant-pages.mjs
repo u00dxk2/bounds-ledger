@@ -1072,7 +1072,7 @@ export const DISCLAIMER =
 // `hist` is upstream's history for this file at the mirrored sha (render-site historyUrl, F-2
 // rotation 9). whenHtml links only labels that record an observed change and passes esc() through,
 // so every other label renders exactly as before.
-function side(label, row, changed, kind, hist = null, file = null, root = ROOT) {
+function side(label, row, changed, kind, hist = null, file = null, root = ROOT, note = null) {
   if (!row) return `<dt>${esc(label)} bound</dt><dd class="none">not pinned</dd>`;
   const refs = file ? citedHtml(file, row, root) : "";
   const when = changed ? `<span class="when">${whenHtml(changed, kind, hist, esc)}</span>` : `<span class="when">date unknown</span>`;
@@ -1080,8 +1080,10 @@ function side(label, row, changed, kind, hist = null, file = null, root = ROOT) 
   // 2026-10-12): docs/evangelism-bar.md promises "the exact pinned string so you can check it
   // yourself", and this page is where a reader goes to check. Absent when the two are equal.
   const shown = displayCell(row);
+  // A-161: styled inline, so a page without a note stays byte for byte what it was.
+  const noted = note ? `<p class="stronger" style="margin:.5rem 0;font-size:.9375rem;overflow-wrap:anywhere">${esc(note)}</p>` : "";
   const exact = shown === row ? "" : `<details class="pin"><summary>exact pinned row</summary><code>${esc(row)}</code></details>`;
-  return `<dt>${esc(label)} bound, last-listed row</dt><dd><code>${esc(shown)}</code>${exact}${refs}${when}</dd>`;
+  return `<dt>${esc(label)} bound, last-listed row</dt><dd><code>${esc(shown)}</code>${noted}${exact}${refs}${when}</dd>`;
 }
 
 /**
@@ -1338,8 +1340,8 @@ ${ogMeta(pageTitle(r), description, `${SITE}c/${r.id}.html`)}
 <div class="id">${esc(r.id)}</div>
 ${reportLinks(r)}
 <dl>
-${side("Upper", r.upper, r.upperChanged, r.upperKind, historyUrl(r.url, sha), `${MIRROR_PREFIX}${r.id}.md`)}
-${side("Lower", r.lower, r.lowerChanged, r.lowerKind, historyUrl(r.url, sha), `${MIRROR_PREFIX}${r.id}.md`)}
+${side("Upper", r.upper, r.upperChanged, r.upperKind, historyUrl(r.url, sha), `${MIRROR_PREFIX}${r.id}.md`, ROOT, r.upperNote)}
+${side("Lower", r.lower, r.lowerChanged, r.lowerKind, historyUrl(r.url, sha), `${MIRROR_PREFIX}${r.id}.md`, ROOT, r.lowerNote)}
 ${auditBlock(r.id, audits, [r.upper, r.lower])}${noteBlock(r.oai)}${newerBlock(newerFor(r.id, newer))}${searchLine(newer, r.id)}${pullsBlock(r.id, pulls)}
 </dl>
 ${starLine(r, sha, starDef)}<div class="actions">
@@ -1700,6 +1702,17 @@ async function selftest() {
   );
   assert.ok(citation(row, "abc1234def").includes(`${SITE}c/9z.html`),
     "the shared citation itself must carry the canonical page URL, not a form this file patches afterwards");
+
+  // A-161: the note shows under its own side, once there and once in the Cite text; removing exactly those
+  // two gives back the page without it, so nothing else on the page can change because of a note.
+  {
+    const upperNote = "A higher row lists a stronger upper bound: $1.9$ <[A]>.";
+    const noted = renderPage({ ...row, upperNote }, "abc1234def");
+    const p = `<p class="stronger" style="margin:.5rem 0;font-size:.9375rem;overflow-wrap:anywhere">${esc(upperNote)}</p>`;
+    assert.equal(noted.split(p).length - 1, 1, "the constant page carries the note once under the row, escaped");
+    assert.ok(noted.indexOf(p) > noted.indexOf("Upper bound, last-listed row") && noted.indexOf(p) < noted.indexOf("Lower bound, last-listed row"), "the note sits under its own side");
+    assert.equal(noted.replace(p, "").replace(`\n${esc(upperNote)}`, ""), html, "minus the note, the page is byte for byte the page without it");
+  }
 
   // A-70 ON THE CONSTANT PAGES (2026-10-10): a thumb-sized row of links on a phone, and one tap to take
   // the citation away. Meaning first, the exact-text equality last, so each mutation names what broke.

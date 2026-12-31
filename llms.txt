@@ -4,7 +4,7 @@
 
 ## What a row means
 
-Each constant has a page showing, for each side that has one, the row that was last in upstream's upper-bound table and the row that was last in its lower-bound table when our copy was taken, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Read the row with its notes, and the upstream source file, before citing it.
+Each constant has a page showing, for each side that has one, the row that was last in upstream's upper-bound table and the row that was last in its lower-bound table when our copy was taken, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Where we have read a table and found a stronger bound in a higher row, a line beside the row says so; a row without that line may still have a stronger row above it. Read the row with its notes, and the upstream source file, before citing it.
 
 ## How to cite a constant
 

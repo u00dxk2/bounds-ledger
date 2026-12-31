@@ -51,6 +51,7 @@ import { pinsFor, lastChangeMeta, realDay } from "./lookup.mjs";
 import { constantIds, titleFrom } from "./render-site.mjs";
 import { mirrorDate } from "./render-constant-pages.mjs";
 import { plainTitle } from "./lib/plain-titles.mjs";
+import { loadStrongerNotes, noteFor } from "./stronger-rows.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SITE = "https://u00dxk2.github.io/bounds-ledger/";
@@ -68,7 +69,7 @@ export const ABOUT =
 // The fixed reading of every lastListedRow, compared EXACTLY (Codex r1: a clause check passed a meaning
 // string with a contradicting sentence appended).
 export const MEANING =
-  "lastListedRow is the row that was last in that side's bounds table in our copy of teorth/optimizationproblems, taken at the commit this file names, as text, with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. The rows come from upstream's tables and the names are upstream's titles, some written here in plain text; neither is this ledger's judgment. When a row names a source, read the row with the constant's page and the upstream source file before citing that source.";
+  "lastListedRow is the row that was last in that side's bounds table in our copy of teorth/optimizationproblems, taken at the commit this file names, as text, with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. The rows come from upstream's tables and the names are upstream's titles, some written here in plain text; neither is this ledger's judgment. Some sides also carry strongerRowAbove, a higher row of the same table that lists a stronger bound, and strongerRowNote, which says what the source says about that row. We add them only where we have read the table, so a side without them may still have a stronger row above it. When a row names a source, read the row with the constant's page and the upstream source file before citing that source.";
 
 export const DATES =
   "currentTextSince is the date the constant's page shows beside that row. It comes from this ledger's own commit history, not upstream's: the author date of the newest commit on this ledger's main line where more of its claims held that exact row text than in the commit before. It can be the day this ledger started tracking the row. It is null when no such commit is found, the history could not be read, or that date is not a valid YYYY-MM-DD day.";
@@ -89,7 +90,7 @@ export function llmsText() {
 
 ## What a row means
 
-Each constant has a page showing, for each side that has one, the row that was last in upstream's upper-bound table and the row that was last in its lower-bound table when our copy was taken, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Read the row with its notes, and the upstream source file, before citing it.
+Each constant has a page showing, for each side that has one, the row that was last in upstream's upper-bound table and the row that was last in its lower-bound table when our copy was taken, as text with whatever reference and notes the row carries. That is a listing position, not necessarily the best bound: upstream keeps earlier and weaker rows in many tables, and a row can depend on a hypothesis or a definition stated in its notes or in the text around the table. Where we have read a table and found a stronger bound in a higher row, a line beside the row says so; a row without that line may still have a stronger row above it. Read the row with its notes, and the upstream source file, before citing it.
 
 ## How to cite a constant
 
@@ -105,23 +106,25 @@ const TOP_KEYS = ["about", "meaning", "dates", "mirror", "constants"];
 const MIRROR_KEYS = ["repository", "sha", "mirroredOn"];
 const ENTRY_KEYS = ["id", "name", "page", "feed", "mirroredPath", "source", "mirroredOn", "upper", "lower"];
 const SIDE_KEYS = ["lastListedRow", "currentTextSince"];
+const NOTE_KEYS = ["strongerRowAbove", "strongerRowNote"]; // A-161: both or neither
 const ID = /^[0-9]{1,3}[a-z]$/;
 const SHA = /^[0-9a-f]{40}$/;
 const isStr = (v) => typeof v === "string";
 const isDay = (v) => isStr(v) && realDay(v);
 
 /** The index document. `dateOf(expect)` returns a YYYY-MM-DD or null; injected so the selftest needs no git. */
-export function composeIndex({ claims, manifest, dateOf = (expect) => lastChangeMeta(expect, ROOT).date }) {
+export function composeIndex({ claims, manifest, dateOf = (expect) => lastChangeMeta(expect, ROOT).date, stronger = loadStrongerNotes(ROOT) }) {
   const sha = manifest.sha;
   if (!isStr(sha) || !SHA.test(sha)) throw new Error("the manifest's sha is not a 40-hex commit id");
   const mirroredOn = mirrorDate(manifest.fetchedAt);
   if (!mirroredOn) throw new Error("the manifest's fetchedAt does not parse as a date");
-  const side = (pin) => {
+  const side = (pin, id, which) => {
     if (!pin) return null;
     // A table row, with or without leading pipes (22c's tables have none; extract-pins accepts both).
     if (!isStr(pin.expect) || !pin.expect.trim() || !pin.expect.includes("|")) throw new Error(`${pin.id}: expect is not a table row`);
     const d = dateOf(pin.expect);
-    return { lastListedRow: pin.expect, currentTextSince: isDay(d) ? d : null };
+    const n = noteFor(stronger, id, which, pin.expect);
+    return { lastListedRow: pin.expect, currentTextSince: isDay(d) ? d : null, ...(n ? { strongerRowAbove: n.strongerRow, strongerRowNote: n.text } : {}) };
   };
   const constants = constantIds(claims).map((id) => {
     const pins = pinsFor(id, claims);
@@ -135,8 +138,8 @@ export function composeIndex({ claims, manifest, dateOf = (expect) => lastChange
       mirroredPath: `${MIRROR_DIR}${id}.md`,
       source: `${UPSTREAM}/blob/${sha}/constants/${id}.md`,
       mirroredOn,
-      upper: side(upper),
-      lower: side(lower),
+      upper: side(upper, id, "upper"),
+      lower: side(lower, id, "lower"),
     };
   });
   return { about: ABOUT, meaning: MEANING, dates: DATES, mirror: { repository: UPSTREAM, sha, mirroredOn }, constants };
@@ -241,7 +244,9 @@ export function indexViolations(doc, isFile = isLexicalFile) {
     if (e.upper === null && e.lower === null) why.push(`${at} has neither side`);
     for (const s of ["upper", "lower"]) {
       if (e[s] === null) continue;
-      if (!keys(e[s], SIDE_KEYS, `${at}.${s}`)) continue;
+      const noted = e[s] && typeof e[s] === "object" && NOTE_KEYS.some((k) => k in e[s]);
+      if (!keys(e[s], noted ? [...SIDE_KEYS, ...NOTE_KEYS] : SIDE_KEYS, `${at}.${s}`)) continue;
+      if (noted) for (const k of NOTE_KEYS) if (!isStr(e[s][k]) || !e[s][k].trim()) why.push(`${at}.${s}.${k} is not a non-empty string`);
       // Claims only what it checks: a string holding a cell separator. The row's CONTENT is the equality pin's job.
       if (!isStr(e[s].lastListedRow) || !e[s].lastListedRow.includes("|")) why.push(`${at}.${s}.lastListedRow is not a string holding a cell separator`);
       if (e[s].currentTextSince !== null && !isDay(e[s].currentTextSince)) why.push(`${at}.${s}.currentTextSince is neither a real YYYY-MM-DD day nor null`);
@@ -251,7 +256,7 @@ export function indexViolations(doc, isFile = isLexicalFile) {
   const ours = (v, path) => {
     if (isStr(v)) { if (/record/i.test(v)) why.push(`${path} says "record"; a pin asserts listing position, never a record`); }
     else if (Array.isArray(v)) v.forEach((x, i) => ours(x, `${path}[${i}]`));
-    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "lastListedRow" && k !== "name") ours(x, `${path}.${k}`);
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (k !== "lastListedRow" && k !== "strongerRowAbove" && k !== "name") ours(x, `${path}.${k}`);
   };
   ours(doc, "$");
   // 6. Every page and feed names a regular file in the tree. Only the EXPECTED path for a valid id is ever
@@ -404,6 +409,13 @@ function selftest() {
   expect("(b') a sentence appended to the meaning string is refused", fires(m, /\$\.meaning differs/));
   m = clone(); m.constants[1].upper.lastListedRow = "| 2.28 | a new record |";
   expect('"record" inside an upstream row is upstream\'s text, not refused', indexViolations(m, all).length === 0);
+  // A-161: a noted side carries both keys or neither, and the note is our wording.
+  const noted = composeIndex({ claims, manifest, dateOf, stronger: new Map([["81a:upper", { shownRow: claims[0].expect, strongerRow: "| 2.1 | [W] | a record |", text: "A higher row lists a stronger upper bound." }]]) });
+  expect("a noted side passes, and only that side changes", indexViolations(noted, all).length === 0 && noted.constants[1].upper.strongerRowAbove === "| 2.1 | [W] | a record |" && serialize({ ...noted, constants: noted.constants.map((c) => (c.id === "81a" ? { ...c, upper: doc.constants[1].upper } : c)) }) === serialize(doc));
+  m = JSON.parse(JSON.stringify(noted)); delete m.constants[1].upper.strongerRowNote;
+  expect("a stronger row without its note is refused", fires(m, /strongerRowNote is missing/));
+  m = JSON.parse(JSON.stringify(noted)); m.constants[1].upper.strongerRowNote = "This is the record.";
+  expect('"record" in a note is refused', fires(m, /strongerRowNote says "record"/));
   // Shape and links.
   m = clone(); m.constants[1].page = `${SITE}c/5a.html`;
   expect("a page URL for another constant is refused", fires(m, /\(81a\)\.page is not this constant's page URL/));

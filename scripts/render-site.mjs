@@ -33,6 +33,7 @@ import { REPO, esc, issueUrl, copyCiteScript, ogMeta, ogMismatch } from "./lib/h
 import { mirrorFolderRefusal, RESNAP_STOPPED } from "./lib/mirror-shape.mjs";
 import { plainTitle } from "./lib/plain-titles.mjs";
 import { loadStarDefinition, starSentenceHtml } from "./lib/star-definition.mjs";
+import { loadStrongerNotes, noteFor } from "./stronger-rows.mjs";
 import { loadMap, notesFor, badgeText, recordCheck } from "./openai-math.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -151,15 +152,15 @@ const INDEX_DESCRIPTION = "A copy of a community table of bounds on mathematical
 // table they are already reading. Two addresses for two different jobs is fine; two addresses for
 // the same job is the defect.
 export function citation(r, sha) {
-  const side = (label, row, changed, kind) => {
+  const side = (label, row, changed, kind, note) => {
     if (!row) return `${label} bound: not pinned`;
     const when = changed ? ` (${whenLabel(changed, kind)})` : "";
-    return `${label} bound: ${boundCell(row).trim()}${when}`;
+    return `${label} bound: ${boundCell(row).trim()}${when}${note ? `\n${note}` : ""}`;
   };
   return [
     `Bounds Ledger — ${plainTitle(r.title)} (${r.id})`,
-    side("upper", r.upper, r.upperChanged, r.upperKind),
-    side("lower", r.lower, r.lowerChanged, r.lowerKind),
+    side("upper", r.upper, r.upperChanged, r.upperKind, r.upperNote),
+    side("lower", r.lower, r.lowerChanged, r.lowerKind, r.lowerNote),
     `Mirrored from teorth/optimizationproblems@${String(sha).slice(0, 7)}. These were the last-listed rows of that constant's bounds table at that commit — a listing position, not a statement that this bound is the strongest or most recent. A snapshot at that sha, not a live read.`,
     `${SITE}c/${r.id}.html`,
   ].join("\n");
@@ -315,7 +316,7 @@ export function pinnedValuesFor(id, upper, lower, past) {
   return vals;
 }
 
-export function buildRows(claims, { withDates = true, root = ROOT, reports = null, audits = null, oaiMap = undefined, history = null } = {}) {
+export function buildRows(claims, { withDates = true, root = ROOT, reports = null, audits = null, oaiMap = undefined, history = null, stronger = loadStrongerNotes(root) } = {}) {
   const filed = reports ?? loadReports(root);
   const store = audits ?? loadAudits();
   // A-78: preprint claims from OpenAI's math release, statement-checked pairs only. Kept OUT of
@@ -342,6 +343,9 @@ export function buildRows(claims, { withDates = true, root = ROOT, reports = nul
       url: any && any.url,
       upper: upper && upper.expect,
       lower: lower && lower.expect,
+      // A-161: the hand-read line for a side whose table lists a stronger bound in a higher row, or null.
+      upperNote: (upper && noteFor(stronger, id, "upper", upper.expect)?.text) || null,
+      lowerNote: (lower && noteFor(stronger, id, "lower", lower.expect)?.text) || null,
       upperChanged: uc.date,
       lowerChanged: lc.date,
       upperKind: uc.kind,
@@ -549,7 +553,7 @@ export function whenLine(r) {
 //
 // It stays in the SEARCH HAYSTACK (see findKey), because matching asserts nothing. A visitor who
 // pastes $2.288513$ still lands on the row and reads the live table for themselves.
-function cell(row, changed, kind, label, hist = null) {
+function cell(row, changed, kind, label, hist = null, note = null) {
   if (!row) return `<td class="none" data-label="${esc(label)}">not pinned</td>`;
   // Second half of review finding F1. Omitting the element when the date is null made "we could
   // not compute a date" indistinguishable from "this page does not date rows" — the zero-versus-
@@ -559,7 +563,7 @@ function cell(row, changed, kind, label, hist = null) {
   const when = changed
     ? `<span class="when ${kind === "text" ? "text-only" : ""}">${whenHtml(changed, kind, hist)}</span>`
     : `<span class="when">date unknown</span>`;
-  return `<td data-label="${esc(label)}"><code data-mark>${breakable(esc(displayCell(row)))}</code>${when}</td>`;
+  return `<td data-label="${esc(label)}"><code data-mark>${breakable(esc(displayCell(row)))}</code>${note ? `<p class="stronger">${esc(note)}</p>` : ""}${when}</td>`;
 }
 
 // A-101 (2026-11-10): a line may end after a / or a comma, never inside a number. Upstream writes an
@@ -953,8 +957,8 @@ export function renderHtml(rows, manifest, generatedOn, manualCount = null, scre
     const badges = `${reportLinks(r)}${r.audit?.kind === "tried" ? `<a class="tried" href="c/${esc(r.id)}.html" aria-label="${esc(name)}: ${esc(r.audit.text)}. Open its page for the row and what we tried">${esc(r.audit.text)}</a>` : r.audit ? `<a class="read read-${esc(r.audit.verdict.toLowerCase())}" href="c/${esc(r.id)}.html" aria-label="A bound row of ${esc(name)}: ${esc(r.audit.text)}. Open its page for which row and what was read">${esc(r.audit.text)}</a>` : ""}${r.oai && r.oai.length ? `<a class="oai" href="c/${esc(r.id)}.html" aria-label="${esc(name)}: ${esc(badgeText(r.oai))}. Open its page for the claim, its Lean statement and what we checked">${esc(badgeText(r.oai))}</a>` : ""}`;
     return `<tr id="c-${esc(r.id)}" data-find="${esc(findKey(r))}"${olderAttrs(r)} data-changed="${esc(r.changed || "")}" data-moved="${r.moved ? "1" : "0"}" data-moved-date="${esc(r.movedDate || "")}" data-when="${esc(whenLine(r))}">
 <th scope="row"><a href="${esc(readable(r.url, sha))}" data-mark>${esc(name)}</a><a class="id" href="#c-${esc(r.id)}" aria-label="Permalink to ${esc(name)}" data-mark>${esc(r.id)}</a>${badges}</th>
-${cell(r.upper, r.upperChanged, r.upperKind, UPPER_LABEL, historyUrl(r.url, sha))}
-${cell(r.lower, r.lowerChanged, r.lowerKind, LOWER_LABEL, historyUrl(r.url, sha))}
+${cell(r.upper, r.upperChanged, r.upperKind, UPPER_LABEL, historyUrl(r.url, sha), r.upperNote)}
+${cell(r.lower, r.lowerChanged, r.lowerKind, LOWER_LABEL, historyUrl(r.url, sha), r.lowerNote)}
 <td class="src">${badges ? `<div class="later">${badges}</div>` : ""}${olderLine(r, sha)}${pinnedLine(r, sha)}<a href="${esc(readable(r.url, sha))}">source</a> · <a href="c/${esc(r.id)}.html" aria-label="The page for ${esc(name)}">page</a> · <a href="${esc(flagUrl(r, sha))}" aria-label="Report a problem with ${esc(name)}">looks wrong?</a> · <details class="cite"><summary aria-label="How to cite ${esc(name)}">cite</summary><code>${esc(citation(r, sha))}</code></details></td>
 </tr>`;
   }).join("\n");
@@ -1018,6 +1022,7 @@ tr:target>*{background:var(--code)}
 code{display:block;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.4rem .5rem;border-radius:4px;white-space:pre-wrap;word-break:break-word}
 .when{display:block;font-size:.75rem;color:var(--muted);margin-top:.3rem}
 .when.text-only{font-style:italic}
+.stronger{margin:.4rem 0 0;font-size:.85rem;overflow-wrap:anywhere}
 .none{color:var(--muted);font-style:italic}
 .src{white-space:nowrap}
 .cite{display:inline-block;vertical-align:top}
@@ -1134,7 +1139,7 @@ ${body}
 <p>Each row&rsquo;s <strong>source</strong> link goes to upstream&rsquo;s own file for that constant, at the commit this copy was taken from. It does not go to the paper itself: to check a number against its paper, follow the reference the row cites. If our row differs from upstream&rsquo;s, please tell us. Use the <strong>looks wrong?</strong> link on that row: it opens a report that already names the constant and the commit.</p>
 <p>Some constants carry one or more <strong>we reported a row here</strong> links. Each means we ourselves filed a report upstream about a row of that constant; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and <strong>they are not a claim that anything upstream changed because of us</strong>. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer.</p>
 <p><strong>Every row has its own link.</strong> Click a constant&rsquo;s short id, beside its name, and your address bar holds a link to that row.</p>
-<p><strong>These are last-listed table rows, not a claim about which bound is “the record.”</strong> This ledger does not decide which bound is strongest.</p>
+<p><strong>These are last-listed table rows, not a claim about which bound is “the record.”</strong> This ledger does not decide which bound is strongest. Where we have read a table and found a stronger bound in a higher row, a line under the row says so. A row without that line may still have a stronger row above it.</p>
 ${indexStarNote(sha)}
 </div>
 
@@ -1375,7 +1380,7 @@ ${copyCiteScript("details.cite")}
 
 // The note block's exact rendered text for the fixture below. Updated DELIBERATELY when the note
 // changes; that is the point of pinning it — an added sentence cannot slip in unreviewed.
-const NOTE_PIN = "Read this before you trust a number here. This page is a snapshot, not a live read. It shows our mirror of teorth/optimizationproblems at upstream commit e70b4a4. 2026-08-20 is the date this copy was taken. It does not say when the copy was last checked. For the last check and its result, read the run history. Each row's source link goes to upstream's own file for that constant, at the commit this copy was taken from. It does not go to the paper itself: to check a number against its paper, follow the reference the row cites. If our row differs from upstream's, please tell us. Use the looks wrong? link on that row: it opens a report that already names the constant and the commit. Some constants carry one or more we reported a row here links. Each means we ourselves filed a report upstream about a row of that constant; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and they are not a claim that anything upstream changed because of us. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer. Every row has its own link. Click a constant's short id, beside its name, and your address bar holds a link to that row. These are last-listed table rows, not a claim about which bound is “the record.” This ledger does not decide which bound is strongest. What upstream's asterisk means. Upstream marks bounds \"for which the level of available verification is currently at minimal levels\" with an asterisk (upstream's README).";
+const NOTE_PIN = "Read this before you trust a number here. This page is a snapshot, not a live read. It shows our mirror of teorth/optimizationproblems at upstream commit e70b4a4. 2026-08-20 is the date this copy was taken. It does not say when the copy was last checked. For the last check and its result, read the run history. Each row's source link goes to upstream's own file for that constant, at the commit this copy was taken from. It does not go to the paper itself: to check a number against its paper, follow the reference the row cites. If our row differs from upstream's, please tell us. Use the looks wrong? link on that row: it opens a report that already names the constant and the commit. Some constants carry one or more we reported a row here links. Each means we ourselves filed a report upstream about a row of that constant; it names the report's number and what it asked, and goes to the report so you can read what we said and judge it. We show them because our own involvement in a row is part of what you need in order to weigh the row — and they are not a claim that anything upstream changed because of us. The state shown on each is that report's own; whether it caused anything is a separate question this page does not answer. Every row has its own link. Click a constant's short id, beside its name, and your address bar holds a link to that row. These are last-listed table rows, not a claim about which bound is “the record.” This ledger does not decide which bound is strongest. Where we have read a table and found a stronger bound in a higher row, a line under the row says so. A row without that line may still have a stronger row above it. What upstream's asterisk means. Upstream marks bounds \"for which the level of available verification is currently at minimal levels\" with an asterisk (upstream's README).";
 
 async function selftest() {
   const assert = (await import("node:assert/strict")).default;
@@ -2506,6 +2511,23 @@ async function selftest() {
   assert.match(cite, /a listing position, not a statement that this bound is the strongest or most recent/,
     "a citation without its caveat invites the mis-citation this ledger exists to catch");
   assert.match(cite, /A snapshot at that sha, not a live read/, "the citation must say it is a snapshot");
+  // A-161, at the call sites: a noted side carries its line in the cell and in the Cite text, once each,
+  // and the unnoted side and a page built without notes carry nothing.
+  {
+    const pins = ["U", "L"].map((s) => ({ id: `pin:15a:${s}`, statement: "Last-listed upper-bound table row for A test constant (15a.md)", url: "https://example.invalid/15a.md", expect: s === "U" ? "| $240$ | [B] | x |" : "| $2$ | [C] | x |" }));
+    const stronger = new Map([["15a:upper", { shownRow: pins[0].expect, strongerRow: "| $186$ | [A] | y |", text: "A higher row lists a stronger upper bound: $186$ <[A]>." }]]);
+    const opts = { withDates: false, audits: { audits: [] } };
+    const [r] = buildRows(pins, { ...opts, stronger });
+    const [bare] = buildRows(pins, { ...opts, stronger: new Map() });
+    const text = citation(r, "abcdef1234567890");
+    assert.ok(text.includes("upper bound: $240$\nA higher row lists a stronger upper bound: $186$ <[A]>.\nlower bound: $2$\n"), `the Cite text carries the note under its own side only: ${text}`);
+    const page = renderHtml([r], manifest, "2026-08-20");
+    const shownNote = '<p class="stronger">A higher row lists a stronger upper bound: $186$ &lt;[A]&gt;.</p>';
+    assert.equal(page.split(shownNote).length - 1, 1, "the index carries the note once, escaped");
+    assert.ok(page.indexOf(shownNote) < page.indexOf('data-label="Lower-bound row (last listed)"'), "the note sits in the upper cell");
+    assert.ok(!renderHtml([bare], manifest, "2026-08-20").includes('<p class="stronger">') && !/higher row/i.test(citation(bare, "abcdef1234567890")), "no note, no line");
+    assert.throws(() => buildRows([{ ...pins[0], expect: "| $250$ | [D] | z |" }], { ...opts, stronger }), /not the row its note was written beside/, "a pin that moved past its note refuses the build");
+  }
   // THE ADDRESS MUST BE THE CANONICAL ONE (A-40). Both polarities, because the failure this pins is
   // a silent REGRESSION to the anchor form rather than a broken render: a citation ending at
   // `#c-15a` still looks like a working citation, and the only thing wrong with it is that the site
