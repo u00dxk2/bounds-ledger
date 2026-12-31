@@ -343,7 +343,7 @@ export function buildRows(claims, { withDates = true, root = ROOT, reports = nul
       url: any && any.url,
       upper: upper && upper.expect,
       lower: lower && lower.expect,
-      // A-161: the hand-read line for a side whose table lists a stronger bound in a higher row, or null.
+      // A-161: the line for a side whose table lists a stronger bound in a higher row, or null.
       upperNote: (upper && noteFor(stronger, id, "upper", upper.expect)?.text) || null,
       lowerNote: (lower && noteFor(stronger, id, "lower", lower.expect)?.text) || null,
       upperChanged: uc.date,

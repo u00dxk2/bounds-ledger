@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 /**
- * stronger-rows: one hand-read line beside an entry whose table lists a stronger bound in a higher row (A-161).
+ * stronger-rows: one line beside an entry whose table lists a stronger bound in a higher row (A-161).
  *
  * WHY. The site shows the LAST-LISTED row of each table, and upstream's tables are not in order of strength.
  * On 2026-12-31 nine entries showed a row that a higher row of the same table beats (88a showed 240 while the
- * table also lists 186); that day's two refreshes gave 13a a stronger last row and 22g a weaker one, so there are still nine. No rule ranks these cells (extract-pins.mjs says why), so a person reads each one.
+ * table also lists 186); that day's two refreshes gave 13a a stronger last row and 22g a weaker one, so there are still nine. No rule ranks these cells (extract-pins.mjs says why), so an AI (Claude) read each one. No person has checked them.
  *
  * WHAT A NOTE CLAIMS: a row higher in the same table, at our copy, lists a stronger bound on that side. The
- * value and the reference are cut from the row, never typed. A note may also quote the source, in quotation
- * marks. It never paraphrases: two outside reviews found our own status sentences saying more than the source.
+ * value and the reference are cut from the row, never typed.
+ * It says nothing about how far either row was checked. Three reviews by an AI from another company found such sentences, in our
+ * words and then in the source's own, misleading beside the row; the source file is the place to read that.
  * WHAT IT DOES NOT CLAIM: that either row is correct, that the higher row is the best one known, or that an
  * entry without a note has no stronger row above it. This module never looks for one.
  *
  * WHAT IT REFUSES, by throwing, so no page is composed: a shown row that is no longer the last one; a higher
  * row that is gone, repeated, or now the last one; decimals that are not stronger on the stated side; and any
- * other change to that constant's file since it was read; a quote that is not in that file letter for letter.
- * WHAT IT CANNOT SEE: a true quote that is about another row, or that leaves out something that matters.
+ * other change to that constant's file since it was read, because a definition or a correction there can change what a row means.
+ * WHAT IT CANNOT SEE: whether the higher row bounds the constant as defined. Whoever reads the file judges that; so far, an AI.
  * The way out is always the same: read the file again, then rewrite or remove the entry.
  *
  *   node scripts/stronger-rows.mjs             # check every entry against the mirror
@@ -44,20 +45,17 @@ export function sideRows(text, side) {
 const plain = (cell) => String(cell ?? "").replace(/<a href="#[^"<>]*">([^<]*)<\/a>/g, "$1").replace(/\[([^[\]]*)\]\(#[^()]*\)/g, "$1").trim();
 
 export function noteText(e) {
-  const quoted = e.quote === null ? "" : ` In the source's words: "${e.quote}"${/[.!?]$/.test(e.quote) ? "" : "."}`;
-  return `A higher row of the same table lists a stronger ${e.side} bound: ${plain(firstCell(e.strongerRow, { escaped: "keep" }))} ${plain(cellAt(e.strongerRow, 1))}.${quoted} This note does not judge whether either row is correct.`;
+  return `A higher row of the same table lists a stronger ${e.side} bound: ${plain(firstCell(e.strongerRow, { escaped: "keep" }))} ${plain(cellAt(e.strongerRow, 1))}. This note does not judge whether either row is correct.`;
 }
 
 /** The first thing wrong with an entry, as a sentence, or null. `text` is the constant's mirrored file. */
 export function entryProblem(e, text) {
   const missing = FIELDS.find((f) => typeof e?.[f] !== "string" || !e[f].trim());
   if (missing) return `${missing} is missing`;
-  const extra = Object.keys(e).find((k) => !FIELDS.includes(k) && k !== "quote");
+  const extra = Object.keys(e).find((k) => !FIELDS.includes(k));
   if (extra) return `${extra} is not a field of this list`;
   if (e.side !== "upper" && e.side !== "lower") return "side must be upper or lower";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e.readOn)) return "readOn must be a YYYY-MM-DD day";
-  if (e.quote !== null && (typeof e.quote !== "string" || e.quote.trim() !== e.quote || !e.quote || /["\n]/.test(e.quote))) return "quote must be the source's own words on one line, or null";
-  if (/\brecords?\b|best known|strongest|\bproved\b/i.test(e.quote ?? "")) return "the quote claims more than a listing";
   if (typeof text !== "string") return "the mirror has no file for this constant";
   const rows = sideRows(text, e.side);
   const last = rows.length - 1;
@@ -69,7 +67,6 @@ export function entryProblem(e, text) {
   const [a, b] = [e.shownDecimal, e.strongerDecimal];
   if (!/^\d+(\.\d+)?$/.test(a) || !/^\d+(\.\d+)?$/.test(b)) return "shownDecimal and strongerDecimal must be plain decimals";
   if (!(e.side === "upper" ? Number(b) < Number(a) : Number(b) > Number(a))) return `${b} is not stronger than ${a} for the ${e.side} side`;
-  if (e.quote !== null && !lf(text).includes(e.quote)) return "the quote is not in the constant's file, letter for letter";
   if (fileHash(text) !== e.fileSha256) return "the constant's file has changed since it was read";
   return null;
 }
@@ -110,13 +107,10 @@ function selftest() {
   const S = "| $186$ | <a href=\"#A\">[A]</a> | first |", L = "| $240$ | [B] | second |";
   const file = (rows, tail = "Status: a preprint.") => `# T\n\n## Known upper bounds\n\n| Bound | Reference | Comments |\n| --- | --- | --- |\n${rows.join("\n")}\n\n## Known lower bounds\n\n| Bound | Reference | Comments |\n| --- | --- | --- |\n| $2$ | [C] | x |\n\n## References\n\n${tail}\n`;
   const good = file([S, L]);
-  const e = { id: "9z", side: "upper", readOn: "2026-12-31", fileSha256: fileHash(good), shownRow: L, strongerRow: S, shownDecimal: "240", strongerDecimal: "186", quote: "a preprint" };
+  const e = { id: "9z", side: "upper", readOn: "2026-12-31", fileSha256: fileHash(good), shownRow: L, strongerRow: S, shownDecimal: "240", strongerDecimal: "186" };
   const why = (text, over = {}) => entryProblem({ ...e, ...over }, text) || "";
   expect("control: a true note passes, with either line ending", why(good) === "" && why(good.replace(/\n/g, "\r\n")) === "");
-  expect("the note quotes the row's own value and reference, and judges neither", noteText(e) === "A higher row of the same table lists a stronger upper bound: $186$ [A]. In the source's words: \"a preprint\". This note does not judge whether either row is correct.");
-  expect("a note without a quote says nothing about status", why(good, { quote: null }) === "" && noteText({ ...e, quote: null }) === "A higher row of the same table lists a stronger upper bound: $186$ [A]. This note does not judge whether either row is correct.");
-  expect("a quote with one letter changed refuses", /not in the constant's file, letter for letter/.test(why(good, { quote: "a reprint" })) && /letter for letter/.test(why(good, { quote: "A preprint" })));
-  expect("a quote left out, empty or holding a quotation mark refuses", [undefined, "", 'a "preprint'].every((quote) => /own words on one line, or null/.test(why(good, { quote }))));
+  expect("the note quotes the row's own value and reference, and judges neither", noteText(e) === "A higher row of the same table lists a stronger upper bound: $186$ [A]. This note does not judge whether either row is correct.");
   expect("a new last row refuses", /not the one the note was written beside/.test(why(file([S, L, "| $250$ | [D] | y |"]))));
   expect("a reworded last row refuses", /not the one the note was written beside/.test(why(file([S, L.replace("second", "changed")]))));
   expect("a vanished stronger row refuses", /appears 0 times/.test(why(file([L]))));
@@ -125,8 +119,8 @@ function selftest() {
   expect("a status change elsewhere in the file refuses", /has changed since it was read/.test(why(file([S, L], "Status: a preprint. Refereed."))));
   expect("a weaker value refuses", /is not stronger/.test(why(good, { strongerDecimal: "250" })));
   expect("a row from the other side's table refuses", /appears 0 times/.test(why(good, { strongerRow: "| $2$ | [C] | x |" })));
-  expect("a quote that claims more than a listing refuses", /claims more/.test(why(good, { quote: "This is the record." })));
   expect("a missing file and a missing field refuse", /no file/.test(why(null)) && /readOn is missing/.test(why(good, { readOn: "" })));
+  expect("a field that would add a status sentence refuses", /status is not a field/.test(why(good, { status: "Unrefereed." })) && /quote is not a field/.test(why(good, { quote: "a preprint" })));
   const throws = (fn, re) => { try { fn(); return false; } catch (x) { return re.test(x.message); } };
   expect("the loader throws, naming the entry", throws(() => checkedNotes({ entries: [e] }, () => file([L])), /note for 9z upper is stale/));
   expect("a duplicate entry throws", throws(() => checkedNotes({ entries: [e, e] }, () => good), /listed twice/));
