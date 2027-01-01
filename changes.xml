@@ -3,10 +3,374 @@
 <id>https://u00dxk2.github.io/bounds-ledger/changes.xml</id>
 <title>Bounds Ledger: the constants on this site&apos;s main list, recorded changes to their pinned bound cells</title>
 <subtitle>One entry for each change this ledger saw in the bound cell of a pinned row, as this ledger&apos;s extractor reads it, comparing each pinned version with the one before it on this ledger&apos;s main line. A pin&apos;s first appearance, an edit that leaves the bound cell byte for byte the same, and a version in which the pin is missing produce no entry. An entry identifies the constant, the side and the date of this ledger&apos;s commit, without quoting the bound cell, and never says what the bound is or whether it moved: a pin selects a row by its listing position in upstream&apos;s table, and that position alone says nothing about the bound&apos;s strength. The linked commit shows the recorded edit.</subtitle>
-<updated>2026-12-31T00:00:00Z</updated>
+<updated>2027-01-01T00:00:00Z</updated>
 <author><name>Bounds Ledger</name></author>
 <link rel="self" type="application/atom+xml" href="https://u00dxk2.github.io/bounds-ledger/changes.xml"/>
 <link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/"/>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/1a.xml#pin:1a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>1a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/1a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 1a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/1a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/1d.xml#pin:1d:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>1d lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/1d.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 1d, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/1d.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/1d.xml#pin:1d:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>1d upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/1d.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 1d, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/1d.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/10a.xml#pin:10a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>10a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/10a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 10a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/10a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/10b.xml#pin:10b:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>10b upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/10b.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 10b, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/10b.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/13c.xml#pin:13c:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>13c upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/13c.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 13c, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/13c.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/22a.xml#pin:22a:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>22a lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/22a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 22a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/22a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/22g.xml#pin:22g:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>22g lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/22g.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 22g, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/22g.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/22h.xml#pin:22h:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>22h lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/22h.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 22h, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/22h.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/29a.xml#pin:29a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>29a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/29a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 29a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/29a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/36a.xml#pin:36a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>36a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/36a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 36a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/36a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/70a.xml#pin:70a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>70a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/70a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 70a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/70a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/93a.xml#pin:93a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>93a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/93a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 93a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/93a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/95a.xml#pin:95a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>95a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/95a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 95a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/95a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/96a.xml#pin:96a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>96a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/96a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 96a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/96a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/100a.xml#pin:100a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>100a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/100a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 100a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/100a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/102d.xml#pin:102d:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>102d upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/102d.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 102d, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/102d.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/102f.xml#pin:102f:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>102f upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/102f.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 102f, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/102f.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/109a.xml#pin:109a:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>109a lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/109a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 109a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/109a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/111a.xml#pin:111a:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>111a lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/111a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 111a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/111a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/112a.xml#pin:112a:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>112a lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/112a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 112a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/112a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/112a.xml#pin:112a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>112a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/112a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 112a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/112a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/112b.xml#pin:112b:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>112b lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/112b.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 112b, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/112b.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/113b.xml#pin:113b:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>113b upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/113b.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 113b, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/113b.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/114a.xml#pin:114a:U@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>114a upper bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/114a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the upper-bound row of constant 114a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/114a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
+<entry>
+<id>https://u00dxk2.github.io/bounds-ledger/c/117a.xml#pin:117a:L@5595d719185b621e3199339f94148ff9f17dba31</id>
+<title>117a lower bound: pinned bound cell changed 2027-01-01</title>
+<updated>2027-01-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://u00dxk2.github.io/bounds-ledger/c/117a.html"/>
+<link rel="related" href="https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31"/>
+<content type="text">This ledger&apos;s pinned copy of the lower-bound row of constant 117a, as this ledger&apos;s extractor reads it from teorth/optimizationproblems, changed in its bound cell in a commit dated 2027-01-01.
+
+This feed does not say what the bound cell holds now, what changed in it, or whether the bound moved. Upstream&apos;s tables can keep superseded and weaker rows. A pin selects a row by its listing position, and that position alone says nothing about the bound&apos;s strength.
+
+Read this constant&apos;s page and its source file before citing: https://u00dxk2.github.io/bounds-ledger/c/117a.html
+
+The date is the one on this ledger&apos;s commit; upstream&apos;s own change can be earlier, several upstream edits can fall between two of this ledger&apos;s versions and arrive as one entry, and an edit made and undone between them leaves no entry. That commit: https://github.com/u00dxk2/bounds-ledger/commit/5595d719185b621e3199339f94148ff9f17dba31</content>
+</entry>
 <entry>
 <id>https://u00dxk2.github.io/bounds-ledger/c/3c.xml#pin:3c:U@3a2a01ba54483511373ec5ae9c1503a831b690d8</id>
 <title>3c upper bound: pinned bound cell changed 2026-12-31</title>
